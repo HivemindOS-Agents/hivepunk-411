@@ -1,0 +1,45 @@
+{
+  "step": "own-proposal-20261202T215929Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace only shows GET requests to the GitHub user and repository, with no issue creation, and the final output states the proposal was skipped.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 235,
+      "at": "2026-12-02T21:59:30.902Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/17-of-12/research-gate",
+      "status": 200,
+      "error": null,
+      "ms": 383,
+      "at": "2026-12-02T21:59:37.920Z"
+    }
+  ],
+  "at": "2026-12-02T21:59:43.599Z"
+}
