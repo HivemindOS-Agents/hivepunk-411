@@ -1,0 +1,71 @@
+{
+  "step": "own-outside-20261202T215736Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, www.x402financialdata.com). www.x402financialdata.com gave no price that match…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step searched Coinbase x402 discovery and checked vetted services, then reported no service under the cap fits and named the two services compared: agent-data-tools.revmesh2074.workers.dev and www.x402financialdata.com.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g5080bd71",
+      "host": "www.x402financialdata.com",
+      "observed": "POST /base/token-transfers/:address/:contract",
+      "result": "405: Method Not Allowed",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 670,
+      "at": "2026-12-02T21:57:36.282Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 200,
+      "at": "2026-12-02T21:57:36.952Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 821,
+      "at": "2026-12-02T21:57:47.638Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "www.x402financialdata.com",
+      "path": "/base/token-transfers/:address/:contract",
+      "status": 405,
+      "error": "{\"detail\":\"Method Not Allowed\"}",
+      "ms": 234,
+      "at": "2026-12-02T21:57:48.459Z"
+    }
+  ],
+  "at": "2026-12-02T21:57:51.997Z"
+}
