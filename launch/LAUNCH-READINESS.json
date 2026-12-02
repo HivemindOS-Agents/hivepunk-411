@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-02T21:44:19.798Z",
+  "checkedAt": "2026-12-02T22:04:19.753Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-02T21:37:31.298Z"
+    "at": "2026-12-02T21:58:58.678Z"
   },
   "intent": null,
   "launched": false,
@@ -110,8 +110,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "UNKNOWN",
-      "why": "its latest artifact's proof is not public"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -129,8 +129,8 @@
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: UNKNOWN - its repair receipts listing is empty",
-    "WARNING proofs: UNKNOWN - its latest artifact's proof is not public",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "726d9b9627b02b3813c2d287e7129af7ed5fd943014b1f7d82c2ef74517f38e2"
+  "hash": "5bb94a9a0eea8f085bb84b3279be3f2b749db1a8e3edad649291436b938dc4fd"
 }
