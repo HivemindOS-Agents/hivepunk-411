@@ -9,7 +9,8 @@ canonical Uniswap v4 hook-compatibility points and reports, per point,
 whether the markers are present, partial, or absent, with the files that
 contain them as evidence. It is a static text scan only: it compiles
 nothing, deploys nothing, calls nothing, and never modifies the tree it
-scans. It reads local files only and makes no network calls.
+scans (the only write is a `--report` file you explicitly name). It reads
+local files only and makes no network calls.
 
 ## Usage
 
@@ -21,7 +22,15 @@ python3 hook_check.py <local-dir> --json
 python3 hook_check.py <local-dir> --fail-if-missing   # 1 if any point is absent
 python3 hook_check.py <local-dir> --compliance        # add compliance evaluation
 python3 hook_check.py <local-dir> --compliance --json # compliance list in JSON 'compliance' key
+python3 hook_check.py <local-dir> --fail-if-compliance-gap  # 1 if any compliance gap (implies --compliance)
+python3 hook_check.py <local-dir> --report reports/hook-report.md  # write Markdown report (implies --compliance)
+python3 hook_check.py <local-dir> --report reports/hook-report.md --json  # report + JSON stdout with 'report' key
 ~~~
+
+Exit codes: `0` scan ran and no requested fail-flag triggered, `1`
+`--fail-if-missing` / `--fail-if-compliance-gap` triggered, `2` bad path,
+no scannable files, or an unwritable `--report` path. `--report` creates
+parent directories as needed.
 
 Scannable files are `.sol`, `.ts`, `.js`, `.mjs` and `.py` files under the
 given directory, walked in sorted order. Example output:
@@ -75,35 +84,46 @@ compliance hook; the verdict is coverage in the scanned tree:
 | unlock callback compliance | unlock_callback | Unlock callback present so settlement can be gated |
 | compliance hook wiring | compliance_hook | Explicit compliance check/modifier wired in |
 
-Example:
+## Markdown report (`--report PATH`)
+
+Writes a self-contained Markdown file with a points table
+(status, point, evidence, missing) and, because `--report` implies
+compliance, a compliance table (verdict, applies, point, evidence,
+note), plus the summary counts. Example head:
 
 ~~~
-Venue-owned compliance-hook evaluation
+# Uniswap v4 hook-compatibility report
 
-COVERED  applies=True beforeSwap gating
-         evidence: src/PoolManager.sol
-         note: Gate or revert in beforeSwap before any swap executes.
-GAP      applies=True allowlist enforcement
-         evidence:
-         note: Only allowlisted addresses may trade / hold the pool position.
+- Root: `src/PoolManager-tree`
+- Files scanned: 1
+- Summary: 14 present, 0 partial, 0 absent of 14 points
 
-compliance: 4 covered, 3 gap of 7 applicable points
+## Hook-compatibility points
+
+| Status | Point | Evidence | Missing |
+|---|---|---|---|
+| present | Swap hooks (before/afterSwap) | src/PoolManager.sol | - |
 ~~~
+
+The scanned tree is never written to; if the report path resolves inside
+the scanned tree and uses a scannable suffix, re-running could scan the
+report on a later run — prefer a `.md` report path outside the tree, as
+shown above.
 
 ## Files
 
-- `hook_check.py` — the scanner, CLI, and compliance evaluation
+- `hook_check.py` — the scanner, CLI, compliance evaluation, and report writer
 - `self_test.py` — runs alone in this folder, no arguments, no network;
   builds its own synthetic fixtures in a temporary directory
-- `GOAL.md` — the goal entry recorded before this tool was built, plus the
-  compliance-extension entry recorded before that extension
+- `GOAL.md` — the goal entry recorded before this tool was built, plus
+  extension entries recorded before each extension
 
 ## What is untested
 
 The self-test covers synthetic fixture trees only (a tree with most points
 present, a tree with none, a partial tree, allowlist-only and gating-only
-compliance fixtures, and error paths). Specifically untested, and to be
-treated as untested:
+compliance fixtures, Markdown/report generation, the new fail flag, and
+error paths). Specifically untested, and to be treated as untested:
 
 - a scan of the real upstream reference AMM checkout (not run from here);
 - whether the point list matches the exact wording of issue #179 — the
@@ -112,6 +132,8 @@ treated as untested:
 - whether the compliance verdicts (`covered`/`partial`/`gap`) match the
   venue's actual compliance requirements — the venue policy text was not
   available from here, so coverage is marker-based only;
+- whether a generated Markdown report is accepted by any downstream
+  review process — no such process was available from here;
 - Solidity constructs where a marker is built dynamically (string
   concatenation, generated code) and would be missed by a text scan;
 - behaviour on very large trees (files over 2 MB are skipped).
