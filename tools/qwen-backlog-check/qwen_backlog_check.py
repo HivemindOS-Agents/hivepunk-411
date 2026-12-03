@@ -28,13 +28,65 @@ def _links_near_qwen(html_text):
             out.append({"text": label, "url": html.unescape(m.group(1)).strip()})
     return out
 
+def _walk_strings(obj, out):
+    if isinstance(obj, str):
+        out.append(obj)
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(k, str):
+                out.append(k)
+            _walk_strings(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _walk_strings(v, out)
+
+def _embedded_json_strings(html_text):
+    """HF discussions are often client-rendered: pull strings out of any
+    <script> JSON payload (application/json, __NEXT_DATA__, ld+json, or a
+    bare JSON blob) so Qwen mentions inside embedded data are found."""
+    out = []
+    for m in re.finditer(r"(?is)<script[^>]*>(.*?)</script>", html_text or ""):
+        blob = m.group(1).strip()
+        if not blob or "qwen" not in blob.lower():
+            continue
+        # Try whole blob, then any {...}/[...] substring.
+        candidates = [blob]
+        for mm in re.finditer(r"(\{.*\}|\[.*\])", blob, re.S):
+            candidates.append(mm.group(1))
+        for cand in candidates:
+            try:
+                parsed = json.loads(cand)
+            except ValueError:
+                continue
+            _walk_strings(parsed, out)
+            break
+        else:
+            # Not parseable JSON: keep Qwen lines from the raw blob as text.
+            for line in blob.splitlines():
+                if QWEN.search(line):
+                    out.append(re.sub(r"^[^A-Za-z]*", "", line).strip())
+    return out
+
+def _markdown_lines(html_text):
+    """Markdown source (if the page embeds it) uses | table | rows and > quotes."""
+    lines = []
+    for line in (html_text or "").splitlines():
+        s = line.strip()
+        if s.startswith("|") and QWEN.search(s):
+            lines.append(s.strip("| "))
+        elif s.startswith(">") and QWEN.search(s):
+            lines.append(s.lstrip("> ").strip())
+    return lines
+
 def extract_qwen_entries(html_text):
     """Return de-duplicated [{text, url}] for lines/table rows mentioning Qwen."""
     seen, entries = set(), []
     def add(text, url=""):
-        text = re.sub(r"\s+", " ", text).strip(" \t|-")
+        text = re.sub(r"\s+", " ", text).strip(" \t|->")
         if not text or not QWEN.search(text):
             return
+        if len(text) > 2000:
+            text = text[:2000]
         key = text.lower()
         if key in seen:
             return
@@ -46,6 +98,12 @@ def extract_qwen_entries(html_text):
         line = line.strip()
         if line and QWEN.search(line):
             add(line)
+    for line in _markdown_lines(html_text):
+        add(line)
+    for s in _embedded_json_strings(html_text):
+        for line in str(s).splitlines():
+            if QWEN.search(line):
+                add(line)
     # Also split long paragraphs on sentence boundaries so one entry per claim.
     extra = []
     for e in list(entries):
@@ -64,9 +122,9 @@ def fetch(url, timeout=30):
     with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 - fixed public URL by default
         return resp.read().decode("utf-8", errors="replace")
 
-def scan(html_text, source_url=DEFAULT_URL):
+def scan(html_text, source_url=DEFAULT_URL, live_fetch=False):
     entries = extract_qwen_entries(html_text)
-    return {"source_url": source_url, "tool": "qwen-backlog-check", "entry_count": len(entries), "entries": entries}
+    return {"source_url": source_url, "tool": "qwen-backlog-check", "entry_count": len(entries), "entries": entries, "checked_at": None, "live_fetch": bool(live_fetch)}
 
 def write_json(data, output):
     directory = os.path.dirname(os.path.abspath(output))
@@ -82,6 +140,7 @@ def main(argv=None):
     parser.add_argument("--input", help="read saved HTML from this file instead of fetching")
     parser.add_argument("--output", default=DEFAULT_OUTPUT)
     args = parser.parse_args(argv)
+    live = not bool(args.input)
     try:
         if args.input:
             with open(args.input, encoding="utf-8") as fh:
@@ -92,7 +151,7 @@ def main(argv=None):
         sys.stderr.write("error: cannot obtain page: %s\n" % exc)
         return 2
     try:
-        result = scan(page, args.url)
+        result = scan(page, args.url, live_fetch=live)
         write_json(result, args.output)
     except OSError as exc:
         sys.stderr.write("error: cannot write %s: %s\n" % (args.output, exc))
