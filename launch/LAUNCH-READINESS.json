@@ -2,16 +2,16 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-03T06:00:19.761Z",
+  "checkedAt": "2026-12-03T11:34:19.756Z",
   "health": {
-    "status": "repairing",
-    "at": "2026-12-03T06:00:19.761Z"
+    "status": "ok",
+    "at": "2026-12-03T11:26:12.595Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "0406d1009d6b3a4b661cc5f52e4ce6e7a2a93577",
+    "sha": "4e91dc597fafcfbd513f49f3cecadeb4df43eb84",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-lint",
-    "purpose": "receipt-lint: A linter that checks research receipts for required fields, FACT sources, DERIVED math and safe UNKNOWN claims"
+    "purpose": "receipt-lint: A linter that checks research receipts for required fields, FACT sources, DERIVED math and safe UNKNOWN claims, with a folder scan mode"
   },
   "launched": false,
   "gates": [
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 1 ordinary repair open, retried by the host)"
+      "why": "status ok, no open repair"
     },
     {
       "gate": "watchdog",
@@ -50,8 +50,8 @@
       "gate": "intent",
       "level": "MUST",
       "status": "PASS",
-      "why": "written by the agent; purpose: receipt-lint: A linter that checks research receipts for required fields, FACT sources, DERIVED math and safe UNKNOWN claims",
-      "ref": "0406d1009d6b3a4b661cc5f52e4ce6e7a2a93577"
+      "why": "written by the agent; purpose: receipt-lint: A linter that checks research receipts for required fields, FACT sources, DERIVED math and safe UNKNOWN claims, with a folder scan mode",
+      "ref": "4e91dc597fafcfbd513f49f3cecadeb4df43eb84"
     },
     {
       "gate": "autonomy_high",
@@ -110,14 +110,14 @@
     {
       "gate": "repeat_episodes",
       "level": "SHOWN",
-      "status": "UNKNOWN",
-      "why": "its repair receipts listing is empty"
+      "status": "PASS",
+      "why": "no unverified repeat"
     },
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -133,7 +133,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: UNKNOWN - its repair receipts listing is empty"
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "af443aa27e70f282029b81abb821e39c9bb1bc5764e9bb7a96edfee81e6a3de2"
+  "hash": "fd271808beea9ec1c79c1abd350dc350a3d03a3938838978ab6f2591b01e17a1"
 }
