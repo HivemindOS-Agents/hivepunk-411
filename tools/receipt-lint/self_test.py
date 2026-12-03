@@ -6,6 +6,8 @@ It creates its own two fixtures, lints them, compares the findings with what is
 expected, prints a line per check and exits 0 only when every check passes.
 """
 
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -24,6 +26,20 @@ def lint_text(name, data, workdir):
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=2)
     return receipt_lint.lint(path)
+
+
+def write_receipt(dirpath, name, data):
+    path = os.path.join(dirpath, name)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=2)
+    return path
+
+
+def run_scan(root):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = receipt_lint.main(["receipt_lint.py", "--scan", root])
+    return code, buf.getvalue().splitlines()
 
 
 def findings_blob(errors, warnings):
@@ -118,6 +134,37 @@ def main():
             failures.append("bad filename was accepted: %r" % (errs6,))
         else:
             print("ok   filename pattern enforced")
+
+        # --- scan mode: one good + one bad under research/ -----------------
+        checks += 1
+        scan_root = os.path.join(workdir, "scan-root")
+        research_dir = os.path.join(scan_root, "research")
+        os.makedirs(research_dir)
+        write_receipt(research_dir, fixtures.VALID_NAME, fixtures.valid_receipt())
+        write_receipt(research_dir, fixtures.MISSING_SOURCE_NAME, fixtures.missing_source_receipt())
+        code, lines = run_scan(scan_root)
+        ok_lines = [l for l in lines if l.startswith("OK")]
+        fail_lines = [l for l in lines if l.startswith("FAIL")]
+        if code != 1:
+            failures.append("scan with a failing file should exit 1, got %r (lines=%r)" % (code, lines))
+        elif len(lines) != 2 or len(ok_lines) != 1 or len(fail_lines) != 1:
+            failures.append("scan should print one line per file (1 OK, 1 FAIL): %r" % (lines,))
+        elif fixtures.VALID_NAME not in ok_lines[0] or fixtures.MISSING_SOURCE_NAME not in fail_lines[0]:
+            failures.append("scan lines name the wrong files: %r" % (lines,))
+        else:
+            print("ok   scan: mixed tree exits 1, one line per file")
+
+        # --- scan mode: all good returns 0 ----------------------------------
+        checks += 1
+        good_root = os.path.join(workdir, "scan-good")
+        good_research = os.path.join(good_root, "research")
+        os.makedirs(good_research)
+        write_receipt(good_research, fixtures.VALID_NAME, fixtures.valid_receipt())
+        code2, lines2 = run_scan(good_root)
+        if code2 != 0 or len(lines2) != 1 or not lines2[0].startswith("OK"):
+            failures.append("all-pass scan should exit 0 with one OK line: code=%r lines=%r" % (code2, lines2))
+        else:
+            print("ok   scan: all-pass tree exits 0")
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
 
