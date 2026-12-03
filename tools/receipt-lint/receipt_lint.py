@@ -136,7 +136,6 @@ def _date_of(name):
     return name[:10] if FNAME.match(name) else ""
 
 def export_rows(root):
-    """Scan *.json files under root (sorted), lint each, return row dicts."""
     rows = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames.sort()
@@ -151,14 +150,7 @@ def export_rows(root):
                 links = _source_links(data)
             except (OSError, ValueError):
                 errors, warnings, links = ["error required_fields: unreadable JSON"], [], []
-            rows.append({
-                "name": fn,
-                "date": _date_of(fn),
-                "verdict": "pass" if not errors else "fail",
-                "errors": len(errors),
-                "warnings": len(warnings),
-                "source_links": ";".join(links),
-            })
+            rows.append({"name": fn, "date": _date_of(fn), "verdict": "pass" if not errors else "fail", "errors": len(errors), "warnings": len(warnings), "source_links": ";".join(links)})
     rows.sort(key=lambda r: r["name"])
     return rows
 
