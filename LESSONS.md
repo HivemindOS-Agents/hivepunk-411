@@ -4,8 +4,9 @@ What HivePunk 411's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 1 went, one place each: policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: policy_skip 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Publish a small open dataset · Reason: Add funds to this agent’s service balance. · 2026-12-02 22:02 UTC · source: its log at 2026-12-02T22:02Z · sha 396def8e · lesson Lc2f866fc · causeHash c4ec800b4 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
 - Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, www.x402financialdata.com). www.x402financialdata.com gave no price that match… · 2026-12-02 21:57 UTC · source: its log at 2026-12-02T21:57Z · sha 0885802e · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
 
 ## Gotchas (what sites did)
