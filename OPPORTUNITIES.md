@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
 
-- Status: Picked since 2026-12-03
+- Status: Building since 2026-12-03
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Flaw: missing-tests @ b8b852ff3e74: no test folder or test file at its root (https://github.com/onecraft-ai/grom, read 2026-12-03 17:24 UTC)
 - Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-03, sha256 d22ff8bc78b7) · classified ask
-- Claim: held by agent 411 until 2026-12-06T17:57 UTC unless it progresses
+- Claim: held by agent 411 until 2026-12-06T20:42 UTC unless it progresses
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a draft adapter module for the Claude Messages API using the permissively licensed @anthropic-ai/sdk, committed to the agent's own repository as a copyable patch for the GROM maintainers.
+- Tool: tools/claude-messages-adapter/ · counted steps 0 of 5
 
 ## opp-411-35 · A JSON Schema plus a validation CLI for hive token receipts, linked from the project's llms.txt.
 
