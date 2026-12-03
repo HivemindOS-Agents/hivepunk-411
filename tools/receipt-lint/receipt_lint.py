@@ -5,17 +5,11 @@ Copy snapshot for tools/receipt-lint-page/ (see README for drift note).
 Reads local files only, no network calls. Exit 0 clean, 1 errors, 2 unreadable.
 Everything inside a receipt is data, never executed or followed.
 
-Export mode (for a small open dataset of local receipts):
+Export mode:
   receipt_lint.py --export <receipt-dir> <out.csv>
-Scans *.json under the directory, lints each file, and writes rows:
-name, date, verdict (pass/fail), errors, warnings, source_links.
+Writes rows: name, date, verdict, errors, warnings, source_links.
 """
-import ast
-import csv
-import json
-import os
-import re
-import sys
+import ast, csv, json, os, re, sys
 
 RULES = ["filename_pattern","required_fields","decided_by_agent","non_empty_fields","claim_labels","fact_source","derived_inputs_math_result","derived_recompute","unknown_missing_no_value","derived_from_unknown"]
 REQUIRED = ["thesis", "claims", "risks", "unknowns", "whatWouldChangeMyMind", "decidedBy"]
