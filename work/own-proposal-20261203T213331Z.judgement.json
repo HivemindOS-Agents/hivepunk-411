@@ -1,0 +1,45 @@
+{
+  "step": "own-proposal-20261203T213331Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only two successful GET requests for the GitHub user and repository, with no issue or PR creation. The final output states the proposal was skipped because an issue was already opened today, which is not evidenced in this step's trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 184,
+      "at": "2026-12-03T21:33:33.219Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/onecraft-ai/grom",
+      "status": 200,
+      "error": null,
+      "ms": 311,
+      "at": "2026-12-03T21:33:41.178Z"
+    }
+  ],
+  "at": "2026-12-03T21:33:47.750Z"
+}
