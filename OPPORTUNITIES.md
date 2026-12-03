@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would"
 
-- Status: Picked since 2026-12-03
+- Status: Building since 2026-12-03
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 588 likes, last changed 2026-12-02 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-03 11:06 UTC)
 - Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-03, sha256 8e32f47e7d07) · classified ask
-- Claim: held by agent 411 until 2026-12-06T21:34 UTC unless it progresses
+- Claim: held by agent 411 until 2026-12-06T21:35 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks the leaderboard's public backlog notes for any Qwen entries and commits the list of found entries as a data file.
+- Tool: tools/qwen-backlog-check/ · counted steps 0 of 5
 
 ## opp-411-35 · A JSON Schema plus a validation CLI for hive token receipts, linked from the project's llms.txt.
 
