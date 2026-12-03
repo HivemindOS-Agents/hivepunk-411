@@ -11,24 +11,12 @@ import os
 import re
 import sys
 
-RULES = [
-    "filename_pattern",
-    "required_fields",
-    "decided_by_agent",
-    "non_empty_fields",
-    "claim_labels",
-    "fact_source",
-    "derived_inputs_math_result",
-    "derived_recompute",
-    "unknown_missing_no_value",
-    "derived_from_unknown",
-]
+RULES = ["filename_pattern","required_fields","decided_by_agent","non_empty_fields","claim_labels","fact_source","derived_inputs_math_result","derived_recompute","unknown_missing_no_value","derived_from_unknown"]
 REQUIRED = ["thesis", "claims", "risks", "unknowns", "whatWouldChangeMyMind", "decidedBy"]
 NON_EMPTY = ["claims", "risks", "whatWouldChangeMyMind"]
 LABELS = ("FACT", "DERIVED", "UNKNOWN")
 FNAME = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.json$")
 BAD_SOURCES = {"", "todo", "n/a", "na", "unknown", "none", "tbd"}
-
 
 def _is_real_source(s):
     if isinstance(s, dict):
@@ -50,11 +38,9 @@ def _is_real_source(s):
         return True
     return False
 
-
 def _eval_math(expr, env):
     tree = ast.parse(expr, mode="eval")
-    allowed = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Add, ast.Sub, ast.Mult,
-               ast.Div, ast.Pow, ast.USub, ast.UAdd, ast.Load, ast.Name, ast.Constant)
+    allowed = (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow, ast.USub, ast.UAdd, ast.Load, ast.Name, ast.Constant)
     for node in ast.walk(tree):
         if not isinstance(node, allowed):
             raise ValueError("not plain arithmetic")
@@ -63,7 +49,6 @@ def _eval_math(expr, env):
         if isinstance(node, ast.Constant) and not isinstance(node.value, (int, float)):
             raise ValueError("bad constant")
     return eval(compile(tree, "<math>", "eval"), {"__builtins__": {}}, dict(env))
-
 
 def lint_receipt(data, filename=""):
     errors, warnings = [], []
@@ -128,7 +113,6 @@ def lint_receipt(data, filename=""):
                 errors.append("error unknown_missing_no_value: %s must carry no value/result" % cid)
     return errors, warnings
 
-
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     if len(args) != 1:
@@ -147,7 +131,6 @@ def main(argv=None):
         print(e)
     print("FAIL: %d error(s), %d warning(s)" % (len(errors), len(warnings)) if errors else "OK: receipt passes (%d warning(s))" % len(warnings))
     return 1 if errors else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
