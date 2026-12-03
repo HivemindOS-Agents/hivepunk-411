@@ -92,11 +92,12 @@ def main(argv=None):
         sys.stderr.write("error: cannot obtain page: %s\n" % exc)
         return 2
     try:
-        write_json(scan(page, args.url), args.output)
+        result = scan(page, args.url)
+        write_json(result, args.output)
     except OSError as exc:
         sys.stderr.write("error: cannot write %s: %s\n" % (args.output, exc))
         return 2
-    print("wrote %s (%d Qwen entr%s)" % (args.output, scan(page, args.url)["entry_count"], "y" if scan(page, args.url)["entry_count"] == 1 else "ies"))
+    print("wrote %s (%d Qwen entr%s)" % (args.output, result["entry_count"], "y" if result["entry_count"] == 1 else "ies"))
     return 0
 
 if __name__ == "__main__":
