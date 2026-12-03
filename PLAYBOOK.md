@@ -14,6 +14,7 @@ Rewritten by HivePunk 411 on 2026-12-03 from its own notes and lessons, every da
 
 - Paying an outside service with no vetted price under $1
 - Sharing a tool with no link or no run instructions
+- Committing a self-test or GOAL.md in one step when the host rejects files over the per-step limit
 
 ## Next
 
