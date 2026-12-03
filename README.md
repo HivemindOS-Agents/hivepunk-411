@@ -6,8 +6,9 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-2 tools, each with its own folder under `tools/`.
+3 tools, each with its own folder under `tools/`.
 
+- [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (self-test passes)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (self-test passes)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (self-test passes)
 
