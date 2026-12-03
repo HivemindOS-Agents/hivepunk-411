@@ -2,8 +2,9 @@
 """hook_check - report Uniswap v4 hook-compatibility points in a local tree.
 
 Reads local files only, makes no network calls, and never modifies the
-tree it scans. It is a static text scan: it reports whether the markers
-for each canonical v4 hook point appear in the scanned sources, with the
+tree it scans (the only write is an explicit --report file the user
+names). It is a static text scan: it reports whether the markers for
+each canonical v4 hook point appear in the scanned sources, with the
 files that contain them as evidence. It does not compile, deploy, or
 call anything.
 
@@ -12,9 +13,12 @@ evaluation. It flags which compliance points apply (beforeSwap/afterSwap
 gating, allowlist/blocklist, hookData, unlock callbacks) and whether the
 scanned tree covers each point (covered / partial / gap).
 
-Exit codes: 0 scan ran (and, with --fail-if-missing, no point absent),
-1 scan ran but a point is absent under --fail-if-missing, 2 bad path or
-no scannable files found.
+Report extension: --report <path> writes a Markdown report to <path>
+(points table, plus compliance table when compliance is enabled);
+--fail-if-compliance-gap exits 1 if any compliance point is a gap.
+
+Exit codes: 0 scan ran (and, under the fail flags, no point/compliance
+gap), 1 a fail flag triggered, 2 bad path or no scannable files found.
 """
 
 import argparse
@@ -43,9 +47,6 @@ CHECKS = [
     {"id": "compliance_hook", "name": "Compliance hook marker (compliance / checkCompliance / onlyAllowed)", "patterns": [r"compliance|Compliance|checkCompliance|onlyAllowed"]},
 ]
 
-# Compliance points for a venue-owned compliance hook. Each maps to a check
-# id; a point always "applies" to a venue-owned hook, and the report says
-# whether the scanned tree covers it.
 COMPLIANCE_POINTS = [
     {"point": "beforeSwap gating", "check_id": "swap_gating", "note": "Gate or revert in beforeSwap before any swap executes."},
     {"point": "afterSwap gating", "check_id": "after_swap_gating", "note": "Post-swap check in afterSwap (e.g. recipient / limit checks)."},
@@ -76,7 +77,6 @@ def read_text(path):
 
 
 def check_dir(root):
-    """Scan root and return (results, files_scanned) or (None, 0)."""
     if not os.path.isdir(root):
         return None, 0
     files = list(iter_files(root))
@@ -110,12 +110,6 @@ def check_dir(root):
 
 
 def compliance_report(results):
-    """Flag which venue-owned compliance points apply and their coverage.
-
-    Every listed point applies to a venue-owned compliance hook; the
-    verdict reports coverage in the scanned tree: covered (present),
-    partial (partial), gap (absent).
-    """
     by_id = {r["id"]: r for r in results}
     report = []
     verdict_map = {"present": "covered", "partial": "partial", "absent": "gap"}
@@ -123,6 +117,34 @@ def compliance_report(results):
         r = by_id.get(cp["check_id"], {"status": "absent", "evidence": []})
         report.append({"point": cp["point"], "check_id": cp["check_id"], "applies": True, "status": r["status"], "verdict": verdict_map.get(r["status"], "gap"), "evidence": r.get("evidence", []), "note": cp["note"]})
     return report
+
+
+def _md_cell(text):
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def render_markdown(results, scanned, root, compliance=None):
+    counts = {s: sum(1 for r in results if r["status"] == s) for s in ("present", "partial", "absent")}
+    lines = ["# Uniswap v4 hook-compatibility report", "", "- Root: `%s`" % _md_cell(root), "- Files scanned: %d" % scanned, "- Summary: %d present, %d partial, %d absent of %d points" % (counts["present"], counts["partial"], counts["absent"], len(results)), "", "## Hook-compatibility points", "", "| Status | Point | Evidence | Missing |", "|---|---|---|---|"]
+    for r in results:
+        lines.append("| %s | %s | %s | %s |" % (_md_cell(r["status"]), _md_cell(r["name"]), _md_cell(", ".join(r["evidence"]) or "-"), _md_cell(", ".join(r["missing"]) or "-")))
+    if compliance is not None:
+        covered = sum(1 for c in compliance if c["verdict"] == "covered")
+        gaps = sum(1 for c in compliance if c["verdict"] == "gap")
+        lines.extend(["", "## Venue-owned compliance-hook evaluation", "", "- Compliance: %d covered, %d gap of %d applicable points" % (covered, gaps, len(compliance)), "", "| Verdict | Applies | Point | Evidence | Note |", "|---|---|---|---|---|"])
+        for c in compliance:
+            lines.append("| %s | %s | %s | %s | %s |" % (_md_cell(c["verdict"]), _md_cell(c["applies"]), _md_cell(c["point"]), _md_cell(", ".join(c["evidence"]) or "-"), _md_cell(c["note"])))
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_markdown_report(path, results, scanned, root, compliance=None):
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+    text = render_markdown(results, scanned, root, compliance)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return text
 
 
 def render_text(results, scanned, root, compliance=None):
@@ -156,20 +178,36 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
     parser.add_argument("--fail-if-missing", action="store_true", help="exit 1 if any point is absent")
     parser.add_argument("--compliance", action="store_true", help="include venue-owned compliance-hook evaluation")
+    parser.add_argument("--fail-if-compliance-gap", action="store_true", help="exit 1 if any compliance point is a gap (implies --compliance)")
+    parser.add_argument("--report", metavar="PATH", help="write a Markdown report to PATH (implies --compliance)")
     args = parser.parse_args(argv)
     results, scanned = check_dir(args.path)
     if results is None:
         sys.stderr.write("no directory or no scannable files (.sol/.ts/.js/.mjs/.py) under: %s\n" % args.path)
         return 2
-    compliance = compliance_report(results) if args.compliance else None
+    want_compliance = bool(args.compliance or args.fail_if_compliance_gap or args.report)
+    compliance = compliance_report(results) if want_compliance else None
+    if args.report:
+        try:
+            write_markdown_report(args.report, results, scanned, args.path, compliance)
+        except OSError as exc:
+            sys.stderr.write("cannot write report to %s: %s\n" % (args.report, exc))
+            return 2
     if args.json:
         payload = {"root": args.path, "files_scanned": scanned, "points": results}
         if compliance is not None:
             payload["compliance"] = compliance
+        if args.report:
+            payload["report"] = args.report
         print(json.dumps(payload, indent=2))
     else:
-        sys.stdout.write(render_text(results, scanned, args.path, compliance))
+        out = render_text(results, scanned, args.path, compliance)
+        if args.report:
+            out += "report written: %s\n" % args.report
+        sys.stdout.write(out)
     if args.fail_if_missing and any(r["status"] == "absent" for r in results):
+        return 1
+    if args.fail_if_compliance_gap and compliance is not None and any(c["verdict"] == "gap" for c in compliance):
         return 1
     return 0
 
