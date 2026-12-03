@@ -14,8 +14,8 @@ It also exports a small open dataset from local receipt files (see below).
   extended here with the `--export` scan (diff against the original and
   update if it has drifted).
 - `self_test.py` — runs alone here, no arguments, no network, no other
-  folder needed. Sample fixture receipts are inline in it. Any separate
-  `fixtures.py` is redundant and is not imported.
+  folder needed. Sample fixture receipts are inline in it. There is no
+  separate fixtures module; this folder is exactly these 4 files.
 - `README.md` — this file.
 
 ## Usage
