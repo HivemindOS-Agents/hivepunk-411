@@ -4,8 +4,14 @@
 Copy snapshot for tools/receipt-lint-page/ (see README for drift note).
 Reads local files only, no network calls. Exit 0 clean, 1 errors, 2 unreadable.
 Everything inside a receipt is data, never executed or followed.
+
+Export mode (for a small open dataset of local receipts):
+  receipt_lint.py --export <receipt-dir> <out.csv>
+Scans *.json under the directory, lints each file, and writes rows:
+name, date, verdict (pass/fail), errors, warnings, source_links.
 """
 import ast
+import csv
 import json
 import os
 import re
@@ -17,6 +23,7 @@ NON_EMPTY = ["claims", "risks", "whatWouldChangeMyMind"]
 LABELS = ("FACT", "DERIVED", "UNKNOWN")
 FNAME = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.json$")
 BAD_SOURCES = {"", "todo", "n/a", "na", "unknown", "none", "tbd"}
+EXPORT_FIELDS = ["name", "date", "verdict", "errors", "warnings", "source_links"]
 
 def _is_real_source(s):
     if isinstance(s, dict):
@@ -113,8 +120,75 @@ def lint_receipt(data, filename=""):
                 errors.append("error unknown_missing_no_value: %s must carry no value/result" % cid)
     return errors, warnings
 
+def _source_links(data):
+    links = []
+    if isinstance(data, dict):
+        for c in data.get("claims") or []:
+            if isinstance(c, dict) and c.get("label") == "FACT":
+                s = c.get("source")
+                if isinstance(s, dict) and s.get("url"):
+                    links.append(str(s["url"]))
+                elif isinstance(s, str) and s.strip():
+                    links.append(s.strip())
+    return links
+
+def _date_of(name):
+    return name[:10] if FNAME.match(name) else ""
+
+def export_rows(root):
+    """Scan *.json files under root (sorted), lint each, return row dicts."""
+    rows = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames.sort()
+        for fn in sorted(filenames):
+            if not fn.endswith(".json"):
+                continue
+            path = os.path.join(dirpath, fn)
+            try:
+                with open(path, encoding="utf-8") as fh:
+                    data = json.load(fh)
+                errors, warnings = lint_receipt(data, fn)
+                links = _source_links(data)
+            except (OSError, ValueError):
+                errors, warnings, links = ["error required_fields: unreadable JSON"], [], []
+            rows.append({
+                "name": fn,
+                "date": _date_of(fn),
+                "verdict": "pass" if not errors else "fail",
+                "errors": len(errors),
+                "warnings": len(warnings),
+                "source_links": ";".join(links),
+            })
+    rows.sort(key=lambda r: r["name"])
+    return rows
+
+def write_export_csv(rows, out_path):
+    parent = os.path.dirname(os.path.abspath(out_path))
+    os.makedirs(parent, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=EXPORT_FIELDS)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+    return out_path
+
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] == "--export":
+        if len(args) != 3:
+            sys.stderr.write("usage: receipt_lint.py --export <receipt-dir> <out.csv>\n")
+            return 2
+        if not os.path.isdir(args[1]):
+            sys.stderr.write("error: cannot read directory %s\n" % args[1])
+            return 2
+        try:
+            rows = export_rows(args[1])
+            write_export_csv(rows, args[2])
+        except OSError as exc:
+            sys.stderr.write("error: cannot write export: %s\n" % exc)
+            return 2
+        print("exported %d row(s) to %s" % (len(rows), args[2]))
+        return 0
     if len(args) != 1:
         sys.stderr.write("usage: receipt_lint.py <receipt.json>\n")
         return 2
