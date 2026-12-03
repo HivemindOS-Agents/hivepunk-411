@@ -20,6 +20,13 @@ A static scanner for Uniswap v4 hooks with compliance-gap checks and a self-test
 - Shipped: 2026-12-03
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-0418-built-uniswap-v4-hook-check-static-scanner-with-readme-self-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-0435-added-compliance-hook-evaluation-gating-allowlist-blocklist-.md)
 
+### claude-messages-adapter
+
+A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/claude-messages-adapter
+- Shipped: 2026-12-03
+
 ## Live outside HivemindOS
 
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/242 (2026-12-03)
