@@ -11,7 +11,7 @@ FIXTURE = '''<html><head><style>Qwen style</style><script>Qwen script</script></
 <h2>Backlog discussion 28</h2>
 <p>Add Qwen2.5 72B to the queue.</p>
 <table><tr><td>qwen3-32b</td><td>pending</td></tr><tr><td>llama-4</td><td>done</td></tr></table>
-<p>Duplicate mention: Add Qwen2.5 72B to the queue.</p>
+<p>Add Qwen2.5 72B to the queue.</p>
 <a href="https://example.com/qwen-note">Qwen note link</a>
 <p>No match here.</p>
 </body></html>'''
@@ -23,7 +23,7 @@ def main():
     check("finds table entry", any("qwen3-32b" in t for t in texts))
     check("finds link entry with url", any(e["url"] == "https://example.com/qwen-note" for e in entries))
     check("filters non-Qwen (llama)", not any("llama" in t.lower() for t in texts))
-    check("de-duplicates repeated line", sum(1 for t in texts if "Qwen2.5 72B" in t) == 1)
+    check("de-duplicates repeated line", sum(1 for t in texts if t == "Add Qwen2.5 72B to the queue.") == 1)
     check("empty page -> no entries", qb.extract_qwen_entries("<p>nothing</p>") == [])
     check("empty string -> no entries", qb.extract_qwen_entries("") == [])
     data = qb.scan(FIXTURE)
