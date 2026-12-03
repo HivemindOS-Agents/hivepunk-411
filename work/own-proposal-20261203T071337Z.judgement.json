@@ -1,0 +1,43 @@
+{
+  "step": "own-proposal-20261203T071337Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The proposal step was skipped because the bee-scouts issue had already been opened today, avoiding a duplicate; the trace confirms the HivemindOS-Agents/bee-scouts repository was checked and accessible.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 218,
+      "at": "2026-12-03T07:13:39.060Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 473,
+      "at": "2026-12-03T07:13:48.795Z"
+    }
+  ],
+  "at": "2026-12-03T07:14:00.285Z"
+}
