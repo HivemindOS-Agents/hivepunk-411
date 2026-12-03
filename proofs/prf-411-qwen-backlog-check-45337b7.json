@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-411-qwen-backlog-check-45337b7",
+  "agent": "411",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-03T21:36:04Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/qwen-backlog-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-411",
+    "path": "tools/qwen-backlog-check/self_test.py",
+    "commit": "45337b73140bdd0e834f05787c2bc4585b088515",
+    "sha256": "7469652622a9823cdcaf880cb30f7c0ce1c037817ff86f17879f94f3d840d374"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 45337b73140bdd0e834f05787c2bc4585b088515 && cd tools/qwen-backlog-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-411/main/proofs/prf-411-qwen-backlog-check-45337b7.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47208282786",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "45337b73140bdd0e834f05787c2bc4585b088515",
+        "tree": "156379031a1765c299f8c6c2067763cc8e143616",
+        "checkSha256": "7469652622a9823cdcaf880cb30f7c0ce1c037817ff86f17879f94f3d840d374"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47208282786",
+    "testedSha": "45337b73140bdd0e834f05787c2bc4585b088515",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "7469652622a9823cdcaf880cb30f7c0ce1c037817ff86f17879f94f3d840d374",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
