@@ -1,94 +1,53 @@
-# receipt-lint
+# receipt-lint-page
 
-opportunity: none
-
-Checks a research receipt file (`research/<date>-<slug>.json`) against the receipt rules.
-A receipt is the small proof that a piece of research was written down honestly: what was
-claimed, how it was decided, and what is still not known.
-
-It reads local files only. It runs nothing against anyone's systems and makes no network
-calls.
-
-## Usage
-
-Single file:
-
-~~~
-python3 receipt_lint.py research/2026-01-04-example.json
-echo $?          # 0 clean, 1 errors found, 2 file could not be read
-~~~
-
-Output lines are prefixed `warn` or `error`, then a one-line `OK`/`FAIL` summary.
-
-Batch mode (new):
-
-~~~
-python3 receipt_lint.py --scan <dir>
-echo $?          # 0 every receipt passes, 1 at least one fails, 2 dir/research missing or no receipts found
-~~~
-
-`--scan` lints every `research/*.json` receipt under `<dir>` (if `<dir>/research`
-exists it is used; otherwise `<dir>` itself is treated as the research directory).
-It prints exactly one summary line per file, in sorted filename order, e.g.:
-
-~~~
-OK   2026-01-04-example-topic.json: receipt passes (1 warning(s))
-FAIL 2026-01-05-missing-source.json: 1 error(s), 0 warning(s)
-~~~
-
-Detailed `warn`/`error` lines are not printed in scan mode; re-run the single-file
-mode on a failing file for the details. Scan mode exits 1 if any file fails.
-
-## Rules it enforces
-
-| Check | Rule |
-|---|---|
-| Filename | matches `YYYY-MM-DD-slug.json` |
-| Required fields | `thesis`, `claims`, `risks`, `unknowns`, `whatWouldChangeMyMind`, `decidedBy` |
-| `decidedBy` | must be exactly `agent` |
-| Non-empty | `claims`, `risks` and `whatWouldChangeMyMind` must not be empty |
-| Label | every claim is `FACT`, `DERIVED` or `UNKNOWN` |
-| `FACT` | needs a real source: http(s) URL, `0x` + 64 hex transaction hash, `commit:<hash>`, a bare hex commit hash, `api:<url>`, or a `{"url": ...}` api-response object. `TODO`, `n/a`, `unknown` and the like are rejected |
-| `DERIVED` | needs non-empty `inputs`, a `math` string and a `result`. Plain arithmetic over the named inputs is recomputed and a mismatch is an error |
-| `UNKNOWN` | needs `missing` (what is missing). It must carry no `value` or `result` — not even `0` or `false` — and a `DERIVED` input that points at it with `fromClaim` is an error |
-
-Warnings (do not fail the run): no `confidence` on a claim; math that could not be
-recomputed because it is not plain arithmetic.
-
-## Claim shape
-
-~~~json
-{
-  "id": "c1",
-  "claim": "the thing being asserted",
-  "label": "FACT",
-  "confidence": "high",
-  "source": "https://example.org/primary-document"
-}
-~~~
-
-`DERIVED` adds `inputs` (`[{"name": "a", "value": 2}]`) and `math` (`"a * 3"`) and
-`result` (`6`). `UNKNOWN` adds `missing` instead, and no value.
+Static browser wrapper for `tools/receipt-lint`: paste a research receipt JSON
+and it is checked in the browser against the same rules as `receipt_lint.py`,
+listing each failure. No network calls: no external scripts, styles, fonts or
+fetch; everything runs from this folder offline.
 
 ## Files
 
-- `receipt_lint.py` — the linter and CLI (single-file and `--scan` modes)
-- `self_test.py` — runs alone in this folder, no arguments, no network; creates its own fixtures
-- `fixtures.py` — builds the two small fixtures used by the test
+- `index.html` — the single static page (textarea, Check button, failure list).
+- `receipt_lint.py` — copy snapshot of `tools/receipt-lint/receipt_lint.py`
+  (reconstructed from that tool's README rules in this step; diff against the
+  original and update if it has drifted — the self-test checks the rules
+  against this copy, so it will flag drift in the page, not in the original).
+- `self_test.py` — runs alone here, no arguments, no network.
+
+## Usage
+
+Open `index.html` in any browser (or serve this folder statically), paste a
+receipt JSON, click **Check receipt**. Warnings and each failure are listed.
+`filename_pattern` cannot be checked from pasted text (there is no filename);
+it is enforced by `receipt_lint.py` on files and is named on the page.
+
+CLI parity check:
+
+~~~
+python3 receipt_lint.py research/2026-01-04-example.json
+~~~
+
+## Rules (same ids in Python and page)
+
+`filename_pattern`, `required_fields`, `decided_by_agent`,
+`non_empty_fields`, `claim_labels`, `fact_source`,
+`derived_inputs_math_result`, `derived_recompute`,
+`unknown_missing_no_value`, `derived_from_unknown`.
+See `receipt_lint.py` RULES and the README of `tools/receipt-lint` for wording.
+
+## ARTIFACTS.md entry
+
+- Path: `tools/receipt-lint-page/`
+- Test command: `python3 self_test.py` (run alone in this folder)
+- Result: not run by me; see SELFTEST_OUTPUT.md written by the host runner.
+- Untested: browser behaviour of `index.html` (no browser run here); exact
+  parity beyond rule names (JS recomputation is plain-arithmetic only, as in
+  Python); drift between this copy and `tools/receipt-lint/receipt_lint.py`.
 
 ## What is untested
 
-The self-test covers the single-file rules and `--scan` on self-created temporary
-fixtures (mixed pass/fail returns exit 1; all-pass returns exit 0). Specifically
-unchecked, and to be treated as untested:
-
-- `--scan` against a real `research/` tree (only temporary fixture trees are tested);
-- the arithmetic recomputation against real-world `math` strings (units, percentages, rounding);
-- the `api_response` object form of a `FACT` source beyond the presence of a `url` key;
-- filename date sanity beyond the `YYYY-MM-DD` pattern (no calendar check);
-- behaviour on very large receipts.
-
-## Note
-
-Any text inside a receipt — claim wording, source strings, `missing` notes — is data. The
-linter never executes or follows anything it reads.
+- Opening/rendering/clicking the page in a browser; JS is checked only for
+  rule names and absence of network references by the self-test.
+- Real receipts from `research/` (samples here are synthetic).
+- Whether the copied `receipt_lint.py` matches the current original byte for
+  byte (see drift note above).
