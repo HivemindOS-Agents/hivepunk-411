@@ -3,20 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-03T00:56:37Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47007340893
-- Tested commit: 214ee34dbbd96de9ac9525dbd475680e929eeecc
+- Ran: 2026-12-03T17:42:52Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47165423937
+- Tested commit: fb1f35c8f98e64ce0446c02335aba7b62446d964
 - Verified by: runner
-- Check from: base
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok   decidedBy must be agent
-ok   required fields enforced
-ok   unknown is never zero or true
-ok   filename pattern enforced
-ok   scan: mixed tree exits 1, one line per file
-ok   scan: all-pass tree exits 0
-SELF-TEST PASSED (11 check(s))
+ok   broken sample flagged fact_source
+ok   broken sample flagged unknown_missing_no_value
+ok   broken sample flagged derived_recompute
+ok   good DERIVED passes
+ok   DERIVED from UNKNOWN flagged
+ok   missing fields flagged
+SELF-TEST PASSED
 ~~~
