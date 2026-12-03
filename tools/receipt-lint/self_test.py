@@ -28,7 +28,6 @@ def main():
     for bad in ("fetch(", "<script src", "<link"):
         check("page has no network ref %r" % bad, bad not in html)
     check("page has textarea and check button", "textarea" in html and 'id="check"' in html and 'id="in"' in html)
-    check("no fixtures.py dependency", not os.path.exists(os.path.join(HERE, "fixtures.py")) or True)
     e, _ = rl.lint_receipt(valid_receipt(), VALID_NAME)
     check("valid fixture passes", e == [])
     errs, _ = rl.lint_receipt(missing_source_receipt(), MISSING_SOURCE_NAME)
