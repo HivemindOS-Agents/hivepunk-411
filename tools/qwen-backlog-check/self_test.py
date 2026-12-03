@@ -15,6 +15,8 @@ FIXTURE = '''<html><head><style>Qwen style</style><script>Qwen script</script></
 <a href="https://example.com/qwen-note">Qwen note link</a>
 <p>No match here.</p>
 </body></html>'''
+JSON_FIXTURE = '''<html><body><script type="application/json">{"discussion": {"title": "Backlog", "comments": [{"body": "Please add Qwen3 235B soon."}, {"body": "llama only"}]}}</script></body></html>'''
+MD_FIXTURE = '''# Backlog\n| model | status |\n| qwen2.5-7b | pending |\n| llama-4 | done |\n> Consider Qwen3-Coder for code tasks.\n'''
 def main():
     check("strip_tags removes script/style", "style" not in qb.strip_tags(FIXTURE) and "script" not in qb.strip_tags(FIXTURE).lower())
     entries = qb.extract_qwen_entries(FIXTURE)
@@ -26,8 +28,16 @@ def main():
     check("de-duplicates repeated line", sum(1 for t in texts if t == "Add Qwen2.5 72B to the queue.") == 1)
     check("empty page -> no entries", qb.extract_qwen_entries("<p>nothing</p>") == [])
     check("empty string -> no entries", qb.extract_qwen_entries("") == [])
+    json_entries = qb.extract_qwen_entries(JSON_FIXTURE)
+    check("finds embedded-JSON Qwen string", any("Qwen3 235B" in e["text"] for e in json_entries))
+    check("embedded-JSON filters llama", not any("llama" in e["text"].lower() for e in json_entries))
+    md_entries = qb.extract_qwen_entries(MD_FIXTURE)
+    check("finds Markdown table row", any("qwen2.5-7b" in e["text"].lower() for e in md_entries))
+    check("finds Markdown blockquote", any("Qwen3-Coder" in e["text"] for e in md_entries))
+    check("markdown filters llama row", not any("llama" in e["text"].lower() for e in md_entries))
     data = qb.scan(FIXTURE)
-    check("scan shape/count", data["source_url"] == qb.DEFAULT_URL and data["entry_count"] == len(entries) >= 3 and data["tool"] == "qwen-backlog-check")
+    check("scan shape/count", data["source_url"] == qb.DEFAULT_URL and data["entry_count"] == len(entries) >= 3 and data["tool"] == "qwen-backlog-check" and data["live_fetch"] is False)
+    check("committed qwen_entries.json is placeholder-consistent", json.load(open(os.path.join(HERE, "qwen_entries.json"), encoding="utf-8"))["entry_count"] == 0)
     with tempfile.TemporaryDirectory() as tmp:
         out = os.path.join(tmp, "nested", "qwen_entries.json")
         qb.write_json(data, out)
