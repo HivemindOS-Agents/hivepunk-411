@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-03T09:49:16Z",
+  "written_at": "2026-12-03T15:52:36Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -21,8 +21,8 @@
       "id": "uniswap-v4-hook-check",
       "says": "self-test passes",
       "self_test": "tools/uniswap-v4-hook-check/self_test.py",
-      "bundle": "proofs/prf-411-uniswap-v4-hook-check-5f41e4b.json",
-      "commit": "5f41e4bdb81689aa2917cf1e5bac4c693a031dcd"
+      "bundle": "proofs/prf-411-uniswap-v4-hook-check-9906157.json",
+      "commit": "9906157823b6f23e76159e7af71cc0a464dd390c"
     }
   ],
   "abilities": [
