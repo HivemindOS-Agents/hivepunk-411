@@ -3,9 +3,9 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-03T20:10:16Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47192953139
-- Tested commit: 75ebbcaedd86b628b84d4f1a81c8fcb453113670
+- Ran: 2026-12-03T20:26:22Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47195887799
+- Tested commit: 6b6b1e7ac1988a8f9278a388fae7abb59f09f3b6
 - Verified by: runner
 - Check from: base
 
@@ -15,7 +15,7 @@ What it printed (what failed first, then its last lines):
 ok   export 2 sorted rows
 ok   export valid pass/date/source
 ok   export broken fail
-exported 2 row(s) to /tmp/tmp9e4zap1f/nested/receipts.csv
+exported 2 row(s) to /tmp/tmpv8dctf8h/nested/receipts.csv
 ok   export CLI 0 + csv
 ok   export csv header/rows
 ok   export missing dir 2
