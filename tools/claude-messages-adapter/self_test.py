@@ -24,6 +24,11 @@ class LoopMessages:
 class LoopClient:
     def __init__(self): self.messages = LoopMessages()
 def main():
+    ts_path = os.path.join(HERE, "grom_messages_adapter.ts")
+    ts = open(ts_path, encoding="utf-8").read() if os.path.isfile(ts_path) else ""
+    for token in ('@anthropic-ai/sdk', 'createMessage', 'extractText', 'extractToolUses', 'runToolLoop', 'streamText', 'tool_result', 'ANTHROPIC_API_KEY'):
+        check("TS patch contains %s" % token, token in ts)
+    check("TS patch has no hard-coded key", "sk-ant-" not in ts and "api_key:" not in ts.lower())
     msgs = [{"role": "user", "content": "hi"}]
     req = ca.build_request(msgs, system="s")
     check("build_request shape", req["model"] and req["max_tokens"] > 0 and req["messages"] == msgs and req["system"] == "s")
