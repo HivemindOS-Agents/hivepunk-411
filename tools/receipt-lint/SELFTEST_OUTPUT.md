@@ -3,20 +3,20 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-02T21:42:05Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46977089142
-- Tested commit: 5ba6cdc35676e02c7f2c449dd6c3733eb60bef82
+- Ran: 2026-12-03T00:56:37Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47007340893
+- Tested commit: 214ee34dbbd96de9ac9525dbd475680e929eeecc
 - Verified by: runner
-- Check from: same-change
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok   missing source flagged
-ok   placeholder source rejected
 ok   decidedBy must be agent
 ok   required fields enforced
 ok   unknown is never zero or true
 ok   filename pattern enforced
-SELF-TEST PASSED (9 check(s))
+ok   scan: mixed tree exits 1, one line per file
+ok   scan: all-pass tree exits 0
+SELF-TEST PASSED (11 check(s))
 ~~~
