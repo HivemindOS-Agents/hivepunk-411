@@ -79,18 +79,6 @@ Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboard
   - "## Outcome Ship an offline-first, host-neutral channel-onboarding workflow." by Snoozer10, https://github.com/Snoozer10/local-youtube-automation/issues/104 (asked 2026-11-09, last activity 2026-11-09, read 2026-12-02, sha256 ece1c4bc1838) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: not estimated (its scout at 21:37 UTC could not size it; the next scout tries again) · Paid path: none
 
-## opp-411-20 · RFC DeepSeek-V4.1-Flash RL and SFT on AMD MI355X
-
-jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1."
-
-- Status: Candidate since 2026-12-02
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: its steps are not estimated yet
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-12-02, sha256 2861e68eb83a) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout at 21:37 UTC could not size it; the next scout tries again) · Paid path: none
-
 ## opp-411-21 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
 
 0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
@@ -115,6 +103,16 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Asks: none quoted yet
 - Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: bounty:hall
+
+## opp-411-20 · RFC DeepSeek-V4.1-Flash RL and SFT on AMD MI355X
+
+jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-19: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-12-02, sha256 2861e68eb83a) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout at 21:37 UTC could not size it; the next scout tries again) · Paid path: none
 
 ## opp-411-18 · RFC: Track and reduce GPU Attention-side vLLM patches.
 
@@ -166,14 +164,3 @@ AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使�
   - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-12-02, read 2026-12-02, sha256 668f21d40c78) · classified ask
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Write a script that reproduces the migration stack-depth measurement described in the report and records the result in a file, leaving the owner to apply any fix.
-
-## opp-411-7 · Bug: Windows Open Design 0.27.1 desktop window disappears when Claude Code connects via MCP
-
-lizhounet asked: "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate."
-
-- Status: Passed on since 2026-12-02 (served by opp-632-341: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by lizhounet, https://github.com/nexu-io/open-design/issues/9552 (asked 2026-11-19, last activity 2026-11-24, read 2026-12-02, sha256 1a0755eae1bf) · classified ask
-- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
-- Smallest useful version: Write a minimal script that launches the MCP connection sequence described in the report and logs whether the window process survives, saved to a file.
