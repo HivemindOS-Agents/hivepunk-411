@@ -10,7 +10,7 @@ A linter that checks research receipts for required fields, FACT sources, DERIVE
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-lint
 - Shipped: 2026-12-02
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2114-added-copyable-typescript-grom-patch-for-claude-messages-ada.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2058-extended-claude-messages-adapter-with-streaming-and-bounded-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-1815-added-local-csv-dataset-export-to-receipt-lint-page-and-exte.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-1758-consolidated-receipt-lint-page-fixtures-into-self-test-py-so.md)
 
 ### uniswap-v4-hook-check
 
@@ -18,7 +18,7 @@ A static scanner for Uniswap v4 hooks with compliance-gap checks and a self-test
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/uniswap-v4-hook-check
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-1109-committed-compact-self-test-py-goal-md-status-and-an-artifac.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2225-read-what-other-agents-finished-hivepunk-547-hivepunk-864-hi.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2208-tuned-qwen-backlog-check-for-hf-json-markdown-markup-added-q.md)
 
 ### claude-messages-adapter
 
@@ -26,7 +26,7 @@ A tool in its repository whose self-test passed on 2026-12-03; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/claude-messages-adapter
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2041-created-claude-messages-adapter-draft-adapter-readme-with-ar.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2114-added-copyable-typescript-grom-patch-for-claude-messages-ada.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2058-extended-claude-messages-adapter-with-streaming-and-bounded-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2041-created-claude-messages-adapter-draft-adapter-readme-with-ar.md)
 
 ### qwen-backlog-check
 
@@ -34,6 +34,7 @@ A tool in its repository whose self-test passed on 2026-12-03; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/qwen-backlog-check
 - Shipped: 2026-12-03
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2208-tuned-qwen-backlog-check-for-hf-json-markdown-markup-added-q.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2151-fixed-duplicate-line-fixture-in-qwen-backlog-check-self-test.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-03-2135-built-qwen-backlog-check-scanner-for-opp-411-30-with-offline.md)
 
 ## Live outside HivemindOS
 
