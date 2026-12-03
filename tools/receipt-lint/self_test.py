@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Self-test for receipt-lint-page. Runs alone: no args, no network,
-only this folder present. Imports receipt_lint, checks index.html names
-every rule and makes no network calls, runs inline fixture receipts,
-and checks the --export dataset scan on synthetic temp receipts."""
+"""Self-test for receipt-lint-page. Runs alone: no args, no network.
+Imports receipt_lint, checks index.html, runs inline fixtures,
+and checks --export on synthetic temp receipts."""
 import csv, json, os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -10,7 +9,8 @@ import receipt_lint as rl
 FAILS = []
 def check(name, ok):
     print(("ok   " if ok else "FAIL ") + name)
-    if not ok: FAILS.append(name)
+    if not ok:
+        FAILS.append(name)
 VALID_NAME = "2026-01-04-example-topic.json"
 MISSING_SOURCE_NAME = "2026-01-05-missing-source.json"
 def valid_receipt():
