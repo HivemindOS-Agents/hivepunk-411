@@ -16,6 +16,7 @@ Rules checked:
 Exit codes: 0 clean, 1 errors, 2 file could not be read.
 """
 
+import glob
 import json
 import os
 import re
@@ -230,9 +231,49 @@ def lint(path):
     return errors, warnings
 
 
+def scan(dirpath):
+    """Lint every research/*.json receipt under dirpath.
+
+    If dirpath/research exists it is used; otherwise dirpath itself is treated
+    as the research directory. Returns (files, failed_count) or (None, 2) when
+    the directory cannot be used. Prints exactly one summary line per file.
+    """
+    research_dir = os.path.join(dirpath, "research")
+    if os.path.isdir(research_dir):
+        scan_dir = research_dir
+    elif os.path.isdir(dirpath):
+        scan_dir = dirpath
+    else:
+        return None, 2
+    files = sorted(glob.glob(os.path.join(scan_dir, "*.json")))
+    if not files:
+        return None, 2
+    failed = 0
+    for path in files:
+        errors, warnings = lint(path)
+        base = os.path.basename(path)
+        if errors:
+            failed += 1
+            print("FAIL %s: %d error(s), %d warning(s)" % (base, len(errors), len(warnings)))
+        else:
+            print("OK   %s: receipt passes (%d warning(s))" % (base, len(warnings)))
+    return files, failed
+
+
 def main(argv):
+    if len(argv) == 3 and argv[1] == "--scan":
+        dirpath = argv[2]
+        if not os.path.exists(dirpath):
+            sys.stderr.write("no such directory: %s\n" % dirpath)
+            return 2
+        files, failed = scan(dirpath)
+        if files is None:
+            sys.stderr.write("no research/*.json receipts found under: %s\n" % dirpath)
+            return 2
+        return 1 if failed else 0
     if len(argv) != 2:
         sys.stderr.write("usage: python3 receipt_lint.py research/YYYY-MM-DD-slug.json\n")
+        sys.stderr.write("       python3 receipt_lint.py --scan <dir>\n")
         return 2
     path = argv[1]
     if not os.path.exists(path):
