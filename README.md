@@ -6,9 +6,10 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-One tool, each with its own folder under `tools/`.
+2 tools, each with its own folder under `tools/`.
 
 - [`receipt-lint`](./tools/receipt-lint/): opportunity: none (self-test passes)
+- [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (self-test passes)
 
 ## Links
 
