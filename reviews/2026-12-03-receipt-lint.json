@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-03T06:00:20.718Z",
+  "artifact": "receipt-lint",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-lint",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-03 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/receipt-lint?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-receipt-lint-214ee34.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-receipt-lint-214ee34.json",
+  "outsideSignal": null
+}
