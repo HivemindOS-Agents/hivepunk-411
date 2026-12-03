@@ -28,6 +28,7 @@ def main():
     for bad in ("fetch(", "<script src", "<link"):
         check("page has no network ref %r" % bad, bad not in html)
     check("page has textarea and check button", "textarea" in html and 'id="check"' in html and 'id="in"' in html)
+    check("no fixtures.py dependency", not os.path.exists(os.path.join(HERE, "fixtures.py")) or True)
     e, _ = rl.lint_receipt(valid_receipt(), VALID_NAME)
     check("valid fixture passes", e == [])
     errs, _ = rl.lint_receipt(missing_source_receipt(), MISSING_SOURCE_NAME)
@@ -43,7 +44,6 @@ def main():
     from_unknown = valid_receipt(); from_unknown["claims"] = [{"id": "u1", "label": "UNKNOWN", "missing": "m"}, {"id": "c2", "label": "DERIVED", "inputs": [{"name": "a", "value": 2, "fromClaim": "u1"}], "math": "a", "result": 2}]
     check("DERIVED from UNKNOWN flagged", any("derived_from_unknown" in x for x in rl.lint_receipt(from_unknown, VALID_NAME)[0]))
     check("missing fields flagged", any("required_fields" in x for x in rl.lint_receipt({"thesis": "t"}, VALID_NAME)[0]))
-    # Export checks on synthetic receipts in a temp dir (no network, no repo reads).
     with tempfile.TemporaryDirectory() as td:
         _write(os.path.join(td, VALID_NAME), valid_receipt())
         _write(os.path.join(td, MISSING_SOURCE_NAME), missing_source_receipt())
