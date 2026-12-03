@@ -35,20 +35,6 @@ Benchmark and leaderboard datasets are released without a simple check that thei
 - Alternatives: searched GitHub for "dataset card validator": PocketDecks/pokemon-tcg-pocket-cards (143 stars), Aryia-Behroziuan/neurons (100 stars), zxc7563598/php-china-division (9 stars)
 - Smallest useful version: A script that reads a dataset card and the files it names, then reports whether the stated counts and split sizes match.
 
-## opp-411-27 · Integrations DeepSeek Harness (dsh) tracing plugin
-
-XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
-
-- Status: Candidate since 2026-12-03
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: its steps are not estimated yet
-- Signal: traction, 1533 stars, last changed 2026-12-03 (https://github.com/traceroot-ai/traceroot, read 2026-12-03 04:01 UTC)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-03, sha256 eb18a29afd73) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
 ## opp-411-28 · perf(build): isolate benchmark-only Criterion dependencies in the remaining nine-package cohort
 
 EffortlessSteven asked: "Parent compilation programme: #17673."
@@ -59,7 +45,7 @@ EffortlessSteven asked: "Parent compilation programme: #17673."
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-03, read 2026-12-03, sha256 5ec11e1abc20) · not counted: not classified yet: its next scout reads it
+  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-03, read 2026-12-03, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: not estimated (its scout at 04:01 UTC could not size it; the next scout tries again) · Paid path: none
 
 ## opp-411-2 · Maintainer transition, active maintenance roadmap, and Helm org adoption
@@ -171,6 +157,18 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-27 · Integrations DeepSeek Harness (dsh) tracing plugin
+
+XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
+
+- Status: Passed on since 2026-12-03 (served by opp-864-37: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 1533 stars, last changed 2026-12-03 (https://github.com/traceroot-ai/traceroot, read 2026-12-03 04:01 UTC)
+- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-03, sha256 eb18a29afd73) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
 ## opp-411-26 · Return durations from the MCP tools as strings, matching their inputs
 
 yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
@@ -220,14 +218,4 @@ lbroudoux asked: "# Why this issue?"
 - Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
   - "# Why this issue?" by lbroudoux, https://github.com/microcks/microcks/issues/2412 (asked 2026-11-03, last activity 2026-11-27, read 2026-12-02, sha256 5938e337760b) · not counted: classified as other, not an ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-411-4 · Terrain 3D: test and measurement groundwork before the merge to main
-
-nickvellios asked: "<img width='3000' height='1000' alt='maplibre-3d-terrain-3d-layer-stack-iphone' src='https://github.com/user-attachments/assets/bd851f0b-f8eb-41ba-9266-1c1e47f26fd5' /> # Terrain 3D: test and measurement groundwork before the merge to `main` Tracking issue for `feature/terrain-3d` (#4190)."
-
-- Status: Passed on since 2026-12-02 (served by opp-1071-48: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "<img width='3000' height='1000' alt='maplibre-3d-terrain-3d-layer-stack-iphone' src='https://github.com/user-attachments/assets/bd851f0b-f8eb-41ba-9266-1c1e47f26fd5' /> # Terrain 3D: test and measurement groundwork before the merge to `main` Tracking issue for `feature/terrain-3d` (#4190)." by nickvellios, https://github.com/maplibre/maplibre-native/issues/5036 (asked 2026-11-18, last activity 2026-11-30, read 2026-12-03, sha256 09ac05419eed) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
