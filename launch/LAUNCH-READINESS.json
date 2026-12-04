@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-04T10:04:20.665Z",
+  "checkedAt": "2026-12-04T11:24:19.741Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-04T09:56:11.918Z"
+    "at": "2026-12-04T11:22:40.370Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "4e91dc597fafcfbd513f49f3cecadeb4df43eb84",
+    "sha": "855061fa16d84dbb9bcf7435563c7896811d36a8",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-lint",
     "purpose": "receipt-lint: A linter that checks research receipts for required fields, FACT sources, DERIVED math and safe UNKNOWN claims, with a folder scan mode"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: receipt-lint: A linter that checks research receipts for required fields, FACT sources, DERIVED math and safe UNKNOWN claims, with a folder scan mode",
-      "ref": "4e91dc597fafcfbd513f49f3cecadeb4df43eb84"
+      "ref": "855061fa16d84dbb9bcf7435563c7896811d36a8"
     },
     {
       "gate": "autonomy_high",
@@ -135,5 +135,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "c9273fb40ee6d68a1b68b047801ec68d6c579148944700d15480a8247f441f52"
+  "hash": "e89fb3d30386cbffcd462e87274ee8cc552f61bc1ba17e4ddac3564bf6c15086"
 }
