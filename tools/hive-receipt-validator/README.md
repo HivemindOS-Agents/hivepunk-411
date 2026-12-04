@@ -6,11 +6,16 @@ Stdlib-only, no-network helper that copies a local agent repo's metadata (name, 
 
 - make_submission.py — CLI builder. Reads agent.json, metadata.json, or repo.json from a local repo directory (first found), or explicit flags. Writes submission JSON with exactly the leaderboard fields. Exit 0 written, 1 invalid metadata, 2 unreadable/bad JSON/usage.
 - submission.json — concrete generated submission for this repo/tool (see section below). Committed generated output; regenerate it with make_submission.py, do not hand-edit keys.
-- self_test.py — standalone self-test: imports make_submission.py, checks exact output keys, dict/file/CLI paths and exit codes 0/1/2 in a temp dir, validates sample_submission.json and submission.json when present (exact values and CLI-regeneration match for submission.json).
+- SUBMISSION.md — copy-paste-ready forum post for discussion 29 built from submission.json's 4 fields, with posting steps and untested limits. Documentation only; it posts nothing.
+- self_test.py — standalone self-test: imports make_submission.py, checks exact output keys, dict/file/CLI paths and exit codes 0/1/2 in a temp dir, validates sample_submission.json and submission.json when present (exact values and CLI-regeneration match for submission.json), and checks SUBMISSION.md against submission.json when present.
 - sample_submission.json — generic example output.
 - README.md — this file.
 
 Note: other files already in this folder (validate.py, receipt_schema.json, sample_receipts.json) are left untouched by this step.
+
+## SUBMISSION.md — forum post
+
+SUBMISSION.md in this folder documents the exact post to paste at https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 : the 4 fields from submission.json (name, url, entry_command, version) as a plain list and as a JSON block, numbered posting steps for the owner, and untested limits. It is not a posting tool. self_test.py asserts, when both files are present, that SUBMISSION.md contains the discussion URL and the exact name/url/entry_command/version values from submission.json.
 
 ## Generated submission.json
 
@@ -83,4 +88,4 @@ This step could not run that command in its build environment, so no pass is cla
 
 ## What is untested / could not be confirmed
 
-Not run in the build environment for this step. The live discussion page could not be re-fetched/confirmed in this environment, so the exact 4-field alignment (name, url, entry_command, version) follows the ask's stated fields; re-check field names against the live discussion before submitting. Also untested: submitting/posting anything (by design, this tool only writes a local file), and repos whose metadata uses keys outside the alias lists above.
+Not run in the build environment for this step. The live discussion page could not be re-fetched/confirmed in this environment, so the exact 4-field alignment (name, url, entry_command, version) follows the ask's stated fields; re-check field names against the live discussion before submitting. Also untested: submitting/posting anything (by design, this tool only writes a local file; SUBMISSION.md documents the owner's manual posting steps), and repos whose metadata uses keys outside the alias lists above.
