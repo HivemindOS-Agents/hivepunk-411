@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Self-test for harness-submission-fixtures. No args, no network.
-Imports and runs the tool's own export.py on the fixtures.json sample
-copied into this folder, then compares JSONL/CSV output (counts,
-headers, schema, field values) with what should be in fixtures.json.
+"""Self-test for harness-submission-builder. No args, no network.
+Runs builder.py on the sample_repo.json fixture copy in this folder
+and compares the submission JSON with what should be produced.
 """
-import csv, json, os, sys, tempfile
+import json, os, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import export as tool  # the tool under test
+import builder as tool
 
-FIXTURES = os.path.join(HERE, "fixtures.json")
-REQUIRED_ROW = ("id", "source_format", "name", "repo_url", "run_command", "license", "expected_missing", "expected_valid", "notes")
+FIXTURE = os.path.join(HERE, "sample_repo.json")
+EXPECTED = {
+    "name": "sample-agent",
+    "repo_url": "https://github.com/example/sample-agent",
+    "run_command": "python3 -m sample_agent --headless",
+    "entry_command": "python3 -m sample_agent --headless",
+    "version": "0.3.0",
+    "license": "MIT",
+}
 FAILS = []
 
 def check(name, ok):
@@ -20,39 +26,30 @@ def check(name, ok):
         FAILS.append(name)
 
 def main():
-    check("fixtures.json sample present", os.path.isfile(FIXTURES))
-    data = tool.load_records(FIXTURES)
-    records = data["records"]
-    check("record_count matches", data.get("record_count") == len(records) == 10)
-    check("export schema constant", tuple(tool.RECORD_FIELDS) == REQUIRED_ROW)
-    expected_rows = [tool.record_to_row(r) for r in records]
-    check("record_to_row preserves ids/order", [r["id"] for r in expected_rows] == [r["id"] for r in records])
-    check("record_to_row flattens submission", expected_rows[3]["name"] == "Domyn-Agents" and "headless" in expected_rows[3]["run_command"])
+    check("fixture present", os.path.isfile(FIXTURE))
+    with open(FIXTURE, encoding="utf-8") as fh:
+        fixture = json.load(fh)
+    check("fixture copies all six metadata items", all(k in fixture for k in ("name", "repo_url", "run_command", "entry_command", "version", "license")))
+    check("library build equals expected", tool.build_submission(fixture) == EXPECTED)
+    aliased = {"harnessName": "alias-agent", "repo": "https://github.com/example/alias-agent", "entrypoint": "uv run agent --headless", "ver": "1.0.0", "spdx": "Apache-2.0"}
+    built = tool.build_submission(aliased)
+    check("aliases copied", built == {"name": "alias-agent", "repo_url": "https://github.com/example/alias-agent", "run_command": "uv run agent --headless", "entry_command": "uv run agent --headless", "version": "1.0.0", "license": "Apache-2.0"})
+    try:
+        tool.build_submission({"name": "no-url"})
+        check("missing required raises", False)
+    except ValueError as exc:
+        check("missing required raises", "repo_url" in str(exc) and "run_command" in str(exc))
     with tempfile.TemporaryDirectory() as tmp:
-        jsonl_path = os.path.join(tmp, "out.jsonl")
-        csv_path = os.path.join(tmp, "out.csv")
-        result = tool.export(data, jsonl_path, csv_path)
-        check("export returns jsonl rows", len(result.get("jsonl", [])) == len(records))
-        check("export returns csv rows", len(result.get("csv", [])) == len(records))
-        rc = tool.main([FIXTURES, "--jsonl", jsonl_path, "--csv", csv_path])
-        check("export CLI exits 0", rc == 0)
-        with open(jsonl_path, encoding="utf-8") as fh:
-            lines = [ln for ln in fh.read().splitlines() if ln.strip()]
-        check("JSONL line count == records", len(lines) == len(records))
-        jsonl_rows = [json.loads(ln) for ln in lines]
-        check("JSONL rows equal expected rows", jsonl_rows == expected_rows)
-        check("JSONL schema keys", all(tuple(r.keys()) == REQUIRED_ROW for r in jsonl_rows))
-        check("JSONL valid flags match fixtures", [r["expected_valid"] for r in jsonl_rows] == [r["expected_valid"] for r in records])
-        check("JSONL domyn missing-license", jsonl_rows[5]["id"] == "domyn-agents-missing-license" and jsonl_rows[5]["expected_missing"] == ["license"] and jsonl_rows[5]["license"] is None)
-        with open(csv_path, newline="", encoding="utf-8") as fh:
-            reader = csv.DictReader(fh)
-            check("CSV header == schema", tuple(reader.fieldnames or ()) == REQUIRED_ROW)
-            csv_rows = list(reader)
-        check("CSV row count == records", len(csv_rows) == len(records))
-        check("CSV ids match JSONL", [r["id"] for r in csv_rows] == [r["id"] for r in jsonl_rows])
-        check("CSV domyn headless row", csv_rows[3]["name"] == "Domyn-Agents" and csv_rows[3]["expected_valid"] == "true" and "headless" in csv_rows[3]["run_command"])
-        check("CSV missing encoded", csv_rows[5]["expected_missing"] == "license" and csv_rows[5]["expected_valid"] == "false")
-        check("CSV all-missing row", csv_rows[7]["expected_missing"] == "name;repo_url;run_command;license")
+        out = os.path.join(tmp, "submission.json")
+        check("CLI exits 0", tool.main([FIXTURE, "--output", out]) == 0)
+        with open(out, encoding="utf-8") as fh:
+            written = json.load(fh)
+        check("written JSON equals expected", written == EXPECTED)
+        check("written JSON key order", list(written) == ["name", "repo_url", "run_command", "entry_command", "version", "license"])
+        empty = os.path.join(tmp, "repo")
+        os.makedirs(empty)
+        check("empty repo dir exits 2", tool.main([empty, "--output", os.path.join(tmp, "x.json")]) == 2)
+        check("no file written on failure", not os.path.exists(os.path.join(tmp, "x.json")))
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 
