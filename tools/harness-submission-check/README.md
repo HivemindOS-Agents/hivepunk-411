@@ -8,9 +8,20 @@ Stdlib-only, no-network checker for a harness submission folder. It scans `READM
 ## Files
 
 - `check_harness.py` - checker (`scan_folder`, `check_folder`, `write_report`, `main`).
-- `self_test.py` - run-alone, offline self-test with inline fixtures.
+- `self_test.py` - run-alone, offline self-test with inline fixtures, including a Domyn-Agents-style headless submission fixture (see below).
 - `README.md` - this file.
 - `ARTIFACTS.md` - test command log.
+
+## Domyn-Agents-style headless fixture
+
+Covered inline in `self_test.py` (JSON and README variants):
+
+- name: `Domyn-Agents`
+- repo_url: `https://github.com/example/domyn-agents` (example placeholder, not a confirmed real upstream URL)
+- run_command: `python3 -m domyn_agents --headless`
+- license: `MIT`
+
+The self-test asserts both variants are reported valid with all four fields present.
 
 ## Detection
 
@@ -28,4 +39,4 @@ Report shape: `{"tool": "harness-submission-check", "path": ..., "fields": {"nam
 
 ## What is untested
 
-No real leaderboard submission folder was checked from this build environment, so actual field names, README markup conventions, YAML nesting, and license spellings of real submissions are untested and may need alias tuning. No run was performed in this step; the host runner's SELFTEST_OUTPUT.md is the test evidence.
+No real leaderboard submission folder was checked from this build environment, so actual field names, README markup conventions, YAML nesting, and license spellings of real submissions are untested and may need alias tuning. The real Domyn-Agents repository URL and license were not confirmed here; the fixture uses example values. No run was performed in this step; the host runner's SELFTEST_OUTPUT.md is the test evidence.
