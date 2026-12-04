@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-t-hive-receipt-validator",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "hive-receipt-validator",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47337293805",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "FAIL sample file all valid",
+    "hash": "fail sample file all valid",
+    "laterCauses": [],
+    "hashes": [
+      "fail sample file all valid"
+    ]
+  },
+  "openedAt": "2026-12-04T12:46:27.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "3567b3f420be",
+      "7a8db94dd2b3",
+      "392669ed5b58",
+      "ddc202c2896d",
+      "6cd25f17755f",
+      "cb815508d040",
+      "014dc15ffe33",
+      "c24717ea0896",
+      "ba4104790f1c",
+      "e6fea7daadaa",
+      "f8f6cdba4ed6",
+      "4bc2d1f0e17f",
+      "af5384ef9e8d",
+      "263887d9b13b",
+      "362cf2c563e2",
+      "f7c677cb8c08",
+      "3fce889a8f7c",
+      "ca1a95d12407",
+      "f81c3a5e743f",
+      "25d499d8ab19"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47354473618"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47354473618)",
+    "at": "2026-12-04T14:29:44.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-11T14:29:44.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
