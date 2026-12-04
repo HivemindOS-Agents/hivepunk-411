@@ -1,0 +1,248 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-04T15:01:45.106Z",
+  "subject": "hive-receipt-validator",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The surrounding Hive receipt and harness ecosystem is active, but the pages read do not prove hive-receipt-validator itself is finished, submitted, or used. The validator's value therefore remains a claim from the topic and builder notes, not a confirmed fact from these sources.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "aden-hive/hive has 12 raw commits in the last 30 days, 7 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/aden-hive/hive/commits?per_page=50&since=2026-11-04T15:01:50.113Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is 5ce5c5c, on 2026-11-29.",
+      "check": "shipping",
+      "source": "https://github.com/aden-hive/hive/commit/5ce5c5c218c97bd21f38f1d5baddf7ef009a3661"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "aden-hive/hive is described as an open-source runtime for colonies of AI agents that do real business work.",
+      "check": "page",
+      "source": "https://github.com/aden-hive/hive",
+      "quote": "An open-source runtime for colonies of AI agents that do real business work.",
+      "sourceId": "src-1",
+      "quoteSha256": "63cadd0fbe3c2e206318a35da39653c43dff962596c7e231e4929f46144dc494"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "In aden-hive/hive, a queen agent does the first piece herself then hands the rest to parallel workers.",
+      "check": "page",
+      "source": "https://github.com/aden-hive/hive",
+      "quote": "Tell a queen agent what you need. She does the first piece herself to learn what the job takes, then hands the rest to as many parallel workers as it needs.",
+      "sourceId": "src-1",
+      "quoteSha256": "b6a43c467a4cacae49232cb25bafb38973404b0f5f723f19577990434de29154"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "aden-hive/hive has 12 raw commits in the last 30 days, 7 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/aden-hive/hive/commits?per_page=50&since=2026-11-04T15:01:50.113Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Its latest real commit is 5ce5c5c, on 2026-11-29.",
+      "check": "page",
+      "source": "https://api.github.com/repos/aden-hive/hive/commits?per_page=50&since=2026-11-04T15:01:50.113Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Hive Receipt Verifier turns any web page into a cryptographic-receipt verifier for the Hive Civilization rail.",
+      "check": "page",
+      "source": "https://chromewebstore.google.com/detail/hive-receipt-verifier/kkoklekepcndephjcihhagpiboofgknn",
+      "quote": "Hive Receipt Verifier turns any web page into a cryptographic-receipt verifier for the Hive Civilization rail (thehiveryiq.com).",
+      "sourceId": "src-2",
+      "quoteSha256": "b75a4e37b58d9651f5a74ae72091878f4aba98b8c1c63531d2aa35a147e9847f"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Hive receipts are Ed25519 signed and ML-DSA-65 (FIPS 204) post-quantum co-signed.",
+      "check": "page",
+      "source": "https://chromewebstore.google.com/detail/hive-receipt-verifier/kkoklekepcndephjcihhagpiboofgknn",
+      "quote": "Hive receipts are cryptographic attestations of agent work — Ed25519 signed and ML-DSA-65 (FIPS 204) post-quantum co-signed.",
+      "sourceId": "src-2",
+      "quoteSha256": "c5fa597186f3c4b6595c277065f68d029eb664513e3eb636588db4e7aa4d329e"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Hive offers endpoint-specific receipt APIs and private-preview SDKs.",
+      "check": "page",
+      "source": "https://thehiveryiq.com/developers",
+      "quote": "Hive offers endpoint-specific receipt APIs and private-preview SDKs.",
+      "sourceId": "src-3",
+      "quoteSha256": "a29c7540435d4a1fab7db10a8deeedd6be8d17d3ba63d717abc8a1b080129eac"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Language SDKs are in private preview; no SDK equivalence is established on the Hive developers page.",
+      "check": "page",
+      "source": "https://thehiveryiq.com/developers",
+      "quote": "Language SDKs are in private preview; no SDK equivalence is established here.",
+      "sourceId": "src-3",
+      "quoteSha256": "5e17fcf76ca8414e85729f4e092b50ab40b19046da3632512b3fd232e48419c2"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The public index lists hive-token-receipts.json as structured receipt data with no schema link beside either receipts file.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/242",
+      "quote": "FACT: the public index lists https://hivemindos.app/hive-token-receipts.json as 'Structured receipt data' and https://hivemindos.app/token-receipts.json as a discovery index, with no schema link beside either.",
+      "sourceId": "src-5",
+      "quoteSha256": "194429882d2b2b5cf00826220d921c5bbd5e247f4b3c91be86f4e813c41ff2cb"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "About 58% of aden-hive/hive's recent raw commits were real work, indicating continued non-trivial development activity.",
+      "check": "page",
+      "inputs": [
+        "c3"
+      ],
+      "math": "7 real-work commits / 12 raw commits = 0.583, about 58%."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "hive-receipt-validator's make_submission.py, submission.json, README, and self-test exist and pass as claimed in the builder notes.",
+      "check": "page",
+      "missing": "A page read showing the hive-receipt-validator repository, its make_submission.py output, and self-test results."
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "The validator's submission was accepted by the Harness leaderboard.",
+      "check": "page",
+      "missing": "A leaderboard entry or submission record for hive-receipt-validator showing its 4-field JSON and status."
+    }
+  ],
+  "counts": {
+    "fact": 11,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "Language SDKs are in private preview and no SDK equivalence is established, so a validator may not match every implementation.",
+    "The Hive developer page's field map is illustrative and not an accepted universal schema, so field names and required keys can differ by profile.",
+    "The public Hive token receipts index has no schema link beside it, so a checker has to guess field names, types and required keys without one.",
+    "The Chrome verifier sends receipt content to a verification endpoint and shows no ratings, limiting independent evidence of use.",
+    "No page read shows the hive-receipt-validator repository, its make_submission.py output, or a passing self-test, so its finished status is unconfirmed in these sources."
+  ],
+  "unknowns": [
+    "hive-receipt-validator's make_submission.py, submission.json, README, and self-test exist and pass as claimed in the builder notes.: A page read showing the hive-receipt-validator repository, its make_submission.py output, and self-test results.",
+    "The validator's submission was accepted by the Harness leaderboard.: A leaderboard entry or submission record for hive-receipt-validator showing its 4-field JSON and status."
+  ],
+  "wouldChangeMind": [
+    "A readable hive-receipt-validator repository showing make_submission.py, submission.json, and a passing self-test.",
+    "A Harness leaderboard entry confirming the 4-field submission was accepted.",
+    "A published JSON Schema for Hive token receipts plus evidence the validator checks receipts against it."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - aden-hive/hive: Multi-Agent Harness for Production AI · GitHub",
+      "url": "https://github.com/aden-hive/hive",
+      "finalUrl": "https://github.com/aden-hive/hive",
+      "status": 200,
+      "fetchedAt": "2026-12-04T15:01:48.357Z",
+      "extractor": "page-text-v1",
+      "sha256": "0f01dc2dc67ef917840bb6833632879c2e512db10c4453e927372ad8fa3a053f",
+      "bytes": 364544,
+      "quote": "An open-source runtime for colonies of AI agents that do real business work.",
+      "quoteSha256": "63cadd0fbe3c2e206318a35da39653c43dff962596c7e231e4929f46144dc494"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Hive Receipt Verifier - Chrome Web Store",
+      "url": "https://chromewebstore.google.com/detail/hive-receipt-verifier/kkoklekepcndephjcihhagpiboofgknn",
+      "finalUrl": "https://chromewebstore.google.com/detail/hive-receipt-verifier/kkoklekepcndephjcihhagpiboofgknn",
+      "status": 200,
+      "fetchedAt": "2026-12-04T15:01:47.796Z",
+      "extractor": "page-text-v1",
+      "sha256": "57a00810ab6b86a1f45513845417fc02419f13f0af041213cbc25bb13a958e44",
+      "bytes": 805035,
+      "quote": "Hive Receipt Verifier turns any web page into a cryptographic-receipt verifier for the Hive Civilization rail (thehiveryiq.com).",
+      "quoteSha256": "b75a4e37b58d9651f5a74ae72091878f4aba98b8c1c63531d2aa35a147e9847f"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Hive Developers: Receipt APIs, SDKs and verification",
+      "url": "https://thehiveryiq.com/developers",
+      "finalUrl": "https://thehiveryiq.com/developers",
+      "status": 200,
+      "fetchedAt": "2026-12-04T15:01:47.697Z",
+      "extractor": "page-text-v1",
+      "sha256": "2f1f3fd0d0e0a731fef02b45c13666af3ce4670391d8e253334bc68e2c306a97",
+      "bytes": 59446,
+      "quote": "Hive offers endpoint-specific receipt APIs and private-preview SDKs.",
+      "quoteSha256": "a29c7540435d4a1fab7db10a8deeedd6be8d17d3ba63d717abc8a1b080129eac"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "GitHub - ai-boost/awesome-harness-engineering: Awesome list for AI agent harness engineering: tools, patterns, evals, memory, MCP, permissio",
+      "url": "https://github.com/ai-boost/awesome-harness-engineering",
+      "finalUrl": "https://github.com/ai-boost/awesome-harness-engineering",
+      "status": 200,
+      "fetchedAt": "2026-12-04T15:01:50.113Z",
+      "extractor": "page-text-v1",
+      "sha256": "f9a49fb07c3831268705bfd6bb7379150b46969d69c28d1649afdf59535d0a4e",
+      "bytes": 220298,
+      "quote": "CONTRIBUTING.md CONTRIBUTING.md LICENSE LICENSE README.md README.md verify_urls.py verify_urls.py View all files Repository files navigation Loading About Awesome list for AI agent harness engineering: tools, patterns, evals, memory, MCP, permissions, observability, and orchestration.",
+      "quoteSha256": "70f344a6b579129f0173ed68aceacd05963e3e71667e5c8105b11665b31bf828"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Publish a JSON Schema for hive-token-receipts.json and link it from llms.txt · Issue #242 · HivemindOS-Agents/bee-scouts",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/242",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/242",
+      "status": 200,
+      "fetchedAt": "2026-12-04T15:01:49.244Z",
+      "extractor": "page-text-v1",
+      "sha256": "3aa6ef0a380a6b09a554e5c7f9cfa55252c5cbfce74d54ce396d24b66b49d50b",
+      "bytes": 207908,
+      "quote": "FACT: the public index lists https://hivemindos.app/hive-token-receipts.json as 'Structured receipt data' and https://hivemindos.app/token-receipts.json as a discovery index, with no schema link beside either.",
+      "quoteSha256": "194429882d2b2b5cf00826220d921c5bbd5e247f4b3c91be86f4e813c41ff2cb"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of aden-hive/hive",
+      "url": "https://api.github.com/repos/aden-hive/hive/commits?per_page=50&since=2026-11-04T15:01:50.113Z",
+      "fetchedAt": "2026-12-04T15:01:45.106Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "1ad65d41ae0b77ce185104173666e7fd8f8cb0aac89326c0ab5c535e9ae5f04b"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-04-hive-receipt-validator.md",
+  "decidedBy": "agent"
+}
