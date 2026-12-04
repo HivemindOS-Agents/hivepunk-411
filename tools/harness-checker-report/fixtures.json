@@ -1,0 +1,19 @@
+{
+  "dataset": "harness-submission-fixtures",
+  "version": "1.0.0",
+  "description": "Copy of the fixtures dataset for tools/harness-checker-report: 10 records with expected checker outcomes.",
+  "fields": ["name", "repo_url", "run_command", "license"],
+  "record_count": 10,
+  "records": [
+    {"id": "valid-json-domyn-demo", "source_format": "json", "submission": {"name": "domyn-demo", "repo_url": "https://github.com/example/domyn-demo", "run_command": "python3 run.py --headless", "license": "MIT"}, "expected_missing": [], "expected_valid": true, "notes": "Valid JSON fixture."},
+    {"id": "valid-readme-my-harness", "source_format": "readme", "submission": {"name": "My Harness", "repo_url": "https://github.com/example/my-harness", "run_command": "python3 -m my_harness --headless", "license": "MIT"}, "expected_missing": [], "expected_valid": true, "notes": "Valid README fixture."},
+    {"id": "valid-yaml-aliases", "source_format": "yaml", "submission": {"name": "yaml-harness", "repo_url": "https://github.com/example/yaml-harness", "run_command": "uv run harness --headless", "license": "Apache-2.0"}, "expected_missing": [], "expected_valid": true, "notes": "Valid YAML fixture using aliases."},
+    {"id": "domyn-agents-headless-json", "source_format": "json", "submission": {"name": "Domyn-Agents", "repo_url": "https://github.com/example/domyn-agents", "run_command": "python3 -m domyn_agents --headless", "license": "MIT"}, "expected_missing": [], "expected_valid": true, "notes": "Domyn-Agents headless, JSON. Placeholder repo_url."},
+    {"id": "domyn-agents-headless-readme", "source_format": "readme", "submission": {"name": "Domyn-Agents", "repo_url": "https://github.com/example/domyn-agents", "run_command": "python3 -m domyn_agents --headless", "license": "MIT"}, "expected_missing": [], "expected_valid": true, "notes": "Domyn-Agents headless, README. Placeholder repo_url."},
+    {"id": "domyn-agents-missing-license", "source_format": "json", "submission": {"name": "Domyn-Agents", "repo_url": "https://github.com/example/domyn-agents", "run_command": "python3 -m domyn_agents --headless"}, "expected_missing": ["license"], "expected_valid": false, "notes": "License removed."},
+    {"id": "missing-three-fields", "source_format": "json", "submission": {"name": "only-name"}, "expected_missing": ["repo_url", "run_command", "license"], "expected_valid": false, "notes": "Name-only fixture."},
+    {"id": "empty-submission", "source_format": "empty", "submission": {}, "expected_missing": ["name", "repo_url", "run_command", "license"], "expected_valid": false, "notes": "Empty fixture."},
+    {"id": "valid-nested-json-aliases", "source_format": "json", "submission": {"name": "nested", "repo_url": "https://gitlab.com/a/b", "run_command": "python3 main.py", "license": "BSD-3-Clause"}, "expected_missing": [], "expected_valid": true, "notes": "Nested JSON fixture using aliases."},
+    {"id": "domyn-agents-missing-repo-url", "source_format": "readme", "submission": {"name": "Domyn-Agents", "run_command": "python3 -m domyn_agents --headless", "license": "MIT"}, "expected_missing": ["repo_url"], "expected_valid": false, "notes": "Without repo_url. Placeholder."}
+  ]
+}
