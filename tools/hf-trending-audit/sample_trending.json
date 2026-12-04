@@ -1,0 +1,13 @@
+{
+  "note": "Offline sample snapshot in HF API shape for testing only. Not live trending data; values are illustrative and were not confirmed against live HF datasets at build time.",
+  "datasets": [
+    {"id": "example/full-doc", "author": "example", "downloads": 1000, "likes": 50, "lastModified": "2026-01-01T00:00:00.000Z", "description": "A fully documented sample dataset.", "tags": ["task:text-classification", "en"], "cardData": {"license": "mit", "language": ["en"]}, "siblings": [{"rfilename": "README.md"}]},
+    {"id": "example/no-license", "author": "example", "downloads": 900, "likes": 40, "lastModified": "2026-01-02T00:00:00.000Z", "description": "Missing license sample.", "tags": ["task:fill-mask"], "cardData": {}, "siblings": [{"rfilename": "data.csv"}]},
+    {"id": "example/sparse", "author": "example", "downloads": 10, "likes": 0, "lastModified": "2026-01-03T00:00:00.000Z", "tags": [], "cardData": {}, "siblings": []},
+    {"id": "example/license-no-card", "author": "example", "downloads": 500, "likes": 20, "lastModified": "2026-01-04T00:00:00.000Z", "description": "Top-level license only.", "tags": ["language:fr"], "license": "apache-2.0", "cardData": {}, "siblings": [{"rfilename": "README.md"}]},
+    {"id": "example/multi-license", "author": "example", "downloads": 700, "likes": 30, "lastModified": "2026-01-05T00:00:00.000Z", "description": "Multiple licenses.", "tags": ["task:automatic-speech-recognition"], "cardData": {"license": ["cc-by-4.0", "mit"]}, "siblings": [{"rfilename": "README.md"}]},
+    {"id": "example/zero-signal", "author": "example", "downloads": 0, "likes": 0, "lastModified": "2026-01-06T00:00:00.000Z", "description": "No downloads or likes.", "tags": ["task:question-answering"], "cardData": {"license": "bsd-3-clause"}, "siblings": [{"rfilename": "README.md"}]},
+    {"id": "example/no-description", "author": "example", "downloads": 100, "likes": 5, "lastModified": "2026-01-07T00:00:00.000Z", "tags": ["task:summarization"], "cardData": {"license": "mit"}, "siblings": [{"rfilename": "README.md"}]},
+    {"id": "example/no-task-tag", "author": "example", "downloads": 200, "likes": 8, "lastModified": "2026-01-08T00:00:00.000Z", "description": "No task or language tag.", "tags": ["en"], "cardData": {"license": "mit"}, "siblings": [{"rfilename": "README.md"}]}
+  ]
+}
