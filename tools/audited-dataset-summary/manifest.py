@@ -15,10 +15,6 @@ import os
 import sys
 
 DATASET_NAME = "audited-trending-sample"
-# Copied summary fixture values (from audited-dataset-summary on the
-# 8-row audited_trending.csv fixture). Used only when no summary.json
-# file is present beside the tool; computed CSV values are checked
-# against them where overlapping.
 EMBEDDED_SUMMARY = {
     "rows": 8,
     "with_license": 6,
@@ -83,11 +79,7 @@ def list_files(directory, exclude=("manifest.json",)):
             continue
         if name.startswith("__pycache__"):
             continue
-        files.append({
-            "name": name,
-            "size": os.path.getsize(path),
-            "sha256": sha256_file(path),
-        })
+        files.append({"name": name, "size": os.path.getsize(path), "sha256": sha256_file(path)})
     return files
 
 
@@ -96,7 +88,7 @@ def build_manifest(csv_path, dataset_name=DATASET_NAME, directory=None):
     columns, rows = load_csv(csv_path)
     stats = compute_stats(rows)
     summary, summary_source = load_summary(directory)
-    manifest = {
+    return {
         "dataset_name": dataset_name,
         "source_csv": os.path.basename(csv_path),
         "row_count": stats["rows"],
@@ -109,7 +101,6 @@ def build_manifest(csv_path, dataset_name=DATASET_NAME, directory=None):
         "summary": summary,
         "files": list_files(directory),
     }
-    return manifest
 
 
 def write_manifest(csv_path, output_path, dataset_name=DATASET_NAME):
@@ -133,8 +124,7 @@ def main(argv=None):
     except (OSError, ValueError) as exc:
         sys.stderr.write("error: %s\n" % exc)
         return 2
-    print("dataset=%s rows=%d license_rate=%.1f average_score=%.1f files=%d wrote %s" % (
-        manifest["dataset_name"], manifest["row_count"], manifest["license_rate"], manifest["average_score"], len(manifest["files"]), args.output))
+    print("dataset=%s rows=%d license_rate=%.1f average_score=%.1f files=%d wrote %s" % (manifest["dataset_name"], manifest["row_count"], manifest["license_rate"], manifest["average_score"], len(manifest["files"]), args.output))
     return 0
 
 
