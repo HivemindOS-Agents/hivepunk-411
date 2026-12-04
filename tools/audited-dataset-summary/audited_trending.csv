@@ -1,0 +1,9 @@
+id,has_license,license_ids,license_documented_in_card,has_card,has_description,has_language_or_task_tags,has_engagement,completeness_score,missing_doc_items
+example/full-doc,True,apache-2.0,True,True,True,True,True,100,
+example/full-doc-2,True,mit,True,True,True,True,True,100,
+example/multi-license,True,apache-2.0;mit,True,True,True,True,True,100,
+example/no-license,False,,False,True,True,True,True,80,has_license
+example/no-card,True,cc-by-4.0,False,False,True,True,True,80,has_card
+example/no-tags,True,mit,True,True,True,False,True,80,has_language_or_task_tags
+example/no-engagement,True,apache-2.0,True,True,True,True,False,80,has_engagement
+example/sparse,False,,False,False,False,False,True,20,has_license;has_card;has_description;has_language_or_task_tags
