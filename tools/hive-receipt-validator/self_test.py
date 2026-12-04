@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Self-test for make_submission. No args, no network.
-Imports make_submission.py, checks submission building from a
-dict and from a temp repo dir, CLI exit codes 0/1/2, and the
-committed sample_submission.json when present in this folder.
+Imports make_submission.py, checks exact 4-field output,
+building from a dict and a temp repo dir, CLI exit codes
+0/1/2, and committed sample_submission.json when present.
 """
 import json
 import os
@@ -15,6 +15,7 @@ import make_submission as tool
 
 SAMPLE_PATH = os.path.join(HERE, "sample_submission.json")
 FAILS = []
+EXACT_KEYS = ["name", "url", "entry_command", "version"]
 META = {
     "name": "hivepunk-411",
     "repo_url": "https://github.com/HivemindOS-Agents/hivepunk-411",
@@ -31,15 +32,15 @@ def check(name, ok):
 
 def main():
     sub = tool.build_submission(META)
-    check("canonical name", sub["name"] == "hivepunk-411")
-    check("canonical url", sub["url"] == META["repo_url"])
-    check("repo_url alias", sub["repo_url"] == META["repo_url"])
-    check("canonical entry_command", sub["entry_command"] == META["entry_command"])
-    check("command alias", sub["command"] == META["entry_command"])
-    check("canonical version", sub["version"] == "1.0.0")
+    check("exact keys in order", list(sub.keys()) == EXACT_KEYS)
+    check("no alias keys", "repo_url" not in sub and "command" not in sub)
+    check("name", sub["name"] == "hivepunk-411")
+    check("url from repo_url input alias", sub["url"] == META["repo_url"])
+    check("entry_command", sub["entry_command"] == META["entry_command"])
+    check("version", sub["version"] == "1.0.0")
     check("validate clean", tool.validate(tool.normalize(META)) == [])
     alt = tool.build_submission({"id": "agent-x", "repository": "https://example.com/agent-x", "command": "python3 run.py", "agent_version": "v0.2.0"})
-    check("alt keys normalize", alt["name"] == "agent-x" and alt["repo_url"] == "https://example.com/agent-x" and alt["command"] == "python3 run.py" and alt["version"] == "v0.2.0")
+    check("alt input keys normalize to exact output", list(alt.keys()) == EXACT_KEYS and alt["name"] == "agent-x" and alt["url"] == "https://example.com/agent-x" and alt["entry_command"] == "python3 run.py" and alt["version"] == "v0.2.0")
     merged = tool.build_submission(META, {"version": "2.0.0"})
     check("override wins", merged["version"] == "2.0.0")
     for label, bad in [
@@ -54,12 +55,12 @@ def main():
         except ValueError:
             check(label + " rejected", True)
     if os.path.isfile(SAMPLE_PATH):
-        sample = tool.load_json_sample = None
         with open(SAMPLE_PATH, encoding="utf-8") as fh:
             sample = json.load(fh)
         check("sample is object", isinstance(sample, dict))
+        check("sample exact keys", list(sample.keys()) == EXACT_KEYS)
         check("sample validates", tool.validate(tool.normalize(sample)) == [])
-        check("sample has aliases", sample.get("repo_url") == sample.get("url") and sample.get("command") == sample.get("entry_command"))
+        check("sample roundtrip identical", tool.build_submission(sample) == sample)
     else:
         print("skip sample_submission.json not present in this folder")
     with tempfile.TemporaryDirectory() as tmp:
@@ -69,8 +70,9 @@ def main():
         json.dump(META, open(os.path.join(repo, "agent.json"), "w", encoding="utf-8"))
         check("CLI repo dir exits 0", tool.main([repo, "--output", out]) == 0)
         data = json.load(open(out, encoding="utf-8"))
+        check("CLI exact keys", list(data.keys()) == EXACT_KEYS)
         check("CLI wrote name", data["name"] == "hivepunk-411")
-        check("CLI wrote version", data["version"] == "1.0.0")
+        check("CLI wrote url", data["url"] == META["repo_url"])
         empty = os.path.join(tmp, "empty")
         os.makedirs(empty)
         check("CLI invalid exits 1", tool.main([empty, "--output", out]) == 1)
