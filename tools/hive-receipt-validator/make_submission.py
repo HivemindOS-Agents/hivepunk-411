@@ -2,11 +2,10 @@
 """Copy a local agent repo's metadata into a leaderboard submission JSON.
 Stdlib-only, no network. Input metadata files are data, never executed.
 Reads agent.json, metadata.json, or repo.json from a local repo
- directory, or explicit --name/--url/--entry-command/--version values,
-and writes JSON shaped for the Harness Hub leaderboard submission ask
-(https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29).
-Output contains canonical fields name, repo_url, entry_command, version,
-plus url and command aliases for compatibility with differing expected keys.
+directory, or explicit --name/--url/--entry-command/--version values,
+and writes JSON with exactly the leaderboard fields:
+  name, url, entry_command, version
+No other keys are written to the submission file.
 Exit codes: 0 written, 1 invalid metadata, 2 unreadable/bad JSON/usage.
 """
 import argparse
@@ -18,6 +17,7 @@ import sys
 METADATA_FILES = ("agent.json", "metadata.json", "repo.json")
 VERSION_RE = re.compile(r"^v?[0-9]+\.[0-9]+\.[0-9]+([-.+][A-Za-z0-9.+-]+)?$")
 URL_RE = re.compile(r"^https?://[^\s/$.?#][^\s]*$")
+FIELDS = ("name", "url", "entry_command", "version")
 
 
 def _first(d, keys):
@@ -49,7 +49,7 @@ def validate(meta):
     elif not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]*$", meta["name"]):
         errors.append("name must be letters/digits/._- and start alphanumeric")
     if not meta.get("url"):
-        errors.append("url (repo URL) is required")
+        errors.append("url is required")
     elif not URL_RE.match(meta["url"]):
         errors.append("url must be an http(s) URL")
     if not meta.get("entry_command"):
@@ -66,14 +66,7 @@ def build_submission(meta, overrides=None):
     errors = validate(normalized)
     if errors:
         raise ValueError("; ".join(errors))
-    return {
-        "name": normalized["name"],
-        "url": normalized["url"],
-        "repo_url": normalized["url"],
-        "entry_command": normalized["entry_command"],
-        "command": normalized["entry_command"],
-        "version": normalized["version"],
-    }
+    return {field: normalized[field] for field in FIELDS}
 
 
 def load_metadata(repo_dir):
@@ -112,7 +105,6 @@ def main(argv=None):
         overrides = {"name": args.name, "url": args.url, "entry_command": args.entry_command, "version": args.version}
         submission = build_submission(meta, overrides)
     except ValueError as exc:
-        # Distinguish bad JSON (exit 2) from invalid metadata (exit 1) by message
         if "must be a JSON object" in str(exc) or "Expecting" in str(exc) or "Invalid" in str(exc):
             sys.stderr.write("error: %s\n" % exc)
             return 2
