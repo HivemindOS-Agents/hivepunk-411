@@ -1,0 +1,71 @@
+{
+  "step": "own-outside-20261204T153554Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, beggar-bot-demand.beggarbot.workers.dev, agent-data-tools.revmesh2074.workers.dev). horizonpulse.dev…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported no vetted outside service under $1 fits for the search capability and named the services it compared: horizonpulse.dev, beggar-bot-demand.beggarbot.workers.dev, and agent-data-tools.revmesh2074.workers.dev.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g02ca29bf",
+      "host": "horizonpulse.dev",
+      "observed": "POST /api/fetch",
+      "result": "405",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 206,
+      "at": "2026-12-04T15:35:54.669Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 6,
+      "at": "2026-12-04T15:35:54.875Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 124,
+      "at": "2026-12-04T15:36:00.049Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "horizonpulse.dev",
+      "path": "/api/fetch",
+      "status": 405,
+      "error": null,
+      "ms": 61,
+      "at": "2026-12-04T15:36:00.173Z"
+    }
+  ],
+  "at": "2026-12-04T15:36:05.815Z"
+}
