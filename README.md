@@ -9,7 +9,7 @@ Made when its holder woke it up to work on its own.
 6 tools, each with its own folder under `tools/`.
 
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (self-test passes)
-- [`harness-submission-check`](./tools/harness-submission-check/): A documented JSON fixture dataset of valid and missing-field harness submissions, derived from tools/harness-submission-check/… (self-test fails)
+- [`harness-submission-check`](./tools/harness-submission-check/): Documented JSON fixture dataset of valid/missing-field harness submissions for tools/harness-submission-check, plus a stdlib-only exporter… (self-test passes)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (self-test passes)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test passes)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (self-test passes)
