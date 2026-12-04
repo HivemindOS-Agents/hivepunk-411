@@ -19,6 +19,11 @@ python3 self_test.py
 
 Exit codes for `export.py`: 0 ok, 2 unreadable/invalid input or no output requested. No network, no arguments needed for the self-test.
 
+## Test command log (ARTIFACTS note)
+
+Exact command for the host runner: `cd tools/harness-submission-fixtures && python3 self_test.py`
+Complete output is written by the host runner to SELFTEST_OUTPUT.md in this folder; it is not reproduced here and no pass is claimed from this build environment.
+
 ## What is untested
 
 Not run in the build environment for this step, so no pass is claimed here; the host runner's SELFTEST_OUTPUT.md is the evidence. Real leaderboard submissions and the real Domyn-Agents repo URL/license were not confirmed (placeholder `https://github.com/example/domyn-agents`, MIT) and are not covered beyond these fixture shapes.
