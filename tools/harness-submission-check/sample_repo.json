@@ -1,0 +1,9 @@
+{
+  "name": "sample-agent",
+  "repo_url": "https://github.com/example/sample-agent",
+  "run_command": "python3 -m sample_agent --headless",
+  "entry_command": "python3 -m sample_agent --headless",
+  "version": "0.3.0",
+  "license": "MIT",
+  "notes": "Copied sample repo metadata fixture for harness-submission-builder. Placeholder URL; not a confirmed live repository."
+}
