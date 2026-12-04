@@ -31,7 +31,6 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         jsonl_path = os.path.join(tmp, "out.jsonl")
         csv_path = os.path.join(tmp, "out.csv")
-        # Run the tool's own export functions and its CLI entry point.
         result = tool.export(data, jsonl_path, csv_path)
         check("export returns jsonl rows", len(result.get("jsonl", [])) == len(records))
         check("export returns csv rows", len(result.get("csv", [])) == len(records))
