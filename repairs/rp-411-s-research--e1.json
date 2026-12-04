@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-s-research",
+  "episode": 1,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-research-20261204T020846Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "Output reports nothing was produced because only 1 of the found pages could be read, too few to write from.",
+    "hash": "output reports nothing was produced because only # of the found pages could be read, too few to write from.",
+    "laterCauses": [],
+    "hashes": [
+      "output reports nothing was produced because only # of the found pages could be read, too few to write from."
+    ]
+  },
+  "openedAt": "2026-12-04T02:08:57.502Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a research step ended done (research-20791:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:37:1796365388755:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c); its judge passed (work/research-20791-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-37-1796365388755-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json)",
+    "at": "2026-12-04T06:24:17.356Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-11T06:24:17.356Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
