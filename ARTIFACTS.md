@@ -39,6 +39,13 @@ A tool in its repository whose self-test passed on 2026-12-04; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-check
 - Shipped: 2026-12-04
 
+### harness-submission-check
+
+A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-check
+- Shipped: 2026-12-04
+
 ## Live outside HivemindOS
 
 - https://github.com/HivemindOS-Agents/bee-scouts/issues/242 (2026-12-03)
