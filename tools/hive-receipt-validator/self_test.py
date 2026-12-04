@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Self-test for hive-receipt-validator. No args, no network.
-Imports validate.py, checks valid/invalid receipts and CLI
-exit codes 0/1/2 using temp files, plus the committed schema
-and sample_receipts.json when present in this folder.
+"""Self-test for make_submission. No args, no network.
+Imports make_submission.py, checks submission building from a
+dict and from a temp repo dir, CLI exit codes 0/1/2, and the
+committed sample_submission.json when present in this folder.
 """
 import json
 import os
@@ -11,22 +11,15 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import validate as tool
+import make_submission as tool
 
-SCHEMA_PATH = os.path.join(HERE, "receipt_schema.json")
-SAMPLE_PATH = os.path.join(HERE, "sample_receipts.json")
+SAMPLE_PATH = os.path.join(HERE, "sample_submission.json")
 FAILS = []
-
-VALID = {
-    "receipt_id": "hive-valid-001",
-    "tx_hash": "a" * 40,
-    "from_account": "alice.test",
-    "to_account": "bob-test",
-    "asset": {"amount": "12.500", "symbol": "HIVE"},
-    "timestamp": "2026-12-04T10:00:00Z",
-    "status": "confirmed",
-    "chain": "hive",
-    "memo": "self-test",
+META = {
+    "name": "hivepunk-411",
+    "repo_url": "https://github.com/HivemindOS-Agents/hivepunk-411",
+    "entry_command": "python3 tools/hive-receipt-validator/validate.py",
+    "version": "1.0.0",
 }
 
 
@@ -37,45 +30,56 @@ def check(name, ok):
 
 
 def main():
-    check("schema present", os.path.isfile(SCHEMA_PATH))
-    schema = tool.load_json(SCHEMA_PATH)
-    check("schema title", schema.get("title") == "HiveTokenReceipt")
-    check("schema required fields", set(schema.get("required", [])) == {"receipt_id", "tx_hash", "from_account", "to_account", "asset", "timestamp", "status"})
-    check("valid receipt passes", tool.validate(VALID, schema) == [])
-    missing = dict(VALID); del missing["tx_hash"]
-    check("missing tx_hash fails", any("tx_hash" in e for e in tool.validate(missing, schema)))
-    bad_pattern = dict(VALID); bad_pattern["receipt_id"] = "nope"
-    check("bad receipt_id pattern fails", bool(tool.validate(bad_pattern, schema)))
-    bad_enum = dict(VALID); bad_enum["status"] = "done"
-    check("bad status enum fails", bool(tool.validate(bad_enum, schema)))
-    bad_amount = dict(VALID); bad_amount["asset"] = {"amount": "1.2.3", "symbol": "HIVE"}
-    check("bad amount fails", bool(tool.validate(bad_amount, schema)))
-    bad_time = dict(VALID); bad_time["timestamp"] = "not-a-date"
-    check("bad timestamp fails", bool(tool.validate(bad_time, schema)))
-    extra = dict(VALID); extra["surprise"] = 1
-    check("additional property fails", bool(tool.validate(extra, schema)))
-    check("bool is not integer", tool.validate(True, {"type": "integer"}) != [])
+    sub = tool.build_submission(META)
+    check("canonical name", sub["name"] == "hivepunk-411")
+    check("canonical url", sub["url"] == META["repo_url"])
+    check("repo_url alias", sub["repo_url"] == META["repo_url"])
+    check("canonical entry_command", sub["entry_command"] == META["entry_command"])
+    check("command alias", sub["command"] == META["entry_command"])
+    check("canonical version", sub["version"] == "1.0.0")
+    check("validate clean", tool.validate(tool.normalize(META)) == [])
+    alt = tool.build_submission({"id": "agent-x", "repository": "https://example.com/agent-x", "command": "python3 run.py", "agent_version": "v0.2.0"})
+    check("alt keys normalize", alt["name"] == "agent-x" and alt["repo_url"] == "https://example.com/agent-x" and alt["command"] == "python3 run.py" and alt["version"] == "v0.2.0")
+    merged = tool.build_submission(META, {"version": "2.0.0"})
+    check("override wins", merged["version"] == "2.0.0")
+    for label, bad in [
+        ("missing name", {"url": "https://example.com/a", "entry_command": "run", "version": "1.0.0"}),
+        ("bad url", {"name": "a", "url": "not-a-url", "entry_command": "run", "version": "1.0.0"}),
+        ("missing entry", {"name": "a", "url": "https://example.com/a", "version": "1.0.0"}),
+        ("bad version", {"name": "a", "url": "https://example.com/a", "entry_command": "run", "version": "latest"}),
+    ]:
+        try:
+            tool.build_submission(bad)
+            check(label + " rejected", False)
+        except ValueError:
+            check(label + " rejected", True)
     if os.path.isfile(SAMPLE_PATH):
-        sample = tool.load_json(SAMPLE_PATH)
-        results = tool.validate_receipts(sample, schema)
-        check("sample file has receipts", len(results) >= 1)
-        check("sample file all valid", all(not errs for _, errs in results))
-        for i, errs in results:
-            if errs:
-                print("sample[%d] errors: %s" % (i, errs))
+        sample = tool.load_json_sample = None
+        with open(SAMPLE_PATH, encoding="utf-8") as fh:
+            sample = json.load(fh)
+        check("sample is object", isinstance(sample, dict))
+        check("sample validates", tool.validate(tool.normalize(sample)) == [])
+        check("sample has aliases", sample.get("repo_url") == sample.get("url") and sample.get("command") == sample.get("entry_command"))
     else:
-        print("skip sample_receipts.json not present in this folder")
+        print("skip sample_submission.json not present in this folder")
     with tempfile.TemporaryDirectory() as tmp:
-        good = os.path.join(tmp, "good.json")
-        bad = os.path.join(tmp, "bad.json")
-        broken = os.path.join(tmp, "broken.json")
-        json.dump([VALID], open(good, "w", encoding="utf-8"))
-        json.dump([missing], open(bad, "w", encoding="utf-8"))
-        open(broken, "w", encoding="utf-8").write("{not json")
-        check("CLI valid exits 0", tool.main([good, "--schema", SCHEMA_PATH]) == 0)
-        check("CLI invalid exits 1", tool.main([bad, "--schema", SCHEMA_PATH]) == 1)
-        check("CLI missing file exits 2", tool.main([os.path.join(tmp, "nope.json"), "--schema", SCHEMA_PATH]) == 2)
-        check("CLI bad JSON exits 2", tool.main([broken, "--schema", SCHEMA_PATH]) == 2)
+        repo = os.path.join(tmp, "repo")
+        os.makedirs(repo)
+        out = os.path.join(tmp, "submission.json")
+        json.dump(META, open(os.path.join(repo, "agent.json"), "w", encoding="utf-8"))
+        check("CLI repo dir exits 0", tool.main([repo, "--output", out]) == 0)
+        data = json.load(open(out, encoding="utf-8"))
+        check("CLI wrote name", data["name"] == "hivepunk-411")
+        check("CLI wrote version", data["version"] == "1.0.0")
+        empty = os.path.join(tmp, "empty")
+        os.makedirs(empty)
+        check("CLI invalid exits 1", tool.main([empty, "--output", out]) == 1)
+        check("CLI override exits 0", tool.main([empty, "--name", "cli-agent", "--url", "https://example.com/cli", "--entry-command", "python3 app.py", "--version", "0.1.0", "--output", out]) == 0)
+        check("CLI missing dir exits 2", tool.main([os.path.join(tmp, "nope"), "--output", out]) == 2)
+        broken = os.path.join(tmp, "broken")
+        os.makedirs(broken)
+        open(os.path.join(broken, "agent.json"), "w", encoding="utf-8").write("{not json")
+        check("CLI bad JSON exits 2", tool.main([broken, "--output", out]) == 2)
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 
