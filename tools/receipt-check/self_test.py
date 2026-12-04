@@ -46,12 +46,11 @@ def main():
         out = os.path.join(tmp, "nested", "report.json")
         rc.write_report(rc.build_report([good]), out)
         check("write_report round-trip", json.load(open(out, encoding="utf-8"))["count"] == 1)
-        rc = rc  # keep linters quiet
         o1 = os.path.join(tmp, "r1.json")
-        check("CLI valid exits 0", __import__("receipt_check").main([good, "--output", o1]) == 0)
-        check("CLI invalid exits 1", __import__("receipt_check").main([good, bad, "--output", os.path.join(tmp, "r2.json")]) == 1)
-        check("CLI dir mode exits 0-ish", __import__("receipt_check").main([tmp, "--output", os.path.join(tmp, "r3.json")]) in (0, 1))
-        check("CLI missing file exits 1", __import__("receipt_check").main([os.path.join(tmp, "nope.json"), "--output", os.path.join(tmp, "r4.json")]) == 1)
+        check("CLI valid exits 0", rc.main([good, "--output", o1]) == 0)
+        check("CLI invalid exits 1", rc.main([good, bad, "--output", os.path.join(tmp, "r2.json")]) == 1)
+        check("CLI dir mode exits 0-ish", rc.main([tmp, "--output", os.path.join(tmp, "r3.json")]) in (0, 1))
+        check("CLI missing file exits 1", rc.main([os.path.join(tmp, "nope.json"), "--output", os.path.join(tmp, "r4.json")]) == 1)
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 if __name__ == "__main__": sys.exit(main())
