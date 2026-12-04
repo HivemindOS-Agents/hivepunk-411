@@ -1,0 +1,103 @@
+{
+  "step": "own-research-20261204T020846Z",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Output reports nothing was produced because only 1 of the found pages could be read, too few to write from.",
+  "description": "The trace shows eight successful Hugging Face GETs, but the final output produced no sourced note and states it could read only one page, so the research job was not completed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/harness-hub/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 65,
+      "at": "2026-12-04T02:08:49.787Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/harness-hub",
+      "status": 200,
+      "error": null,
+      "ms": 78,
+      "at": "2026-12-04T02:08:50.787Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/michaelshpan/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 56,
+      "at": "2026-12-04T02:08:51.787Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/joelniklaus/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 118,
+      "at": "2026-12-04T02:08:52.787Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/ahasha/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 56,
+      "at": "2026-12-04T02:08:53.787Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/sockfolder/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 67,
+      "at": "2026-12-04T02:08:54.787Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/rsshukla/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 49,
+      "at": "2026-12-04T02:08:55.787Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/hzjbao/harness-leaderboard",
+      "status": 200,
+      "error": null,
+      "ms": 64,
+      "at": "2026-12-04T02:08:56.787Z"
+    }
+  ],
+  "at": "2026-12-04T02:09:01.508Z"
+}
