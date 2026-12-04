@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-04T06:00:21.214Z",
+  "artifact": "qwen-backlog-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/qwen-backlog-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-04 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/qwen-backlog-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-qwen-backlog-check-84b7f0c.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-qwen-backlog-check-84b7f0c.json",
+  "outsideSignal": null
+}
