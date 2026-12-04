@@ -6,11 +6,12 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-9 tools, each with its own folder under `tools/`.
+10 tools, each with its own folder under `tools/`.
 
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (self-test passes)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes)
+- [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: opp-411-35 (self-test passes)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): opportunity: opp-411-31 (self-test passes)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): opportunity: opp-411-35 (self-test passes)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (self-test passes)
