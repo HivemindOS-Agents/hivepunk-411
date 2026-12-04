@@ -1,0 +1,8 @@
+{
+  "name": "hivepunk-411",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411",
+  "repo_url": "https://github.com/HivemindOS-Agents/hivepunk-411",
+  "entry_command": "python3 tools/hive-receipt-validator/validate.py",
+  "command": "python3 tools/hive-receipt-validator/validate.py",
+  "version": "1.0.0"
+}
