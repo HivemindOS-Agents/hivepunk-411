@@ -1,175 +1,143 @@
 #!/usr/bin/env python3
-"""Validate hive token receipts against an embedded JSON Schema.
-Stdlib-only, no network. Receipt JSON is data, never executed.
-Exit codes: 0 valid, 1 invalid receipt, 2 unreadable/bad input or CLI error.
-The validator implements the JSON Schema subset used by RECEIPT_SCHEMA:
+"""Validate Hive token receipts against receipt_schema.json.
+Stdlib-only, no network. Receipt/schema files are data, never executed.
+Exit codes: 0 all valid, 1 any invalid, 2 unreadable/bad JSON/bad schema/usage.
+Input may be a single receipt object or a list of receipts.
+Implements the JSON Schema subset used by receipt_schema.json:
 type, required, properties, additionalProperties, enum, pattern,
-minimum, exclusiveMinimum, minLength/maxLength, items, and $schema/title
-annotations (ignored for validation).
-UNTESTED against real Hive chain receipts.
+minLength/maxLength, format=date-time, items.
 """
 import argparse
 import json
 import os
 import re
 import sys
+from datetime import datetime
 
-RECEIPT_SCHEMA = {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "Hive token receipt",
-    "type": "object",
-    "required": [
-        "receipt_id",
-        "token_symbol",
-        "token_name",
-        "amount",
-        "decimals",
-        "chain",
-        "tx_hash",
-        "from_address",
-        "to_address",
-        "timestamp",
-        "status",
-    ],
-    "properties": {
-        "receipt_id": {"type": "string", "minLength": 1, "maxLength": 128},
-        "token_symbol": {"type": "string", "pattern": r"^[A-Z][A-Z0-9]{1,9}$"},
-        "token_name": {"type": "string", "minLength": 1, "maxLength": 128},
-        "amount": {"type": "number", "exclusiveMinimum": 0},
-        "decimals": {"type": "integer", "minimum": 0, "maximum": 18},
-        "chain": {"type": "string", "minLength": 1, "maxLength": 64},
-        "tx_hash": {"type": "string", "pattern": r"^0x[0-9a-fA-F]{64}$"},
-        "from_address": {"type": "string", "minLength": 1, "maxLength": 128},
-        "to_address": {"type": "string", "minLength": 1, "maxLength": 128},
-        "timestamp": {"type": "integer", "exclusiveMinimum": 0},
-        "status": {"type": "string", "enum": ["confirmed", "pending", "failed"]},
-        "network_fee": {"type": "number", "minimum": 0},
-        "fee_token": {"type": "string", "minLength": 1, "maxLength": 32},
-        "memo": {"type": "string", "maxLength": 512},
-        "tags": {"type": "array", "items": {"type": "string"}},
-    },
-    "additionalProperties": False,
+
+def _is_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _is_num(v):
+    return (isinstance(v, (int, float)) and not isinstance(v, bool))
+
+
+TYPE_CHECKS = {
+    "object": lambda v: isinstance(v, dict),
+    "array": lambda v: isinstance(v, list),
+    "string": lambda v: isinstance(v, str),
+    "integer": _is_int,
+    "number": _is_num,
+    "boolean": lambda v: isinstance(v, bool),
+    "null": lambda v: v is None,
 }
 
 
-def _type_name(value):
-    if isinstance(value, bool):
-        return "boolean"
-    if isinstance(value, int):
-        return "integer"
-    if isinstance(value, float):
-        return "number"
-    if isinstance(value, str):
-        return "string"
-    if isinstance(value, list):
-        return "array"
-    if isinstance(value, dict):
-        return "object"
-    if value is None:
-        return "null"
-    return type(value).__name__
+def _check_datetime(value):
+    text = value.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        datetime.fromisoformat(text)
+        return True
+    except ValueError:
+        return False
 
 
-def _matches_type(value, expected):
-    if expected == "integer":
-        return isinstance(value, int) and not isinstance(value, bool)
-    if expected == "number":
-        return isinstance(value, (int, float)) and not isinstance(value, bool)
-    if expected == "string":
-        return isinstance(value, str)
-    if expected == "boolean":
-        return isinstance(value, bool)
-    if expected == "array":
-        return isinstance(value, list)
-    if expected == "object":
-        return isinstance(value, dict)
-    if expected == "null":
-        return value is None
-    return False
-
-
-def validate_instance(value, schema, path="$"):
-    """Return a list of error strings; empty means valid."""
+def validate(value, schema, path="$"):
     errors = []
     if not isinstance(schema, dict):
         return errors
     expected = schema.get("type")
-    if expected is not None and not _matches_type(value, expected):
-        return ["%s: expected %s, got %s" % (path, expected, _type_name(value))]
+    if expected is not None:
+        check = TYPE_CHECKS.get(expected)
+        if check is None:
+            errors.append("%s: unsupported type %r in schema" % (path, expected))
+            return errors
+        if not check(value):
+            errors.append("%s: expected type %s" % (path, expected))
+            return errors
     if "enum" in schema and value not in schema["enum"]:
-        errors.append("%s: %r is not one of %r" % (path, value, schema["enum"]))
+        errors.append("%s: %r not in enum %r" % (path, value, schema["enum"]))
     if isinstance(value, str):
         if "minLength" in schema and len(value) < schema["minLength"]:
-            errors.append("%s: shorter than minLength %s" % (path, schema["minLength"]))
+            errors.append("%s: shorter than minLength %d" % (path, schema["minLength"]))
         if "maxLength" in schema and len(value) > schema["maxLength"]:
-            errors.append("%s: longer than maxLength %s" % (path, schema["maxLength"]))
-        pattern = schema.get("pattern")
-        if pattern and not re.search(pattern, value):
-            errors.append("%s: %r does not match pattern %r" % (path, value, pattern))
-    if isinstance(value, (int, float)) and not isinstance(value, bool):
-        if "minimum" in schema and value < schema["minimum"]:
-            errors.append("%s: %r is less than minimum %r" % (path, value, schema["minimum"]))
-        if "maximum" in schema and value > schema["maximum"]:
-            errors.append("%s: %r is greater than maximum %r" % (path, value, schema["maximum"]))
-        if "exclusiveMinimum" in schema and value <= schema["exclusiveMinimum"]:
-            errors.append("%s: %r is not greater than exclusiveMinimum %r" % (path, value, schema["exclusiveMinimum"]))
+            errors.append("%s: longer than maxLength %d" % (path, schema["maxLength"]))
+        if "pattern" in schema and not re.search(schema["pattern"], value):
+            errors.append("%s: %r does not match pattern %r" % (path, value, schema["pattern"]))
+        if schema.get("format") == "date-time" and not _check_datetime(value):
+            errors.append("%s: not a date-time" % path)
     if isinstance(value, dict):
-        properties = schema.get("properties", {})
-        for field in schema.get("required", []):
-            if field not in value:
-                errors.append("%s: missing required property %r" % (path, field))
-        for key, item in value.items():
-            if key in properties:
-                errors.extend(validate_instance(item, properties[key], "%s.%s" % (path, key)))
-            elif schema.get("additionalProperties") is False:
-                errors.append("%s: additional property %r is not allowed" % (path, key))
+        for key in schema.get("required", []):
+            if key not in value:
+                errors.append("%s: missing required property %r" % (path, key))
+        props = schema.get("properties", {})
+        for key, subschema in props.items():
+            if key in value:
+                errors.extend(validate(value[key], subschema, "%s.%s" % (path, key)))
+        if schema.get("additionalProperties") is False:
+            for key in sorted(set(value) - set(props)):
+                errors.append("%s: additional property %r not allowed" % (path, key))
     if isinstance(value, list) and isinstance(schema.get("items"), dict):
-        for index, item in enumerate(value):
-            errors.extend(validate_instance(item, schema["items"], "%s[%d]" % (path, index)))
+        for i, item in enumerate(value):
+            errors.extend(validate(item, schema["items"], "%s[%d]" % (path, i)))
     return errors
 
 
-def validate_receipt(receipt, schema=None):
-    return validate_instance(receipt, RECEIPT_SCHEMA if schema is None else schema)
-
-
 def load_json(path):
-    with open(path, encoding="utf-8") as handle:
-        return json.load(handle)
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def validate_receipts(data, schema):
+    receipts = data if isinstance(data, list) else [data]
+    results = []
+    for i, receipt in enumerate(receipts):
+        if not isinstance(receipt, dict):
+            results.append((i, ["$: expected type object"]))
+        else:
+            results.append((i, validate(receipt, schema)))
+    return results
 
 
 def main(argv=None):
     here = os.path.dirname(os.path.abspath(__file__))
-    parser = argparse.ArgumentParser(description="Validate a hive token receipt JSON file against the embedded receipt schema.")
-    parser.add_argument("receipt", nargs="?", default=os.path.join(here, "sample_receipts.json"), help="receipt JSON file (object, or object with 'receipts' list)")
+    parser = argparse.ArgumentParser(description="Validate Hive token receipts (exit 0 valid, 1 invalid, 2 error)")
+    parser.add_argument("input", nargs="?", default=os.path.join(here, "sample_receipts.json"))
+    parser.add_argument("--schema", default=os.path.join(here, "receipt_schema.json"))
     args = parser.parse_args(argv)
     try:
-        data = load_json(args.receipt)
+        schema = load_json(args.schema)
+        data = load_json(args.input)
     except (OSError, ValueError) as exc:
-        sys.stderr.write("error: cannot read receipt JSON: %s\n" % exc)
+        sys.stderr.write("error: %s\n" % exc)
         return 2
-    if isinstance(data, dict) and isinstance(data.get("receipts"), list):
-        items = data["receipts"]
-    elif isinstance(data, dict):
-        items = [data]
-    else:
-        sys.stderr.write("error: receipt JSON must be an object or an object with a 'receipts' list\n")
+    if not isinstance(schema, dict) or not isinstance(data, (dict, list)):
+        sys.stderr.write("error: schema must be an object and input an object or list\n")
         return 2
-    all_errors = {}
-    for index, item in enumerate(items):
-        label = item.get("receipt_id") if isinstance(item, dict) else None
-        key = label if isinstance(label, str) and label else "index-%d" % index
-        errors = validate_receipt(item)
+    results = validate_receipts(data, schema)
+    bad = 0
+    for i, errors in results:
+        label = receipts_label(data, i) if isinstance(data, list) else ""
         if errors:
-            all_errors[key] = errors
-    if all_errors:
-        for key, errors in all_errors.items():
-            for error in errors:
-                print("invalid %s: %s" % (key, error))
-        print("invalid: %d of %d receipt(s) failed" % (len(all_errors), len(items)))
+            bad += 1
+            for err in errors:
+                print("invalid%s: %s" % (label, err))
+        else:
+            print("valid%s: ok" % label)
+    if bad:
+        print("invalid: %d of %d receipt(s) failed" % (bad, len(results)))
         return 1
-    print("valid: %d receipt(s) passed" % len(items))
+    print("valid: %d receipt(s) passed" % len(results))
     return 0
+
+
+def receipts_label(data, i):
+    item = data[i] if isinstance(data, list) and i < len(data) else None
+    rid = item.get("receipt_id") if isinstance(item, dict) else None
+    return (" " + rid) if rid else (" [%d]" % i)
 
 
 if __name__ == "__main__":
