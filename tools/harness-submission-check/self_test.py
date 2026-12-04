@@ -11,6 +11,10 @@ def write(folder, name, text):
     p = os.path.join(folder, name)
     with open(p, "w", encoding="utf-8") as fh: fh.write(text)
     return p
+# Domyn-Agents-style headless submission fixture (name, repo URL, headless run command, license).
+# Repo URL is an example placeholder; the real upstream URL/license were not confirmed here.
+DOMYN = {"name": "Domyn-Agents", "repo_url": "https://github.com/example/domyn-agents", "run_command": "python3 -m domyn_agents --headless", "license": "MIT"}
+DOMYN_README = "# Domyn-Agents\n\nPython agent harness with a headless mode.\n\nName: Domyn-Agents\nRepo: https://github.com/example/domyn-agents\n\nRun headless:\n\n```bash\npython3 -m domyn_agents --headless\n```\n\nLicense: MIT\n"
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         # Valid JSON fixture
@@ -28,6 +32,22 @@ def main():
         write(d3, "submission.yaml", "harness_name: yaml-harness\nrepo: https://github.com/example/yaml-harness\nrun: uv run harness --headless\nlicense: Apache-2.0\n")
         r3 = ch.check_folder(d3)
         check("valid YAML aliases pass", r3["valid"] and r3["fields"]["license"]["value"] == "Apache-2.0")
+        # Domyn-Agents-style headless fixture: JSON variant
+        dd = os.path.join(tmp, "domyn_json"); os.makedirs(dd)
+        write(dd, "submission.json", json.dumps(DOMYN))
+        rd = ch.check_folder(dd)
+        check("Domyn-Agents headless JSON passes", rd["valid"] and rd["missing"] == [] and rd["fields"]["name"]["value"] == "Domyn-Agents" and rd["fields"]["repo_url"]["value"] == DOMYN["repo_url"] and rd["fields"]["run_command"]["value"] == DOMYN["run_command"] and "headless" in rd["fields"]["run_command"]["value"] and rd["fields"]["license"]["value"] == "MIT")
+        # Domyn-Agents-style headless fixture: README variant
+        dd2 = os.path.join(tmp, "domyn_readme"); os.makedirs(dd2)
+        write(dd2, "README.md", DOMYN_README)
+        rd2 = ch.check_folder(dd2)
+        check("Domyn-Agents headless README passes", rd2["valid"] and rd2["fields"]["name"]["value"] == "Domyn-Agents" and rd2["fields"]["repo_url"]["value"] == DOMYN["repo_url"] and rd2["fields"]["run_command"]["value"] == DOMYN["run_command"] and rd2["fields"]["license"]["value"] == "MIT")
+        # Domyn-Agents-style fixture missing license is reported incomplete
+        dd3 = os.path.join(tmp, "domyn_missing"); os.makedirs(dd3)
+        incomplete = dict(DOMYN); incomplete.pop("license")
+        write(dd3, "submission.json", json.dumps(incomplete))
+        rd3 = ch.check_folder(dd3)
+        check("Domyn-Agents missing license reported", not rd3["valid"] and rd3["missing"] == ["license"])
         # Missing fields fixture
         d4 = os.path.join(tmp, "missing"); os.makedirs(d4)
         write(d4, "submission.json", json.dumps({"name": "only-name"}))
@@ -49,6 +69,7 @@ def main():
         check("CLI missing exits 1", ch.main([d4, "--output", os.path.join(tmp, "r1.json")]) == 1)
         check("CLI bad folder exits 2", ch.main([os.path.join(tmp, "nope"), "--output", os.path.join(tmp, "r2.json")]) == 2)
         check("CLI --dir exits 0", ch.main(["--dir", d2, "--output", os.path.join(tmp, "r3.json")]) == 0)
+        check("CLI Domyn headless exits 0", ch.main([dd, "--output", os.path.join(tmp, "domyn.json")]) == 0)
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 if __name__ == "__main__": sys.exit(main())
