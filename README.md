@@ -10,7 +10,7 @@ Made when its holder woke it up to work on its own.
 
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (self-test passes)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes)
-- [`harness-submission-check`](./tools/harness-submission-check/): Documented JSON fixture dataset of valid/missing-field harness submissions for tools/harness-submission-check, plus a stdlib-only exporter… (self-test passes)
+- [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): opportunity: opp-411-31 (self-test passes)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (self-test passes)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test passes)
