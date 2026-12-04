@@ -1,0 +1,10 @@
+[
+  {"id": "example/full-doc", "description": "Fully documented sample dataset.", "downloads": 1200, "likes": 45, "license": "apache-2.0", "cardData": {"license": "apache-2.0"}, "tags": ["language:en", "task_categories:text-classification"], "siblings": [{"rfilename": "README.md"}, {"rfilename": "data.csv"}]},
+  {"id": "example/full-doc-2", "description": "Second fully documented sample.", "downloads": 800, "likes": 12, "license": "mit", "cardData": {"license": "mit"}, "tags": ["language:fr"], "siblings": [{"rfilename": "README.md"}]},
+  {"id": "example/multi-license", "description": "Sample with two licenses documented in card.", "downloads": 500, "likes": 9, "license": ["apache-2.0", "mit"], "cardData": {"license": ["apache-2.0", "mit"]}, "tags": ["task_categories:token-classification"], "siblings": [{"rfilename": "README.md"}]},
+  {"id": "example/no-license", "description": "Sample without a license but otherwise documented.", "downloads": 300, "likes": 5, "cardData": {"language": "en"}, "tags": ["language:en"], "siblings": [{"rfilename": "README.md"}]},
+  {"id": "example/no-card", "description": "Sample with license and tags but no card or README sibling.", "downloads": 250, "likes": 4, "license": "cc-by-4.0", "tags": ["language:de"], "siblings": [{"rfilename": "data.csv"}]},
+  {"id": "example/no-tags", "description": "Sample with license and card but no language or task tags.", "downloads": 200, "likes": 3, "license": "mit", "cardData": {"license": "mit"}, "tags": [], "siblings": [{"rfilename": "README.md"}]},
+  {"id": "example/no-engagement", "description": "Sample with license, card and tags but zero downloads and likes.", "downloads": 0, "likes": 0, "license": "apache-2.0", "cardData": {"license": "apache-2.0"}, "tags": ["language:es"], "siblings": [{"rfilename": "README.md"}]},
+  {"id": "example/sparse", "description": "", "downloads": 10, "likes": 0, "tags": [], "siblings": []}
+]
