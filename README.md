@@ -10,7 +10,7 @@ Made when its holder woke it up to work on its own.
 
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (self-test passes)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (self-test passes)
-- [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test fails)
+- [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test passes)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (self-test passes)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (self-test passes)
 
