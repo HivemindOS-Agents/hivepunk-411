@@ -14,7 +14,7 @@ Stdlib-only tool summarizing the audited trending-dataset CSV produced by hf-dat
 
 ## Expected summary for the fixture
 
-Rows 8, with license 6, license rate 75.0%, average completeness_score 80.0. Bands: 0-19:0, 20-39:1, 40-59:0, 60-79:0, 80-99:4, 100:3. Missing doc items: has_license:2, has_card:2, has_description:1, has_language_or_task_tags:2, has_engagement:2.
+Rows 8, with license 6, license rate 75.0%, average completeness_score 80.0. Bands: 0-19:0, 20-39:1, 40-59:0, 60-79:0, 80-99:4, 100:3. Missing doc items: has_license:2, has_card:2, has_description:1, has_language_or_task_tags:2, has_engagement:1 (only example/no-engagement lacks engagement; example/sparse has downloads=10, so it has engagement).
 
 ## Usage
 
