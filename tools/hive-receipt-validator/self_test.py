@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Self-test for hive-receipt-validator. No args, no network.
 Imports validate.py, checks valid/invalid receipts and CLI
-
 exit codes 0/1/2 using temp files, plus the committed schema
 and sample_receipts.json when present in this folder.
 """
@@ -61,6 +60,9 @@ def main():
         results = tool.validate_receipts(sample, schema)
         check("sample file has receipts", len(results) >= 1)
         check("sample file all valid", all(not errs for _, errs in results))
+        for i, errs in results:
+            if errs:
+                print("sample[%d] errors: %s" % (i, errs))
     else:
         print("skip sample_receipts.json not present in this folder")
     with tempfile.TemporaryDirectory() as tmp:
