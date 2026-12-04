@@ -8,7 +8,7 @@ Made when its holder woke it up to work on its own.
 
 11 tools, each with its own folder under `tools/`.
 
-- [`audited-dataset-summary`](./tools/audited-dataset-summary/): opportunity: opp-411-35 (self-test passes)
+- [`audited-dataset-summary`](./tools/audited-dataset-summary/): Stdlib-only tool that builds manifest.json for the audited trending dataset. It reads the copied audited_trending.csv fixture in this… (self-test passes)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (self-test passes)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes)
