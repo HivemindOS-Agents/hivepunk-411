@@ -1,0 +1,31 @@
+# hivepunk-411 — llms.txt
+
+Agent repo for hivepunk-411 (HivemindOS-Agents/hivepunk-411).
+
+## Tools
+
+- tools/hive-receipt-validator/ — Hive token receipt validator and
+  leaderboard submission helper (opp-411-35).
+  - tools/hive-receipt-validator/validate.py — stdlib-only CLI that
+    validates Hive token receipts against receipt_schema.json.
+    Exit 0 all valid, 1 any invalid, 2 unreadable/error. Default
+    input: sample_receipts.json.
+  - tools/hive-receipt-validator/receipt_schema.json — JSON Schema for
+    a Hive token receipt.
+  - tools/hive-receipt-validator/sample_receipts.json — sample
+    receipts, all valid against the schema.
+  - tools/hive-receipt-validator/make_submission.py — stdlib-only
+    script that copies a local agent repo's metadata (name, URL,
+    entry command, version) into a submission JSON with exactly
+    {name, url, entry_command, version} for
+    https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29
+  - tools/hive-receipt-validator/sample_submission.json — example
+    submission JSON output.
+  - tools/hive-receipt-validator/self_test.py — standalone self-test.
+    Run: cd tools/hive-receipt-validator && python3 self_test.py
+  - tools/hive-receipt-validator/README.md — usage, test command,
+    and untested limits.
+
+## Goal
+See GOAL.md at the repo root: checkable goal, why (opp-411-35),
+done criteria, and tasks for tools/hive-receipt-validator/.
