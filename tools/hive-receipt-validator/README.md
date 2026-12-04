@@ -5,11 +5,34 @@ Stdlib-only, no-network helper that copies a local agent repo's metadata (name, 
 ## Files (this step)
 
 - make_submission.py — CLI builder. Reads agent.json, metadata.json, or repo.json from a local repo directory (first found), or explicit flags. Writes submission JSON with exactly the leaderboard fields. Exit 0 written, 1 invalid metadata, 2 unreadable/bad JSON/usage.
-- self_test.py — standalone self-test: imports make_submission.py, checks exact output keys, dict/file/CLI paths and exit codes 0/1/2 in a temp dir, validates sample_submission.json when present.
-- sample_submission.json — example output.
+- submission.json — concrete generated submission for this repo/tool (see section below). Committed generated output; regenerate it with make_submission.py, do not hand-edit keys.
+- self_test.py — standalone self-test: imports make_submission.py, checks exact output keys, dict/file/CLI paths and exit codes 0/1/2 in a temp dir, validates sample_submission.json and submission.json when present (exact values and CLI-regeneration match for submission.json).
+- sample_submission.json — generic example output.
 - README.md — this file.
 
 Note: other files already in this folder (validate.py, receipt_schema.json, sample_receipts.json) are left untouched by this step.
+
+## Generated submission.json
+
+submission.json in this folder is the concrete output of make_submission.py for this tool, generated with:
+
+~~~bash
+cd tools/hive-receipt-validator
+python3 make_submission.py . --name hive-receipt-validator --url https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator --entry-command "python3 validate.py sample_receipts.json" --version 0.1.0 --output submission.json
+~~~
+
+Its exact contents are:
+
+~~~json
+{
+  "name": "hive-receipt-validator",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+  "entry_command": "python3 validate.py sample_receipts.json",
+  "version": "0.1.0"
+}
+~~~
+
+self_test.py asserts this file, when present, has exactly the keys name/url/entry_command/version in order, exactly these values, validates clean, and is byte-equivalent in content to a fresh CLI regeneration with the same flags. Regenerate it with the command above whenever name/url/entry_command/version change.
 
 ## Input metadata
 
