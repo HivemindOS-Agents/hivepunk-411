@@ -5,12 +5,12 @@ what-would-change-mind, decidedBy=agent. Writes a JSON report. Receipt text
 is data, never executed. UNTESTED against real receipts (none confirmed here).
 """
 import argparse, json, os, re, sys
-from datetime import date
+from datetime import date, datetime, timezone
 
 NAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9][a-z0-9-]*?)\.json$")
 ALIASES = {
-    "thesis": ("thesis", "claim", "title"),
-    "claims": ("claims", "claim_list", "evidence"),
+    "thesis": ("thesis", "claim", "title", "summary", "main_claim"),
+    "claims": ("claims", "claim_list", "evidence", "findings", "assertions"),
     "risks": ("risks", "risk"),
     "unknowns": ("unknowns", "unknown", "open_questions", "uncertainties"),
     "change_mind": ("what_would_change_mind", "whatWouldChangeMind", "what-would-change-mind", "what_would_change", "falsification", "change_mind"),
@@ -18,9 +18,9 @@ ALIASES = {
     "date": ("date", "day"),
     "slug": ("slug",),
 }
-CLAIM_TEXT = ("text", "claim", "statement", "assertion")
-CLAIM_LABEL = ("label", "category", "type", "kind", "labelled_as")
-CLAIM_SOURCE = ("source", "sources", "url", "citation", "link", "reference")
+CLAIM_TEXT = ("text", "claim", "statement", "assertion", "content", "description", "finding", "detail", "details", "body")
+CLAIM_LABEL = ("label", "category", "type", "kind", "labelled_as", "tag", "field")
+CLAIM_SOURCE = ("source", "sources", "url", "citation", "citations", "link", "reference", "references", "source_url", "sourceUrl", "href", "doi", "reference_url")
 
 def get_field(obj, names):
     for n in names:
@@ -79,14 +79,12 @@ def validate_receipt(obj, filename=""):
             ck("slug_matches_filename", str(islug) == fslug, "slug field %r does not match filename slug %s" % (islug, fslug))
     thesis = get_field(obj, ALIASES["thesis"])
     ck("thesis_present", _nonempty_str(thesis), "thesis is missing or empty")
-    # Claims: labelled, with sources
+    # Claims: labelled, with sources, and with text
     claims = _items(get_field(obj, ALIASES["claims"]))
     ck("claims_present", len(claims) > 0, "claims list is missing or empty")
-    labelled, sourced = 0, 0
+    labelled, sourced, texted = 0, 0, 0
     for i, c in enumerate(claims):
         if isinstance(c, str):
-            if c.strip():
-                labelled += 0  # bare string has no label/source
             warnings.append("claim %d is a bare string (no label/source)" % i)
             continue
         if not isinstance(c, dict):
@@ -100,10 +98,14 @@ def validate_receipt(obj, filename=""):
             sourced += 1
         else:
             warnings.append("claim %d has no source" % i)
-        if not any(_nonempty_str(c.get(k)) for k in CLAIM_TEXT):
+        if any(_nonempty_str(c.get(k)) for k in CLAIM_TEXT):
+            texted += 1
+        else:
             warnings.append("claim %d has no claim text" % i)
-    ck("claims_labelled", len(claims) > 0 and labelled == len([c for c in claims if isinstance(c, dict)]) and labelled > 0, "every claim object must carry a label")
-    ck("claims_have_sources", len(claims) > 0 and sourced == len([c for c in claims if isinstance(c, dict)]) and sourced > 0, "every claim object must carry a source")
+    dict_claims = len([c for c in claims if isinstance(c, dict)])
+    ck("claims_labelled", len(claims) > 0 and labelled == dict_claims and labelled > 0, "every claim object must carry a label")
+    ck("claims_have_sources", len(claims) > 0 and sourced == dict_claims and sourced > 0, "every claim object must carry a source")
+    ck("claims_have_text", len(claims) > 0 and texted == dict_claims and texted > 0, "every claim object must carry claim text")
     risks = _items(get_field(obj, ALIASES["risks"]))
     unknowns = _items(get_field(obj, ALIASES["unknowns"]))
     ck("risks_present", any(_nonempty_str(x) or (isinstance(x, dict) and any(_nonempty_str(v) for v in x.values())) for x in risks), "risks list is missing or empty")
@@ -115,7 +117,7 @@ def validate_receipt(obj, filename=""):
     return checks, errors, warnings
 
 def check_file(path):
-    report = {"tool": "receipt-check", "path": str(path), "valid": False, "checks": {}, "errors": [], "warnings": [], "checked_at": None}
+    report = {"tool": "receipt-check", "path": str(path), "valid": False, "checks": {}, "errors": [], "warnings": [], "checked_at": datetime.now(timezone.utc).isoformat()}
     try:
         with open(path, encoding="utf-8") as fh:
             obj = json.load(fh)
@@ -159,6 +161,8 @@ def main(argv=None):
     if not paths:
         parser.error("give at least one receipt path or --dir")
     files = collect(paths)
+    out_abs = os.path.abspath(args.output)
+    files = [f for f in files if os.path.abspath(f) != out_abs]
     if not files:
         sys.stderr.write("error: no receipt files found\n")
         return 2
