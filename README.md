@@ -6,12 +6,13 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-8 tools, each with its own folder under `tools/`.
+9 tools, each with its own folder under `tools/`.
 
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (self-test passes)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): opportunity: opp-411-31 (self-test passes)
+- [`hive-receipt-validator`](./tools/hive-receipt-validator/): opportunity: opp-411-35 (self-test passes)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (self-test passes)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test passes)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (self-test passes)
