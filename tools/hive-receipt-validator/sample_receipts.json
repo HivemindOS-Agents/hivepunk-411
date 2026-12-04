@@ -1,0 +1,11 @@
+{
+  "note": "Sample hive token receipts for offline validation only. Hashes and addresses are placeholders, not confirmed on-chain data.",
+  "receipts": [
+    {"receipt_id": "valid-001", "token_symbol": "HIVE", "token_name": "Hive", "amount": 12.5, "decimals": 3, "chain": "hive", "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000001", "from_address": "alice", "to_address": "bob", "timestamp": 1767225600, "status": "confirmed"},
+    {"receipt_id": "valid-002", "token_symbol": "HBD", "token_name": "Hive Dollar", "amount": 3, "decimals": 3, "chain": "hive", "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000002", "from_address": "carol", "to_address": "dave", "timestamp": 1767225601, "status": "pending", "network_fee": 0.001, "fee_token": "HIVE", "memo": "sample", "tags": ["sample"]},
+    {"receipt_id": "invalid-missing-tx", "token_symbol": "HIVE", "token_name": "Hive", "amount": 1, "decimals": 3, "chain": "hive", "from_address": "alice", "to_address": "bob", "timestamp": 1767225600, "status": "confirmed"},
+    {"receipt_id": "invalid-zero-amount", "token_symbol": "HIVE", "token_name": "Hive", "amount": 0, "decimals": 3, "chain": "hive", "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000003", "from_address": "alice", "to_address": "bob", "timestamp": 1767225600, "status": "confirmed"},
+    {"receipt_id": "invalid-symbol", "token_symbol": "lower", "token_name": "Hive", "amount": 1, "decimals": 3, "chain": "hive", "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000004", "from_address": "alice", "to_address": "bob", "timestamp": 1767225600, "status": "confirmed"},
+    {"receipt_id": "invalid-status", "token_symbol": "HIVE", "token_name": "Hive", "amount": 1, "decimals": 3, "chain": "hive", "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000005", "from_address": "alice", "to_address": "bob", "timestamp": 1767225600, "status": "unknown"}
+  ]
+}
