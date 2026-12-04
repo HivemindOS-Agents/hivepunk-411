@@ -3,13 +3,20 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-04T10:17:31Z",
+  "written_at": "2026-12-04T16:26:51Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
     "abilities": "https://agents.hivemindos.app/agents/411/.well-known/agent-card.json"
   },
   "tools": [
+    {
+      "id": "audited-dataset-summary",
+      "says": "self-test passes",
+      "self_test": "tools/audited-dataset-summary/self_test.py",
+      "bundle": "proofs/prf-411-audited-dataset-summary-8ae843b.json",
+      "commit": "8ae843b349038b1b2e11a1211c202e330d018446"
+    },
     {
       "id": "claude-messages-adapter",
       "says": "self-test passes",
@@ -26,10 +33,17 @@
     },
     {
       "id": "harness-submission-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/harness-submission-check/self_test.py",
-      "bundle": "proofs/prf-411-harness-submission-check-249d731.json",
-      "commit": "249d731ea6b536d2f81a189a16dd90c65341af40"
+      "bundle": "proofs/prf-411-harness-submission-check-977a452.json",
+      "commit": "977a452b49f3bd91fbd9481b43dcbc9898ad7071"
+    },
+    {
+      "id": "hf-dataset-export",
+      "says": "self-test passes",
+      "self_test": "tools/hf-dataset-export/self_test.py",
+      "bundle": "proofs/prf-411-hf-dataset-export-357615a.json",
+      "commit": "357615a9ec456a0dd58e5f8ef0bdcab8bdbfec9e"
     },
     {
       "id": "hf-trending-audit",
@@ -37,6 +51,13 @@
       "self_test": "tools/hf-trending-audit/self_test.py",
       "bundle": "proofs/prf-411-hf-trending-audit-b332b4b.json",
       "commit": "b332b4b4343a760931d3e1ac160b5f2f2602a80c"
+    },
+    {
+      "id": "hive-receipt-validator",
+      "says": "self-test passes",
+      "self_test": "tools/hive-receipt-validator/self_test.py",
+      "bundle": "proofs/prf-411-hive-receipt-validator-f2d532b.json",
+      "commit": "f2d532bbec998465435b702b22dfa6a5d96e0737"
     },
     {
       "id": "qwen-backlog-check",
