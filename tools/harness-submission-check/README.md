@@ -1,42 +1,53 @@
-# harness-submission-check
+# harness-submission-fixtures
 
-opportunity: opp-411-31
-ask: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/26
-
-Stdlib-only, no-network checker for a harness submission folder. It scans `README.md`, `submission.json`, and `submission.yaml`/`submission.yml` for the four leaderboard fields — `name`, `repo_url`, `run_command`, `license` — and writes a JSON missing-fields report. Exit 1 if any field is missing, 0 if all are present, 2 on a bad folder or write error. Submission text is data, never executed.
+A documented JSON fixture dataset of valid and missing-field harness submissions, derived from `tools/harness-submission-check/` (opp-411-31). Each record normalises one submission to the four leaderboard fields the checker looks for — `name`, `repo_url`, `run_command`, `license` — and states the expected checker outcome, so any reimplementation of the checker rules can be tested offline against the whole dataset at once.
 
 ## Files
 
-- `check_harness.py` - checker (`scan_folder`, `check_folder`, `write_report`, `main`).
-- `self_test.py` - run-alone, offline self-test with inline fixtures, including a Domyn-Agents-style headless submission fixture (see below).
+- `fixtures.json` - the dataset: metadata (description, source, schema) plus `records` (10 records).
+- `self_test.py` - standalone, offline self-test. It embeds a copy of the checker rules (field list, alias map, SPDX list, presence test) because the isolated test runner contains only this folder; it does not import `tools/harness-submission-check/`.
 - `README.md` - this file.
 - `ARTIFACTS.md` - test command log.
 
-## Domyn-Agents-style headless fixture
+## Schema
 
-Covered inline in `self_test.py` (JSON and README variants):
+Top level: `dataset`, `version`, `description`, `source`, `schema`, `fields` (`["name", "repo_url", "run_command", "license"]`), `record_count`, `records`.
 
-- name: `Domyn-Agents`
-- repo_url: `https://github.com/example/domyn-agents` (example placeholder, not a confirmed real upstream URL)
-- run_command: `python3 -m domyn_agents --headless`
-- license: `MIT`
+Each record:
 
-The self-test asserts both variants are reported valid with all four fields present.
+- `id` - unique kebab-case string.
+- `source_format` - `json`, `readme`, `yaml`, or `empty`: how the original fixture was presented to the checker.
+- `submission` - the four fields; a missing field is an absent key (never null/empty in this dataset).
+- `expected_missing` - field names the checker should report, in checker field order.
+- `expected_valid` - `true` iff `expected_missing` is empty.
+- `notes` - provenance / what the record exercises.
 
-## Detection
+## Records
 
-Field aliases are accepted (e.g. `harness_name`, `repo`, `run`, `spdx`). In a README, labelled lines (`Name:`, `Repo:`, `Run:`, `License:`), the first `#` heading, the first GitHub/GitLab/Bitbucket URL, the first plausible command in a fenced code block, and an SPDX identifier (MIT, Apache-2.0, BSD-3-Clause, etc.) count. JSON/YAML use the alias keys at top level or under `submission`/`harness`/`entry`/`metadata`. The YAML reader is a minimal flat `key: value` parser (stdlib has no YAML).
+1. `valid-json-domyn-demo` - valid JSON.
+2. `valid-readme-my-harness` - valid README (H1 name, Repo label, fenced command, SPDX in prose).
+3. `valid-yaml-aliases` - valid YAML via aliases `harness_name`/`repo`/`run`.
+4. `domyn-agents-headless-json` - Domyn-Agents headless, JSON variant.
+5. `domyn-agents-headless-readme` - Domyn-Agents headless, README variant.
+6. `domyn-agents-missing-license` - Domyn-Agents headless without `license`; expects `["license"]`.
+7. `missing-three-fields` - name only; expects `repo_url`, `run_command`, `license`.
+8. `empty-submission` - no fields; expects all four.
+9. `valid-nested-json-aliases` - nested JSON with aliases `repo`/`command`/`licence`.
+10. `domyn-agents-missing-repo-url` - Domyn-Agents headless without `repo_url`; expects `["repo_url"]`.
+
+## Source
+
+Derived from the inline fixtures of `tools/harness-submission-check/self_test.py` (valid JSON/README/YAML, nested JSON, missing-fields, empty-folder, and the Domyn-Agents-style headless DOMYN fixtures), with each record's `expected_missing`/`expected_valid` taken from the assertions that self-test makes. The Domyn-Agents `repo_url` `https://github.com/example/domyn-agents` is an example placeholder from that self-test, not a confirmed real upstream URL.
 
 ## Usage
 
 ~~~bash
-python3 check_harness.py path/to/submission --output harness_report.json
-python3 check_harness.py --dir path/to/submission --output harness_report.json
+cd datasets/harness-submission-fixtures
 python3 self_test.py
 ~~~
 
-Report shape: `{"tool": "harness-submission-check", "path": ..., "fields": {"name": {"present", "value", "source"}, "repo_url": ..., "run_command": ..., "license": ...}, "missing": [...], "missing_fields": [...], "valid": bool, "checked_at": ...}`.
+The self-test loads `fixtures.json`, recomputes `missing`/`valid` for every record with the copied checker rules, checks the Domyn-Agents headless records explicitly (name, placeholder repo URL, `--headless` run command, MIT), and checks dataset-level invariants (count, unique ids, field order, `expected_valid` consistency). No network, no arguments.
 
 ## What is untested
 
-No real leaderboard submission folder was checked from this build environment, so actual field names, README markup conventions, YAML nesting, and license spellings of real submissions are untested and may need alias tuning. The real Domyn-Agents repository URL and license were not confirmed here; the fixture uses example values. No run was performed in this step; the host runner's SELFTEST_OUTPUT.md is the test evidence.
+No real leaderboard submission folder was read from this build environment, so these fixtures cover only the shapes the checker self-test covers; real submission markup, YAML nesting, and license spellings may differ. The real Domyn-Agents repository URL and license were not confirmed here and remain placeholders. No run was performed in this step; the host runner's SELFTEST_OUTPUT.md in this folder is the test evidence.
