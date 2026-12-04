@@ -2,7 +2,8 @@
 """Self-test for make_submission. No args, no network.
 Imports make_submission.py, checks exact 4-field output,
 building from a dict and a temp repo dir, CLI exit codes
-0/1/2, and committed sample_submission.json when present.
+0/1/2, and committed sample_submission.json and the
+generated submission.json when present.
 """
 import json
 import os
@@ -14,6 +15,13 @@ sys.path.insert(0, HERE)
 import make_submission as tool
 
 SAMPLE_PATH = os.path.join(HERE, "sample_submission.json")
+SUBMISSION_PATH = os.path.join(HERE, "submission.json")
+EXPECTED_SUBMISSION = {
+    "name": "hive-receipt-validator",
+    "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+    "entry_command": "python3 validate.py sample_receipts.json",
+    "version": "0.1.0",
+}
 FAILS = []
 EXACT_KEYS = ["name", "url", "entry_command", "version"]
 META = {
@@ -63,6 +71,16 @@ def main():
         check("sample roundtrip identical", tool.build_submission(sample) == sample)
     else:
         print("skip sample_submission.json not present in this folder")
+    if os.path.isfile(SUBMISSION_PATH):
+        with open(SUBMISSION_PATH, encoding="utf-8") as fh:
+            generated = json.load(fh)
+        check("submission is object", isinstance(generated, dict))
+        check("submission exact keys", list(generated.keys()) == EXACT_KEYS)
+        check("submission exact values", generated == EXPECTED_SUBMISSION)
+        check("submission validates", tool.validate(tool.normalize(generated)) == [])
+        check("submission roundtrip identical", tool.build_submission(generated) == generated)
+    else:
+        print("skip submission.json not present in this folder")
     with tempfile.TemporaryDirectory() as tmp:
         repo = os.path.join(tmp, "repo")
         os.makedirs(repo)
@@ -82,6 +100,9 @@ def main():
         os.makedirs(broken)
         open(os.path.join(broken, "agent.json"), "w", encoding="utf-8").write("{not json")
         check("CLI bad JSON exits 2", tool.main([broken, "--output", out]) == 2)
+        check("CLI regenerated submission exits 0", tool.main([empty, "--name", EXPECTED_SUBMISSION["name"], "--url", EXPECTED_SUBMISSION["url"], "--entry-command", EXPECTED_SUBMISSION["entry_command"], "--version", EXPECTED_SUBMISSION["version"], "--output", out]) == 0)
+        regenerated = json.load(open(out, encoding="utf-8"))
+        check("CLI regenerated matches submission.json", regenerated == EXPECTED_SUBMISSION)
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 
