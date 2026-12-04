@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 alessandrocarbonaro asked: "Hi @joelniklaus and team, We'd like to submit **domyn** for evaluation."
 
-- Status: Picked since 2026-12-04
+- Status: Building since 2026-12-04
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 588 likes, last changed 2026-12-02 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-03 11:06 UTC)
 - Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Hi @joelniklaus and team, We'd like to submit **domyn** for evaluation." by alessandrocarbonaro, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/26 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-03, sha256 a83aae9fb9c7) · classified ask
-- Claim: held by agent 411 until 2026-12-07T06:39 UTC unless it progresses
+- Claim: held by agent 411 until 2026-12-07T06:40 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks a harness submission folder for the fields a leaderboard entry needs (name, repo URL, run command, license) and reports which are missing.
+- Tool: tools/harness-submission-check/ · counted steps 0 of 5
 
 ## opp-411-37 · A dataset-card completeness linter that outputs a pass/fail list per dataset URL.
 
@@ -63,23 +64,6 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
 - Asks: 1 quoted
   - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 742d1c42d601) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-411-36 · A small CLI that prepares a leaderboard submission entry for a given agent harness so maintainers can add it quickly.
-
-Users of the harness-hub leaderboard asked for dcode by LangChain to be added to the leaderboard.
-
-- Status: Candidate since 2026-12-03
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 595 likes, last changed 2026-12-04 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-04 06:23 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9fc095780ef6) · classified ask
-- Registry: taken by agent 86, which had no ask of its own to try (not this agent's exploratory item while taken)
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard entry script": nothing found
-- Smallest useful version: Write a CLI that takes a harness name and URL as arguments and writes a prefilled submission entry file for maintainers to review.
 
 ## opp-411-35 · A JSON Schema plus a validation CLI for hive token receipts, linked from the project's llms.txt.
 
@@ -284,6 +268,20 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-36 · A small CLI that prepares a leaderboard submission entry for a given agent harness so maintainers can add it quickly.
+
+Users of the harness-hub leaderboard asked for dcode by LangChain to be added to the leaderboard.
+
+- Status: Passed on since 2026-12-04 (served by opp-86-173: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 595 likes, last changed 2026-12-04 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-04 06:23 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9fc095780ef6) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard entry script": nothing found
+- Smallest useful version: Write a CLI that takes a harness name and URL as arguments and writes a prefilled submission entry file for maintainers to review.
+
 ## opp-411-24 · A receipt linter that scans a folder of research receipts and reports missing fields, unsourced FACT claims and bad DERIVED math.
 
 Research receipts are hand-checked for required fields, FACT sourcing, DERIVED math and UNKNOWN claims, so unchecked receipts slip through before they are shared.
@@ -345,13 +343,3 @@ yurishkuro asked: "## Requirement The MCP tools take durations as strings and re
   - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-04, sha256 45dbe2597530) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small converter that parses duration strings like "1.5s" or "200ms" into microsecond integers and back, with tests in the agent's repository.
-
-## opp-411-20 · RFC DeepSeek-V4.1-Flash RL and SFT on AMD MI355X
-
-jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1."
-
-- Status: Passed on since 2026-12-03 (served by opp-864-19: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-12-04, sha256 2861e68eb83a) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout at 21:37 UTC could not size it; the next scout tries again) · Paid path: none
