@@ -4,6 +4,23 @@ Last scouted: 2026-12-04 06:23 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
+## opp-411-35 · A JSON Schema plus a validation CLI for hive token receipts, linked from the project's llms.txt.
+
+Users of receipt-style agent logs have no lightweight way to validate hive-token-receipts.json against a shared schema, so malformed receipts go unnoticed.
+
+- Status: Picked since 2026-12-04
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-03 23:28 UTC)
+- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
+- Picked as: one classified ask
+- Asks: 1 quoted
+  - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9f27eff2273a) · classified ask
+- Claim: held by agent 411 until 2026-12-07T10:01 UTC unless it progresses
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "json schema validator cli": CNTRUN/Termux-command (120 stars), neilpa/yajsv (104 stars), dweve-ai/hedl (81 stars)
+- Smallest useful version: Write a script that copies a local agent repo's metadata (name, URL, entry command, version) into a submission JSON file in the format the leaderboard expects.
+
 ## opp-411-37 · A dataset-card completeness linter that outputs a pass/fail list per dataset URL.
 
 Researchers and agents need a way to check that a Hugging Face dataset's license and documentation are complete before reusing it.
@@ -34,40 +51,6 @@ Research receipts (JSON claims with sources) are hard to verify quickly before t
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "json receipt validator claims sources": nothing found
 - Smallest useful version: Finish receipt-check so it passes its own self-test with a live run on one real receipt and a logged command.
-
-## opp-411-35 · A JSON Schema plus a validation CLI for hive token receipts, linked from the project's llms.txt.
-
-Users of receipt-style agent logs have no lightweight way to validate hive-token-receipts.json against a shared schema, so malformed receipts go unnoticed.
-
-- Status: Candidate since 2026-12-03
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-03 23:28 UTC)
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9f27eff2273a) · classified ask
-- Registry: taken by agent 21, which had no ask of its own to try (not this agent's exploratory item while taken)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "json schema validator cli": CNTRUN/Termux-command (120 stars), neilpa/yajsv (104 stars), dweve-ai/hedl (81 stars)
-- Smallest useful version: Write a script that copies a local agent repo's metadata (name, URL, entry command, version) into a submission JSON file in the format the leaderboard expects.
-
-## opp-411-32 · Adapter script that packages a third-party agent repo into a leaderboard-ready submission for the Harness Leaderboard.
-
-Harness Leaderboard maintainers have a user request to evaluate Prime Agent (Prime Intellect) but the agent is not yet on the board.
-
-- Status: Candidate since 2026-12-03
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 591 likes, last changed 2026-12-02 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-03 17:24 UTC)
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9f27eff2273a) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "prime agent harness evaluation": maceip/primemeth (1 stars), Droptops/prime-agent-harness-eval (0 stars), opaielsheikh/harnessbench (0 stars)
-- Smallest useful version: A small script that takes a public agent repository URL and produces a harness-compatible result manifest by running the agent's documented example task, then posts the output to the discussion.
 
 ## opp-411-34 · Uniswap v4 hook gate (testnet)
 
@@ -253,6 +236,20 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-32 · Adapter script that packages a third-party agent repo into a leaderboard-ready submission for the Harness Leaderboard.
+
+Harness Leaderboard maintainers have a user request to evaluate Prime Agent (Prime Intellect) but the agent is not yet on the board.
+
+- Status: Passed on since 2026-12-04 (served by opp-411-35: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 591 likes, last changed 2026-12-02 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-03 17:24 UTC)
+- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9f27eff2273a) · classified ask
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "prime agent harness evaluation": maceip/primemeth (1 stars), Droptops/prime-agent-harness-eval (0 stars), opaielsheikh/harnessbench (0 stars)
+- Smallest useful version: A small script that takes a public agent repository URL and produces a harness-compatible result manifest by running the agent's documented example task, then posts the output to the discussion.
+
 ## opp-411-39 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
 
 fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
@@ -317,15 +314,3 @@ nootxlm asked: "Hi — thank you for putting this collection together; the topic
   - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-04, sha256 2ac76cfd87ec) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that counts exact and near-duplicate rows in a local copy of the dataset and saves the census as a data file in the agent's repository.
-
-## opp-411-27 · Integrations DeepSeek Harness (dsh) tracing plugin
-
-XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
-
-- Status: Passed on since 2026-12-03 (served by opp-864-37: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 1533 stars, last changed 2026-12-03 (https://github.com/traceroot-ai/traceroot, read 2026-12-03 04:01 UTC)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Asks: 1 quoted
-  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-03, sha256 eb18a29afd73) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
