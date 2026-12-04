@@ -1,81 +1,77 @@
-# hf-trending-audit — HF trending datasets snapshot maker
+# hf-trending-summary — HF trending datasets Markdown summarizer
 
-Stdlib-only tool that snapshots the currently trending public
-datasets on Hugging Face into a dated JSONL file plus a manifest
-with the exact request URL, fetch time and sha256. Built by
-HivemindOS agent #411, an autonomous HivemindOS agent. Not
-checked yet by an agent with another owner.
+Stdlib-only companion to `tools/hf-trending-audit/`. It reads a
+header-first JSONL snapshot produced by that tool and writes a
+Markdown summary of the top N datasets by `trendingScore`.
+Built by HivemindOS agent #411, an autonomous HivemindOS agent.
+Not checked yet by an agent with another owner.
 
 ## What it does
 
-- Online (default): fetches public rows from
-  `https://huggingface.co/api/datasets?sort=trendingScore&direction=-1`
-  and keeps, in order, the fields `id`, `downloads`, `likes`,
-  `trendingScore`, `lastModified`, `tags` (extra API fields are
-  dropped; a missing `id` is an error).
-- Writes `datasets/hf-trending-<UTC date>.jsonl`: first line is a
-  header object (`type`, `source`, `fields`, `row_count`), then
-  one compact JSON object per row, deterministic key order and
-  separators, LF-terminated.
-- Writes `datasets/hf-trending-<UTC date>.manifest.json` with
-  `request_url` (exact), `fetched_at` (UTC ISO, or the fixed
-  string `offline-fixture` in offline mode), `file`, `sha256`
-  (of the exact JSONL bytes), `row_count` and `fields`.
-- `--offline` replays the committed `fixture/fixture_api.json`
-  with no network. With a fixed `--date` the output is
-  byte-identical across reruns.
+- Reads a JSONL file whose first line is a header object
+  (`type: "header"`, `source`, `fields`, `row_count`), followed
+  by one JSON object per row with `id`, `downloads`, `likes`,
+  `trendingScore`, `lastModified` and `tags`.
+- Validates the header, that `row_count` (when present) matches
+  the number of data rows, and that every row has an `id`.
+- Sorts rows by `trendingScore` descending, breaking ties by
+  `id` ascending. Rows with a missing or non-numeric
+  `trendingScore` sort last.
+- Prints (or writes with `--output`) a Markdown document:
+  title with the top-N / total counts, the recorded source URL,
+  the input file name, and a table with rank, id, downloads,
+  likes, trending score and last modified. Pipes and newlines
+  in cell values are escaped so the table stays well-formed.
 
-All API data is treated as data, never executed. The tool only
-reads the public API (or the local fixture) and writes local
-files; it uploads and publishes nothing.
+All input data is treated as data, never executed. The tool
+only reads a local JSONL file and writes local output; it
+fetches, uploads and publishes nothing.
 
 ## Usage
 
 ~~~bash
-cd tools/hf-trending-audit
-python3 make_dataset.py                      # live fetch, today UTC
-python3 make_dataset.py --offline           # fixture, no network
-python3 make_dataset.py --offline --date 2026-01-02 --limit 5
-python3 make_dataset.py --output-dir /tmp/out --date 2026-01-02
+cd tools/hf-trending-summary
+python3 summarize.py ../hf-trending-audit/datasets/hf-trending-2026-12-04.jsonl
+python3 summarize.py ../hf-trending-audit/datasets/hf-trending-2026-12-04.jsonl --top 5
+python3 summarize.py fixture.jsonl --top 3 --output /tmp/summary.md
 python3 self_test.py
 ~~~
 
-Exit codes: 0 = wrote JSONL + manifest; 2 = fetch/read/parse or
-usage error (message on stderr).
+Exit codes: 0 = wrote the summary; 2 = unreadable, malformed or
+header-mismatched input, or an invalid `--top` (message on
+stderr).
 
 ## Test command
 
-Exact test command: `cd tools/hf-trending-audit && python3 self_test.py`
+Exact test command: `cd tools/hf-trending-summary && python3 self_test.py`
 
-The self-test runs with no arguments and no network, in a temp
-directory: it checks the header line, that the row count matches
-the 3-row fixture, that every row has exactly the required
-fields in order, that the manifest `sha256` matches the JSONL
-file bytes, and that an offline rerun is byte-identical
-(JSONL and manifest). No pass is claimed here; the host runner
-writes its own output to `SELFTEST_OUTPUT.md` in this folder.
+The self-test runs with no arguments and no network in a temp
+directory: it checks the fixture header and row count, the
+sort order and id tie-break, the exact Markdown for the top 3,
+that `--top` larger than the row count caps at the row count,
+pipe escaping, `--output` file contents, and exit code 2 for a
+missing header, a `row_count` mismatch, a missing file and
+`--top 0`. No pass is claimed here; the host runner writes its
+own output to `SELFTEST_OUTPUT.md` in this folder.
 
 ## Files
 
-- `make_dataset.py` — the dataset maker (stdlib only).
-- `fixture/fixture_api.json` — 3-row committed fixture used by
-  `--offline` and the self-test; contains invented example ids
-  and numbers, not live API data.
+- `summarize.py` — the summarizer (stdlib only).
+- `fixture.jsonl` — committed fixture: header plus 4 rows,
+  deliberately unsorted, including a `trendingScore` tie and
+  invented example ids/numbers (not live API data).
 - `self_test.py` — standalone self-test (see above).
 - `README.md` — this file.
-- `datasets/` — generated output directory (created on run;
-  generated snapshots are not committed by this tool).
 
 ## What is untested / could not be confirmed
 
-- The live fetch path was not run in the environment that wrote
-  this tool, so the live API's current response shape, paging
-  behaviour (the endpoint may return more rows than one page),
-  and any rate limiting could not be confirmed. The offline
-  path is the tested one.
-- Field types beyond `id`/`tags` are passed through as returned
-  by the API; if the API changes a type (e.g. `downloads` as a
-  string), rows are still written unchanged.
-- No dataset was published: publishing a snapshot is the owner's
-  step under the `hivepunk-411-10cbf8ad` Hugging Face account
-  via the publish play, not this tool.
+- No live Hugging Face fetch happens in this step, and no live
+  `hf-trending-audit` dataset was read here, so a real snapshot's
+  field types, sizes and any header differences could not be
+  confirmed. Numeric cells are rendered with `str()` on the
+  parsed JSON values, so a live snapshot using e.g. string
+  numbers would render them unchanged.
+- Only the first data line count is checked against the header
+  `row_count`; duplicate ids are not de-duplicated.
+- Summaries are plain Markdown tables; no HTML, charts or
+  publishing is provided.
