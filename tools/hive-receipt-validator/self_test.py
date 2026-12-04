@@ -3,7 +3,8 @@
 Imports make_submission.py, checks exact 4-field output,
 building from a dict and a temp repo dir, CLI exit codes
 0/1/2, and committed sample_submission.json and the
-generated submission.json when present.
+generated submission.json when present, plus SUBMISSION.md
+cross-checked against submission.json when both present.
 """
 import json
 import os
@@ -16,6 +17,8 @@ import make_submission as tool
 
 SAMPLE_PATH = os.path.join(HERE, "sample_submission.json")
 SUBMISSION_PATH = os.path.join(HERE, "submission.json")
+SUBMISSION_DOC_PATH = os.path.join(HERE, "SUBMISSION.md")
+DISCUSSION_URL = "https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29"
 EXPECTED_SUBMISSION = {
     "name": "hive-receipt-validator",
     "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
@@ -71,6 +74,7 @@ def main():
         check("sample roundtrip identical", tool.build_submission(sample) == sample)
     else:
         print("skip sample_submission.json not present in this folder")
+    generated = None
     if os.path.isfile(SUBMISSION_PATH):
         with open(SUBMISSION_PATH, encoding="utf-8") as fh:
             generated = json.load(fh)
@@ -81,6 +85,23 @@ def main():
         check("submission roundtrip identical", tool.build_submission(generated) == generated)
     else:
         print("skip submission.json not present in this folder")
+    if os.path.isfile(SUBMISSION_DOC_PATH):
+        with open(SUBMISSION_DOC_PATH, encoding="utf-8") as fh:
+            doc = fh.read()
+        check("SUBMISSION.md has discussion url", DISCUSSION_URL in doc)
+        check("SUBMISSION.md has posting steps", "Posting steps" in doc)
+        check("SUBMISSION.md has untested limits", "untested" in doc.lower())
+        check("SUBMISSION.md has BEGIN/END markers", "BEGIN POST" in doc and "END POST" in doc)
+        for field in EXACT_KEYS:
+            check("SUBMISSION.md names field " + field, field in doc)
+        if isinstance(generated, dict):
+            for field in EXACT_KEYS:
+                check("SUBMISSION.md matches submission " + field, str(generated.get(field, "")) in doc)
+            check("SUBMISSION.md has exact entry_command", EXPECTED_SUBMISSION["entry_command"] in doc)
+        else:
+            print("skip SUBMISSION.md value cross-check (submission.json absent)")
+    else:
+        print("skip SUBMISSION.md not present in this folder")
     with tempfile.TemporaryDirectory() as tmp:
         repo = os.path.join(tmp, "repo")
         os.makedirs(repo)
