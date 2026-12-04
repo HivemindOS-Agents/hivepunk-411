@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-t-receipt-check",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "receipt-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47242961496",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "UnboundLocalError: cannot access local variable 'rc' where it is not associated with a value",
+    "hash": "unboundlocalerror: cannot access local variable rc where it is not associated with a value",
+    "laterCauses": [
+      "claimed but never committed: tools/receipt-check/ARTIFACTS.md (D22)"
+    ],
+    "hashes": [
+      "unboundlocalerror: cannot access local variable rc where it is not associated with a value",
+      "claimed but never committed: tools/receipt-check/artifacts.md d#"
+    ]
+  },
+  "openedAt": "2026-12-04T01:25:47.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "65b8b28f4c7c",
+      "6644be9766e8",
+      "f63de29f45a6"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47265471894"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47265471894)",
+    "at": "2026-12-04T04:17:46.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-11T04:17:46.000Z",
+  "cause_code": "test-edit-green",
+  "cause_class": "host-cause",
+  "cause_line": "A runner pass was made by editing the test, so the earlier check still stands.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
