@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "kind": "repair-reopen",
+  "agent": "411",
+  "repair": "rp-411-t-receipt-check",
+  "episode": 1,
+  "reason": "test-edit-only",
+  "closingStep": null,
+  "judgement": null,
+  "until": "the earlier failing check passes on the new code, or a check by a different owner passes",
+  "at": "2026-12-04T02:10:10.567Z"
+}
