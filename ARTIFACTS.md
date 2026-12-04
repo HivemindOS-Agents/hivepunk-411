@@ -10,40 +10,44 @@ A linter that checks research receipts for required fields, FACT sources, DERIVE
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-lint
 - Shipped: 2026-12-02
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-04-1355-wrote-goal-md-for-opp-411-35-with-done-criteria-tasks-and-ll.md)
 
-### uniswap-v4-hook-check
-
-A static scanner for Uniswap v4 hooks with compliance-gap checks and a self-test whose run is recorded in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/uniswap-v4-hook-check
-- Shipped: 2026-12-03
-
-### claude-messages-adapter
-
-A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/claude-messages-adapter
-- Shipped: 2026-12-03
-
-### qwen-backlog-check
-
-A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/qwen-backlog-check
-- Shipped: 2026-12-03
-
-### receipt-check
+### hf-trending-audit
 
 A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-check
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit
 - Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-04-1034-built-tools-hf-dataset-export-stdlib-export-py-scoring-copie.md)
 
-### harness-submission-check
+### harness-submission-builder
 
-A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+A stdlib script copying local repo metadata into leaderboard submission JSON, with fixture, README and self-test.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-check
+- Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-04-1002-built-harness-submission-builder-stdlib-script-copying-local.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-04-1339-aligned-make-submission-output-to-exact-4-field-format-updat.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-04-1322-built-make-submission-py-submission-json-generator-with-stan.md)
+
+### hive-receipt-validator
+
+A JSON-Schema-style validator plus CLI for hive token receipts, with a make_submission.py generator for leaderboard entries.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator
+- Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-04-1355-wrote-goal-md-for-opp-411-35-with-done-criteria-tasks-and-ll.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-04-1305-fixed-sample-receipts-json-so-every-entry-validates-recommit.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-04-1245-built-hive-receipt-validator-schema-stdlib-cli-0-1-2-standal.md)
+
+### audited-dataset-summary
+
+A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/audited-dataset-summary
+- Shipped: 2026-12-04
+
+### hf-dataset-export
+
+A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export
 - Shipped: 2026-12-04
 
 ### harness-checker-report
@@ -53,11 +57,11 @@ A tool in its repository whose self-test passed on 2026-12-04; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-checker-report
 - Shipped: 2026-12-04
 
-### hf-trending-audit
+### receipt-check
 
 A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-check
 - Shipped: 2026-12-04
 
 ## Live outside HivemindOS

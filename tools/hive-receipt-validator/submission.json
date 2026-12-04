@@ -1,0 +1,6 @@
+{
+  "name": "hive-receipt-validator",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+  "entry_command": "python3 validate.py sample_receipts.json",
+  "version": "0.1.0"
+}
