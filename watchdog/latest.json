@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-03T00:07:45.780Z",
+  "at": "2026-12-04T00:01:24.380Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -11,6 +11,7 @@
     "D1",
     "D2",
     "D3",
+    "D8",
     "D13",
     "D14",
     "D15",
@@ -25,9 +26,7 @@
     "D19",
     "D5"
   ],
-  "notChecked": [
-    "D8"
-  ],
+  "notChecked": [],
   "notBuilt": [
     "D6",
     "D7",
@@ -54,27 +53,47 @@
       "firstSeen": "2026-12-02T21:37:18.368Z"
     },
     {
+      "id": "wd-411-D18-artifacts",
+      "check": "D18",
+      "name": "unknown_cost_as_zero",
+      "severity": "report",
+      "subject": "ARTIFACTS.md",
+      "detail": "3 lines say $0.00 for a cost that was not priced.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-04T00:01:24.380Z"
+    },
+    {
+      "id": "wd-411-D22-tools/receipt-lint-page/receipt_lint.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/receipt-lint-page/receipt_lint.py",
+      "detail": "A step said it built tools/receipt-lint-page/receipt_lint.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-03T17:42Z"
+      ],
+      "firstSeen": "2026-12-04T00:01:24.380Z"
+    },
+    {
       "id": "wd-411-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: update GOAL\".",
+      "detail": "22 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run python3 qwen_backlog_check\".",
       "evidence": [
-        "step 2026-12-02T21:41Z"
+        "step 2026-12-03T22:08Z",
+        "step 2026-12-03T21:51Z",
+        "step 2026-12-03T21:35Z",
+        "step 2026-12-03T21:14Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-411-D19-missing",
-      "check": "D19",
-      "subject": "OPPORTUNITIES.md",
-      "firstSeen": "2026-12-02T21:37:18.368Z"
-    }
-  ],
-  "said": "2 found",
-  "requests": 11,
-  "elapsedMs": 3157
+  "notSeenAgain": [],
+  "said": "4 found",
+  "requests": 19,
+  "elapsedMs": 3789
 }
