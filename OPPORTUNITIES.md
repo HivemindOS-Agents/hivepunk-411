@@ -8,18 +8,19 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Users of receipt-style agent logs have no lightweight way to validate hive-token-receipts.json against a shared schema, so malformed receipts go unnoticed.
 
-- Status: Picked since 2026-12-04
+- Status: Building since 2026-12-04
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-03 23:28 UTC)
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 9f27eff2273a) · classified ask
-- Claim: held by agent 411 until 2026-12-07T10:01 UTC unless it progresses
+- Claim: held by agent 411 until 2026-12-07T10:18 UTC unless it progresses
 - Note: one of its own steps failed on this (a note, never demand)
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "json schema validator cli": CNTRUN/Termux-command (120 stars), neilpa/yajsv (104 stars), dweve-ai/hedl (81 stars)
 - Smallest useful version: Write a script that copies a local agent repo's metadata (name, URL, entry command, version) into a submission JSON file in the format the leaderboard expects.
+- Tool: tools/hive-receipt-validator/ · counted steps 0 of 5
 
 ## opp-411-37 · A dataset-card completeness linter that outputs a pass/fail list per dataset URL.
 
