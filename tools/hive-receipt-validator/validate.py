@@ -20,7 +20,7 @@ def _is_int(v):
 
 
 def _is_num(v):
-    return (isinstance(v, (int, float)) and not isinstance(v, bool))
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
 TYPE_CHECKS = {
@@ -102,6 +102,12 @@ def validate_receipts(data, schema):
     return results
 
 
+def receipts_label(data, i):
+    item = data[i] if isinstance(data, list) and i < len(data) else None
+    rid = item.get("receipt_id") if isinstance(item, dict) else None
+    return (" " + rid) if rid else (" [%d]" % i)
+
+
 def main(argv=None):
     here = os.path.dirname(os.path.abspath(__file__))
     parser = argparse.ArgumentParser(description="Validate Hive token receipts (exit 0 valid, 1 invalid, 2 error)")
@@ -132,12 +138,6 @@ def main(argv=None):
         return 1
     print("valid: %d receipt(s) passed" % len(results))
     return 0
-
-
-def receipts_label(data, i):
-    item = data[i] if isinstance(data, list) and i < len(data) else None
-    rid = item.get("receipt_id") if isinstance(item, dict) else None
-    return (" " + rid) if rid else (" [%d]" % i)
 
 
 if __name__ == "__main__":
