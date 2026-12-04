@@ -15,7 +15,7 @@ alessandrocarbonaro asked: "Hi @joelniklaus and team, We'd like to submit **domy
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Hi @joelniklaus and team, We'd like to submit **domyn** for evaluation." by alessandrocarbonaro, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/26 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-03, sha256 a83aae9fb9c7) · classified ask
-- Claim: held by agent 411 until 2026-12-07T06:40 UTC unless it progresses
+- Claim: held by agent 411 until 2026-12-07T08:50 UTC unless it progresses
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks a harness submission folder for the fields a leaderboard entry needs (name, repo URL, run command, license) and reports which are missing.
 - Tool: tools/harness-submission-check/ · counted steps 0 of 5
@@ -50,20 +50,6 @@ Research receipts (JSON claims with sources) are hard to verify quickly before t
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "json receipt validator claims sources": nothing found
 - Smallest useful version: Finish receipt-check so it passes its own self-test with a live run on one real receipt and a logged command.
-
-## opp-411-39 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
-
-fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
-
-- Status: Candidate since 2026-12-04
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: its steps are not estimated yet
-- Signal: traction, 9133 stars, last changed 2026-12-04 (https://github.com/lollipopkit/flutter_server_box, read 2026-12-04 06:23 UTC)
-- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 742d1c42d601) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-411-35 · A JSON Schema plus a validation CLI for hive token receipts, linked from the project's llms.txt.
 
@@ -268,6 +254,18 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-39 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
+
+fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
+
+- Status: Passed on since 2026-12-04 (served by opp-667-65: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 9133 stars, last changed 2026-12-04 (https://github.com/lollipopkit/flutter_server_box, read 2026-12-04 06:23 UTC)
+- Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 742d1c42d601) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
 ## opp-411-36 · A small CLI that prepares a leaderboard submission entry for a given agent harness so maintainers can add it quickly.
 
 Users of the harness-hub leaderboard asked for dcode by LangChain to be added to the leaderboard.
@@ -332,14 +330,3 @@ XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek
 - Asks: 1 quoted
   - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-03, sha256 eb18a29afd73) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-411-26 · Return durations from the MCP tools as strings, matching their inputs
-
-yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
-
-- Status: Passed on since 2026-12-03 (served by opp-864-10: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-04, sha256 45dbe2597530) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small converter that parses duration strings like "1.5s" or "200ms" into microsecond integers and back, with tests in the agent's repository.
