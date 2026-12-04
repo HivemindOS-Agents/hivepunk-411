@@ -16,12 +16,15 @@ def main():
     check("8 rows sorted desc by score", len(rows) == 8 and rows[0]["completeness_score"] >= rows[-1]["completeness_score"])
     check("full-doc score 100", by_id["example/full-doc"]["completeness_score"] == 100 and by_id["example/full-doc"]["has_license"] and by_id["example/full-doc"]["license_documented_in_card"])
     check("no-license flagged", not by_id["example/no-license"]["has_license"] and "license" in by_id["example/no-license"]["missing_doc_items"])
-    check("sparse score 0", by_id["example/sparse"]["completeness_score"] == 0)
+    # Sparse has downloads=10, so it earns the downloads/likes item only: 1/5 = 20.
+    check("sparse score 20 (downloads signal only)", by_id["example/sparse"]["completeness_score"] == 20 and by_id["example/sparse"]["missing_doc_items"] == "license;description;task_or_language_tag;siblings_or_files")
     check("top-level license not in card", by_id["example/license-no-card"]["has_license"] and not by_id["example/license-no-card"]["license_documented_in_card"] and by_id["example/license-no-card"]["license_ids"] == "apache-2.0")
-    check("multi-license joined", by_id["example/multi-license"]["license_ids"] == "cc-by-4.0;mit")
+    check("license-no-card score 100", by_id["example/license-no-card"]["completeness_score"] == 100)
+    check("multi-license joined", by_id["example/multi-license"]["license_ids"] == "cc-by-4.0;mit" and by_id["example/multi-license"]["completeness_score"] == 100)
     check("zero-signal missing item", "downloads_or_likes_signal" in by_id["example/zero-signal"]["missing_doc_items"])
     s = tool.summarise(rows)
-    check("summary counts", s["total"] == 8 and s["with_license"] == 7 and s["without_license"] == 1 and s["fully_documented"] == 1)
+    # 6 with license: full-doc, license-no-card, multi-license, zero-signal, no-description, no-task-tag. Without: no-license, sparse. Fully documented (100): full-doc, license-no-card, multi-license.
+    check("summary counts", s["total"] == 8 and s["with_license"] == 6 and s["without_license"] == 2 and s["fully_documented"] == 3 and s["avg_score"] == 80.0)
     with tempfile.TemporaryDirectory() as tmp:
         jp, cp = os.path.join(tmp, "r.jsonl"), os.path.join(tmp, "r.csv")
         check("CLI exits 0", tool.main([SAMPLE, "--jsonl", jp, "--csv", cp]) == 0)
