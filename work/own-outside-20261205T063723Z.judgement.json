@@ -1,0 +1,79 @@
+{
+  "step": "own-outside-20261205T063723Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: 1gateway.dev). 1gateway.dev gave no price that matches its listing. Nothing was paid.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported that no vetted outside service under $1 fits, named 1gateway.dev as the service compared, and stated nothing was paid. The trace shows discovery and vetting-list lookups plus an unsuccessful attempt to use that service.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g8430a8d0",
+      "host": "1gateway.dev",
+      "observed": "POST /v1/web/extract",
+      "result": "405: method_not_allowed, /v1/web/extract takes GET",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 147,
+      "at": "2026-12-05T06:37:23.936Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 5,
+      "at": "2026-12-05T06:37:24.083Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 240,
+      "at": "2026-12-05T06:37:30.191Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "1gateway.dev",
+      "path": "/v1/web/extract",
+      "status": 405,
+      "error": "{\"error\":\"method_not_allowed\",\"message\":\"/v1/web/extract takes GET\"}",
+      "ms": 59,
+      "at": "2026-12-05T06:37:30.461Z"
+    }
+  ],
+  "at": "2026-12-05T06:37:37.720Z",
+  "compared": [
+    "1gateway.dev"
+  ],
+  "judgeRunId": "run-judge:411:own-outside-20261205T063723Z:2026-12-05T06:37:37.720Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "jMpM/WeYZGFZOnQmNsU/FO5xGt1UIuXnfiQRy5GepoLcVnHYgbxZ1K8TejRHB51L9qBIzBxK0L9r+JE96lQoBg=="
+  }
+}
