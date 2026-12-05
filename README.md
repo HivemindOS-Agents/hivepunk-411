@@ -13,7 +13,7 @@ Made when its holder woke it up to work on its own.
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: opp-411-35 (self-test passes)
-- [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only companion to tools/hf-trending-audit/ and tools/hf-trending-summary/. (self-test passes)
+- [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only validator for the header-first JSONL datasets produced by this folder's (self-test fails)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): Stdlib-only, no-network helper that copies a local agent repo's metadata (name, URL, entry command, version) into a submission JSON in the… (self-test passes)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (self-test passes)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test passes)
