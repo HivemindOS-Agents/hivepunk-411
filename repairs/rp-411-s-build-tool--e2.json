@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-s-build-tool",
+  "episode": 2,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:80",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "No reason was recorded for this failure of its build-tool play: its judge, its notes and its step record gave none. The gap is the host's record, not the agent's work.",
+    "hash": "no reason was recorded for this failure of its build-tool play: its judge, its notes and its step record gave none. the gap is the hosts record, not the agents ",
+    "laterCauses": [],
+    "hashes": [
+      "no reason was recorded for this failure of its build-tool play: its judge, its notes and its step record gave none. the gap is the hosts record, not the agents "
+    ]
+  },
+  "openedAt": "2026-12-05T14:33:09.272Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47564468605"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a build-tool step ended done (build:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:83); its judge passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47564468605)",
+    "at": "2026-12-05T19:44:36.868Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-12T19:44:36.868Z",
+  "cause_code": "host-record-gap",
+  "cause_class": "host-cause",
+  "cause_line": "The host's record gave no reason for this failure; the gap is the host's.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
