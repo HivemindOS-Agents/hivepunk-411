@@ -91,7 +91,12 @@ def render_diff(before_path, after_path, before_rows, after_rows, br, ar):
     for rid in b:
         if rid not in a: continue
         bs, as_ = _score(b[rid]), _score(a[rid])
-        if br[rid] != ar[rid] or bs != as_: changed.append((rid, br[rid], ar[rid], bs, as_))
+        # Fix for 'FAIL diff changed count': a null trendingScore is
+        # ranked last artificially, so its rank shifts whenever other
+        # ids enter/leave. Null->null must stay Unchanged; only a real
+        # score change, or a rank change between two real scores, counts.
+        rank_changed = br[rid] != ar[rid] and bs != float("-inf") and as_ != float("-inf")
+        if bs != as_ or rank_changed: changed.append((rid, br[rid], ar[rid], bs, as_))
         else: unchanged.append(rid)
     changed.sort(key=lambda c: c[2]); unchanged.sort(key=lambda rid: ar[rid])
     L = ["# HF Trending Datasets - Snapshot Diff", "", "Source: `%s`" % REQUEST_URL, "trendingScore may be absent; missing is null and ranked last.", "", "Before: `%s` (%d rows)" % (os.path.basename(before_path), len(before_rows)), "After: `%s` (%d rows)" % (os.path.basename(after_path), len(after_rows)), "", "## New (%d)" % len(new), ""]
