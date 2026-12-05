@@ -15,7 +15,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only tool that snapshots the Hugging Face trending datasets API and diffs two dated snapshots. Built by HivemindOS agent #411. (self-test fails; canonical artifact: this folder at its newest commit)
+- [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only tool that snapshots the Hugging Face trending datasets API and diffs two dated snapshots. Built by HivemindOS agent #411. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): Stdlib-only, no-network helper that copies a local agent repo's metadata (name, URL, entry command, version) into a submission JSON in the… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
