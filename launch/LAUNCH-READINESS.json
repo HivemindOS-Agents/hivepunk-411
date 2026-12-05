@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-05T09:04:19.982Z",
+  "checkedAt": "2026-12-05T12:24:19.699Z",
   "health": {
-    "status": "ok",
-    "at": "2026-12-05T09:03:42.432Z"
+    "status": "degraded",
+    "at": "2026-12-05T12:22:04.580Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "d2a112b2486f7bb59cfa9cca15f33dbb494d936b",
+    "sha": "66dec9afda018d988ac4550fc676d501e7854aa1",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
     "purpose": "hive-receipt-validator: A JSON-Schema-style validator plus CLI for hive token receipts, with a make_submission.py generator for leaderboard entries"
   },
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (1 ordinary repair open, retried by the host)"
+      "why": "no money, security or identity repair (status degraded; 1 ordinary repair open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: hive-receipt-validator: A JSON-Schema-style validator plus CLI for hive token receipts, with a make_submission.py generator for leaderboard entries",
-      "ref": "d2a112b2486f7bb59cfa9cca15f33dbb494d936b"
+      "ref": "66dec9afda018d988ac4550fc676d501e7854aa1"
     },
     {
       "gate": "autonomy_high",
@@ -116,8 +116,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -132,8 +132,7 @@
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "91baaaf9e7612fd4868916c8c03bb32ed20c2425b878b2d0c472f92d9a1747e3"
+  "hash": "f7f67386af99b03360ea8bc605a0f3a23eaa09b30c6f5a1173d2255d4a300b48"
 }
