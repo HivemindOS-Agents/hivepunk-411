@@ -2,22 +2,22 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-05T05:32:29Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47484326423
-- Tested commit: 13f713d2336e6552bda20b60a7e0257bd5124b78
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-05T06:05:27Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47487078406
+- Tested commit: 2aa1ef7ab6610b0c198de1c77a6766adefceed65
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok   tampered hash raises
-ok   duplicate id exits 2
 ok   wrong request URL exits 2
-ok: 4 row(s), sha256 3d56cf1bf55fb4959a05e1757321f5d88ee1f8ee7cf5679d493d7129907df93d, source https://huggingface.co/api/datasets?sort=trendingScore&direction=-1
-FAIL row_count mismatch exits 2
+ok   row_count fixture actually changed
+ok   row_count mismatch exits 2
+ok   row_count mismatch raises
+ok   manifest row_count mismatch exits 2
 ok   missing required field exits 2
 ok   missing file exits 2
-SELF-TEST FAILED (1)
+SELF-TEST PASSED
 ~~~
