@@ -8,7 +8,7 @@ Checks, exiting 2 with 'error: ...' on stderr at the first failure:
   - dataset is non-empty UTF-8, first line is a JSON object with type=header
   - header fields is a list including id, downloads, likes, trendingScore
   - header source equals the exact request URL (default: the HF trending API URL)
-  - header row_count is present and equals the number of data rows
+  - header row_count is present, is an integer, and equals the number of data rows
   - every data row is a JSON object with a non-empty string id and numeric
     (non-bool) downloads, likes and trendingScore
   - ids are unique
@@ -16,7 +16,7 @@ Checks, exiting 2 with 'error: ...' on stderr at the first failure:
     dataset_sha256) equals the SHA-256 of the dataset file bytes exactly
   - manifest carries the exact request URL (keys checked in order:
     request_url, requestUrl, source, url) and it equals the expected URL
-  - manifest row_count, if present, equals the number of data rows
+  - manifest row_count, if present, is an integer and equals the number of data rows
 Stdlib only; no network. Input is data, never executed.
 """
 import argparse
@@ -35,11 +35,22 @@ def _is_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+def _is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def _first_present(obj, keys):
     for key in keys:
         if key in obj and obj[key] is not None:
             return obj[key], key
     return None, None
+
+
+def _check_row_count(value, actual, where):
+    if not _is_int(value):
+        raise ValueError("%s row_count must be an integer; got %r" % (where, value))
+    if value != actual:
+        raise ValueError("%s row_count %r does not match %d data rows" % (where, value, actual))
 
 
 def validate(dataset_path, manifest_path, expected_url=EXPECTED_URL, dataset_bytes=None, manifest_obj=None):
@@ -73,6 +84,8 @@ def validate(dataset_path, manifest_path, expected_url=EXPECTED_URL, dataset_byt
         raise ValueError("header source must be the exact request URL %r; got %r" % (expected_url, header.get("source")))
     if "row_count" not in header:
         raise ValueError("header row_count is missing")
+    if not _is_int(header["row_count"]):
+        raise ValueError("header row_count must be an integer; got %r" % (header["row_count"],))
     rows = []
     seen = set()
     for lineno, line in enumerate(lines[1:], start=2):
@@ -94,8 +107,7 @@ def validate(dataset_path, manifest_path, expected_url=EXPECTED_URL, dataset_byt
             raise ValueError("line %d duplicate id %r" % (lineno, row["id"]))
         seen.add(row["id"])
         rows.append(row)
-    if header["row_count"] != len(rows):
-        raise ValueError("header row_count %r does not match %d data rows" % (header["row_count"], len(rows)))
+    _check_row_count(header["row_count"], len(rows), "header")
     if manifest_obj is None:
         try:
             with open(manifest_path, encoding="utf-8") as fh:
@@ -117,8 +129,8 @@ def validate(dataset_path, manifest_path, expected_url=EXPECTED_URL, dataset_byt
         raise ValueError("manifest is missing the exact request URL (looked for %s)" % ", ".join(URL_KEYS))
     if url_value != expected_url:
         raise ValueError("manifest %s must be the exact request URL %r; got %r" % (url_key, expected_url, url_value))
-    if "row_count" in manifest_obj and manifest_obj["row_count"] != len(rows):
-        raise ValueError("manifest row_count %r does not match %d data rows" % (manifest_obj["row_count"], len(rows)))
+    if "row_count" in manifest_obj:
+        _check_row_count(manifest_obj["row_count"], len(rows), "manifest")
     return {"rows": len(rows), "sha256": actual_sha, "source": expected_url, "ids": [r["id"] for r in rows]}
 
 
