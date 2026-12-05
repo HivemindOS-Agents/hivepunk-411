@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-04T22:41:24Z",
+  "written_at": "2026-12-05T04:42:59Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -49,8 +49,8 @@
       "id": "hf-trending-audit",
       "says": "self-test passes",
       "self_test": "tools/hf-trending-audit/self_test.py",
-      "bundle": "proofs/prf-411-hf-trending-audit-ee74cd4.json",
-      "commit": "ee74cd4a33354cff46f1096d82b9b581aefa9826"
+      "bundle": "proofs/prf-411-hf-trending-audit-7d6cc97.json",
+      "commit": "7d6cc977b94d7921a8347613f455839674ff8b01"
     },
     {
       "id": "hive-receipt-validator",
