@@ -75,7 +75,10 @@ def compute_diff(before_rows, before_ranks, after_rows, after_ranks):
             continue
         b_rank, a_rank = before_ranks[rid], after_ranks[rid]
         b_score, a_score = _score(before_by_id[rid]), _score(after_by_id[rid])
-        if b_rank != a_rank or b_score != a_score:
+        # Null trendingScore is ranked last artificially; null->null
+        # must stay Unchanged despite the artificial rank shift.
+        rank_changed = b_rank != a_rank and b_score != float("-inf") and a_score != float("-inf")
+        if b_score != a_score or rank_changed:
             changed.append({"id": rid, "before_rank": b_rank, "after_rank": a_rank, "before_score": b_score, "after_score": a_score})
         else:
             unchanged.append(rid)
