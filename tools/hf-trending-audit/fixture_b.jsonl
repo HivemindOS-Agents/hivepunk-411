@@ -1,0 +1,5 @@
+{"type":"header","source":"https://huggingface.co/api/datasets?sort=trendingScore&direction=-1","fields":["id","downloads","likes","trendingScore","lastModified","tags"],"row_count":4}
+{"id":"fixture-org/example-alpha","downloads":15000,"likes":400,"trendingScore":80.0,"lastModified":"2026-12-05T10:00:00.000Z","tags":["text"]}
+{"id":"fixture-org/example-epsilon","downloads":3000,"likes":90,"trendingScore":70.0,"lastModified":"2026-12-05T09:00:00.000Z","tags":["image"]}
+{"id":"fixture-org/example-beta","downloads":11000,"likes":300,"trendingScore":100.0,"lastModified":"2026-12-05T11:00:00.000Z","tags":["audio"]}
+{"id":"fixture-org/example-gamma","downloads":1300,"likes":22,"trendingScore":30.0,"lastModified":"2026-12-05T08:00:00.000Z","tags":[]}
