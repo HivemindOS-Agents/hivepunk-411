@@ -55,6 +55,15 @@ def _fixture_data(tmp):
     return ("\n".join(json.dumps(r) for r in rows) + "\n").encode("utf-8")
 
 
+def _set_row_count(data, value):
+    # Fixture serialises compactly ("row_count":4); built-in uses spaced
+    # ("row_count": 2). Replace whichever form is present.
+    out = data
+    for old in (b'"row_count": 4', b'"row_count":4', b'"row_count": 2', b'"row_count":2'):
+        out = out.replace(old, ('"row_count":%d' % value).encode("utf-8"))
+    return out
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         data = _fixture_data(tmp)
@@ -75,7 +84,9 @@ def main():
             check("tampered hash raises", "sha256" in str(exc))
         # Duplicate id with a correct hash for the duplicated data.
         lines = data.decode("utf-8").strip().splitlines()
-        dup_data = (lines[0].replace('"row_count": 4', '"row_count": 5').replace('"row_count": 2', '"row_count": 3') + "\n" + "\n".join(lines[1:]) + "\n" + lines[1] + "\n").encode("utf-8")
+        dup_header = json.loads(lines[0])
+        dup_header["row_count"] = len(lines)
+        dup_data = (json.dumps(dup_header) + "\n" + "\n".join(lines[1:]) + "\n" + lines[1] + "\n").encode("utf-8")
         dup = os.path.join(tmp, "dup.jsonl")
         dup_manifest = _write(dup, dup_data, _manifest_for(dup_data))
         check("duplicate id exits 2", tool.main([dup, dup_manifest]) == 2)
@@ -84,10 +95,20 @@ def main():
         wrong_manifest = _write(wrong, data, _manifest_for(data, source="https://example.com/other"))
         check("wrong request URL exits 2", tool.main([wrong, wrong_manifest]) == 2)
         # Row_count mismatch in header (hash recomputed so only row_count is wrong).
-        rc_data = data.replace(b'"row_count": 4', b'"row_count": 99').replace(b'"row_count": 2', b'"row_count": 99')
+        rc_data = _set_row_count(data, 99)
+        check("row_count fixture actually changed", rc_data != data)
         rc = os.path.join(tmp, "rc.jsonl")
         rc_manifest = _write(rc, rc_data, _manifest_for(rc_data))
         check("row_count mismatch exits 2", tool.main([rc, rc_manifest]) == 2)
+        try:
+            tool.validate(rc, rc_manifest)
+            check("row_count mismatch raises", False)
+        except ValueError as exc:
+            check("row_count mismatch raises", "row_count" in str(exc))
+        # Row_count mismatch only in manifest (correct hash and URL).
+        mr = os.path.join(tmp, "manifest_rc.jsonl")
+        mr_manifest = _write(mr, data, _manifest_for(data, row_count=99))
+        check("manifest row_count mismatch exits 2", tool.main([mr, mr_manifest]) == 2)
         # Missing required field in a row (hash recomputed).
         rows = [json.loads(line) for line in data.decode("utf-8").strip().splitlines()]
         del rows[1]["likes"]
