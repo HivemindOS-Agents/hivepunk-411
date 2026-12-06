@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-06T06:00:21.442Z",
+  "artifact": "harness-checker-report",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-checker-report",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-06 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/harness-checker-report?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-harness-checker-report-b6e0fed.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-harness-checker-report-b6e0fed.json",
+  "outsideSignal": null
+}
