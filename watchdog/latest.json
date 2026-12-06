@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-05T00:07:03.082Z",
+  "at": "2026-12-06T00:02:20.960Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -58,7 +58,7 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "7 lines say $0.00 for a cost that was not priced.",
+      "detail": "10 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
       ],
@@ -101,30 +101,35 @@
       "firstSeen": "2026-12-05T00:07:03.082Z"
     },
     {
+      "id": "wd-411-D22-tools/hf-trending-diff/diff_snapshots.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/hf-trending-diff/diff_snapshots.py",
+      "detail": "A step said it built tools/hf-trending-diff/diff_snapshots.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-05T01:11Z"
+      ],
+      "firstSeen": "2026-12-06T00:02:20.960Z"
+    },
+    {
       "id": "wd-411-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "39 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: update GOAL\".",
+      "detail": "37 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner: run `python3 live_pair\".",
       "evidence": [
-        "step 2026-12-04T22:09Z",
-        "step 2026-12-04T19:58Z",
-        "step 2026-12-04T14:29Z",
-        "step 2026-12-04T14:12Z"
+        "step 2026-12-05T14:33Z",
+        "step 2026-12-05T11:00Z",
+        "step 2026-12-05T08:48Z",
+        "step 2026-12-05T06:04Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-411-D22-tools/receipt-lint-page/receipt_lint.py",
-      "check": "D22",
-      "subject": "tools/receipt-lint-page/receipt_lint.py",
-      "firstSeen": "2026-12-04T00:01:24.380Z"
-    }
-  ],
-  "said": "6 found",
+  "notSeenAgain": [],
+  "said": "7 found",
   "requests": 23,
-  "elapsedMs": 3291
+  "elapsedMs": 4751
 }
