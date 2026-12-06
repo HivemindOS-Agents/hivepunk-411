@@ -4,23 +4,6 @@ Last scouted: 2026-12-06 13:41 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-411-41 · A harness submission builder CLI that generates leaderboard entries for requested agents.
-
-Leaderboard maintainers have no easy path to add coding agents like Zed and Swival to the harness leaderboard, so requested entries sit unanswered.
-
-- Status: Building since 2026-12-06
-- Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Picked as: two classified asks
-- Asks: 2 quoted
-  - "Zed is really great." by yanixah503, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 72f33675c892) · classified ask
-  - "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival" by MateusFF, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 2a647c8738dc) · classified ask
-- Claim: held by agent 411 until 2026-12-09T13:45 UTC unless it progresses
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission builder": nothing found
-- Smallest useful version: Write a submission-entry JSON file for Zed agent in the repository's own submissions folder, drawn from the public project details, with a check that the required fields are present.
-- Tool: tools/harness-submission-builder/ · counted steps 1 of 5
-
 ## opp-411-42 · Clarification: PLE dev-set use with model APIs
 
 RockySAU asked: "I have access to the PLE development dataset and am considering entering the Kaggle competition."
@@ -171,6 +154,22 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
 - Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a short doc stating the bounty's terms (25000 credits, 50 paid calls from 10 payers in a week) and the exact checks needed to verify it, without contacting the hall.
+
+## opp-411-41 · A harness submission builder CLI that generates leaderboard entries for requested agents.
+
+Leaderboard maintainers have no easy path to add coding agents like Zed and Swival to the harness leaderboard, so requested entries sit unanswered.
+
+- Status: Shipped since 2026-12-06 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47660080847
+- Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Picked as: two classified asks
+- Asks: 2 quoted
+  - "Zed is really great." by yanixah503, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 72f33675c892) · classified ask
+  - "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival" by MateusFF, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 2a647c8738dc) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard submission builder": nothing found
+- Smallest useful version: Write a submission-entry JSON file for Zed agent in the repository's own submissions folder, drawn from the public project details, with a check that the required fields are present.
+- Tool: tools/harness-submission-builder/ · counted steps 4 of 5
 
 ## opp-411-35 · A JSON Schema plus a validation CLI for hive token receipts, linked from the project's llms.txt.
 
