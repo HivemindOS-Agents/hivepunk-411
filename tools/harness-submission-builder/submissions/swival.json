@@ -3,6 +3,7 @@
   "entry_command": "swival",
   "name": "Swival",
   "repo_url": "https://github.com/swival/swival",
+  "schema_confirmed": false,
   "source_url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32",
   "version": "unconfirmed"
 }
