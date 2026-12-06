@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
-"""Offline self-test for make_submission.py. No args, no network."""
+"""Offline self-test for make_submission.py. No args, no network.
+
+Includes a README self-check: every command in README.md is compared
+with make_submission.py's real argparse flags, and the README's
+make_submission.py commands are run offline in a temp dir.
+"""
+import argparse
 import hashlib
 import json
 import os
+import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -12,6 +20,8 @@ sys.path.insert(0, HERE)
 import make_submission as tool
 
 FAILS = []
+FENCES = ("~~~", "`" * 3)
+FLAG_RE = re.compile(r"(?<![\w-])--[a-z][a-z-]*")
 
 
 def check(name, ok):
@@ -22,6 +32,154 @@ def check(name, ok):
 
 def run_cli(*args):
     return subprocess.run([sys.executable, os.path.join(HERE, "make_submission.py"), *args], capture_output=True, text=True)
+
+
+# ---- README command self-check -------------------------------------------
+
+class _Captured(Exception):
+    pass
+
+
+def real_flags():
+    """Return {flag: takes_value} from make_submission's own parser."""
+    holder = {}
+    orig = argparse.ArgumentParser.parse_args
+
+    def fake(self, args=None, namespace=None):
+        holder["p"] = self
+        raise _Captured()
+
+    argparse.ArgumentParser.parse_args = fake
+    try:
+        try:
+            tool.main([])
+        except _Captured:
+            pass
+    finally:
+        argparse.ArgumentParser.parse_args = orig
+    parser = holder["p"]
+    flags = {}
+    for action in parser._actions:
+        for opt in action.option_strings:
+            flags[opt] = action.nargs != 0
+    return flags
+
+
+def extract_commands(text):
+    cmds = []
+    infence = False
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith(FENCES):
+            infence = not infence
+            continue
+        if infence and s and not s.startswith("#"):
+            cmds.append(s)
+    return cmds
+
+
+def check_readme(text, flags, here=HERE):
+    """Return a list of problems found in README text vs the real CLI."""
+    errors = []
+    used = set()
+    for c in extract_commands(text):
+        try:
+            toks = shlex.split(c)
+        except ValueError as exc:
+            errors.append("cannot parse command %r: %s" % (c, exc))
+            continue
+        if not toks or toks[0] == "cd":
+            continue
+        if toks[0] not in ("python3", "python"):
+            errors.append("unrecognised command %r" % c)
+            continue
+        if len(toks) < 2:
+            errors.append("no script in %r" % c)
+            continue
+        script = toks[1]
+        if not os.path.isfile(os.path.join(here, script)):
+            errors.append("script not found: %s" % script)
+            continue
+        if script != "make_submission.py":
+            continue
+        i = 2
+        while i < len(toks):
+            t = toks[i]
+            if t.startswith("-"):
+                flag = t.split("=", 1)[0]
+                if flag not in flags:
+                    errors.append("unknown flag %s in %r" % (flag, c))
+                else:
+                    used.add(flag)
+                    if flags[flag] and "=" not in t:
+                        if i + 1 >= len(toks) or toks[i + 1].startswith("-"):
+                            errors.append("flag %s needs a value in %r" % (flag, c))
+                        else:
+                            i += 1
+            else:
+                errors.append("unexpected argument %r in %r" % (t, c))
+            i += 1
+    for f in sorted(set(FLAG_RE.findall(text))):
+        if f not in flags:
+            errors.append("README mentions unknown flag %s" % f)
+    for f in sorted(flags):
+        if f in ("-h", "--help"):
+            continue
+        if f not in used:
+            errors.append("real flag %s not shown in any README command" % f)
+    return errors
+
+
+def run_readme_commands(text, tmp):
+    """Run README make_submission.py commands offline; return exit codes."""
+    out = os.path.join(tmp, "out")
+    os.makedirs(out, exist_ok=True)
+    codes = []
+    for c in extract_commands(text):
+        toks = shlex.split(c)
+        if len(toks) < 2 or toks[0] not in ("python3", "python") or toks[1] != "make_submission.py":
+            continue
+        args = []
+        for t in toks[2:]:
+            if t.startswith("/tmp/out"):
+                t = out + t[len("/tmp/out"):]
+            args.append(t)
+        r = subprocess.run([sys.executable, os.path.join(HERE, "make_submission.py")] + args,
+                           capture_output=True, text=True, cwd=HERE)
+        codes.append(r.returncode)
+    return codes
+
+
+def readme_checks():
+    flags = real_flags()
+    check("real flags include name/version/out-dir/validate",
+          all(f in flags for f in ("--name", "--version", "--out-dir", "--validate")))
+    readme_path = os.path.join(HERE, "README.md")
+    with open(readme_path, encoding="utf-8") as fh:
+        text = fh.read()
+    cmds = extract_commands(text)
+    check("README has commands", len(cmds) >= 3)
+    problems = check_readme(text, flags)
+    for p in problems:
+        print("     readme problem: " + p)
+    check("README commands match real CLI flags", problems == [])
+    with tempfile.TemporaryDirectory() as tmp:
+        codes = run_readme_commands(text, tmp)
+        check("README make_submission commands ran", len(codes) >= 2)
+        check("README make_submission commands exit 0", bool(codes) and all(c == 0 for c in codes))
+    # the checker itself must be able to fail
+    good = "~~~bash\npython3 make_submission.py --name a --version 0.1.0 --out-dir /tmp/out\npython3 make_submission.py --validate /tmp/out/submission.json\n~~~\n"
+    check("checker accepts a good README", check_readme(good, flags) == [])
+    typo = good.replace("--version", "--versoin")
+    check("checker flags a misspelled flag", any("unknown flag --versoin" in e for e in check_readme(typo, flags)))
+    noval = good.replace("--out-dir /tmp/out", "--out-dir")
+    check("checker flags a missing value", any("needs a value" in e for e in check_readme(noval, flags)))
+    noscript = good + "~~~bash\npython3 nosuch.py --x\n~~~\n"
+    check("checker flags a missing script", any("script not found" in e for e in check_readme(noscript, flags)))
+    partial = "~~~bash\npython3 make_submission.py --out-dir /tmp/out\n~~~\n"
+    check("checker flags undocumented real flag", any("not shown" in e for e in check_readme(partial, flags)))
+    prose = good + "Use `--bogus` for fun.\n"
+    check("checker flags unknown prose flag", any("README mentions unknown flag --bogus" in e for e in check_readme(prose, flags)))
 
 
 def main():
@@ -59,6 +217,7 @@ def main():
         open(badjson, "w").write("{not json")
         bj = run_cli("--validate", badjson)
         check("CLI bad JSON exits 2", bj.returncode == 2)
+    readme_checks()
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 
