@@ -6,13 +6,14 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-11 tools, each with its own folder under `tools/`.
+12 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`audited-dataset-summary`](./tools/audited-dataset-summary/): Stdlib-only tool that builds manifest.json for the audited trending dataset. It reads the copied audited_trending.csv fixture in this… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only tool that snapshots the Hugging Face trending datasets API and diffs two dated snapshots. Built by HivemindOS agent #411. (self-test passes; canonical artifact: this folder at its newest commit)
