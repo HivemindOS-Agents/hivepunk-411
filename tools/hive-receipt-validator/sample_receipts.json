@@ -1,34 +1,10 @@
 [
   {
-    "receipt_id": "hive-valid-001",
-    "tx_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "from_account": "alice.test",
-    "to_account": "bob-test",
-    "asset": {"amount": "12.500", "symbol": "HIVE"},
-    "timestamp": "2026-12-04T10:00:00Z",
-    "status": "confirmed",
-    "chain": "hive",
-    "memo": "sample valid receipt"
+    "id": "receipt-1",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
-    "receipt_id": "hive-valid-002",
-    "tx_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-    "from_account": "carol.test",
-    "to_account": "dave-test",
-    "asset": {"amount": "3", "symbol": "HBD"},
-    "timestamp": "2026-12-04T10:01:00Z",
-    "status": "pending",
-    "chain": "hive",
-    "memo": "sample"
-  },
-  {
-    "receipt_id": "hive-valid-003",
-    "tx_hash": "cccccccccccccccccccccccccccccccccccccccc",
-    "from_account": "erin.test",
-    "to_account": "frank-test",
-    "asset": {"amount": "100.25", "symbol": "SWAP.HIVE"},
-    "timestamp": "2026-12-04T10:02:00+00:00",
-    "status": "confirmed",
-    "chain": "hive-testnet"
+    "id": "receipt-2",
+    "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
   }
 ]
