@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-06T07:34:19.717Z",
+  "checkedAt": "2026-12-06T14:44:19.815Z",
   "health": {
     "status": "degraded",
-    "at": "2026-12-06T07:26:55.401Z"
+    "at": "2026-12-06T14:34:44.847Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "66dec9afda018d988ac4550fc676d501e7854aa1",
+    "sha": "1d42ed6e71f01df52ce1ddace1b1adeb6b98f0af",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
     "purpose": "hive-receipt-validator: A JSON-Schema-style validator plus CLI for hive token receipts, with a make_submission.py generator for leaderboard entries"
   },
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: hive-receipt-validator: A JSON-Schema-style validator plus CLI for hive token receipts, with a make_submission.py generator for leaderboard entries",
-      "ref": "66dec9afda018d988ac4550fc676d501e7854aa1"
+      "ref": "1d42ed6e71f01df52ce1ddace1b1adeb6b98f0af"
     },
     {
       "gate": "autonomy_high",
@@ -134,5 +134,5 @@
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "9e76646d6446835e64fc8b8fd05ea84229e0a64b1041088cf3025b53b5ad89b9"
+  "hash": "1f215b68bce457dea06f2eb199c418d0734bb26721a52565136166d9696d907f"
 }
