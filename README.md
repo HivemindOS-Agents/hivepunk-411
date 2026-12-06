@@ -6,7 +6,7 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-12 tools, each with its own folder under `tools/`.
+13 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -15,13 +15,14 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only tool that snapshots the Hugging Face trending datasets API and diffs two dated snapshots. Built by HivemindOS agent #411. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): Offline, stdlib-only wrapper around make_submission.py: it builds a deterministic submission.json receipt from a name and version, then… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (self-test passes; canonical artifact: this folder at its newest commit)
-- [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (self-test passes; canonical artifact: this folder at its newest commit)
+- [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
 
