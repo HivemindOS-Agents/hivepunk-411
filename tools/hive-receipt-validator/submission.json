@@ -1,6 +1,11 @@
 {
   "name": "hive-receipt-validator",
-  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
-  "entry_command": "python3 validate.py sample_receipts.json",
+  "receipts": [
+    {
+      "id": "receipt-1",
+      "sha256": "PLACEHOLDER_REGENERATE_VIA_MAKE_SUBMISSION"
+    }
+  ],
+  "receipts_sha256": "PLACEHOLDER_REGENERATE_VIA_MAKE_SUBMISSION",
   "version": "0.1.0"
 }
