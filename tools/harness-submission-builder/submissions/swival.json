@@ -1,0 +1,8 @@
+{
+  "description": "Swival agent entry for Harness Leaderboard evaluation.",
+  "entry_command": "swival",
+  "name": "Swival",
+  "repo_url": "https://github.com/swival/swival",
+  "source_url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32",
+  "version": "unconfirmed"
+}
