@@ -106,13 +106,14 @@ def check_readme(text, flags):
 
 
 def main():
-    check("required fields list", tool.REQUIRED_FIELDS == ["name", "repo_url", "entry_command", "version", "description", "source_url"])
+    check("required fields list", tool.REQUIRED_FIELDS == ["name", "repo_url", "entry_command", "version", "description", "source_url", "schema_confirmed"])
     for agent in ("zed", "swival"):
         entry = tool.build_entry(agent)
         check("%s entry validates" % agent, tool.validate_entry(entry) == [])
         check("%s entry has all required fields" % agent, all(f in entry for f in tool.REQUIRED_FIELDS))
         check("%s entry fields exactly required" % agent, set(entry.keys()) == set(tool.REQUIRED_FIELDS))
         check("%s entry urls are https" % agent, entry["repo_url"].startswith("https://") and entry["source_url"].startswith("https://"))
+        check("%s schema_confirmed is false" % agent, entry["schema_confirmed"] is False)
     zed = tool.build_entry("zed")
     check("zed name/repo", zed["name"] == "Zed" and zed["repo_url"] == "https://github.com/zed-industries/zed")
     swival = tool.build_entry("swival")
@@ -123,6 +124,8 @@ def main():
     check("bad repo_url rejected", bool(tool.validate_entry(badurl)))
     extra = dict(zed); extra["bogus"] = 1
     check("extra field rejected", bool(tool.validate_entry(extra)))
+    confirmed = dict(zed); confirmed["schema_confirmed"] = True
+    check("schema_confirmed true rejected", any("schema_confirmed" in e for e in tool.validate_entry(confirmed)))
     try:
         tool.build_entry("nope")
         check("unknown agent raises", False)
@@ -133,8 +136,12 @@ def main():
         for agent in ("zed", "swival"):
             r = run_cli("--agent", agent, "--out-dir", sub)
             check("CLI %s exits 0" % agent, r.returncode == 0)
+            check("CLI %s warns do not submit" % agent, "do not submit" in r.stdout.lower())
         zpath = os.path.join(sub, "zed.json")
         check("CLI wrote submissions/zed.json", os.path.isfile(zpath))
+        with open(zpath, encoding="utf-8") as fh:
+            written = json.load(fh)
+        check("written zed schema_confirmed false", written.get("schema_confirmed") is False)
         v = run_cli("--validate", zpath)
         check("CLI --validate zed exits 0", v.returncode == 0)
         lst = run_cli("--list")
@@ -147,6 +154,10 @@ def main():
     check("real flags", all(f in flags for f in ("--agent", "--out-dir", "--validate", "--list")))
     with open(os.path.join(HERE, "README.md"), encoding="utf-8") as fh:
         text = fh.read()
+    check("README warns do not submit", "DO NOT SUBMIT" in text)
+    check("README says schema_confirmed false", "schema_confirmed:false" in text or "schema_confirmed` is `false" in text)
+    check("README says fields unconfirmed", "unconfirmed" in text.lower())
+    check("README asks maintainers for schema", "maintainers" in text.lower() and "publish" in text.lower())
     problems = check_readme(text, flags)
     for p_ in problems:
         print("     readme problem: " + p_)
