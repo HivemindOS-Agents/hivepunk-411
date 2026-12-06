@@ -10,7 +10,7 @@ A JSON-Schema-style validator plus CLI for hive token receipts, with a make_subm
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-0212-built-offline-hive-receipt-validator-wrapping-make-submissio.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-0515-committed-self-test-py-readme-md-make-submission-py-was-name.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-0212-built-offline-hive-receipt-validator-wrapping-make-submissio.md)
 
 ### receipt-lint
 
@@ -29,10 +29,11 @@ A stdlib dataset maker for Hugging Face trending datasets, with a passing self-t
 
 ### harness-submission-builder
 
-A stdlib script copying local repo metadata into leaderboard submission JSON, with fixture, README and self-test.
+A stdlib CLI that builds Zed and Swival leaderboard entries, with a fixture, README and self-test, awaiting the live schema.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-check
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder
 - Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-1345-built-harness-submission-builder-cli-for-zed-swival-entries-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-1401-recorded-self-test-passed-in-artifacts-md-and-generated-subm.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-1418-live-schema-unconfirmable-here-so-no-field-change-regenerate.md)
 
 ### audited-dataset-summary
 
@@ -48,18 +49,18 @@ A tool in its repository whose self-test passed on 2026-12-04; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export
 - Shipped: 2026-12-04
 
+### harness-submission-check
+
+A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-check
+- Shipped: 2026-12-04
+
 ### harness-checker-report
 
 A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-checker-report
-- Shipped: 2026-12-04
-
-### receipt-check
-
-A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-check
 - Shipped: 2026-12-04
 
 ## Live outside HivemindOS
