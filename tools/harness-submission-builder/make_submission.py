@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Generate/validate Harness Leaderboard submission entries (offline, stdlib only).
 
-Local required fields (must be re-checked against the live discussion
-before any submission, as the live page was not fetched here):
-  name, repo_url, entry_command, version, description, source_url
+UNCONFIRMED SCHEMA: DO NOT SUBMIT. Maintainers have not published a
+submission schema (discussion 32 only requests Zed, not ACP). All
+fields below are a local set, marked schema_confirmed:false.
+Ask maintainers to publish required fields before any submission.
+  name, repo_url, entry_command, version, description, source_url,
+  schema_confirmed (must be false until a schema is published)
 
 Usage:
   python3 make_submission.py --list
@@ -18,11 +21,11 @@ import os
 import re
 import sys
 
-REQUIRED_FIELDS = ["name", "repo_url", "entry_command", "version", "description", "source_url"]
+REQUIRED_FIELDS = ["name", "repo_url", "entry_command", "version", "description", "source_url", "schema_confirmed"]
 URL_RE = re.compile(r"^https://[^\s/$.?#].[^\s]*$")
 
-# Public project details as known at authoring time; entries marked
-# unconfirmed in README.md must be re-checked before submission.
+# Public project details as known at authoring time; ALL fields are
+# unconfirmed until maintainers publish a schema. Do not submit.
 AGENTS = {
     "zed": {
         "name": "Zed",
@@ -31,6 +34,7 @@ AGENTS = {
         "version": "unconfirmed",
         "description": "Zed agent entry for Harness Leaderboard evaluation.",
         "source_url": "https://zed.dev",
+        "schema_confirmed": False,
     },
     "swival": {
         "name": "Swival",
@@ -39,6 +43,7 @@ AGENTS = {
         "version": "unconfirmed",
         "description": "Swival agent entry for Harness Leaderboard evaluation.",
         "source_url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32",
+        "schema_confirmed": False,
     },
 }
 
@@ -61,8 +66,13 @@ def validate_entry(entry):
     for f in REQUIRED_FIELDS:
         if f not in entry:
             errors.append("missing required field: %s" % f)
-        elif not isinstance(entry[f], str) or not entry[f].strip():
+    for f in REQUIRED_FIELDS:
+        if f == "schema_confirmed":
+            continue
+        if f in entry and (not isinstance(entry[f], str) or not entry[f].strip()):
             errors.append("field %s must be a non-empty string" % f)
+    if "schema_confirmed" in entry and entry["schema_confirmed"] is not False:
+        errors.append("schema_confirmed must be false until maintainers publish a schema (do not submit)")
     extra = sorted(set(entry.keys()) - set(REQUIRED_FIELDS))
     if extra:
         errors.append("unexpected fields: %s" % ", ".join(extra))
@@ -111,14 +121,14 @@ def main(argv=None):
             return 0
         if args.validate:
             validate_file(args.validate)
-            print("ok: %s is valid" % args.validate)
+            print("ok: %s is valid (schema unconfirmed, do not submit)" % args.validate)
             return 0
         if not args.agent or not args.out_dir:
             raise ValueError("--agent and --out-dir are required (or use --validate PATH / --list)")
         entry = build_entry(args.agent)
         path = write_entry(entry, args.out_dir)
         validate_file(path)
-        print("name=%s wrote %s" % (entry["name"], path))
+        print("WARNING: schema unconfirmed, do not submit; name=%s wrote %s" % (entry["name"], path))
     except ValueError as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
