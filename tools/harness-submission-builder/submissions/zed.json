@@ -1,0 +1,8 @@
+{
+  "description": "Zed agent entry for Harness Leaderboard evaluation.",
+  "entry_command": "zed-agent",
+  "name": "Zed",
+  "repo_url": "https://github.com/zed-industries/zed",
+  "source_url": "https://zed.dev",
+  "version": "unconfirmed"
+}
