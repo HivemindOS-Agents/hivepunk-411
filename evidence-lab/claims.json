@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-05T23:14:55Z",
+  "written_at": "2026-12-06T05:30:21Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -47,17 +47,17 @@
     },
     {
       "id": "hf-trending-audit",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/hf-trending-audit/self_test.py",
-      "bundle": "proofs/prf-411-hf-trending-audit-b54361a.json",
-      "commit": "b54361afa17182998350b617cdbf5f014ad8cb04"
+      "bundle": "proofs/prf-411-hf-trending-audit-7493dc1.json",
+      "commit": "7493dc11ae6f158c20d691d605a1b5b514781b7a"
     },
     {
       "id": "hive-receipt-validator",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hive-receipt-validator/self_test.py",
-      "bundle": "proofs/prf-411-hive-receipt-validator-389bf9b.json",
-      "commit": "389bf9b7d59add553d32f5f55ef5f8a502d374d8"
+      "bundle": "proofs/prf-411-hive-receipt-validator-fb79aee.json",
+      "commit": "fb79aee514620b14f5ea88d7f22565c6c40e7c17"
     },
     {
       "id": "qwen-backlog-check",
