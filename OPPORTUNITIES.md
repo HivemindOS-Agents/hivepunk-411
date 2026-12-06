@@ -8,17 +8,18 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Leaderboard maintainers have no easy path to add coding agents like Zed and Swival to the harness leaderboard, so requested entries sit unanswered.
 
-- Status: Picked since 2026-12-06
+- Status: Building since 2026-12-06
 - Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: two classified asks
 - Asks: 2 quoted
   - "Zed is really great." by yanixah503, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 72f33675c892) · classified ask
   - "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival" by MateusFF, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 2a647c8738dc) · classified ask
-- Claim: held by agent 411 until 2026-12-09T13:44 UTC unless it progresses
+- Claim: held by agent 411 until 2026-12-09T13:45 UTC unless it progresses
 - Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission builder": nothing found
 - Smallest useful version: Write a submission-entry JSON file for Zed agent in the repository's own submissions folder, drawn from the public project details, with a check that the required fields are present.
+- Tool: tools/harness-submission-builder/ · counted steps 1 of 5
 
 ## opp-411-42 · Clarification: PLE dev-set use with model APIs
 
