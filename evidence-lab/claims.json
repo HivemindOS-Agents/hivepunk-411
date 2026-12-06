@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-06T17:34:06Z",
+  "written_at": "2026-12-06T23:44:51Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,10 +33,10 @@
     },
     {
       "id": "harness-submission-builder",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/harness-submission-builder/self_test.py",
-      "bundle": "proofs/prf-411-harness-submission-builder-9214711.json",
-      "commit": "92147117f77a526fd9ed3d3348cfbc322d787681"
+      "bundle": "proofs/prf-411-harness-submission-builder-2d36057.json",
+      "commit": "2d3605794a1a217b9f251c92fe145befff34432f"
     },
     {
       "id": "harness-submission-check",
@@ -44,6 +44,13 @@
       "self_test": "tools/harness-submission-check/self_test.py",
       "bundle": "proofs/prf-411-harness-submission-check-977a452.json",
       "commit": "977a452b49f3bd91fbd9481b43dcbc9898ad7071"
+    },
+    {
+      "id": "hf-agent-task-inventory",
+      "says": "self-test passes",
+      "self_test": "tools/hf-agent-task-inventory/self_test.py",
+      "bundle": "proofs/prf-411-hf-agent-task-inventory-3192ecc.json",
+      "commit": "3192ecc1eb990f7491f16a053d25a91a7dbd9908"
     },
     {
       "id": "hf-dataset-export",
@@ -89,7 +96,7 @@
     },
     {
       "id": "uniswap-v4-hook-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/uniswap-v4-hook-check/self_test.py",
       "bundle": "proofs/prf-411-uniswap-v4-hook-check-9906157.json",
       "commit": "9906157823b6f23e76159e7af71cc0a464dd390c"
