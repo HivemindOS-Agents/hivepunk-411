@@ -24,7 +24,7 @@ Each entry has exactly: `name`, `repo_url`, `entry_command`, `version`, `descrip
 
 ## Untested / could not confirm
 
-- The live submission schema at https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 was NOT fetched in this step, so the local required-field set above could not be confirmed against it. Re-check that discussion and adapt before any submission; its actual fields may differ.
+- The live submission schema at https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 was NOT fetched in this step (no live-fetch capability was available in the authoring environment, and no fetch is claimed), so the local required-field set above could not be confirmed against it and no field fix was applied. Re-check that discussion and adapt before any submission; its actual fields may differ.
 - Swival public details (repo/entry command) and both agents' `version`/`entry_command` values are unconfirmed placeholders from public knowledge at authoring time; Zed repo `https://github.com/zed-industries/zed` is the best-known public detail. Verify all fields for both agents before submission.
-- No pass is claimed here: the author step did not run the tests. The host runner's `SELFTEST_OUTPUT.md` in this folder is the evidence; ARTIFACTS.md recording is deferred to the next step (4-file limit).
+- Self-test evidence: see ARTIFACTS.md for the exact command and the real host output (SELF-TEST PASSED, run 47658394123, 2026-12-06 14:02 UTC). No new pass is claimed for any future code change until rerun.
 - No live posting and no Hugging Face publish were done; submitting is the owner's step.
