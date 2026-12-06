@@ -1,120 +1,124 @@
 #!/usr/bin/env python3
-"""Copy a local agent repo's metadata into a leaderboard submission JSON.
-Stdlib-only, no network. Input metadata files are data, never executed.
-Reads agent.json, metadata.json, or repo.json from a local repo
-directory, or explicit --name/--url/--entry-command/--version values,
-and writes JSON with exactly the leaderboard fields:
-  name, url, entry_command, version
-No other keys are written to the submission file.
-Exit codes: 0 written, 1 invalid metadata, 2 unreadable/bad JSON/usage.
+"""Generate and validate a hive receipt submission (offline, stdlib only).
+
+Usage:
+  python3 make_submission.py --name NAME --version X.Y.Z --out-dir DIR
+  python3 make_submission.py --validate PATH_TO_SUBMISSION_JSON
+
+Generation writes DIR/submission.json deterministically (sorted keys,
+no timestamp) and then validates it. Validation checks: top-level is
+an object with exactly name/version/receipts; name is a non-empty
+string; version is X.Y.Z with non-negative integers; receipts is a
+list of objects each with exactly id (non-empty string) and sha256
+(64 lowercase hex chars); receipt ids are unique; the embedded
+receipts_sha256 equals the SHA-256 of the canonical receipts JSON.
+Input files are data, never executed. Exit 0 ok, 2 on error.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
 import sys
 
-METADATA_FILES = ("agent.json", "metadata.json", "repo.json")
-VERSION_RE = re.compile(r"^v?[0-9]+\.[0-9]+\.[0-9]+([-.+][A-Za-z0-9.+-]+)?$")
-URL_RE = re.compile(r"^https?://[^\s/$.?#][^\s]*$")
-FIELDS = ("name", "url", "entry_command", "version")
+VERSION_RE = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+SHA_RE = re.compile(r"^[0-9a-f]{64}$")
+TOP_KEYS = {"name", "version", "receipts", "receipts_sha256"}
+RECEIPT_KEYS = {"id", "sha256"}
 
 
-def _first(d, keys):
-    for key in keys:
-        value = d.get(key)
-        if isinstance(value, str) and value.strip():
-            return value.strip()
-    return ""
+def receipts_hash(receipts):
+    canonical = json.dumps(receipts, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def normalize(meta, overrides=None):
-    if not isinstance(meta, dict):
-        raise ValueError("metadata must be a JSON object")
-    data = dict(meta)
-    if overrides:
-        data.update({k: v for k, v in overrides.items() if v})
-    return {
-        "name": _first(data, ("name", "agent_name", "id")),
-        "url": _first(data, ("url", "repo_url", "repository", "repository_url", "repo")),
-        "entry_command": _first(data, ("entry_command", "command", "entry", "run_command", "launch_command")),
-        "version": _first(data, ("version", "agent_version")),
-    }
+def build_submission(name, version, receipts=None):
+    if receipts is None:
+        receipts = [{"id": "receipt-1", "sha256": hashlib.sha256(b"hive-receipt-validator sample receipt").hexdigest()}]
+    obj = {"name": name, "version": version, "receipts": receipts, "receipts_sha256": receipts_hash(receipts)}
+    errors = validate_object(obj)
+    if errors:
+        raise ValueError("; ".join(errors))
+    return obj
 
 
-def validate(meta):
+def validate_object(obj):
     errors = []
-    if not meta.get("name"):
-        errors.append("name is required")
-    elif not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]*$", meta["name"]):
-        errors.append("name must be letters/digits/._- and start alphanumeric")
-    if not meta.get("url"):
-        errors.append("url is required")
-    elif not URL_RE.match(meta["url"]):
-        errors.append("url must be an http(s) URL")
-    if not meta.get("entry_command"):
-        errors.append("entry_command is required")
-    if not meta.get("version"):
-        errors.append("version is required")
-    elif not VERSION_RE.match(meta["version"]):
-        errors.append("version must look like 1.2.3 or v1.2.3")
+    if not isinstance(obj, dict):
+        return ["submission must be a JSON object"]
+    if set(obj.keys()) != TOP_KEYS:
+        errors.append("top-level keys must be exactly %s; got %s" % (sorted(TOP_KEYS), sorted(obj.keys())))
+        return errors
+    if not isinstance(obj["name"], str) or not obj["name"].strip():
+        errors.append("name must be a non-empty string")
+    if not isinstance(obj["version"], str) or not VERSION_RE.match(obj["version"]):
+        errors.append("version must be X.Y.Z (e.g. 0.1.0)")
+    if not isinstance(obj["receipts"], list) or not obj["receipts"]:
+        errors.append("receipts must be a non-empty list")
+        return errors
+    seen = set()
+    for i, r in enumerate(obj["receipts"]):
+        if not isinstance(r, dict) or set(r.keys()) != RECEIPT_KEYS:
+            errors.append("receipt %d must have exactly keys %s" % (i, sorted(RECEIPT_KEYS)))
+            continue
+        if not isinstance(r["id"], str) or not r["id"].strip():
+            errors.append("receipt %d id must be a non-empty string" % i)
+        elif r["id"] in seen:
+            errors.append("duplicate receipt id %r" % r["id"])
+        else:
+            seen.add(r["id"])
+        if not isinstance(r["sha256"], str) or not SHA_RE.match(r["sha256"]):
+            errors.append("receipt %d sha256 must be 64 lowercase hex chars" % i)
+    if not errors and obj.get("receipts_sha256") != receipts_hash(obj["receipts"]):
+        errors.append("receipts_sha256 does not match receipts")
     return errors
 
 
-def build_submission(meta, overrides=None):
-    normalized = normalize(meta, overrides)
-    errors = validate(normalized)
+def validate_file(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            obj = json.load(fh)
+    except OSError as exc:
+        raise ValueError("cannot read %r: %s" % (path, exc))
+    except json.JSONDecodeError as exc:
+        raise ValueError("invalid JSON in %r: %s" % (path, exc))
+    errors = validate_object(obj)
     if errors:
         raise ValueError("; ".join(errors))
-    return {field: normalized[field] for field in FIELDS}
+    return obj
 
 
-def load_metadata(repo_dir):
-    for fname in METADATA_FILES:
-        path = os.path.join(repo_dir, fname)
-        if os.path.isfile(path):
-            with open(path, encoding="utf-8") as fh:
-                data = json.load(fh)
-            if not isinstance(data, dict):
-                raise ValueError("%s must be a JSON object" % fname)
-            return data, path
-    return {}, ""
-
-
-def write_submission(submission, output_path):
-    with open(output_path, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(submission, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
-    return output_path
+def write_submission(obj, out_dir):
+    if not os.path.isdir(out_dir):
+        raise ValueError("out-dir does not exist or is not a directory: %s" % out_dir)
+    path = os.path.join(out_dir, "submission.json")
+    text = json.dumps(obj, sort_keys=True, indent=2) + "\n"
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+    return path
 
 
 def main(argv=None):
-    here = os.path.dirname(os.path.abspath(__file__))
-    parser = argparse.ArgumentParser(description="Write a leaderboard submission JSON from local repo metadata")
-    parser.add_argument("repo_dir", nargs="?", default=here, help="local agent repo directory containing agent.json/metadata.json/repo.json")
-    parser.add_argument("--output", default=os.path.join(here, "submission.json"))
-    parser.add_argument("--name")
-    parser.add_argument("--url")
-    parser.add_argument("--entry-command", dest="entry_command")
-    parser.add_argument("--version")
-    args = parser.parse_args(argv)
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--name", default="hive-receipt-validator")
+    p.add_argument("--version", default="0.1.0")
+    p.add_argument("--out-dir", default=None)
+    p.add_argument("--validate", default=None, metavar="PATH")
+    args = p.parse_args(argv)
     try:
-        if not os.path.isdir(args.repo_dir):
-            raise OSError("repo_dir not found: %s" % args.repo_dir)
-        meta, _src = load_metadata(args.repo_dir)
-        overrides = {"name": args.name, "url": args.url, "entry_command": args.entry_command, "version": args.version}
-        submission = build_submission(meta, overrides)
+        if args.validate:
+            validate_file(args.validate)
+            print("ok: %s is valid" % args.validate)
+            return 0
+        if not args.out_dir:
+            raise ValueError("--out-dir is required (or use --validate PATH)")
+        obj = build_submission(args.name, args.version)
+        path = write_submission(obj, args.out_dir)
+        validate_file(path)
+        print("name=%s version=%s wrote %s" % (obj["name"], obj["version"], path))
     except ValueError as exc:
-        if "must be a JSON object" in str(exc) or "Expecting" in str(exc) or "Invalid" in str(exc):
-            sys.stderr.write("error: %s\n" % exc)
-            return 2
-        sys.stderr.write("invalid metadata: %s\n" % exc)
-        return 1
-    except (OSError, json.JSONDecodeError) as exc:
-        sys.stderr.write("error: %s\n" % exc)
+        print("error: %s" % exc, file=sys.stderr)
         return 2
-    write_submission(submission, args.output)
-    print("name=%s version=%s wrote %s" % (submission["name"], submission["version"], args.output))
     return 0
 
 
