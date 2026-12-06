@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-06T05:30:21Z",
+  "written_at": "2026-12-06T11:31:36Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -54,10 +54,10 @@
     },
     {
       "id": "hive-receipt-validator",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/hive-receipt-validator/self_test.py",
-      "bundle": "proofs/prf-411-hive-receipt-validator-fb79aee.json",
-      "commit": "fb79aee514620b14f5ea88d7f22565c6c40e7c17"
+      "bundle": "proofs/prf-411-hive-receipt-validator-98c64bf.json",
+      "commit": "98c64bf5ff18428e7b96198ea252ca007c67c9fc"
     },
     {
       "id": "qwen-backlog-check",
