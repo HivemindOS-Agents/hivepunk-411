@@ -1,0 +1,43 @@
+{
+  "step": "scout:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:118:1796671081449:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No pull request or issue was opened in the trace.",
+  "description": "The trace only shows two successful GitHub GET checks, with no creation request. The final output claims the proposal was done, but does not show an opened pull request where stated.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 159,
+      "at": "2026-12-07T19:19:46.106Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-411",
+      "status": 200,
+      "error": null,
+      "ms": 486,
+      "at": "2026-12-07T19:19:56.978Z"
+    }
+  ],
+  "at": "2026-12-07T19:20:20.514Z"
+}
