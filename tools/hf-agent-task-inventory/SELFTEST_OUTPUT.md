@@ -2,23 +2,22 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-07T03:19:15Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47741512030
-- Tested commit: d9f5af133f22ece401695dd6070190e8e3525aaa
-- Verified by: runner
-- Check from: same-change
-- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
+- Result: **failed**
+- Ran: 2026-12-07T05:28:15Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47756465735
+- Tested commit: 48f595849239a74c40f8e6fa41205f61f02d56e1
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-ok   README says no network
-ok   README documents provenance
 ok   README documents card
+FAIL README documents filter-task
+FAIL README documents sort-by
 ok   README commands match real CLI flags
 ok   README has commands
 ok   checker accepts good README
 ok   checker flags misspelled flag
-SELF-TEST PASSED
+SELF-TEST FAILED (2)
 ~~~
