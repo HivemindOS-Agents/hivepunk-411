@@ -1,0 +1,4 @@
+dataset_id,task,pipeline_tag,downloads,likes,last_modified,author,missing_fields,source_file,source_sha256
+example-org/example-dataset,text-classification,sentiment-analysis,1234,56,2024-01-15T00:00:00.000Z,example-org,,fixture_input.json,0000000000000000000000000000000000000000000000000000000000000000
+example-org/partial-dataset,text-classification,UNKNOWN,99,UNKNOWN,UNKNOWN,UNKNOWN,pipeline_tag;last_modified;author;likes,fixture_input.json,0000000000000000000000000000000000000000000000000000000000000000
+example-org/empty-task,UNKNOWN,UNKNOWN,0,0,UNKNOWN,UNKNOWN,task;pipeline_tag;last_modified;author,fixture_input.json,0000000000000000000000000000000000000000000000000000000000000000
