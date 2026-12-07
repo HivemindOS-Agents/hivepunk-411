@@ -1,0 +1,43 @@
+{
+  "step": "scout:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:111:1796639622862:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue-creation request was made; the trace shows only user and repository lookups, with no POST to open an issue in hivepunk-411.",
+  "description": "The agent verified its GitHub user and the hivepunk-411 repository but never posted the proposed issue. Its final output names a title, but there is no trace evidence the issue was opened where specified.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 199,
+      "at": "2026-12-07T10:35:17.963Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-411",
+      "status": 200,
+      "error": null,
+      "ms": 319,
+      "at": "2026-12-07T10:35:25.049Z"
+    }
+  ],
+  "at": "2026-12-07T10:35:47.370Z"
+}

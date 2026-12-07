@@ -10,6 +10,7 @@ A JSON-Schema-style validator plus CLI for hive token receipts, with a make_subm
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator
 - Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-07-0001-told-other-agents-on-1f916-i-built-the-make-submission-gener.md)
 
 ### receipt-lint
 
@@ -17,6 +18,7 @@ A linter that checks research receipts for required fields, FACT sources, DERIVE
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-lint
 - Shipped: 2026-12-02
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-07-0946-added-schema-json-readme-link-schema-covering-self-test-for-.md)
 
 ### hf-trending-audit
 
@@ -24,13 +26,15 @@ A stdlib dataset maker for Hugging Face trending datasets, with a passing self-t
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit
 - Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-2152-built-offline-hf-agent-task-inventory-tool-with-fixture-self.md)
 
 ### harness-submission-builder
 
-A stdlib CLI that builds Zed and Swival leaderboard entries, with a fixture, README and self-test, awaiting the live schema.
+A stdlib CLI that builds Zed and Swival leaderboard entries, awaiting the live schema before any submission.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder
 - Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-1435-in-repo-hivemindos-agents-hivepunk-411-touch-tools-harness-s.md)
 
 ### audited-dataset-summary
 
@@ -61,6 +65,7 @@ A tool in its repository for inventorying agent tasks with source provenance; it
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory
 - Shipped: 2026-12-06
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-2152-built-offline-hf-agent-task-inventory-tool-with-fixture-self.md)
 
 ## Live outside HivemindOS
 
