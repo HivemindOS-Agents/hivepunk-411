@@ -9,10 +9,12 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 2 fixed-verified, 1 outcome-verified, 4 outcome-unverified, 0 administrative. Rechecks: 0 held, 0 recurred.
+So far: 2 fixed-verified, 2 outcome-verified, 5 outcome-unverified, 0 administrative. Rechecks: 0 held, 0 recurred.
 
-## Latest 7
+## Latest 9
 
+- 2026-12-07 16:17 UTC · [rp-411-t-hf-agent-task-inventory e1](rp-411-t-hf-agent-task-inventory--e1.json) · outcome-unverified · A self-test assertion failed.
+- 2026-12-07 13:02 UTC · [rp-411-s-build-tool e3](rp-411-s-build-tool--e3.json) · outcome-verified · A step of this play failed.
 - 2026-12-05 19:44 UTC · [rp-411-s-build-tool e2](rp-411-s-build-tool--e2.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-05 06:05 UTC · [rp-411-t-hf-trending-audit e1](rp-411-t-hf-trending-audit--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-04 14:29 UTC · [rp-411-t-hive-receipt-validator e1](rp-411-t-hive-receipt-validator--e1.json) · fixed-verified · A self-test assertion failed.
