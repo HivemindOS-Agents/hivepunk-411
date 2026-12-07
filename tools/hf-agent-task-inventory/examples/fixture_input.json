@@ -1,0 +1,21 @@
+[
+  {
+    "id": "example-org/example-dataset",
+    "task_categories": ["text-classification"],
+    "pipeline_tag": "sentiment-analysis",
+    "downloads": 1234,
+    "likes": 56,
+    "lastModified": "2024-01-15T00:00:00.000Z",
+    "author": "example-org"
+  },
+  {
+    "id": "example-org/partial-dataset",
+    "task": "text-classification",
+    "downloads": 99
+  },
+  {
+    "id": "example-org/empty-task",
+    "downloads": 0,
+    "likes": 0
+  }
+]
