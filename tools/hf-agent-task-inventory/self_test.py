@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline self-test for inventory.py (v3). No args, no network.
+"""Offline self-test for inventory.py (v4). No args, no network.
 
 Fixture is the in-folder synthetic export written only to temp dirs.
 """
@@ -147,6 +147,29 @@ def main():
     check("summary UNKNOWN tallies", s["unknown"]["task"] >= 1 and s["unknown"]["downloads"] == 1)
     check("summary fields only", set(s["unknown"]) == set(tool.FIELD_COLUMNS))
     check("summary text", "count: 4" in tool.summary_text(s))
+    # v4: filter-task
+    filtered = tool.filter_task(rows, "text-classification")
+    check("filter keeps only matching task", len(filtered) == 2 and all(r["task"] == "text-classification" for r in filtered))
+    check("filter is exact/case-sensitive", tool.filter_task(rows, "Text-Classification") == [] and tool.filter_task(rows, "text") == [])
+    check("filter excludes UNKNOWN task", all(r["dataset_id"] == "acme/complete-ds" for r in filtered))
+    check("filter no match empties", tool.filter_task(rows, "no-such-task") == [])
+    # v4: sort-by
+    by_dl = tool.sort_rows(rows, "downloads")
+    check("sort downloads desc UNKNOWN last", [r["downloads"] for r in by_dl] == [9999, 1200, 5, "UNKNOWN"])
+    by_likes = tool.sort_rows(rows, "likes")
+    check("sort likes desc UNKNOWN last", [r["likes"] for r in by_likes] == [34, 1, "UNKNOWN", "UNKNOWN"])
+    check("sort likes ties by dataset_id", [r["dataset_id"] for r in by_likes[2:]] == ["acme/bad-ds", "acme/sparse-ds"])
+    by_id = tool.sort_rows(rows, "dataset_id")
+    check("sort dataset_id asc", [r["dataset_id"] for r in by_id] == ["acme/bad-ds", "acme/complete-ds", "acme/complete-ds", "acme/sparse-ds"])
+    check("sort dataset_id stable on ties", by_id[1]["downloads"] == 1200 and by_id[2]["downloads"] == 9999)
+    check("sort deterministic", tool.sort_rows(rows, "downloads") == by_dl and tool.sort_rows(rows, "likes") == by_likes)
+    try:
+        tool.sort_rows(rows, "bogus")
+        check("sort bogus raises", False)
+    except ValueError:
+        check("sort bogus raises", True)
+    unk = tool.normalise_row({"downloads": 7})
+    check("sort dataset_id UNKNOWN last", tool.sort_rows([rows[0], unk], "dataset_id")[-1]["dataset_id"] == "UNKNOWN")
     with tempfile.TemporaryDirectory() as tmp:
         inp = os.path.join(tmp, "export.json")
         raw = (json.dumps({"datasets": FIXTURE})).encode("utf-8")
@@ -190,6 +213,25 @@ def main():
             ddj = json.load(fh)
         check("dedupe json dupes", ddj["duplicates_removed"] == 1)
         check("summary block fields only", set(ddj["summary"]["unknown"]) == set(tool.FIELD_COLUMNS))
+        # v4 CLI: filter + sort combined
+        rf = run_cli(inp, "--out-dir", out, "--prefix", "f", "--filter-task", "text-classification", "--sort-by", "downloads")
+        check("filter+sort CLI exits 0", rf.returncode == 0)
+        with open(os.path.join(out, "f.json"), encoding="utf-8") as fh:
+            fj = json.load(fh)
+        check("filter+sort json 2 rows", fj["count"] == 2 and all(row["task"] == "text-classification" for row in fj["rows"]))
+        check("filter+sort downloads desc", [row["downloads"] for row in fj["rows"]] == [9999, 1200])
+        rs = run_cli(inp, "--out-dir", out, "--prefix", "s", "--sort-by", "dataset_id")
+        check("sort-id CLI exits 1", rs.returncode == 1)
+        with open(os.path.join(out, "s.csv"), newline="", encoding="utf-8") as fh:
+            srecs = list(csv.DictReader(fh))
+        check("sort-id csv order UNKNOWN-safe", [rec["dataset_id"] for rec in srecs] == ["acme/bad-ds", "acme/complete-ds", "acme/complete-ds", "acme/sparse-ds"])
+        check("sort-by bogus exits 2", run_cli(inp, "--out-dir", out, "--sort-by", "bogus").returncode == 2)
+        check("filter empty tag exits 2", run_cli(inp, "--out-dir", out, "--filter-task", "  ").returncode == 2)
+        rn = run_cli(inp, "--out-dir", out, "--prefix", "none", "--filter-task", "no-such-task", "--summary")
+        check("filter no match exits 0 empty", rn.returncode == 0)
+        with open(os.path.join(out, "none.json"), encoding="utf-8") as fh:
+            nj = json.load(fh)
+        check("filter no match count 0", nj["count"] == 0 and nj["rows"] == [])
         other = os.path.join(tmp, "other.json")
         raw2 = (json.dumps(FIXTURE[:2])).encode("utf-8")
         with open(other, "wb") as fh:
@@ -206,8 +248,10 @@ def main():
         check("bad JSON exits 2", run_cli(bad, "--out-dir", out).returncode == 2)
         check("no args exits 2", run_cli().returncode == 2)
     flags = real_flags()
-    check("real flags", all(f in flags for f in ("--out-dir", "--prefix", "--dedupe-by-id", "--summary", "--dataset-card", "--help")))
+    check("real flags", all(f in flags for f in ("--out-dir", "--prefix", "--dedupe-by-id", "--summary", "--dataset-card", "--filter-task", "--sort-by", "--help")))
     check("dataset-card is store_true", flags["--dataset-card"] is False)
+    check("filter-task takes a value", flags["--filter-task"] is True)
+    check("sort-by takes a value", flags["--sort-by"] is True)
     with open(os.path.join(HERE, "README.md"), encoding="utf-8") as fh:
         text = fh.read()
     check("README warns untested live", "untested" in text.lower() and "live" in text.lower())
@@ -215,12 +259,14 @@ def main():
     check("README says no network", "no network" in text.lower())
     check("README documents provenance", "source_sha256" in text and "source_file" in text)
     check("README documents card", "--dataset-card" in text and "dataset-card.md" in text)
+    check("README documents filter-task", "--filter-task" in text and "exact" in text.lower())
+    check("README documents sort-by", "--sort-by" in text and "UNKNOWN last" in text)
     problems = check_readme(text, flags)
     for p_ in problems:
         print("     readme problem: " + p_)
     check("README commands match real CLI flags", problems == [])
     check("README has commands", len(extract_commands(text)) >= 2)
-    good = "~~~bash\npython3 inventory.py INPUT.json --out-dir out --dataset-card\n~~~\n"
+    good = "~~~bash\npython3 inventory.py INPUT.json --out-dir out --filter-task text-classification --sort-by downloads\n~~~\n"
     check("checker accepts good README", check_readme(good, flags) == [])
     typo = good.replace("--out-dir", "--outdir")
     check("checker flags misspelled flag", any("unknown flag --outdir" in e for e in check_readme(typo, flags)))
