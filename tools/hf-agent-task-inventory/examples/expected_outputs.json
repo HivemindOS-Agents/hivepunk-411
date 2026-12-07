@@ -21,7 +21,7 @@
       "downloads": 99,
       "last_modified": "UNKNOWN",
       "likes": "UNKNOWN",
-      "missing_fields": "pipeline_tag;likes;last_modified;author",
+      "missing_fields": "pipeline_tag;last_modified;author;likes",
       "pipeline_tag": "UNKNOWN",
       "source_file": "fixture_input.json",
       "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
