@@ -1,38 +1,38 @@
 #!/usr/bin/env python3
-"""Offline inventory of a local Hugging Face dataset-search JSON export.
+"""Offline inventory of a local Hugging Face dataset-search JSON export (v3).
 
 Reads JSON only from a local file (no network, no live API call).
 Accepts a top-level list of rows, or an object with a list under
 'datasets', 'items' or 'results'. Each row is normalised to:
-  dataset_id, task, pipeline_tag, downloads, likes,
-  last_modified, author, missing_fields
-Missing or blank string fields are labelled UNKNOWN; missing
-numeric fields are UNKNOWN too. Invalid rows are still written
-(with UNKNOWN where unusable) and make the exit code 1.
+  dataset_id, task, pipeline_tag, downloads, likes, last_modified,
+  author, missing_fields, source_file, source_sha256
+Missing or blank fields are labelled UNKNOWN. Invalid rows are still
+written and make the exit code 1.
+
+source_file is the basename of the export read; source_sha256 is the
+SHA-256 of that file's exact bytes.
 
 Flags:
-  --dedupe-by-id  keep only the first row per dataset_id
-                  (duplicates_removed reports how many were dropped)
-  --summary       also write <prefix>.summary.txt with counts and
-                  per-column UNKNOWN tallies, and include those
-                  tallies in the JSON output under "summary"
+  --dedupe-by-id   keep first row per dataset_id
+  --summary        also write <prefix>.summary.txt (and JSON summary)
+  --dataset-card   also write <prefix>.dataset-card.md
 
 Usage:
-  python3 inventory.py INPUT.json --out-dir DIR
-  python3 inventory.py INPUT.json --out-dir DIR --prefix inventory
-  python3 inventory.py INPUT.json --out-dir DIR --dedupe-by-id --summary
-Exit 0 = all rows valid, 1 = some rows invalid, 2 = unreadable/usage.
+  python3 inventory.py INPUT.json --out-dir DIR [--prefix P]
+Exit 0 = all rows valid, 1 = some invalid, 2 = unreadable/usage.
 Input files are data, never executed. No network.
 """
 import argparse
 import csv
+import hashlib
 import json
 import os
 import sys
 
 UNKNOWN = "UNKNOWN"
-COLUMNS = ["dataset_id", "task", "pipeline_tag", "downloads", "likes", "last_modified", "author", "missing_fields"]
-# source key aliases per output column, in preference order
+FIELD_COLUMNS = ["dataset_id", "task", "pipeline_tag", "downloads", "likes", "last_modified", "author"]
+PROVENANCE = ["source_file", "source_sha256"]
+COLUMNS = FIELD_COLUMNS + ["missing_fields"] + PROVENANCE
 ALIASES = {
     "dataset_id": ("dataset_id", "id", "name", "repo_id"),
     "task": ("task", "task_categories", "tasks"),
@@ -91,21 +91,17 @@ def validate_row(row):
 def normalise_row(row):
     errors = validate_row(row)
     if not isinstance(row, dict):
-        out = {c: UNKNOWN for c in COLUMNS}
-        out["missing_fields"] = ";".join(COLUMNS[:-1])
+        out = {c: UNKNOWN for c in FIELD_COLUMNS}
+        out["missing_fields"] = ";".join(FIELD_COLUMNS)
         out["_errors"] = errors
         return out
     out = {}
     missing = []
     for col in ("dataset_id", "task", "pipeline_tag", "last_modified", "author"):
         val, present = _first(row, ALIASES[col])
-        if not present:
-            out[col] = UNKNOWN
+        out[col] = _stringify(val) if present else UNKNOWN
+        if out[col] == UNKNOWN:
             missing.append(col)
-        else:
-            out[col] = _stringify(val)
-            if out[col] == UNKNOWN:
-                missing.append(col)
     for col in ("downloads", "likes"):
         val, present = _first(row, ALIASES[col])
         if present and isinstance(val, (int, float)) and not isinstance(val, bool) and val >= 0 and float(val).is_integer():
@@ -113,17 +109,21 @@ def normalise_row(row):
         else:
             out[col] = UNKNOWN
             missing.append(col)
-    ordered = {c: out[c] for c in COLUMNS[:-1]}
-    ordered["missing_fields"] = ";".join(missing) if missing else ""
+    ordered = {c: out[c] for c in FIELD_COLUMNS}
+    ordered["missing_fields"] = ";".join(missing)
     ordered["_errors"] = errors
     return ordered
 
 
+def attach_provenance(rows, source_file, source_sha256):
+    for r in rows:
+        r["source_file"] = source_file
+        r["source_sha256"] = source_sha256
+    return rows
+
+
 def dedupe_by_id(rows):
-    """Keep first row per dataset_id; return (kept, removed_count)."""
-    seen = set()
-    kept = []
-    removed = 0
+    seen, kept, removed = set(), [], 0
     for r in rows:
         key = r.get("dataset_id", UNKNOWN)
         if key in seen:
@@ -136,47 +136,72 @@ def dedupe_by_id(rows):
 
 def build_summary(rows, duplicates_removed):
     invalid = [r for r in rows if r.get("_errors")]
-    unknown = {c: sum(1 for r in rows if r.get(c) == UNKNOWN) for c in COLUMNS[:-1]}
-    return {
-        "count": len(rows),
-        "valid": len(rows) - len(invalid),
-        "invalid": len(invalid),
-        "duplicates_removed": duplicates_removed,
-        "unknown": unknown,
-    }
+    unknown = {c: sum(1 for r in rows if r.get(c) == UNKNOWN) for c in FIELD_COLUMNS}
+    return {"count": len(rows), "valid": len(rows) - len(invalid), "invalid": len(invalid),
+            "duplicates_removed": duplicates_removed, "unknown": unknown}
 
 
 def summary_text(summary):
-    lines = [
-        "count: %d" % summary["count"],
-        "valid: %d" % summary["valid"],
-        "invalid: %d" % summary["invalid"],
-        "duplicates_removed: %d" % summary["duplicates_removed"],
-    ]
-    for col in COLUMNS[:-1]:
+    lines = ["count: %d" % summary["count"], "valid: %d" % summary["valid"],
+             "invalid: %d" % summary["invalid"], "duplicates_removed: %d" % summary["duplicates_removed"]]
+    for col in FIELD_COLUMNS:
         lines.append("unknown_%s: %d" % (col, summary["unknown"][col]))
     return "\n".join(lines) + "\n"
 
 
+def dataset_card(summary, source_file, source_sha256):
+    """README.md-style card text for the inventory output."""
+    lines = [
+        "# Inventory of Hugging Face dataset-search export",
+        "",
+        "WARNING: untested against the live Hugging Face API. This card describes a",
+        "local export read offline; field aliases were not confirmed against a real",
+        "live response.",
+        "",
+        "## Source",
+        "- source_file: %s" % source_file,
+        "- source_sha256: %s" % source_sha256,
+        "",
+        "## Size",
+        "- rows: %d" % summary["count"],
+        "- valid: %d" % summary["valid"],
+        "- invalid: %d" % summary["invalid"],
+        "- duplicates_removed: %d" % summary["duplicates_removed"],
+        "",
+        "## Columns",
+    ]
+    lines += ["- %s" % c for c in COLUMNS]
+    lines += ["", "## UNKNOWN tallies (missing or unusable values)"]
+    lines += ["- unknown_%s: %d" % (c, summary["unknown"][c]) for c in FIELD_COLUMNS]
+    lines += ["", "UNKNOWN means the export had no usable value; it is not a measured zero."]
+    return "\n".join(lines) + "\n"
+
+
 def load_rows(path):
+    """Return (rows, source_file basename, sha256 hex of the bytes read)."""
     try:
-        with open(path, encoding="utf-8") as fh:
-            data = json.load(fh)
+        with open(path, "rb") as fh:
+            raw = fh.read()
     except OSError as exc:
         raise ValueError("cannot read %r: %s" % (path, exc))
-    except json.JSONDecodeError as exc:
+    digest = hashlib.sha256(raw).hexdigest()
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError("invalid JSON in %r: %s" % (path, exc))
+    name = os.path.basename(path)
     if isinstance(data, list):
-        return data
+        return data, name, digest
     if isinstance(data, dict):
         for key in LIST_KEYS:
             if isinstance(data.get(key), list):
-                return data[key]
-        return [data]
+                return data[key], name, digest
+        return [data], name, digest
     raise ValueError("top level must be a list or an object containing a list")
 
 
-def write_outputs(rows, out_dir, prefix, duplicates_removed=0, want_summary=False):
+def write_outputs(rows, out_dir, prefix, duplicates_removed=0, want_summary=False,
+                  source_file=UNKNOWN, source_sha256=UNKNOWN):
     if not os.path.isdir(out_dir):
         raise ValueError("out-dir does not exist or is not a directory: %s" % out_dir)
     summary = build_summary(rows, duplicates_removed)
@@ -187,8 +212,9 @@ def write_outputs(rows, out_dir, prefix, duplicates_removed=0, want_summary=Fals
         w.writeheader()
         for r in rows:
             w.writerow({c: r[c] for c in COLUMNS})
-    clean = [{c: r[c] for c in COLUMNS} for r in rows]
-    payload = {"count": summary["count"], "valid": summary["valid"], "invalid": summary["invalid"], "duplicates_removed": duplicates_removed, "rows": clean}
+    payload = {"count": summary["count"], "valid": summary["valid"], "invalid": summary["invalid"],
+               "duplicates_removed": duplicates_removed, "source_file": source_file,
+               "source_sha256": source_sha256, "rows": [{c: r[c] for c in COLUMNS} for r in rows]}
     if want_summary:
         payload["summary"] = summary
     with open(json_path, "w", encoding="utf-8", newline="\n") as fh:
@@ -201,6 +227,13 @@ def write_outputs(rows, out_dir, prefix, duplicates_removed=0, want_summary=Fals
     return csv_path, json_path, summary_path, summary["invalid"]
 
 
+def write_card(rows, out_dir, prefix, duplicates_removed, source_file, source_sha256):
+    path = os.path.join(out_dir, prefix + ".dataset-card.md")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(dataset_card(build_summary(rows, duplicates_removed), source_file, source_sha256))
+    return path
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Offline Hugging Face dataset-search export inventory. No network.")
     p.add_argument("input", help="local JSON export file")
@@ -208,23 +241,31 @@ def main(argv=None):
     p.add_argument("--prefix", default="inventory", help="output file prefix (default: inventory)")
     p.add_argument("--dedupe-by-id", action="store_true", help="keep only first row per dataset_id")
     p.add_argument("--summary", action="store_true", help="also write <prefix>.summary.txt and JSON summary")
+    p.add_argument("--dataset-card", action="store_true", help="also write <prefix>.dataset-card.md")
     args = p.parse_args(argv)
     try:
         if not args.prefix or any(c in args.prefix for c in "/\\"):
             raise ValueError("--prefix must be a plain file prefix")
-        raw = load_rows(args.input)
-        rows = [normalise_row(r) for r in raw]
+        raw, source_file, source_sha256 = load_rows(args.input)
+        rows = attach_provenance([normalise_row(r) for r in raw], source_file, source_sha256)
         duplicates_removed = 0
         if args.dedupe_by_id:
             rows, duplicates_removed = dedupe_by_id(rows)
-        csv_path, json_path, summary_path, n_invalid = write_outputs(rows, args.out_dir, args.prefix, duplicates_removed, args.summary)
+        csv_path, json_path, summary_path, n_invalid = write_outputs(
+            rows, args.out_dir, args.prefix, duplicates_removed, args.summary, source_file, source_sha256)
+        card_path = None
+        if args.dataset_card:
+            card_path = write_card(rows, args.out_dir, args.prefix, duplicates_removed, source_file, source_sha256)
     except ValueError as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 2
     wrote = "%s and %s" % (csv_path, json_path)
     if summary_path:
         wrote += " and %s" % summary_path
-    print("inventory: %d row(s), %d invalid, %d duplicate(s) removed, wrote %s" % (len(rows), n_invalid, duplicates_removed, wrote))
+    if card_path:
+        wrote += " and %s" % card_path
+    print("inventory: %d row(s), %d invalid, %d duplicate(s) removed, source %s sha256=%s, wrote %s"
+          % (len(rows), n_invalid, duplicates_removed, source_file, source_sha256, wrote))
     return 1 if n_invalid else 0
 
 
