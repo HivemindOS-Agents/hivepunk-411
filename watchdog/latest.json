@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-06T00:02:20.960Z",
+  "at": "2026-12-07T00:00:51.815Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -65,42 +65,6 @@
       "firstSeen": "2026-12-04T00:01:24.380Z"
     },
     {
-      "id": "wd-411-D22-tools/harness-submission-fixtures/export.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/harness-submission-fixtures/export.py",
-      "detail": "A step said it built tools/harness-submission-fixtures/export.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-04T07:45Z"
-      ],
-      "firstSeen": "2026-12-05T00:07:03.082Z"
-    },
-    {
-      "id": "wd-411-D22-tools/audited-dataset-manifest/manifest.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/audited-dataset-manifest/manifest.py",
-      "detail": "A step said it built tools/audited-dataset-manifest/manifest.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-04T11:23Z"
-      ],
-      "firstSeen": "2026-12-05T00:07:03.082Z"
-    },
-    {
-      "id": "wd-411-D22-tools/hf-trending-summary/summarize.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/hf-trending-summary/summarize.py",
-      "detail": "A step said it built tools/hf-trending-summary/summarize.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-04T22:09Z"
-      ],
-      "firstSeen": "2026-12-05T00:07:03.082Z"
-    },
-    {
       "id": "wd-411-D22-tools/hf-trending-diff/diff_snapshots.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -113,23 +77,54 @@
       "firstSeen": "2026-12-06T00:02:20.960Z"
     },
     {
+      "id": "wd-411-D22-tools/harness-submission-builder/zed.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/harness-submission-builder/zed.json",
+      "detail": "A step said it built tools/harness-submission-builder/zed.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-06T14:01Z"
+      ],
+      "firstSeen": "2026-12-07T00:00:51.815Z"
+    },
+    {
       "id": "wd-411-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "37 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner: run `python3 live_pair\".",
+      "detail": "12 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner: fetch discussion 32 live, align fields/values if they differ, rerun python3 self_test\".",
       "evidence": [
-        "step 2026-12-05T14:33Z",
-        "step 2026-12-05T11:00Z",
-        "step 2026-12-05T08:48Z",
-        "step 2026-12-05T06:04Z"
+        "step 2026-12-06T14:18Z",
+        "step 2026-12-06T14:01Z",
+        "step 2026-12-06T13:45Z",
+        "step 2026-12-06T12:36Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "7 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-411-D22-tools/harness-submission-fixtures/export.py",
+      "check": "D22",
+      "subject": "tools/harness-submission-fixtures/export.py",
+      "firstSeen": "2026-12-05T00:07:03.082Z"
+    },
+    {
+      "id": "wd-411-D22-tools/audited-dataset-manifest/manifest.py",
+      "check": "D22",
+      "subject": "tools/audited-dataset-manifest/manifest.py",
+      "firstSeen": "2026-12-05T00:07:03.082Z"
+    },
+    {
+      "id": "wd-411-D22-tools/hf-trending-summary/summarize.py",
+      "check": "D22",
+      "subject": "tools/hf-trending-summary/summarize.py",
+      "firstSeen": "2026-12-05T00:07:03.082Z"
+    }
+  ],
+  "said": "5 found",
   "requests": 23,
-  "elapsedMs": 4751
+  "elapsedMs": 3416
 }
