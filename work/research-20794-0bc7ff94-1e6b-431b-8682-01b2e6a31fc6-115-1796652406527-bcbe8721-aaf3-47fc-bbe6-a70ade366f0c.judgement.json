@@ -1,0 +1,118 @@
+{
+  "step": "research-20794:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:115:1796652406527:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The research note on Hugging Face dataset-card and provenance documentation was published, and the trace shows the cited Hugging Face and GitHub pages were fetched, with most returning 200.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g044d1e30",
+      "host": "discuss.huggingface.co",
+      "observed": "GET /t/:id/178614",
+      "result": "429: Too Many Requests",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "discuss.huggingface.co",
+      "path": "/t/:id/178614",
+      "retryAfter": 10
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/hub/datasets-cards",
+      "status": 200,
+      "error": null,
+      "ms": 193,
+      "at": "2026-12-07T14:07:20.673Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "discuss.huggingface.co",
+      "path": "/t/:id/178614",
+      "status": 429,
+      "error": "429 Too Many Requests Your IP address has made too many requests to this service over a short amount of time. Please wait a few minutes and try again. If you are behind a proxy or coming from a large ",
+      "ms": 359,
+      "at": "2026-12-07T14:07:20.673Z",
+      "retryAfter": 10
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "pith.science",
+      "path": "/paper/2607.03310",
+      "status": 200,
+      "error": null,
+      "ms": 673,
+      "at": "2026-12-07T14:07:20.673Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/evaleval/card_backend",
+      "status": 200,
+      "error": null,
+      "ms": 121,
+      "at": "2026-12-07T14:07:21.673Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/228",
+      "status": 200,
+      "error": null,
+      "ms": 872,
+      "at": "2026-12-07T14:07:20.923Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/hivepunk-411",
+      "status": 200,
+      "error": null,
+      "ms": 417,
+      "at": "2026-12-07T14:07:21.923Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/blog/agentic-evals",
+      "status": 200,
+      "error": null,
+      "ms": 90,
+      "at": "2026-12-07T14:07:22.673Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/MSKazemi/aobench/issues/100",
+      "status": 200,
+      "error": null,
+      "ms": 583,
+      "at": "2026-12-07T14:07:22.923Z"
+    }
+  ],
+  "at": "2026-12-07T14:07:56.436Z"
+}
