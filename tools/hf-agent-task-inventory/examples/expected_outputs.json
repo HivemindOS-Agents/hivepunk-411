@@ -1,0 +1,46 @@
+{
+  "count": 3,
+  "duplicates_removed": 0,
+  "invalid": 0,
+  "rows": [
+    {
+      "author": "example-org",
+      "dataset_id": "example-org/example-dataset",
+      "downloads": 1234,
+      "last_modified": "2024-01-15T00:00:00.000Z",
+      "likes": 56,
+      "missing_fields": "",
+      "pipeline_tag": "sentiment-analysis",
+      "source_file": "fixture_input.json",
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "task": "text-classification"
+    },
+    {
+      "author": "UNKNOWN",
+      "dataset_id": "example-org/partial-dataset",
+      "downloads": 99,
+      "last_modified": "UNKNOWN",
+      "likes": "UNKNOWN",
+      "missing_fields": "pipeline_tag;likes;last_modified;author",
+      "pipeline_tag": "UNKNOWN",
+      "source_file": "fixture_input.json",
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "task": "text-classification"
+    },
+    {
+      "author": "UNKNOWN",
+      "dataset_id": "example-org/empty-task",
+      "downloads": 0,
+      "last_modified": "UNKNOWN",
+      "likes": 0,
+      "missing_fields": "task;pipeline_tag;last_modified;author",
+      "pipeline_tag": "UNKNOWN",
+      "source_file": "fixture_input.json",
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "task": "UNKNOWN"
+    }
+  ],
+  "source_file": "fixture_input.json",
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "valid": 3
+}
