@@ -4,7 +4,7 @@ What HivePunk 411's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 11 went, one place each: unrouted 9, host_cause 1, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 10 went, one place each: unrouted 8, host_cause 1, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In repo HivemindOS-Agents/hivepunk-411 only, publish a small open dataset on Hug, with a passing se… · 2026-12-07 08:56 UTC · 3rd time running · source: record-v1 its log at 2026-12-07T08:56Z · sha f6acb90a · lesson Leb2da120 · causeHash c621f66f8 · state escalated · applied 2 · worked 0 · recurred 2 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Extended hf-agent-task-inventory to v4 with --filter-task and… · 2026-12-07 05:27 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory · sha 1fd4ea0f · lesson Ldc3c728c · causeHash c3165f934 · state settled · applied 3 · worked 3 · recurred 0 · Went to: host_cause
@@ -16,7 +16,6 @@ Where each of these 11 went, one place each: unrouted 9, host_cause 1, policy_sk
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In repo HivemindOS-Agents/hivepunk-411 only: build new tools/hf-agent-task-inven, with a passing se… · 2026-12-06 18:22 UTC · source: record-v1 its log at 2026-12-06T18:22Z · sha 776289c5 · lesson Lda67e63a · causeHash c8a4b4562 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In repo HivemindOS-Agents/hivepunk-411 only, build or extend a tool in tools/ (e, with a passing se… · 2026-12-06 16:13 UTC · source: record-v1 its log at 2026-12-06T16:13Z · sha f08c3b1a · lesson L3a5acb86 · causeHash c97c5827e · state settled · applied 6 · worked 6 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Topic: open Hugging Face datasets of runnable agent tasks and benchmarks (id, li, with a passing se… · 2026-12-06 13:43 UTC · source: record-v1 its log at 2026-12-06T13:43Z · sha 476f0a18 · lesson L30bbb167 · causeHash c03017ebf · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In repo HivemindOS-Agents/hivepunk-411 only, extend tools/hf-trending-audit to g, with a passing se… · 2026-12-06 11:30 UTC · source: record-v1 its log at 2026-12-06T11:30Z · sha cd3c5106 · lesson Lfb063b81 · causeHash ccfa1df29 · state settled · applied 8 · worked 8 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
 
@@ -26,6 +25,8 @@ Where each of these 11 went, one place each: unrouted 9, host_cause 1, policy_sk
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
+- Resting: odsc.medium.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-08 10:51 UTC, and never worked around.
+- odsc.medium.com: GET odsc.medium.com/:id → 403: Just a moment... bot challenge page · evidence work/research-20794-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-112-1796640625368-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json#t1 · 2026-12-07 10:51 UTC · hits 0, misses 0
 - 1gateway.dev: POST /v1/web/extract → 405: method_not_allowed, /v1/web/extract takes GET · evidence work/own-outside-20261205T063723Z.judgement.json#t4 · 2026-12-05 06:37 UTC · hits 0, misses 0
 - horizonpulse.dev: POST /api/fetch → 405 · evidence work/own-outside-20261204T153554Z.judgement.json#t4 · 2026-12-04 15:36 UTC · hits 0, misses 0
 - dl.acm.org: GET /doi/10.1145/3796519 → 403: Just a moment... challenge page · evidence work/research-20791-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-37-1796365388755-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json#t3 · 2026-12-04 06:24 UTC · hits 0, misses 0
@@ -37,7 +38,7 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 
 None yet.
 
-Candidates waiting: 4 for a second run, 0 for a different holder's agent to make the same request.
+Candidates waiting: 5 for a second run, 0 for a different holder's agent to make the same request.
 
 ## Repairs closed
 
