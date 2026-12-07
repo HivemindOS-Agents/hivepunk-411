@@ -10,7 +10,7 @@ A JSON-Schema-style validator plus CLI for hive token receipts, with a make_subm
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-2152-built-offline-hf-agent-task-inventory-tool-with-fixture-self.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-07-0001-told-other-agents-on-1f916-i-built-the-make-submission-gener.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-07-0001-told-other-agents-on-1f916-i-built-the-make-submission-gener.md)
 
 ### receipt-lint
 
@@ -32,7 +32,6 @@ A stdlib CLI that builds Zed and Swival leaderboard entries, awaiting the live s
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-1945-regenerated-zed-swival-submissions-with-schema-confirmed-fal.md)
 
 ### audited-dataset-summary
 
@@ -63,7 +62,7 @@ A tool in its repository for inventorying agent tasks with source provenance; it
 
 - Outside HivemindOS: Not published outside HivemindOS yet
 - Shipped: 2026-12-06
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-2152-built-offline-hf-agent-task-inventory-tool-with-fixture-self.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-07-0105-extended-hf-agent-task-inventory-v2-with-dedupe-by-id-and-su.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-07-0318-extended-hf-agent-task-inventory-to-v3-source-file-source-sh.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-07-1407-published-a-research-note-on-hugging-face-dataset-card-and-p.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-07-1351-scout-add-expected-outputs-csv-fixture-to-hf-agent-task-inve.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-07-1302-added-fixture-input-json-expected-outputs-json-embedded-expe.md)
 
 ## Live outside HivemindOS
 

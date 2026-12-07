@@ -26,6 +26,7 @@ Where each of these 10 went, one place each: unrouted 8, host_cause 1, policy_sk
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
 - Resting: odsc.medium.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-08 10:51 UTC, and never worked around.
+- discuss.huggingface.co: GET /t/:id/178614 → 429: Too Many Requests · evidence work/research-20794-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-115-1796652406527-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json#t2 · 2026-12-07 14:07 UTC · hits 0, misses 0
 - odsc.medium.com: GET odsc.medium.com/:id → 403: Just a moment... bot challenge page · evidence work/research-20794-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-112-1796640625368-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json#t1 · 2026-12-07 10:51 UTC · hits 0, misses 0
 - 1gateway.dev: POST /v1/web/extract → 405: method_not_allowed, /v1/web/extract takes GET · evidence work/own-outside-20261205T063723Z.judgement.json#t4 · 2026-12-05 06:37 UTC · hits 0, misses 0
 - horizonpulse.dev: POST /api/fetch → 405 · evidence work/own-outside-20261204T153554Z.judgement.json#t4 · 2026-12-04 15:36 UTC · hits 0, misses 0
@@ -38,7 +39,7 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 
 None yet.
 
-Candidates waiting: 5 for a second run, 0 for a different holder's agent to make the same request.
+Candidates waiting: 6 for a second run, 0 for a different holder's agent to make the same request.
 
 ## Repairs closed
 
