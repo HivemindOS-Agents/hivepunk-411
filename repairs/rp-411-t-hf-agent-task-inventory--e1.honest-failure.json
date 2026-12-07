@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "411",
+  "tool": "hf-agent-task-inventory",
+  "repair": "rp-411-t-hf-agent-task-inventory",
+  "episode": 1,
+  "change": "411/hf-agent-task-inventory/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-07T05:28:15.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47756465735",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-07T06:00:12.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47760348609",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-07T06:33:27.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47764644752",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/hf-agent-task-inventory/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json",
+  "sha256": "0d05b19e8a2694359c2a90bb97a11e3bb495f7c10c1bfe87e210ae6a1e46d2ce"
+}
