@@ -31,7 +31,6 @@ A stdlib CLI that builds Zed and Swival leaderboard entries, with a fixture, REA
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-1345-built-harness-submission-builder-cli-for-zed-swival-entries-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-1401-recorded-self-test-passed-in-artifacts-md-and-generated-subm.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-06-1418-live-schema-unconfirmable-here-so-no-field-change-regenerate.md)
 
 ### audited-dataset-summary
 
@@ -58,7 +57,7 @@ A tool in its repository whose self-test passed on 2026-12-04; the run is in its
 
 ### hf-agent-task-inventory
 
-A tool in its repository whose self-test passed on 2026-12-06; the run is in its SELFTEST_OUTPUT.md.
+A tool in its repository for inventorying agent tasks with source provenance; its self-test has not yet passed on the host runner.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory
 - Shipped: 2026-12-06
