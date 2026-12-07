@@ -2,23 +2,22 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-07T13:03:00Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47826254607
-- Tested commit: 9529553cbabe58a9c0809bb632446d7ee99f01bf
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-07T16:17:45Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47864561192
+- Tested commit: b9a58969b3d6eff87d5d5aa1eb5c14064c328b4c
+- Verified by: runner
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL README commands match real CLI flags
+ok   expected csv (embedded) matches expected json rows
 ok   fixture CLI run exits 0
-FAIL fixture actual rows match expected rows
+ok   fixture actual rows match expected rows
 ok   fixture actual sha equals recomputed fixture sha
 ok   fixture actual source_file
 ok   fixture actual counts match expected
-FAIL fixture generated csv matches expected rows
-ok   expected csv file if present matches
-SELF-TEST FAILED (3)
+ok   fixture generated csv matches expected rows
+SELF-TEST PASSED
 ~~~
