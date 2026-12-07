@@ -15,6 +15,21 @@ Writes `<prefix>.csv` and `<prefix>.json` (default prefix `inventory`)
 to an existing `--out-dir`. Exit 0 = all rows valid, 1 = some rows
 invalid, 2 = unreadable input or usage error.
 
+## Examples
+
+The `examples/` folder holds a small runnable fixture:
+
+- `examples/fixture_input.json` — 3-row input (complete, partial, zero-count)
+- `examples/expected_outputs.csv` — expected CSV for that fixture
+- `examples/expected_outputs.json` — expected JSON for that fixture
+
+Run `python3 self_test.py` (no arguments, offline) in this folder to
+regenerate the fixture output in a temp directory and compare it
+against `examples/expected_outputs.csv` and
+`examples/expected_outputs.json`. The `source_sha256` in the committed
+expected files is a 64-zero placeholder; the self-test recomputes the
+real fixture hash and checks it separately.
+
 ## Columns and provenance
 
 Each row is normalised to: `dataset_id`, `task`, `pipeline_tag`,
