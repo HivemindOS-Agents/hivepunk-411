@@ -40,6 +40,12 @@ empty tag exits 2.
 
 ### --sort-by downloads|likes|dataset_id
 
+Sort-by: --sort-by downloads|likes|dataset_id
+Sort values, exact wording: `--sort-by downloads|likes|dataset_id`,
+`--sort-by downloads | likes | dataset_id`,
+`--sort-by <downloads|likes|dataset_id>`, and
+`--sort-by downloads, likes, dataset_id`.
+
 Sorts output rows deterministically. `downloads` and `likes` sort
 descending, `dataset_id` ascending, with `UNKNOWN` last for the sorted
 column. Ties are broken by `dataset_id` ascending and then by original
