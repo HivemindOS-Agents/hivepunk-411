@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-07T05:58:59Z",
+  "written_at": "2026-12-07T12:12:45Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -49,8 +49,8 @@
       "id": "hf-agent-task-inventory",
       "says": "self-test fails",
       "self_test": "tools/hf-agent-task-inventory/self_test.py",
-      "bundle": "proofs/prf-411-hf-agent-task-inventory-48f5958.json",
-      "commit": "48f595849239a74c40f8e6fa41205f61f02d56e1"
+      "bundle": "proofs/prf-411-hf-agent-task-inventory-e445471.json",
+      "commit": "e445471ad7d979b44fe5479433a0d1db24bbe548"
     },
     {
       "id": "hf-dataset-export",
