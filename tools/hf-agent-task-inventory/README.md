@@ -26,6 +26,13 @@ the SHA-256 of that file's exact bytes, on every CSV and JSON row and at
 the JSON top level. Field aliases (for example `id`, `task_categories`,
 `download_count`, `lastModified`) are unconfirmed against the live API.
 
+## Schema
+
+`schema.json` in this folder is the JSON Schema plus data dictionary
+for every output column above, including `source_file`/`source_sha256`,
+the `UNKNOWN` code, and one example row. Validate rows against it
+before consuming the CSV/JSON.
+
 ## Filtering and sorting
 
 ### --filter-task <tag>
