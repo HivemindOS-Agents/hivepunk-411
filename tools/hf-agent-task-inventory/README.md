@@ -7,7 +7,7 @@ No network; no live API call. Input files are data and are never executed.
 
 ~~~bash
 python3 inventory.py INPUT.json --out-dir out
-python3 inventory.py INPUT.json --out-dir out --filter-task text-classification --sort-by downloads
+python3 inventory.py INPUT.json --out-dir out --prefix inventory --filter-task text-classification --sort-by downloads
 python3 inventory.py INPUT.json --out-dir out --dedupe-by-id --summary --dataset-card --sort-by dataset_id
 ~~~
 
