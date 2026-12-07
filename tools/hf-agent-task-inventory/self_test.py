@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Offline self-test for inventory.py + schema.json. No args, no network."""
-import argparse, json, os, re, shlex, subprocess, sys, tempfile
+"""Offline self-test for inventory.py + schema.json + examples/. No args, no network."""
+import argparse, csv, hashlib, io, json, os, re, shlex, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import inventory as tool
 FAILS = []
 FENCES = ("~~~", "`" * 3)
 FLAG_RE = re.compile(r"(?<![\w-])--[a-z][a-z-]*")
+PLACEHOLDER_SHA = "0" * 64
+EXPECTED_CSV = (
+    "dataset_id,task,pipeline_tag,downloads,likes,last_modified,author,missing_fields,source_file,source_sha256\n"
+    "example-org/example-dataset,text-classification,sentiment-analysis,1234,56,2024-01-15T00:00:00.000Z,example-org,,fixture_input.json," + PLACEHOLDER_SHA + "\n"
+    "example-org/partial-dataset,text-classification,UNKNOWN,99,UNKNOWN,UNKNOWN,UNKNOWN,pipeline_tag;likes;last_modified;author,fixture_input.json," + PLACEHOLDER_SHA + "\n"
+    "example-org/empty-task,UNKNOWN,UNKNOWN,0,0,UNKNOWN,UNKNOWN,task;pipeline_tag;last_modified;author,fixture_input.json," + PLACEHOLDER_SHA + "\n"
+)
 
 def check(name, ok):
     print(("ok   " if ok else "FAIL ") + name)
@@ -72,8 +79,22 @@ def valid_example(row):
     if not isinstance(row["missing_fields"], str): return False
     return all(isinstance(row[c], str) and row[c] for c in ("task", "pipeline_tag", "last_modified", "author", "source_file"))
 
+def parse_csv_text(text):
+    rows = list(csv.DictReader(io.StringIO(text)))
+    for r in rows:
+        for c in ("downloads", "likes"):
+            if r[c] != "UNKNOWN":
+                try: r[c] = int(r[c])
+                except ValueError: pass
+    return rows
+
+def norm_rows(rows, sha):
+    out = []
+    for r in rows:
+        d = dict(r); d["source_sha256"] = sha; out.append(d)
+    return out
+
 def main():
-    # schema parses and covers all columns
     spath = os.path.join(HERE, "schema.json")
     check("schema.json exists", os.path.isfile(spath))
     try:
@@ -98,15 +119,13 @@ def main():
     check("example_row values valid", valid_example(ex) if isinstance(ex, dict) else False)
     check("downloads/likes allow UNKNOWN", all("UNKNOWN" in json.dumps(props.get(c, {})) for c in ("downloads", "likes")))
     check("source_sha256 pattern is 64-hex", "{64}" in props.get("source_sha256", {}).get("pattern", ""))
-    # inventory rows conform to schema columns
     row = tool.attach_provenance([tool.normalise_row({"id": "a/b", "task": ["text-classification"], "downloads": 10, "likes": 1, "lastModified": "2024-01-01", "author": "x"})], "export.json", "0"*64)[0]
     plain = {c: row[c] for c in tool.COLUMNS}
     check("normalised row keys are COLUMNS", set(plain) == set(tool.COLUMNS))
     check("normalised row values valid vs schema rules", valid_example(plain))
     check("normalised row missing_fields empty-chain", plain["missing_fields"] == "pipeline_tag")
     bad = tool.attach_provenance([tool.normalise_row({})], "e.json", "0"*64)[0]
-    check("empty row missing_fields lists data fields", bad["missing_fields"] == ";".join(tool.FIELD_COLUMNS))
-    # README checks
+    check("empty row missing_fields lists data fields", bad["missing_fields"] == "dataset_id;task;pipeline_tag;last_modified;author;downloads;likes")
     with open(os.path.join(HERE, "README.md"), encoding="utf-8") as fh: text = fh.read()
     check("README documents card", "--dataset-card" in text and "dataset-card.md" in text)
     check("README documents filter-task", "--filter-task" in text)
@@ -118,7 +137,6 @@ def main():
     for p in probs: print("     readme problem: " + p)
     check("README commands match real CLI flags", probs == [])
     check("README has commands", len(cmds(text)) >= 1)
-    # CLI smoke: filter + sort on fixture
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(tmp, "in.json")
         data = [{"id": "b/b", "task": "text-classification", "downloads": 5, "likes": 1}, {"id": "a/a", "task": "other", "downloads": 99, "likes": 9}, {"id": "c/c", "task": "text-classification"}]
@@ -130,6 +148,38 @@ def main():
         check("CLI rows cover COLUMNS", all(set(x) == set(tool.COLUMNS) for x in payload["rows"]))
         check("CLI provenance matches schema", payload["source_file"] == "in.json" and re.fullmatch(r"[0-9a-f]{64}", payload["source_sha256"]) is not None)
         check("CLI invalid sort-by exits 2", run_cli(src, "--out-dir", tmp, "--sort-by", "nope").returncode == 2)
+    # examples/ fixture offline vs expected outputs
+    exdir = os.path.join(HERE, "examples")
+    fixture = os.path.join(exdir, "fixture_input.json")
+    exp_json_path = os.path.join(exdir, "expected_outputs.json")
+    check("examples/fixture_input.json exists", os.path.isfile(fixture))
+    check("examples/expected_outputs.json exists", os.path.isfile(exp_json_path))
+    if os.path.isfile(fixture) and os.path.isfile(exp_json_path):
+        with open(fixture, "rb") as fh: fixture_bytes = fh.read()
+        real_sha = hashlib.sha256(fixture_bytes).hexdigest()
+        try:
+            fixture_data = json.loads(fixture_bytes.decode("utf-8"))
+            check("fixture parses as 3-row list", isinstance(fixture_data, list) and len(fixture_data) == 3)
+        except Exception as e:
+            print("FAIL fixture parses: %s" % e); check("fixture parses", False)
+        with open(exp_json_path, encoding="utf-8") as fh: exp = json.load(fh)
+        check("expected json count 3 valid 3 invalid 0", exp.get("count") == 3 and exp.get("valid") == 3 and exp.get("invalid") == 0)
+        check("expected json source_file", exp.get("source_file") == "fixture_input.json")
+        check("expected json sha is 64-hex", re.fullmatch(r"[0-9a-f]{64}", str(exp.get("source_sha256", ""))) is not None)
+        exp_rows = exp.get("rows", [])
+        check("expected json rows cover COLUMNS", len(exp_rows) == 3 and all(set(x) == set(tool.COLUMNS) for x in exp_rows))
+        check("expected csv (embedded) matches expected json rows", parse_csv_text(EXPECTED_CSV) == exp_rows)
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_cli(fixture, "--out-dir", tmp)
+            check("fixture CLI run exits 0", r.returncode == 0)
+            with open(os.path.join(tmp, "inventory.json"), encoding="utf-8") as fh: actual = json.load(fh)
+            check("fixture actual rows match expected rows", norm_rows(actual.get("rows", []), PLACEHOLDER_SHA) == norm_rows(exp_rows, PLACEHOLDER_SHA))
+            check("fixture actual sha equals recomputed fixture sha", actual.get("source_sha256") == real_sha)
+            check("fixture actual source_file", actual.get("source_file") == "fixture_input.json")
+            check("fixture actual counts match expected", actual.get("count") == exp.get("count") and actual.get("valid") == exp.get("valid") and actual.get("invalid") == exp.get("invalid"))
+            with open(os.path.join(tmp, "inventory.csv"), encoding="utf-8") as fh: csv_rows = parse_csv_text(fh.read())
+            check("fixture generated csv matches expected rows", norm_rows(csv_rows, PLACEHOLDER_SHA) == norm_rows(exp_rows, PLACEHOLDER_SHA))
+            check("expected csv file if present matches", (not os.path.isfile(os.path.join(exdir, "expected_outputs.csv"))) or parse_csv_text(open(os.path.join(exdir, "expected_outputs.csv"), encoding="utf-8").read()) == exp_rows)
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 
