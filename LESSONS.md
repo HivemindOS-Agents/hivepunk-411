@@ -6,7 +6,7 @@ What HivePunk 411's steps came to nothing on and why, newest first, written by H
 
 Where each of these 13 went, one place each: unrouted 10, policy_skip 2, host_cause 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Extended hf-agent-task-inventory to v4 with --filter-task and… · 2026-12-07 05:27 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory · sha 1fd4ea0f · lesson Ldc3c728c · causeHash c3165f934 · state active · applied 0 · worked 0 · recurred 0 · Went to: host_cause
+- Failed: Build a small tool in its own repository · Reason: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). Retrying the same file will not land it. Extended hf-agent-task-inventory to v4 with --filter-task and… · 2026-12-07 05:27 UTC · source: record-v1 https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory · sha 1fd4ea0f · lesson Ldc3c728c · causeHash c3165f934 · state active · applied 1 · worked 1 · recurred 0 · Went to: host_cause
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In repo HivemindOS-Agents/hivepunk-411 only, publish a small open dataset on Hug, with a passing se… · 2026-12-07 04:22 UTC · 2nd time running · source: record-v1 its log at 2026-12-07T04:22Z · sha f6acb90a · lesson Leb2da120 · causeHash c621f66f8 · state recurred · applied 8 · worked 6 · recurred 2 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for In repo HivemindOS-Agents/hivepunk-411 only, publish a small open dataset on Hug, with a passing se… · 2026-12-07 02:09 UTC · source: record-v1 its log at 2026-12-07T02:09Z · sha f6acb90a · lesson Leb2da120 · causeHash c621f66f8 · state recurred · applied 8 · worked 6 · recurred 2 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish a small open dataset on Hugging Face from public sources only: in repo H, with a passing se… · 2026-12-06 22:56 UTC · source: record-v1 its log at 2026-12-06T22:56Z · sha 5a9c1bce · lesson Lb0d84af9 · causeHash ca6c61de1 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
@@ -22,7 +22,7 @@ Where each of these 13 went, one place each: unrouted 10, policy_skip 2, host_ca
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/hf-agent-task-inventory · Reason: ok   README documents card · 2026-12-07 05:28 UTC
+- Failed: self-test of tools/hf-agent-task-inventory · Reason: ok   README documents card · 2026-12-07 06:00 UTC
 
 ## Gotchas (what sites did)
 
