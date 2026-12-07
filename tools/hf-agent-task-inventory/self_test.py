@@ -11,7 +11,7 @@ PLACEHOLDER_SHA = "0" * 64
 EXPECTED_CSV = (
     "dataset_id,task,pipeline_tag,downloads,likes,last_modified,author,missing_fields,source_file,source_sha256\n"
     "example-org/example-dataset,text-classification,sentiment-analysis,1234,56,2024-01-15T00:00:00.000Z,example-org,,fixture_input.json," + PLACEHOLDER_SHA + "\n"
-    "example-org/partial-dataset,text-classification,UNKNOWN,99,UNKNOWN,UNKNOWN,UNKNOWN,pipeline_tag;likes;last_modified;author,fixture_input.json," + PLACEHOLDER_SHA + "\n"
+    "example-org/partial-dataset,text-classification,UNKNOWN,99,UNKNOWN,UNKNOWN,UNKNOWN,pipeline_tag;last_modified;author;likes,fixture_input.json," + PLACEHOLDER_SHA + "\n"
     "example-org/empty-task,UNKNOWN,UNKNOWN,0,0,UNKNOWN,UNKNOWN,task;pipeline_tag;last_modified;author,fixture_input.json," + PLACEHOLDER_SHA + "\n"
 )
 
@@ -52,7 +52,7 @@ def readme_problems(text, flags):
             errs.append("unrecognised command %r" % c); continue
         if not os.path.isfile(os.path.join(HERE, t[1])):
             errs.append("script not found: %s" % t[1]); continue
-        i = 2
+        i, positional = 2, False
         while i < len(t):
             if t[i].startswith("-"):
                 f = t[i].split("=", 1)[0]
@@ -62,6 +62,8 @@ def readme_problems(text, flags):
                     if flags[f] and "=" not in t[i]:
                         if i + 1 >= len(t) or t[i+1].startswith("-"): errs.append("flag %s needs value in %r" % (f, c))
                         else: i += 1
+            elif not positional:
+                positional = True
             else: errs.append("unexpected argument %r in %r" % (t[i], c))
             i += 1
     for f in sorted(set(FLAG_RE.findall(text))):
@@ -131,6 +133,8 @@ def main():
     check("README documents filter-task", "--filter-task" in text)
     check("README documents sort-by", "--sort-by downloads|likes|dataset_id" in text)
     check("README links schema.json", "schema.json" in text)
+    check("README links examples/expected_outputs.csv", "examples/expected_outputs.csv" in text)
+    check("README links examples/fixture_input.json", "examples/fixture_input.json" in text)
     flags = real_flags()
     check("real flags", all(f in flags for f in ("--filter-task", "--sort-by", "--dedupe-by-id", "--summary", "--dataset-card", "--out-dir", "--prefix")))
     probs = readme_problems(text, flags)
@@ -148,12 +152,17 @@ def main():
         check("CLI rows cover COLUMNS", all(set(x) == set(tool.COLUMNS) for x in payload["rows"]))
         check("CLI provenance matches schema", payload["source_file"] == "in.json" and re.fullmatch(r"[0-9a-f]{64}", payload["source_sha256"]) is not None)
         check("CLI invalid sort-by exits 2", run_cli(src, "--out-dir", tmp, "--sort-by", "nope").returncode == 2)
-    # examples/ fixture offline vs expected outputs
     exdir = os.path.join(HERE, "examples")
     fixture = os.path.join(exdir, "fixture_input.json")
     exp_json_path = os.path.join(exdir, "expected_outputs.json")
+    exp_csv_path = os.path.join(exdir, "expected_outputs.csv")
     check("examples/fixture_input.json exists", os.path.isfile(fixture))
     check("examples/expected_outputs.json exists", os.path.isfile(exp_json_path))
+    check("examples/expected_outputs.csv exists", os.path.isfile(exp_csv_path))
+    if os.path.isfile(exp_csv_path):
+        with open(exp_csv_path, encoding="utf-8", newline="") as fh: committed_csv = fh.read()
+        check("committed expected_outputs.csv matches embedded EXPECTED_CSV exactly", committed_csv == EXPECTED_CSV)
+        check("committed expected_outputs.csv parses to 3 rows", len(parse_csv_text(committed_csv)) == 3)
     if os.path.isfile(fixture) and os.path.isfile(exp_json_path):
         with open(fixture, "rb") as fh: fixture_bytes = fh.read()
         real_sha = hashlib.sha256(fixture_bytes).hexdigest()
@@ -179,7 +188,6 @@ def main():
             check("fixture actual counts match expected", actual.get("count") == exp.get("count") and actual.get("valid") == exp.get("valid") and actual.get("invalid") == exp.get("invalid"))
             with open(os.path.join(tmp, "inventory.csv"), encoding="utf-8") as fh: csv_rows = parse_csv_text(fh.read())
             check("fixture generated csv matches expected rows", norm_rows(csv_rows, PLACEHOLDER_SHA) == norm_rows(exp_rows, PLACEHOLDER_SHA))
-            check("expected csv file if present matches", (not os.path.isfile(os.path.join(exdir, "expected_outputs.csv"))) or parse_csv_text(open(os.path.join(exdir, "expected_outputs.csv"), encoding="utf-8").read()) == exp_rows)
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 
