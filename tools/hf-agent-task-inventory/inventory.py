@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline inventory of a local Hugging Face dataset-search JSON export (v3).
+"""Offline inventory of a local Hugging Face dataset-search JSON export (v4).
 
 Reads JSON only from a local file (no network, no live API call).
 Accepts a top-level list of rows, or an object with a list under
@@ -16,6 +16,18 @@ Flags:
   --dedupe-by-id   keep first row per dataset_id
   --summary        also write <prefix>.summary.txt (and JSON summary)
   --dataset-card   also write <prefix>.dataset-card.md
+  --filter-task T  keep only rows whose normalised task == T
+                   (exact, case-sensitive)
+  --sort-by KEY    sort output rows by downloads, likes or dataset_id
+                   (deterministic; UNKNOWN last for the sorted column)
+
+Processing order: filter, then dedupe, then sort. Summary/card/JSON
+counts therefore describe the rows actually written.
+
+Sort order: downloads/likes descending, dataset_id ascending; ties
+are broken by dataset_id ascending and then by original order
+(stable sort), so repeated runs on the same input give the same
+output. UNKNOWN in the sorted column always sorts last.
 
 Usage:
   python3 inventory.py INPUT.json --out-dir DIR [--prefix P]
@@ -33,6 +45,7 @@ UNKNOWN = "UNKNOWN"
 FIELD_COLUMNS = ["dataset_id", "task", "pipeline_tag", "downloads", "likes", "last_modified", "author"]
 PROVENANCE = ["source_file", "source_sha256"]
 COLUMNS = FIELD_COLUMNS + ["missing_fields"] + PROVENANCE
+SORT_KEYS = ("downloads", "likes", "dataset_id")
 ALIASES = {
     "dataset_id": ("dataset_id", "id", "name", "repo_id"),
     "task": ("task", "task_categories", "tasks"),
@@ -132,6 +145,27 @@ def dedupe_by_id(rows):
         seen.add(key)
         kept.append(r)
     return kept, removed
+
+
+def filter_task(rows, tag):
+    """Keep only rows whose normalised task exactly equals tag."""
+    return [r for r in rows if r.get("task", UNKNOWN) == tag]
+
+
+def sort_rows(rows, sort_by):
+    """Deterministic sort; UNKNOWN last for the sorted column."""
+    if sort_by not in SORT_KEYS:
+        raise ValueError("--sort-by must be one of: %s" % ", ".join(SORT_KEYS))
+    def key(r):
+        val = r.get(sort_by, UNKNOWN)
+        is_unknown = 1 if val == UNKNOWN else 0
+        ds = r.get("dataset_id", UNKNOWN)
+        ds = ds if isinstance(ds, str) else UNKNOWN
+        if sort_by == "dataset_id":
+            return (is_unknown, ds if not is_unknown else "", "")
+        numeric = -val if not is_unknown and isinstance(val, (int, float)) else 0
+        return (is_unknown, numeric, ds)
+    return sorted(rows, key=key)
 
 
 def build_summary(rows, duplicates_removed):
@@ -242,15 +276,23 @@ def main(argv=None):
     p.add_argument("--dedupe-by-id", action="store_true", help="keep only first row per dataset_id")
     p.add_argument("--summary", action="store_true", help="also write <prefix>.summary.txt and JSON summary")
     p.add_argument("--dataset-card", action="store_true", help="also write <prefix>.dataset-card.md")
+    p.add_argument("--filter-task", metavar="TAG", default=None, help="keep only rows whose normalised task exactly equals TAG")
+    p.add_argument("--sort-by", choices=SORT_KEYS, default=None, help="sort rows by downloads, likes or dataset_id (UNKNOWN last)")
     args = p.parse_args(argv)
     try:
         if not args.prefix or any(c in args.prefix for c in "/\\"):
             raise ValueError("--prefix must be a plain file prefix")
+        if args.filter_task is not None and not args.filter_task.strip():
+            raise ValueError("--filter-task must be a non-empty tag")
         raw, source_file, source_sha256 = load_rows(args.input)
         rows = attach_provenance([normalise_row(r) for r in raw], source_file, source_sha256)
+        if args.filter_task is not None:
+            rows = filter_task(rows, args.filter_task.strip())
         duplicates_removed = 0
         if args.dedupe_by_id:
             rows, duplicates_removed = dedupe_by_id(rows)
+        if args.sort_by is not None:
+            rows = sort_rows(rows, args.sort_by)
         csv_path, json_path, summary_path, n_invalid = write_outputs(
             rows, args.out_dir, args.prefix, duplicates_removed, args.summary, source_file, source_sha256)
         card_path = None
