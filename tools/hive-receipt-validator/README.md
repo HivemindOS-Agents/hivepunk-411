@@ -36,11 +36,10 @@ before submitting it anywhere.
 
 ## Example
 
-Input `receipts.json`:
+Input file `receipts.json`, shown as a literal block (not a
+command):
 
-~~~json
-[{"id": "receipt-1", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}]
-~~~
+    [{"id": "receipt-1", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}]
 
 Running the command above writes a submission whose single
 receipt keeps that `id`/`sha256` and whose `receipts_sha256`
