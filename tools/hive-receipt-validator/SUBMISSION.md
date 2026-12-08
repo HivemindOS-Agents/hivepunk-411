@@ -1,28 +1,36 @@
-# SUBMISSION — hive-receipt-validator
+# SUBMISSION - hive-receipt-validator
 
-Documentation only: it posts nothing, uploads nothing, and includes no keys or credentials. Field names below were reconciled with `make_submission.py`'s real output; where this file previously described different fields, those descriptions were stale and have been removed.
+Documentation only: it posts nothing, uploads nothing, and holds no keys
+or credentials. The fields and flags below are the ones this folder's
+scripts really use. Where an earlier version of this file described
+`--out-dir` or `--validate`, those names were wrong and have been removed.
 
 ## Real output fields of make_submission.py
 
-`make_submission.py` writes `submission.json` with exactly these fields, no others:
+- name - string, default `hive-receipt-validator`
+- version - semver X.Y.Z, default `0.1.0`
+- receipts - non-empty list of objects with exactly `id` and `sha256`,
+  sorted by `id` in the output
+- receipts_sha256 - SHA-256 of the canonical JSON of that sorted list
+  (sorted keys, compact separators, UTF-8)
 
-- `name` — string, e.g. `hive-receipt-validator` (default; or `--name`)
-- `version` — string in `X.Y.Z` form, e.g. `0.1.0` (default; or `--version`)
-- `receipts` — non-empty list of objects, each with exactly `id` (non-empty string) and `sha256` (64 lowercase hex chars). The sample receipt built in has id `receipt-1`.
-- `receipts_sha256` — SHA-256 of the canonical JSON of `receipts` (sorted keys, compact separators), as computed by `receipts_hash()` in `make_submission.py`.
-
-Generate it with (exact commands in README.md):
+No other fields are written. Run the scripts from this folder:
 
 ~~~bash
-cd tools/hive-receipt-validator
-python3 make_submission.py --name hive-receipt-validator --version 0.1.0 --out-dir /tmp/out
-python3 make_submission.py --validate /tmp/out/submission.json
+python3 make_submission.py receipts.json --out submission.json --name hive-receipt-validator --version 0.1.0
+python3 validate.py submission.json
 ~~~
 
-If `name`, `version`, `receipts` or `receipts_sha256` changes, regenerate `submission.json` and update any copy-paste text to match it exactly.
+`validate.py` reads either a bare receipts list (as in
+`sample_receipts.json`) or a submission object, and exits 0 only when the
+object is valid, 1 when it is not, 2 when the file or JSON is unreadable.
 
-## What is untested / could not be confirmed
+## Untested / not confirmed
 
-- A leaderboard or forum layout built around any other field set (for example name/url/entry_command/version) does not match this tool's real output fields and must not be used as-is. The live discussion page was not fetched here, so its current required fields could not be confirmed; re-check the live page before any submission, and adapt the post to its actual fields.
-- Posting itself is untested by design: no comment was posted, no account was used, and no submission status is claimed.
-- `self_test.py` does not cross-check this file against `submission.json`; it checks the README commands against the CLI and the generation/validation behaviour. See ARTIFACTS.md for the recorded host run.
+- The real Harness Leaderboard field names, endpoint, and any signature
+  were never checked against the live service. Treat output as a draft.
+- `receipts_sha256` is a local canonicalisation convention, not a
+  confirmed upstream requirement.
+- Submitting or posting anywhere is the owner's step, not this tool's.
+- The `submission.json` committed in this folder is still a placeholder;
+  regenerate it with the command above before relying on it.
