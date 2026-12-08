@@ -6,12 +6,12 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-14 tools, each with its own folder under `tools/`.
+15 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`audited-dataset-summary`](./tools/audited-dataset-summary/): Stdlib-only tool that builds manifest.json for the audited trending dataset. It reads the copied audited_trending.csv fixture in this… (self-test passes; canonical artifact: this folder at its newest commit)
-- [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
@@ -23,6 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-dir-ingest`](./tools/receipt-dir-ingest/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (has a self-test; canonical artifact: this folder at its newest commit)
+- [`receipt-to-dataset-pipeline`](./tools/receipt-to-dataset-pipeline/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
