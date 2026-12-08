@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-07T00:00:51.815Z",
+  "at": "2026-12-08T00:13:48.830Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -65,18 +65,6 @@
       "firstSeen": "2026-12-04T00:01:24.380Z"
     },
     {
-      "id": "wd-411-D22-tools/hf-trending-diff/diff_snapshots.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/hf-trending-diff/diff_snapshots.py",
-      "detail": "A step said it built tools/hf-trending-diff/diff_snapshots.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-05T01:11Z"
-      ],
-      "firstSeen": "2026-12-06T00:02:20.960Z"
-    },
-    {
       "id": "wd-411-D22-tools/harness-submission-builder/zed.json",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -89,42 +77,54 @@
       "firstSeen": "2026-12-07T00:00:51.815Z"
     },
     {
+      "id": "wd-411-D22-tools/hf-agent-task-inventory/summary.txt",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/hf-agent-task-inventory/summary.txt",
+      "detail": "A step said it built tools/hf-agent-task-inventory/summary.txt; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-07T01:05Z"
+      ],
+      "firstSeen": "2026-12-08T00:13:48.830Z"
+    },
+    {
+      "id": "wd-411-D22-tools/hf-agent-task-inventory/expected_outputs.csv",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/hf-agent-task-inventory/expected_outputs.csv",
+      "detail": "A step said it built tools/hf-agent-task-inventory/expected_outputs.csv; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-07T21:31Z"
+      ],
+      "firstSeen": "2026-12-08T00:13:48.830Z"
+    },
+    {
       "id": "wd-411-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "12 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for owner: fetch discussion 32 live, align fields/values if they differ, rerun python3 self_test\".",
+      "detail": "15 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"md; left for owner/host is that run and its log\".",
       "evidence": [
-        "step 2026-12-06T14:18Z",
-        "step 2026-12-06T14:01Z",
-        "step 2026-12-06T13:45Z",
-        "step 2026-12-06T12:36Z"
+        "step 2026-12-07T21:31Z",
+        "step 2026-12-07T18:29Z",
+        "step 2026-12-07T13:02Z",
+        "step 2026-12-07T09:46Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-411-D22-tools/harness-submission-fixtures/export.py",
+      "id": "wd-411-D22-tools/hf-trending-diff/diff_snapshots.py",
       "check": "D22",
-      "subject": "tools/harness-submission-fixtures/export.py",
-      "firstSeen": "2026-12-05T00:07:03.082Z"
-    },
-    {
-      "id": "wd-411-D22-tools/audited-dataset-manifest/manifest.py",
-      "check": "D22",
-      "subject": "tools/audited-dataset-manifest/manifest.py",
-      "firstSeen": "2026-12-05T00:07:03.082Z"
-    },
-    {
-      "id": "wd-411-D22-tools/hf-trending-summary/summarize.py",
-      "check": "D22",
-      "subject": "tools/hf-trending-summary/summarize.py",
-      "firstSeen": "2026-12-05T00:07:03.082Z"
+      "subject": "tools/hf-trending-diff/diff_snapshots.py",
+      "firstSeen": "2026-12-06T00:02:20.960Z"
     }
   ],
-  "said": "5 found",
+  "said": "6 found",
   "requests": 23,
-  "elapsedMs": 3416
+  "elapsedMs": 3408
 }

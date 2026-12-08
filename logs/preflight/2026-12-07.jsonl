@@ -1,0 +1,2 @@
+{"ts":"2026-12-07T22:36:01.091Z","check":"target-provenance","tool":"service.call","place":"outside:agensi.opendata.best","mode":"enforce","outcome":"admit","targets":[{"kind":"payee","value":"0x5aDEcdcD11abD13Ab021B611C67929816C398d04","admit":"typed:bazaar.payTo"}],"removed_spans":[]}
+{"day":"2026-12-07","go":14,"stopped":0,"fell_back":0,"target_provenance":{"checked":1,"would_refuse":0}}
