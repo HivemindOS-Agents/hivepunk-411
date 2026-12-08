@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T19:25:08.295Z",
+  "at": "2026-12-08T21:55:26.539Z",
   "tools": [
     {
       "tool": "audited-dataset-summary",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/audited-dataset-summary",
-      "passed": true
-    },
-    {
-      "tool": "claude-messages-adapter",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/claude-messages-adapter",
       "passed": true
     },
     {
@@ -60,6 +55,11 @@
     {
       "tool": "receipt-dir-ingest",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-dir-ingest",
+      "passed": true
+    },
+    {
+      "tool": "receipt-to-dataset-pipeline",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-to-dataset-pipeline",
       "passed": true
     }
   ]
