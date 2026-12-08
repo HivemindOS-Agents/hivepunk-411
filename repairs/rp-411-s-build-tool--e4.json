@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-s-build-tool",
+  "episode": 4,
+  "repairKind": "step:build-tool",
+  "artifact": "build-tool",
+  "source": {
+    "type": "host-step",
+    "ref": "step:build:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:106",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "Not committed by the host: README.md (one step's files are at most 30,000 characters in all).",
+    "hash": "not committed by the host: readme.md one steps files are at most # characters in all.",
+    "laterCauses": [
+      "Judge gave none for this failed build-tool step; run step build:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:128."
+    ],
+    "hashes": [
+      "not committed by the host: readme.md one steps files are at most # characters in all.",
+      "judge gave none for this failed build-tool step; run step build: -#e#b-#b-#- :#"
+    ]
+  },
+  "openedAt": "2026-12-07T05:27:49.916Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 3
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48055912706"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a build-tool step ended done (build:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:129); its judge passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48055912706)",
+    "at": "2026-12-08T12:04:26.328Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-15T12:04:26.328Z",
+  "cause_code": "host-record-gap",
+  "cause_class": "host-cause",
+  "cause_line": "The host's record gave no reason for this failure; the gap is the host's.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
