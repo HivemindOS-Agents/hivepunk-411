@@ -16,11 +16,6 @@ Exit 0 = written, 2 = unreadable/invalid input or usage error.
 positional `INPUT.json`, `--out`, `--name`, `--version` (plus
 the automatic `-h` / `--help`).
 
-Sibling `validate.py` re-checks a written submission (or a bare
-receipts list, e.g. `sample_receipts.json`) and exits 0 only when
-valid. `SUBMISSION.md` describes the real output fields and the same
-two commands.
-
 ## Input
 
 One of:
@@ -43,12 +38,12 @@ for the full shape. Validate the output against `schema.json`
 before submitting it anywhere.
 
 `make_submission.py` also provides `validate_object(data)`,
-used by `validate.py`: it accepts a submission object only
-when its keys are exactly `name`, `version`, `receipts`,
-`receipts_sha256`, its receipts rebuild to themselves (unique
-ids, sorted, 64-hex lowercase `sha256`), and `receipts_sha256`
-matches the recomputed canonical hash. It returns a list of
-errors; an empty list means valid.
+used by the sibling `validate.py`: it accepts a submission
+object only when its keys are exactly `name`, `version`,
+`receipts`, `receipts_sha256`, its receipts rebuild to
+themselves (unique ids, sorted, 64-hex lowercase `sha256`),
+and `receipts_sha256` matches the recomputed canonical hash.
+It returns a list of errors; an empty list means valid.
 
 ## Example
 
