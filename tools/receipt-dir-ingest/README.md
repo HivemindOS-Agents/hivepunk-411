@@ -26,8 +26,11 @@ a `receipts` list, or a bare list. Files that cannot be read,
 are not JSON, or have no usable receipt are skipped silently:
 a usable receipt needs a non-empty whitespace-free `id` and a
 64-hex hash under `sha256` or `hash` (a `0x` prefix is allowed,
-upper-case is lowered). Duplicate ids are an error, as is a
-directory with no usable receipts.
+upper-case is lowered). The hash keys are tried in order:
+`sha256` first, then `hash`, so a receipt whose `sha256` is
+missing or not 64-hex but whose `hash` is valid is still used.
+Duplicate ids are an error, as is a directory with no usable
+receipts.
 
 ## Output
 
