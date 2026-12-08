@@ -77,6 +77,32 @@ def build_submission(data, name, version):
     }
 
 
+def validate_object(data):
+    """Validate a submission object as written by build_submission().
+
+    Returns a list of error strings; an empty list means valid.
+    Used by validate.py, which imports this function. Checks the
+    exact top-level keys, the name/version, that receipts rebuild
+    to themselves (unique ids, 64-hex sha256, sorted by id), and
+    that receipts_sha256 is the canonical hash of the receipts.
+    """
+    if not isinstance(data, dict):
+        return ["submission must be an object"]
+    expected = {"name", "version", "receipts", "receipts_sha256"}
+    if set(data.keys()) != expected:
+        return ["submission must have exactly keys name, version, receipts, receipts_sha256"]
+    try:
+        rebuilt = build_submission(data.get("receipts"), data.get("name"), data.get("version"))
+    except ValueError as exc:
+        return [str(exc)]
+    errors = []
+    if data["receipts"] != rebuilt["receipts"]:
+        errors.append("receipts must be sorted by id with 64-hex lowercase sha256 values")
+    if data.get("receipts_sha256") != rebuilt["receipts_sha256"]:
+        errors.append("receipts_sha256 does not match canonical receipts hash")
+    return errors
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Generate a Harness Leaderboard submission from a receipt JSON.")
     p.add_argument("input", metavar="INPUT.json")
