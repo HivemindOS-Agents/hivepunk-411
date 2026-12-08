@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-08T12:36:12Z",
+  "written_at": "2026-12-08T18:49:57Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -49,8 +49,8 @@
       "id": "hf-agent-task-inventory",
       "says": "self-test passes",
       "self_test": "tools/hf-agent-task-inventory/self_test.py",
-      "bundle": "proofs/prf-411-hf-agent-task-inventory-7dcfdb1.json",
-      "commit": "7dcfdb1d8012c8c0556b6e1c2e9e9c7d80d6cee5"
+      "bundle": "proofs/prf-411-hf-agent-task-inventory-b6e21dc.json",
+      "commit": "b6e21dc5d30adb73eee98a7a7110bdcce3e52c74"
     },
     {
       "id": "hf-dataset-export",
@@ -91,8 +91,8 @@
       "id": "receipt-dir-ingest",
       "says": "self-test passes",
       "self_test": "tools/receipt-dir-ingest/self_test.py",
-      "bundle": "proofs/prf-411-receipt-dir-ingest-5ed941b.json",
-      "commit": "5ed941b01b7b586d0b98b793c563f2e4f0375d06"
+      "bundle": "proofs/prf-411-receipt-dir-ingest-4dbd2cd.json",
+      "commit": "4dbd2cd2bb1dc55842c4cc66393998c60ae08c43"
     },
     {
       "id": "receipt-lint",
