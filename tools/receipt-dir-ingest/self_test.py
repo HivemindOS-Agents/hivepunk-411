@@ -61,14 +61,19 @@ def main():
             json.dump({"id": "receipt-b", "hash": "0xBA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD"}, fh)
         with open(os.path.join(d, "2026-01-01-alpha.json"), "w") as fh:
             json.dump({"id": "receipt-a", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, fh)
+        with open(os.path.join(d, "2026-01-03-gamma.json"), "w") as fh:
+            json.dump({"id": "receipt-c", "sha256": "zz", "hash": "0x" + "0" * 64}, fh)
         with open(os.path.join(d, "notes.json"), "w") as fh:
             fh.write(json.dumps({"title": "not a receipt"}))
         with open(os.path.join(d, "readme.txt"), "w") as fh:
-            fh.write('{"id": "receipt-c", "sha256": "' + "0" * 64 + '"}')
+            fh.write('{"id": "receipt-d", "sha256": "' + "0" * 64 + '"}')
         loaded = tool.load_receipts_from_dir(d)
         exp = [{"id": "receipt-a", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
-               {"id": "receipt-b", "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}]
+               {"id": "receipt-b", "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"},
+               {"id": "receipt-c", "sha256": "0" * 64}]
         check("load_receipts_from_dir sorted, normalised, skips non-receipts", loaded == exp)
+        check("hash fallback when sha256 invalid", tool.normalise_receipt({"id": "x", "sha256": "zz", "hash": "0x" + "1" * 64}) == {"id": "x", "sha256": "1" * 64})
+        check("no usable hash rejected", tool.normalise_receipt({"id": "x", "sha256": "zz", "hash": "nope"}) is None)
         outp = os.path.join(tmp, "submission.json")
         r = run_cli("--from-dir", d, "--out", outp, "--name", "receipt-dir-ingest", "--version", "0.1.0")
         check("CLI from-dir exits 0", r.returncode == 0)
