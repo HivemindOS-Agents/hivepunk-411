@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "receipt-dir-ingest submission",
+  "description": "Submission object written by ingest.py. Unconfirmed against any live leaderboard schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "receipts", "receipts_sha256"],
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "receipts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "sha256"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "receipts_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}
