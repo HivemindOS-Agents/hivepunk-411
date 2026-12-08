@@ -12,6 +12,9 @@ python3 make_submission.py receipts.json --out submission.json --name hive-recei
 
 If `--out` is omitted the submission is printed to stdout.
 Exit 0 = written, 2 = unreadable/invalid input or usage error.
+`python3 make_submission.py --help` lists the same flags:
+positional `INPUT.json`, `--out`, `--name`, `--version` (plus
+the automatic `-h` / `--help`).
 
 ## Input
 
@@ -33,6 +36,14 @@ of the canonical JSON of the sorted receipts array
 (`sort_keys`, compact separators, UTF-8). See `schema.json`
 for the full shape. Validate the output against `schema.json`
 before submitting it anywhere.
+
+`make_submission.py` also provides `validate_object(data)`,
+used by the sibling `validate.py`: it accepts a submission
+object only when its keys are exactly `name`, `version`,
+`receipts`, `receipts_sha256`, its receipts rebuild to
+themselves (unique ids, sorted, 64-hex lowercase `sha256`),
+and `receipts_sha256` matches the recomputed canonical hash.
+It returns a list of errors; an empty list means valid.
 
 ## Example
 
