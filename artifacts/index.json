@@ -1,0 +1,66 @@
+{
+  "schema": "hive.artifacts-index/v1",
+  "at": "2026-12-08T01:14:58.905Z",
+  "tools": [
+    {
+      "tool": "audited-dataset-summary",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/audited-dataset-summary",
+      "passed": true
+    },
+    {
+      "tool": "claude-messages-adapter",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/claude-messages-adapter",
+      "passed": true
+    },
+    {
+      "tool": "harness-checker-report",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-checker-report",
+      "passed": true
+    },
+    {
+      "tool": "harness-submission-builder",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder",
+      "passed": true
+    },
+    {
+      "tool": "harness-submission-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-check",
+      "passed": true
+    },
+    {
+      "tool": "hf-agent-task-inventory",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory",
+      "passed": true
+    },
+    {
+      "tool": "hf-dataset-export",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+      "passed": true
+    },
+    {
+      "tool": "hf-trending-audit",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit",
+      "passed": true
+    },
+    {
+      "tool": "hive-receipt-validator",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "passed": false
+    },
+    {
+      "tool": "qwen-backlog-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/qwen-backlog-check",
+      "passed": true
+    },
+    {
+      "tool": "receipt-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-check",
+      "passed": true
+    },
+    {
+      "tool": "receipt-lint",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-lint",
+      "passed": true
+    }
+  ]
+}
