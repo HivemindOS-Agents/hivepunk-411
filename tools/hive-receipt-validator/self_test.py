@@ -38,7 +38,6 @@ def cmds(text):
     return out
 
 def main():
-    # --- core build: two receipts, unsorted input, 0x hash ---
     data = [{"id": "receipt-2", "hash": "0xBA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD"},
             {"id": "receipt-1", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}]
     sub = tool.build_submission(data, "hive-receipt-validator", "0.1.0")
@@ -49,9 +48,7 @@ def main():
     check("receipts sorted and 0x hash normalised", sub["receipts"] == exp_receipts)
     check("receipts_sha256 matches independent canonical hash", sub["receipts_sha256"] == exp_hash)
     check("top-level keys", set(sub) == {"name", "version", "receipts", "receipts_sha256"})
-    # expected output text (byte-for-byte shape written by the CLI)
     exp_text = json.dumps({"name": "hive-receipt-validator", "version": "0.1.0", "receipts": exp_receipts, "receipts_sha256": exp_hash}, sort_keys=True, indent=2) + "\n"
-    # --- error cases raise ValueError ---
     for label, bad in [("duplicate id", [{"id": "a", "sha256": "0"*64}, {"id": "a", "sha256": "1"*64}]),
                        ("bad sha", [{"id": "a", "sha256": "xyz"}]),
                        ("empty list", []),
@@ -65,7 +62,9 @@ def main():
         tool.build_submission(data, "n", "1.0"); check("rejects bad version", False)
     except ValueError:
         check("rejects bad version", True)
-    # --- CLI on the README example (single empty-hash receipt) ---
+    check("validate_object accepts built submission", tool.validate_object(sub) == [])
+    bad_sub = dict(sub); bad_sub["receipts_sha256"] = "0" * 64
+    check("validate_object rejects wrong receipts_sha256", tool.validate_object(bad_sub) != [])
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(tmp, "receipts.json"); outp = os.path.join(tmp, "submission.json")
         open(src, "w").write(json.dumps([{"id": "receipt-1", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}]))
@@ -80,14 +79,12 @@ def main():
         open(src, "w").write(json.dumps([{"id": "a", "sha256": "nope"}]))
         check("CLI bad receipt exits 2", run_cli(src).returncode == 2)
         check("CLI missing file exits 2", run_cli(os.path.join(tmp, "nope.json")).returncode == 2)
-    # --- schema covers the emitted object ---
     with open(os.path.join(HERE, "schema.json"), encoding="utf-8") as fh: schema = json.load(fh)
     check("schema properties cover submission keys", set(schema.get("properties", {})) == set(sub))
     check("schema required covers submission keys", set(schema.get("required", [])) == set(sub))
     check("schema additionalProperties false", schema.get("additionalProperties") is False)
     check("schema sha pattern 64-hex", "{64}" in schema["properties"]["receipts"]["items"]["properties"]["sha256"]["pattern"])
     check("schema receipts minItems 1", schema["properties"]["receipts"]["minItems"] == 1)
-    # --- README / CLI flag consistency ---
     with open(os.path.join(HERE, "README.md"), encoding="utf-8") as fh: text = fh.read()
     check("README mentions untested", "Untested" in text)
     check("README links schema.json", "schema.json" in text)
