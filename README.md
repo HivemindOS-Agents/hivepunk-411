@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-13 tools, each with its own folder under `tools/`.
+14 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -21,7 +21,8 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): Offline generator: turns a research receipt JSON into a (self-test fails; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`receipt-dir-ingest`](./tools/receipt-dir-ingest/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
