@@ -1,36 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "schema.json",
-  "title": "hf-agent-task-inventory output row",
-  "description": "One normalised row written to the CSV and JSON outputs of inventory.py. Offline local-export schema; live Hugging Face field aliases are unconfirmed.",
+  "title": "hf-agent-benchmark-export dataset row",
+  "description": "One JSON Lines row in dataset.jsonl written by export.py, per receipt. Unconfirmed against any live benchmark schema.",
   "type": "object",
-  "required": ["dataset_id", "task", "pipeline_tag", "downloads", "likes", "last_modified", "author", "missing_fields", "source_file", "source_sha256"],
   "additionalProperties": false,
+  "required": ["id", "sha256", "submission", "version", "receipts_sha256", "receipt_index", "receipt_count"],
   "properties": {
-    "dataset_id": {"type": "string", "minLength": 1, "pattern": "^\\S+$", "description": "Canonical dataset identifier, no whitespace. UNKNOWN = missing/blank/non-string in export, or a list/dict/bool value."},
-    "task": {"type": "string", "minLength": 1, "description": "Normalised task category (list values joined with ';'). UNKNOWN = missing/blank or dict/bool value; UNKNOWN never matches --filter-task."},
-    "pipeline_tag": {"type": "string", "minLength": 1, "description": "Normalised pipeline tag (list values joined with ';'). UNKNOWN = missing/blank or dict/bool value."},
-    "downloads": {"description": "Download count. UNKNOWN = missing/blank/non-numeric/negative/non-integer/bool value; UNKNOWN is not a measured zero.", "anyOf": [{"type": "integer", "minimum": 0}, {"const": "UNKNOWN"}]},
-    "likes": {"description": "Like count. UNKNOWN = missing/blank/non-numeric/negative/non-integer/bool value; UNKNOWN is not a measured zero.", "anyOf": [{"type": "integer", "minimum": 0}, {"const": "UNKNOWN"}]},
-    "last_modified": {"type": "string", "minLength": 1, "description": "Last-modified value as text from the export (not parsed as a date). UNKNOWN = missing/blank or dict/bool value."},
-    "author": {"type": "string", "minLength": 1, "description": "Author/owner as text. UNKNOWN = missing/blank or dict/bool value."},
-    "missing_fields": {"type": "string", "description": "Semicolon-joined names of the seven data fields (dataset_id, task, pipeline_tag, downloads, likes, last_modified, author) whose value is UNKNOWN, in that order; empty string when none are missing. Never contains provenance fields."},
-    "source_file": {"type": "string", "minLength": 1, "description": "Basename (not a path) of the local JSON export read. UNKNOWN only in synthetic/no-source contexts."},
-    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Lowercase hex SHA-256 of the exact bytes of source_file. UNKNOWN only in synthetic/no-source contexts."}
-  },
-  "examples": [{"dataset_id": "example-org/example-dataset", "task": "text-classification", "pipeline_tag": "sentiment-analysis", "downloads": 1234, "likes": 56, "last_modified": "2024-01-15T00:00:00.000Z", "author": "example-org", "missing_fields": "", "source_file": "export.json", "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"}],
-  "example_row": {"dataset_id": "example-org/example-dataset", "task": "text-classification", "pipeline_tag": "sentiment-analysis", "downloads": 1234, "likes": 56, "last_modified": "2024-01-15T00:00:00.000Z", "author": "example-org", "missing_fields": "", "source_file": "export.json", "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"},
-  "data_dictionary": [
-    {"column": "dataset_id", "type": "string", "unknown_code": "UNKNOWN", "meaning": "Canonical dataset id; UNKNOWN if missing/blank/non-string."},
-    {"column": "task", "type": "string", "unknown_code": "UNKNOWN", "meaning": "Normalised task; UNKNOWN if missing/blank/dict/bool."},
-    {"column": "pipeline_tag", "type": "string", "unknown_code": "UNKNOWN", "meaning": "Normalised pipeline tag; UNKNOWN if missing/blank/dict/bool."},
-    {"column": "downloads", "type": "integer>=0 or UNKNOWN", "unknown_code": "UNKNOWN", "meaning": "Download count; UNKNOWN is not zero."},
-    {"column": "likes", "type": "integer>=0 or UNKNOWN", "unknown_code": "UNKNOWN", "meaning": "Like count; UNKNOWN is not zero."},
-    {"column": "last_modified", "type": "string", "unknown_code": "UNKNOWN", "meaning": "Last-modified text; UNKNOWN if missing/blank/dict/bool."},
-    {"column": "author", "type": "string", "unknown_code": "UNKNOWN", "meaning": "Author/owner text; UNKNOWN if missing/blank/dict/bool."},
-    {"column": "missing_fields", "type": "string", "unknown_code": "(empty string = none missing)", "meaning": "';'-joined data-field names that are UNKNOWN; empty if none."},
-    {"column": "source_file", "type": "string", "unknown_code": "UNKNOWN (synthetic only)", "meaning": "Basename of export read."},
-    {"column": "source_sha256", "type": "string 64-hex", "unknown_code": "UNKNOWN (synthetic only)", "meaning": "SHA-256 hex of exact export bytes."}
-  ],
-  "unknown_codes": [{"code": "UNKNOWN", "meaning": "No usable value in the local export for that field; not a measured zero. The only UNKNOWN code used."}]
+    "id": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "submission": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "receipts_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "receipt_index": {"type": "integer", "minimum": 0},
+    "receipt_count": {"type": "integer", "minimum": 1}
+  }
 }
