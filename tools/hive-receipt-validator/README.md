@@ -1,24 +1,61 @@
 # hive-receipt-validator
 
-Offline, stdlib-only wrapper around `make_submission.py`: it builds a deterministic `submission.json` receipt from a name and version, then validates its structure (exact keys, `X.Y.Z` version, unique receipt ids, 64-char hex receipt hashes, and a matching `receipts_sha256`).
+Offline generator: turns a research receipt JSON into a
+Harness Leaderboard submission object. No network; input files
+are data and are never executed.
 
-## Exact commands
+## Use
 
 ~~~bash
-cd tools/hive-receipt-validator
-python3 self_test.py
-python3 make_submission.py --name cli-agent --version 0.1.0 --out-dir /tmp/out
-python3 make_submission.py --validate /tmp/out/submission.json
+python3 make_submission.py receipts.json --out submission.json --name hive-receipt-validator --version 0.1.0
 ~~~
 
-`self_test.py` takes no arguments, uses only temporary directories, and makes no network calls. Generation requires an existing `--out-dir`; a missing directory, a bad version, or invalid JSON exits 2 with `error: ...` on stderr.
+If `--out` is omitted the submission is printed to stdout.
+Exit 0 = written, 2 = unreadable/invalid input or usage error.
 
-## README self-check
+## Input
 
-`self_test.py` also checks this README against the tool's real CLI. It reads the flags from `make_submission.py`'s own argparse parser, then checks that every command above uses only real flags with values where needed, that every real flag is shown in at least one command, and that no unknown flag appears anywhere in this file. It also runs the `make_submission.py` commands above offline in a temporary directory (`/tmp/out` is remapped to a temp dir) and requires exit 0. The checker is itself tested against deliberately broken README text.
+One of:
 
-## Untested / could not confirm
+- a list: `[{"id": "receipt-1", "sha256": "<64 hex>"}]`
+- `{"receipts": [{"id": "receipt-1", "sha256": "<64 hex>"}]}`
+- a single receipt object, optionally using `hash` instead of
+  `sha256` (a `0x` prefix is allowed and stripped)
 
-- Live or remote receipt verification is UNTESTED: no live fetch, registry, or network check was made, and none is claimed.
-- Real-world receipt formats beyond the sample receipt built into `make_submission.py` are untested.
-- No pass is claimed here: the author step did not run the tests. The host runner's `SELFTEST_OUTPUT.md` in this folder is the evidence; see `ARTIFACTS.md`.
+Each receipt needs a non-empty, whitespace-free `id` and a
+64-hex `sha256`. Duplicate ids are rejected.
+
+## Output
+
+`submission.json` holds `name`, `version` (semver `X.Y.Z`),
+`receipts` sorted by `id`, and `receipts_sha256`: the SHA-256
+of the canonical JSON of the sorted receipts array
+(`sort_keys`, compact separators, UTF-8). See `schema.json`
+for the full shape. Validate the output against `schema.json`
+before submitting it anywhere.
+
+## Example
+
+Input `receipts.json`:
+
+~~~json
+[{"id": "receipt-1", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}]
+~~~
+
+Running the command above writes a submission whose single
+receipt keeps that `id`/`sha256` and whose `receipts_sha256`
+is the SHA-256 of `[{"id":"receipt-1","sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}]`
+in canonical form. `python3 self_test.py` in this folder
+reproduces this example (and a two-receipt case) in a temp
+directory and compares it byte-for-byte with expected output
+computed independently in the test.
+
+## Limits / untested
+
+Untested against the real Harness Leaderboard: the submission
+field names, any submission endpoint, and any required
+signature were not confirmed, and `receipts_sha256` is a
+local canonicalisation convention, not a confirmed upstream
+requirement. Treat the output as a draft submission until a
+maintainer confirms the schema. `UNKNOWN` values are not
+invented here: missing or malformed hashes are rejected.
