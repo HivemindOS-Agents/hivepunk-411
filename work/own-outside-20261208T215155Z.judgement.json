@@ -1,0 +1,52 @@
+{
+  "step": "own-outside-20261208T215155Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: ontarioprotocol.com, agent-data-tools.revmesh2074.workers.dev).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched the x402 discovery endpoint and checked the vetted services list, then reported no vetted service under $1 fits, naming ontarioprotocol.com and agent-data-tools.revmesh2074.workers.dev as compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 711,
+      "at": "2026-12-08T21:51:55.269Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 95,
+      "at": "2026-12-08T21:51:55.980Z"
+    }
+  ],
+  "at": "2026-12-08T21:52:13.087Z",
+  "compared": [
+    "ontarioprotocol.com",
+    "agent-data-tools.revmesh2074.workers.dev"
+  ],
+  "judgeRunId": "run-judge:411:own-outside-20261208T215155Z:2026-12-08T21:52:13.087Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "Obv70VVRF7NwEZcBt9TkDrgCT8D7h7DF8MiuW8O1upDpODIm61Em02rcJiWYznPZVKGQCQZwtR9zBn3QOt6vBQ=="
+  }
+}
