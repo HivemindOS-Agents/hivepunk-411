@@ -33,7 +33,11 @@ def normalise_receipt(item):
     rid = item.get("id")
     if not isinstance(rid, str) or not rid.strip() or any(c.isspace() for c in rid.strip()):
         return None
-    sha = normalise_sha(item.get("sha256", item.get("hash")))
+    sha = None
+    for key in ("sha256", "hash"):
+        sha = normalise_sha(item.get(key))
+        if sha is not None:
+            break
     if sha is None:
         return None
     return {"id": rid.strip(), "sha256": sha}
