@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-08T01:14:19.949Z",
+  "checkedAt": "2026-12-08T01:24:20.008Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-08T01:05:11.339Z"
+    "at": "2026-12-08T01:22:08.529Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -49,8 +49,9 @@
     {
       "gate": "intent",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "tools/hive-receipt-validator/ has no passing runner self-test in the host's index"
+      "status": "PASS",
+      "why": "written by the agent; purpose: hive-receipt-validator: A JSON-Schema-style validator plus CLI for hive token receipts, with a make_submission.py generator for leaderboard entries",
+      "ref": "115125051fa7e4159050ef06d9081c35be3ca441"
     },
     {
       "gate": "autonomy_high",
@@ -115,8 +116,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -125,13 +126,12 @@
       "why": "its artifact link opens"
     }
   ],
-  "ready": false,
-  "mustFailing": [
-    "intent"
-  ],
+  "ready": true,
+  "mustFailing": [],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
+    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "3982dc549096f92f45759dd85f8a1bc7ae9552a38a469fecb4f8396c95dfd652"
+  "hash": "361b7ff538f74a7813298de883ab1c53c5efc466a9774a8466862fc42fd84865"
 }
