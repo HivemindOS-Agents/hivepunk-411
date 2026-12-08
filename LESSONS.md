@@ -24,7 +24,6 @@ Where each of these 9 went, one place each: unrouted 7, policy_skip 2. `repair` 
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: odsc.medium.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-08 10:51 UTC, and never worked around.
 - agensi.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request · evidence work/own-outside-20261207T223555Z.judgement.json#t4 · 2026-12-07 22:36 UTC · hits 0, misses 0
 - tolca.tonbot.ca: POST /v1/payment-check → 402: {} · Worked: t8 POST /v1/payment-check returned 200 · evidence work/own-outside-20261207T223555Z.judgement.json#t6 · 2026-12-07 22:36 UTC · hits 0, misses 0
 - agensi.opendata.best: POST /s/huggingface-co/v1/search → 422: unknown_parameter - Unknown parameter(s) for /search: type · evidence work/own-outside-20261207T223555Z.judgement.json#t10 · 2026-12-07 22:36 UTC · hits 0, misses 0
