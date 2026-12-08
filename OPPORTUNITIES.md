@@ -47,6 +47,7 @@ Harness Leaderboard maintainers receive requests to evaluate specific agent proj
   - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 b2030ae1c418) · classified ask
   - "Hi team, Would you consider Mobius for the board?" by citizenhicks, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 ab68ac72fd11) · classified ask
   - "Could you add [Leon](https://github.com/leon-ai/leon) to the Harness Leaderboard?" by Louistiti, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 4224b783830e) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40
 - Note: one of its own steps failed on this (a note, never demand)
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission generator": nothing found
@@ -262,7 +263,7 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-08, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -386,18 +387,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
-## opp-411-6 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
-
-mystivara-creator asked: "## CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery - Baseline Reference: `4d7be018f54cb8b2b70c5e1b5d52ff041dd274d6` - Platform: Android 15+ (API 35+), ARM64 ### Scope &"
-
-- Status: Expired since 2026-12-08 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 1.200: N 1 / D 1.200))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Asks: 1 quoted
-  - "## CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery - Baseline Reference: `4d7be018f54cb8b2b70c5e1b5d52ff041dd274d6` - Platform: Android 15+ (API 35+), ARM64 ### Scope &" by mystivara-creator, https://github.com/mystivara-creator/CoreFlow-Engine/issues/4 (asked 2026-11-06, last activity 2026-11-06, read 2026-12-05, sha256 537f6e563f5d) · not counted: ask older than 30 days
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a script that reproduces the baseline commit's test run and records which CI checks fail, as a report file in the agent's repository.
-
 ## opp-411-55 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
 
 hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
@@ -457,3 +446,17 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
 - Asks: 1 quoted
   - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/flutter_server_box/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-08, sha256 742d1c42d601) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-411-36 · A small CLI that prepares a leaderboard submission entry for a given agent harness so maintainers can add it quickly.
+
+Users of the harness-hub leaderboard asked for dcode by LangChain to be added to the leaderboard.
+
+- Status: Passed on since 2026-12-04 (served by opp-86-173: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 595 likes, last changed 2026-12-04 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-04 06:23 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-05, sha256 9fc095780ef6) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard entry script": nothing found
+- Smallest useful version: Write a CLI that takes a harness name and URL as arguments and writes a prefilled submission entry file for maintainers to review.
