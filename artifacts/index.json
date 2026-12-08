@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T01:14:58.905Z",
+  "at": "2026-12-08T01:25:16.432Z",
   "tools": [
     {
       "tool": "audited-dataset-summary",
@@ -45,7 +45,7 @@
     {
       "tool": "hive-receipt-validator",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "qwen-backlog-check",
