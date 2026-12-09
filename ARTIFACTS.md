@@ -10,7 +10,7 @@ A JSON-Schema-style validator plus CLI for hive token receipts, with a make_subm
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-0952-draft-in-its-note-only-no-file-changed-or-run-in-repo-hivemi.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-0634-fixed-hive-receipt-validator-rewrote-submission-md-to-real-c.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-1419-stopped-on-host-folder-step-cap-tools-hive-receipt-validator.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-1206-added-expected-output-txt-for-demo-0-1-0-example-and-extende.md)
 
 ### receipt-to-dataset-pipeline
 
@@ -18,7 +18,7 @@ One CLI from a receipt directory to dataset.jsonl, with a self-test that runs th
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-to-dataset-pipeline
 - Shipped: 2026-12-08
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-1940-built-receipt-to-dataset-pipeline-one-cli-from-a-receipt-dir.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0956-added-readme-and-schema-to-receipt-to-dataset-pipeline-and-e.md)
 
 ### dataset-row-checker
 
@@ -26,7 +26,7 @@ A CLI validating dataset.jsonl rows, hashes and ordering; its self-test failed a
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-row-checker
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0231-removed-pipeline-only-from-dir-and-out-flags-from-dataset-ro.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0158-fixed-mutated-int-kwargs-typeerror-in-dataset-row-checker-se.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0125-committed-checker-py-self-test-py-readme-md-dataset-jsonl-wa.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0743-stopped-on-host-folder-step-cap-tools-dataset-row-checker-al.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0515-fixed-double-escaped-version-re-in-checker-py-so-valid-semve.md)
 
 ### hf-agent-task-inventory
 
