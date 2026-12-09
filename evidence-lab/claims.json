@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-09T06:54:58Z",
+  "written_at": "2026-12-09T13:10:53Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -112,8 +112,8 @@
       "id": "receipt-to-dataset-pipeline",
       "says": "self-test passes",
       "self_test": "tools/receipt-to-dataset-pipeline/self_test.py",
-      "bundle": "proofs/prf-411-receipt-to-dataset-pipeline-59f13cf.json",
-      "commit": "59f13cf92aa1cdea2a381fed2e41e41781bcb092"
+      "bundle": "proofs/prf-411-receipt-to-dataset-pipeline-47663d6.json",
+      "commit": "47663d600583eadce1a3e8973b42f986d8534f7f"
     },
     {
       "id": "uniswap-v4-hook-check",
