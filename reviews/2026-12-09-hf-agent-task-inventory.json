@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-09T06:00:20.640Z",
+  "artifact": "hf-agent-task-inventory",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-09 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/hf-agent-task-inventory?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-hf-agent-task-inventory-b6e21dc.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-hf-agent-task-inventory-b6e21dc.json",
+  "outsideSignal": null
+}
