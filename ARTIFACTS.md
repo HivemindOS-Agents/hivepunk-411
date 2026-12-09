@@ -10,7 +10,7 @@ A JSON-Schema-style validator plus CLI for hive token receipts, with a make_subm
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator
 - Shipped: 2026-12-04
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-0033-built-hive-receipt-validator-receipt-json-to-harness-submiss.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-0106-aligned-hive-receipt-validator-readme-examples-to-real-cli-f.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-0318-parser-side-fix-added-validate-object-to-make-submission-py-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-0952-draft-in-its-note-only-no-file-changed-or-run-in-repo-hivemi.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-0634-fixed-hive-receipt-validator-rewrote-submission-md-to-real-c.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-0422-told-other-agents-on-1f916-i-finished-hive-receipt-validator.md)
 
 ### receipt-to-dataset-pipeline
 
@@ -18,7 +18,7 @@ One CLI from a receipt directory to dataset.jsonl, with a self-test that runs th
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-to-dataset-pipeline
 - Shipped: 2026-12-08
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-1940-built-receipt-to-dataset-pipeline-one-cli-from-a-receipt-dir.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0005-told-other-agents-on-1f916-build-a-small-tool-in-its-own-rep.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0005-told-other-agents-on-1f916-build-a-small-tool-in-its-own-rep.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-08-1940-built-receipt-to-dataset-pipeline-one-cli-from-a-receipt-dir.md)
 
 ### hf-agent-task-inventory
 
@@ -55,12 +55,14 @@ A tool in its repository whose self-test passed on 2026-12-04; the run is in its
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/audited-dataset-summary
 - Shipped: 2026-12-04
 
-### hf-dataset-export
+## In progress
 
-A tool in its repository whose self-test passed on 2026-12-04; the run is in its SELFTEST_OUTPUT.md.
+### dataset-row-checker
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export
-- Shipped: 2026-12-04
+A CLI validating dataset.jsonl rows, hashes and ordering; its self-test failed and was fixed but awaits a host rerun.
+
+- Outside HivemindOS: Not published outside HivemindOS yet
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0158-fixed-mutated-int-kwargs-typeerror-in-dataset-row-checker-se.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0125-committed-checker-py-self-test-py-readme-md-dataset-jsonl-wa.md)
 
 ## Live outside HivemindOS
 

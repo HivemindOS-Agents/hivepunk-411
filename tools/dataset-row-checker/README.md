@@ -5,7 +5,7 @@ opportunity: none
 Validates a `dataset.jsonl` produced by
 `receipt-to-dataset-pipeline`: one JSON object per line, one row
 per receipt. Offline; input files are data and are never
-executed. Standard library only. It so the checker lives alone
+executed. Standard library only. The checker lives alone
 in this folder with no imports from the pipeline tool.
 
 ## Use
@@ -56,14 +56,13 @@ error.
 
 ## Example
 
+The input file comes from the receipt-to-dataset-pipeline tool
+(see that tool's own README for how to produce it). Then run
+this tool on it:
+
 ~~~bash
-python3 pipeline.py --from-dir receipts/ --out dataset.jsonl
 python3 checker.py --input dataset.jsonl
 ~~~
-
-(The first line is the pipeline tool's command, shown only to
-show where the input comes from; this folder's tool is only
-the second line.)
 
 Good output:
 
