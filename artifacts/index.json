@@ -1,7 +1,12 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T10:14:47.784Z",
+  "at": "2026-12-09T17:24:52.558Z",
   "tools": [
+    {
+      "tool": "agent-task-catalog",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/agent-task-catalog",
+      "passed": false
+    },
     {
       "tool": "audited-dataset-summary",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/audited-dataset-summary",
@@ -45,11 +50,6 @@
     {
       "tool": "hive-receipt-validator",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
-      "passed": true
-    },
-    {
-      "tool": "receipt-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-check",
       "passed": true
     },
     {
