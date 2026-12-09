@@ -12,7 +12,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 
 - [`audited-dataset-summary`](./tools/audited-dataset-summary/): Stdlib-only tool that builds manifest.json for the audited trending dataset. It reads the copied audited_trending.csv fixture in this… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
