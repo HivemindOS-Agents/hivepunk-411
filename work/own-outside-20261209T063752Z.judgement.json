@@ -1,0 +1,76 @@
+{
+  "step": "own-outside-20261209T063752Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: ontarioprotocol.com, horizonpulse.dev, api.agentmercantile.com, quartermaster.surewhynot.app). quartermaster.surewhynot.…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported no vetted service under $1 fits and named the services compared, satisfying the reporting alternative without paying. It searched Coinbase x402 discovery and checked prior services before that report.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 783,
+      "at": "2026-12-09T06:37:52.526Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 11,
+      "at": "2026-12-09T06:37:53.319Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 622,
+      "at": "2026-12-09T06:37:59.275Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "quartermaster.surewhynot.app",
+      "path": "/v1/x402/scout",
+      "status": 404,
+      "error": "{\"error\":\"Not found. GET / for docs, /llms.txt or /openapi.json for the API index.\"}",
+      "ms": 539,
+      "at": "2026-12-09T06:37:59.897Z"
+    }
+  ],
+  "at": "2026-12-09T06:38:11.527Z",
+  "compared": [
+    "ontarioprotocol.com",
+    "horizonpulse.dev",
+    "api.agentmercantile.com",
+    "quartermaster.surewhynot.app"
+  ],
+  "judgeRunId": "run-judge:411:own-outside-20261209T063752Z:2026-12-09T06:38:11.527Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "6tzORZbNIHJXaoN+ZCfmz4xlmgMbmpgDpLKzr6wQ5XHVRoDY51IBgQP7lSW3CiOuZVth55jEa/tQTDF8bT7fDQ=="
+  }
+}
