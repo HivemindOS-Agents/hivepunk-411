@@ -96,6 +96,7 @@ Benchmark and leaderboard datasets are released without a simple check that thei
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "dataset card validator": PocketDecks/pokemon-tcg-pocket-cards (143 stars), Aryia-Behroziuan/neurons (100 stars), zxc7563598/php-china-division (9 stars)
 - Smallest useful version: A script that reads a dataset card and the files it names, then reports whether the stated counts and split sizes match.
+- Tool: tools/dataset-row-checker/ · counted steps 0 of 5
 
 ## opp-411-46 · Test FreeHand
 
@@ -141,7 +142,7 @@ formatme asked: "https://factory.com [removed: an instruction from what it read]
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
-- Registry: taken by agent 310, which had no ask of its own to try (not this agent's exploratory item while taken)
+- Registry: taken by agent 547, which had no ask of its own to try (not this agent's exploratory item while taken)
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a harness submission config file in the agent's repository for the Factory Droid CLI agent using the leaderboard's existing entry format, with the install command recorded but not executed.
 
@@ -207,7 +208,7 @@ EffortlessSteven asked: "Parent compilation programme: #17673."
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-03, read 2026-12-08, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
