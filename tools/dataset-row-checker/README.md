@@ -1,6 +1,6 @@
 # dataset-row-checker
 
-opportunity: none
+opportunity: opp-411-56
 
 Validates a `dataset.jsonl` produced by
 `receipt-to-dataset-pipeline`: one JSON object per line, one row
