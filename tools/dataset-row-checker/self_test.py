@@ -48,10 +48,14 @@ def write_rows(path, rows):
             fh.write(json.dumps(r, sort_keys=True) + "\n")
 
 
-def mutated(rows, **changes_by_index):
+def mutated(rows, changes_by_index=None):
+    # changes_by_index: {row_index: {field: value}} passed positionally.
+    # Previously this was **kwargs, so int indexes raised
+    # TypeError: keywords must be strings. int(idx) also accepts
+    # a string key such as "0" if one is ever passed.
     out = [dict(r) for r in rows]
-    for idx, changes in changes_by_index.items():
-        out[idx].update(changes)
+    for idx, changes in (changes_by_index or {}).items():
+        out[int(idx)].update(changes)
     return out
 
 
@@ -75,21 +79,21 @@ def main():
         check("good file reports 3 rows", "3 rows" in r.stdout)
         check("good file --quiet exits 0 silent", run("--input", os.path.join(tmp, "good_file.jsonl"), "--quiet").stdout == "")
         # tampered: valid-hex but wrong receipt sha256 -> recomputed hash mismatch
-        case("tampered receipt sha256", mutated(rows, **{0: {"sha256": H_B}}), False, "receipts_sha256 does not match")
+        case("tampered receipt sha256", mutated(rows, {0: {"sha256": H_B}}), False, "receipts_sha256 does not match")
         # tampered: receipts_sha256 field itself, kept consistent across rows
         case("tampered receipts_sha256", [dict(r, receipts_sha256="0" * 64) for r in rows], False, "does not match")
         # unsorted rows (also breaks index order, but sorted-by-id is reported)
         case("unsorted rows", [rows[1], rows[0], rows[2]], False, "sorted by id")
         # index gap: 0,2,2 with count still 3
-        case("index gap", mutated(rows, **{1: {"receipt_index": 2}}), False, "contiguous")
+        case("index gap", mutated(rows, {1: {"receipt_index": 2}}), False, "contiguous")
         # inconsistent submission: one row different version
-        case("inconsistent version", mutated(rows, **{2: {"version": "0.2.0"}}), False, "inconsistent version")
+        case("inconsistent version", mutated(rows, {2: {"version": "0.2.0"}}), False, "inconsistent version")
         # inconsistent submission: one row different receipts_sha256
-        case("inconsistent receipts_sha256", mutated(rows, **{1: {"receipts_sha256": "f" * 64}}), False, "inconsistent receipts_sha256")
+        case("inconsistent receipts_sha256", mutated(rows, {1: {"receipts_sha256": "f" * 64}}), False, "inconsistent receipts_sha256")
         # bad hex hash
-        case("bad hex sha256", mutated(rows, **{0: {"sha256": "zz"}}), False, "sha256 must be 64-hex")
+        case("bad hex sha256", mutated(rows, {0: {"sha256": "zz"}}), False, "sha256 must be 64-hex")
         # extra key and missing key
-        case("extra key", mutated(rows, **{0: {"extra": 1}}), False, "exactly keys")
+        case("extra key", mutated(rows, {0: {"extra": 1}}), False, "exactly keys")
         bad = [dict(r) for r in rows]
         del bad[0]["version"]
         case("missing key", bad, False, "exactly keys")
