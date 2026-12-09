@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agent-task-catalog catalog.jsonl row",
+  "description": "One JSON Lines row in catalog.jsonl written by catalog.py, per agent-task record. Extra keys named via --required-key may also appear. Unconfirmed against any live task service.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "title", "status", "tags", "catalog_index", "catalog_count", "fingerprint"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1, "pattern": "^\\S+$"},
+    "title": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["pending", "in_progress", "done", "blocked"]},
+    "tags": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "catalog_index": {"type": "integer", "minimum": 0},
+    "catalog_count": {"type": "integer", "minimum": 1},
+    "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}
