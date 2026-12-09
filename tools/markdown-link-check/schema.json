@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "markdown-link-check report.jsonl row",
+  "description": "One JSON Lines row in the report written by check_links.py, per relative Markdown link. Unconfirmed against any external link-checker schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "line", "target", "resolved", "status"],
+  "properties": {
+    "source": {"type": "string", "minLength": 1},
+    "line": {"type": "integer", "minimum": 1},
+    "target": {"type": "string"},
+    "resolved": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["ok", "missing"]}
+  }
+}
