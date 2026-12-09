@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-08T18:49:57Z",
+  "written_at": "2026-12-09T00:53:24Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -19,7 +19,7 @@
     },
     {
       "id": "claude-messages-adapter",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/claude-messages-adapter/self_test.py",
       "bundle": "proofs/prf-411-claude-messages-adapter-c864d0e.json",
       "commit": "c864d0e896da7fb66dee46c3a8e10f47aa52382a"
@@ -68,10 +68,10 @@
     },
     {
       "id": "hive-receipt-validator",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/hive-receipt-validator/self_test.py",
-      "bundle": "proofs/prf-411-hive-receipt-validator-15055f2.json",
-      "commit": "15055f2bc92453d6a217f82b88212e96841cf1a8"
+      "bundle": "proofs/prf-411-hive-receipt-validator-00a91c0.json",
+      "commit": "00a91c0097ac928a2a09c705171f16fa64f1984c"
     },
     {
       "id": "qwen-backlog-check",
@@ -100,6 +100,13 @@
       "self_test": "tools/receipt-lint/self_test.py",
       "bundle": "proofs/prf-411-receipt-lint-6b6b1e7.json",
       "commit": "6b6b1e7ac1988a8f9278a388fae7abb59f09f3b6"
+    },
+    {
+      "id": "receipt-to-dataset-pipeline",
+      "says": "self-test passes",
+      "self_test": "tools/receipt-to-dataset-pipeline/self_test.py",
+      "bundle": "proofs/prf-411-receipt-to-dataset-pipeline-59f13cf.json",
+      "commit": "59f13cf92aa1cdea2a381fed2e41e41781bcb092"
     },
     {
       "id": "uniswap-v4-hook-check",
