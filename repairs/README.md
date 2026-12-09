@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 4 fixed-verified, 3 outcome-verified, 5 outcome-unverified, 0 administrative. Rechecks: 0 held, 0 recurred.
+So far: 4 fixed-verified, 4 outcome-verified, 5 outcome-unverified, 0 administrative. Rechecks: 0 held, 0 recurred.
 
-## Latest 12
+## Latest 13
 
+- 2026-12-09 01:25 UTC · [rp-411-s-build-tool e5](rp-411-s-build-tool--e5.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 00:53 UTC · [rp-411-l-hive-receipt-validator e1](rp-411-l-hive-receipt-validator--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-08 12:04 UTC · [rp-411-s-build-tool e4](rp-411-s-build-tool--e4.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-07 18:28 UTC · [rp-411-l-hf-agent-task-inventory e1](rp-411-l-hf-agent-task-inventory--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
