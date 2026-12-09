@@ -3,7 +3,9 @@
 
 Builds a 3-receipt fixture directory in a temp folder, runs the real CLI,
 and compares with expected values computed here independently.
-Also checks schema.json beside pipeline.py against the produced rows.
+Also checks schema.json beside pipeline.py against the produced rows,
+and expected_output.txt (README example, receipts_sha256 shortened)
+against the produced rows.
 """
 import hashlib
 import json
@@ -63,6 +65,26 @@ def expected(name, version):
     text = "".join(json.dumps(r, sort_keys=True) + "\n" for r in rows)
     sub = {"name": name, "version": version, "receipts": receipts, "receipts_sha256": h}
     return rows, text, sub, h
+
+
+def expected_output_ok(produced_text, produced_rows, h):
+    # expected_output.txt matches the README runnable example (--name demo,
+    # default version 0.1.0) with receipts_sha256 shortened to <64-hex>.
+    # Substitute the independently computed h, then require exact equality.
+    path = os.path.join(HERE, "expected_output.txt")
+    if not os.path.isfile(path):
+        return False
+    template = read(path)
+    if "<64-hex>" not in template:
+        return False
+    filled = template.replace("<64-hex>", h)
+    if filled != produced_text:
+        return False
+    try:
+        filled_rows = [json.loads(x) for x in filled.splitlines() if x.strip()]
+    except ValueError:
+        return False
+    return filled_rows == produced_rows
 
 
 def schema_ok(rows):
@@ -138,6 +160,16 @@ def main():
               set(sub) == {"name", "version", "receipts", "receipts_sha256"})
         r2 = run("--from-dir", fx, "--name", "demo", "--version", "1.2.3")
         check("--name/--version reach rows", r2.returncode == 0 and r2.stdout == expected("demo", "1.2.3")[1])
+        # expected_output.txt: README example params are --name demo with
+        # default version 0.1.0; that run's rows must match the file exactly
+        # (placeholder <64-hex> replaced by the independently computed h).
+        demo_rows, demo_text, _demo_sub, demo_h = expected("demo", "0.1.0")
+        r_demo = run("--from-dir", fx, "--name", "demo")
+        demo_produced = [json.loads(x) for x in r_demo.stdout.splitlines()] if r_demo.stdout else []
+        check("expected_output.txt present and rows match it exactly",
+              r_demo.returncode == 0 and demo_h == h and
+              expected_output_ok(r_demo.stdout, demo_produced, h) and
+              demo_produced == demo_rows and r_demo.stdout == demo_text)
         check("schema.json present and rows satisfy it", bool(rows) and schema_ok(rows))
 
         # error exits
