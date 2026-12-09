@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-08T00:13:48.830Z",
+  "at": "2026-12-09T00:05:21.418Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,6 +41,26 @@
   ],
   "findings": [
     {
+      "id": "wd-411-D2-undelivered:hive-receipt-validator",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "hive-receipt-validator",
+      "detail": "Its repair of hive-receipt-validator has 3 failed attempts, 1 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-09T00:05:21.418Z"
+    },
+    {
+      "id": "wd-411-D2-undelivered:build-tool",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "build-tool",
+      "detail": "Its repair of build-tool has 3 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-09T00:05:21.418Z"
+    },
+    {
       "id": "wd-411-D14-repo",
       "check": "D14",
       "name": "licence_missing",
@@ -63,18 +83,6 @@
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-04T00:01:24.380Z"
-    },
-    {
-      "id": "wd-411-D22-tools/harness-submission-builder/zed.json",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/harness-submission-builder/zed.json",
-      "detail": "A step said it built tools/harness-submission-builder/zed.json; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-06T14:01Z"
-      ],
-      "firstSeen": "2026-12-07T00:00:51.815Z"
     },
     {
       "id": "wd-411-D22-tools/hf-agent-task-inventory/summary.txt",
@@ -106,25 +114,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "15 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"md; left for owner/host is that run and its log\".",
+      "detail": "16 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: run `cd tools/receipt-to-dataset-pipeline && python3 self_test\".",
       "evidence": [
-        "step 2026-12-07T21:31Z",
-        "step 2026-12-07T18:29Z",
-        "step 2026-12-07T13:02Z",
-        "step 2026-12-07T09:46Z"
+        "step 2026-12-08T19:40Z",
+        "step 2026-12-08T16:23Z",
+        "step 2026-12-08T14:14Z",
+        "step 2026-12-08T12:04Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-411-D22-tools/hf-trending-diff/diff_snapshots.py",
+      "id": "wd-411-D22-tools/harness-submission-builder/zed.json",
       "check": "D22",
-      "subject": "tools/hf-trending-diff/diff_snapshots.py",
-      "firstSeen": "2026-12-06T00:02:20.960Z"
+      "subject": "tools/harness-submission-builder/zed.json",
+      "firstSeen": "2026-12-07T00:00:51.815Z"
     }
   ],
-  "said": "6 found",
+  "said": "7 found",
   "requests": 23,
-  "elapsedMs": 3408
+  "elapsedMs": 3948
 }
