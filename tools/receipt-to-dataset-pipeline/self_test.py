@@ -3,6 +3,7 @@
 
 Builds a 3-receipt fixture directory in a temp folder, runs the real CLI,
 and compares with expected values computed here independently.
+Also checks schema.json beside pipeline.py against the produced rows.
 """
 import hashlib
 import json
@@ -64,6 +65,46 @@ def expected(name, version):
     return rows, text, sub, h
 
 
+def schema_ok(rows):
+    path = os.path.join(HERE, "schema.json")
+    if not os.path.isfile(path):
+        return False
+    try:
+        schema = json.loads(read(path))
+    except ValueError:
+        return False
+    keys = set(rows_exp_keys())
+    if set(schema.get("required", [])) != keys:
+        return False
+    if set(schema.get("properties", {}).keys()) != keys:
+        return False
+    if schema.get("additionalProperties") is not False:
+        return False
+    props = schema["properties"]
+    for r in rows:
+        if set(r.keys()) != keys:
+            return False
+        for f in ("id", "sha256", "submission", "version", "receipts_sha256"):
+            pat = props[f].get("pattern")
+            if pat and not re.match(pat, r[f]):
+                return False
+            if isinstance(r[f], str) and len(r[f]) < props[f].get("minLength", 0):
+                return False
+        if not isinstance(r["receipt_index"], int) or isinstance(r["receipt_index"], bool):
+            return False
+        if r["receipt_index"] < props["receipt_index"].get("minimum", 0):
+            return False
+        if not isinstance(r["receipt_count"], int) or isinstance(r["receipt_count"], bool):
+            return False
+        if r["receipt_count"] < props["receipt_count"].get("minimum", 1):
+            return False
+    return True
+
+
+def rows_exp_keys():
+    return {"id", "sha256", "submission", "version", "receipts_sha256", "receipt_index", "receipt_count"}
+
+
 def main():
     rows_exp, text_exp, sub_exp, h = expected("receipt-dir-ingest", "0.1.0")
     with tempfile.TemporaryDirectory() as tmp:
@@ -75,7 +116,7 @@ def main():
         r = run("--from-dir", fx, "--out", out, "--submission", subp)
         check("CLI exits 0", r.returncode == 0)
         got = read(out) if os.path.isfile(out) else ""
-        rows = [json.loads(x) for x in got.splitlines()]
+        rows = [json.loads(x) for x in got.splitlines()] if got else []
         check("three rows", len(rows) == 3)
         check("row order is sorted id, not filename order",
               [x["id"] for x in rows] == ["receipt-a", "receipt-b", "receipt-c"])
@@ -97,6 +138,7 @@ def main():
               set(sub) == {"name", "version", "receipts", "receipts_sha256"})
         r2 = run("--from-dir", fx, "--name", "demo", "--version", "1.2.3")
         check("--name/--version reach rows", r2.returncode == 0 and r2.stdout == expected("demo", "1.2.3")[1])
+        check("schema.json present and rows satisfy it", bool(rows) and schema_ok(rows))
 
         # error exits
         check("missing dir exits 2", run("--from-dir", os.path.join(tmp, "nope")).returncode == 2)
