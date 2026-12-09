@@ -1,64 +1,59 @@
 # receipt-to-dataset-pipeline
 
-opportunity: none
-
-One command: a directory of receipt JSON files goes in, a
-`dataset.jsonl` comes out. Internally it loads and normalises the
-receipts, builds the submission (name, version, receipts sorted by
-id, `receipts_sha256`), re-validates it, then writes one JSON Lines
-row per receipt. The ingest and export logic is copied into
-`pipeline.py`, so it runs alone. Offline; input files are data and
-are never executed. Standard library only.
+Builds a deterministic `dataset.jsonl` from a directory of
+receipt JSON files, in one command. Offline; input files are
+data and are never executed. Standard library only. This tool
+is standalone: the ingest and export logic lives in
+`pipeline.py` in this folder.
 
 ## Use
 
 ~~~bash
-python3 pipeline.py --from-dir receipts/ --out dataset.jsonl --submission submission.json
+python3 pipeline.py --from-dir receipts --out dataset.jsonl
+python3 pipeline.py --from-dir receipts --out dataset.jsonl --submission submission.json --name demo --version 0.1.0
+python3 pipeline.py --from-dir receipts --name demo --version 0.1.0
 ~~~
 
 Flags (the same list `python3 pipeline.py --help` prints):
 
 - `--from-dir DIR` (required) directory of receipt JSON files
-- `--out FILE` write the dataset here (default: stdout)
-- `--submission FILE` also write the intermediate submission JSON
-- `--name NAME` submission name (default `receipt-dir-ingest`)
-- `--version X.Y.Z` semver (default `0.1.0`)
+- `--out FILE` write dataset JSONL here (default: stdout)
+- `--submission FILE` also write the intermediate submission JSON here
+- `--name NAME` submission name (default: `receipt-dir-ingest`)
+- `--version X.Y.Z` submission version, semver (default: `0.1.0`)
 
-Exit 0 on success. Exit 2 for: missing directory, no usable
-receipts, duplicate receipt id, bad version, unwritable output, or a
-usage error. Nothing is written if a step fails before writing.
+Exit 0 means success. Exit 2 means a usage error, a missing or
+non-directory `--from-dir`, no usable receipts, a duplicate
+receipt id, a bad version, or an unwritable output file; the
+error is printed to stderr as `error: ...` and no output file
+is written on error.
 
-## Input rules
+## Input receipts
 
-Files are read in sorted filename order. Only `*.json` files count;
-unreadable, non-JSON and non-receipt files are skipped. A file may
-hold one receipt object, a list, or an object with a `receipts` list.
-A receipt needs an `id` without whitespace and a valid 64-hex value
-in `sha256`, else in `hash` (the first valid one wins). A `0x` prefix
-and uppercase are normalised away. Output rows follow sorted id order.
+Each `*.json` file in the directory may be a single receipt
+object, a list of receipts, or an object with a `receipts`
+list. A usable receipt needs a non-empty `id` with no
+whitespace and a hash under `sha256` or `hash`; hashes are
+normalised by stripping whitespace, lowercasing, and removing
+a leading `0x`. Non-JSON files, broken JSON, and unusable
+items are skipped. Receipts are sorted by `id`, so output does
+not depend on filename order or run timing. Duplicate ids are
+an error.
 
-## Row fields
+## Output dataset.jsonl
 
+One JSON object per line, one row per receipt, keys sorted.
+See `schema.json` beside this README for the exact row shape:
 `id`, `sha256`, `submission`, `version`, `receipts_sha256`,
-`receipt_index` (0-based), `receipt_count`.
+`receipt_index`, `receipt_count`. `receipts_sha256` is the
+SHA-256 of the canonical receipts list (objects with exactly
+`id` and `sha256`, sorted by id, JSON with sorted keys and
+separators `(',', ':')`, UTF-8). The same input always
+produces byte-identical output.
 
-## Fixture used by self_test.py
+Example good output (hash shortened here for display):
 
-The self-test writes these into a temp directory (a `fixtures/`
-directory is not committed yet):
-
-- `01-zeta.json`: id `receipt-c`, sha256 `2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824`
-- `02-alpha.json`: id `receipt-a`, `hash` = `0x` + uppercase of `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
-- `03-mid.json`: id `receipt-b`, sha256 `zz` (invalid), `hash` `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`
-- `notes.txt` and `broken.json`: must be skipped
-
-Expected: three rows in the order receipt-a, receipt-b, receipt-c,
-all carrying the same `receipts_sha256`. The test computes that hash
-independently.
-
-## Example output (hashes abbreviated)
-
-    {"id": "receipt-a", "receipt_count": 3, "receipt_index": 0, "receipts_sha256": "<submission hash>", "sha256": "e3b0c442...", "submission": "receipt-dir-ingest", "version": "0.1.0"}
+    {"id": "receipt-a", "receipt_count": 3, "receipt_index": 0, "receipts_sha256": "<64-hex>", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "submission": "demo", "version": "0.1.0"}
 
 ## Test
 
@@ -66,12 +61,22 @@ independently.
 python3 self_test.py
 ~~~
 
+The self-test builds a temp 3-receipt fixture directory
+(filename order differs from id order), runs the real CLI,
+checks exit codes and exact output (including the canonical
+hash computed independently in the test), checks determinism
+across runs, checks error exits, checks `schema.json` keys,
+patterns and bounds against the produced rows, and checks that
+every flag named in this README appears in the real CLI help.
+
 ## Untested / not confirmed
 
-- Untested: no run of `self_test.py` or `pipeline.py` has been shown
-  for this folder, so no pass is claimed.
-- No committed `fixtures/` directory or expected-output file yet; the
-  expected hash needs a real run to produce.
-- Row field names are from the local submission shape only, not
-  confirmed against any live benchmark.
-- Nothing is published by this tool.
+- Untested: no run of `self_test.py` or `pipeline.py` has been
+  shown for this version when this was written, so no pass is
+  claimed. The host runner must rerun `python3 self_test.py`
+  in this folder; `SELFTEST_OUTPUT.md` records the real output.
+- Row shape and the `receipts_sha256` convention come from the
+  local pipeline tools only, not confirmed against any live
+  benchmark or dataset service.
+- Nothing is published by this tool; publishing is the owner's
+  separate step.
