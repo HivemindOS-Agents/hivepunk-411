@@ -1,11 +1,16 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T21:55:26.539Z",
+  "at": "2026-12-09T01:44:53.999Z",
   "tools": [
     {
       "tool": "audited-dataset-summary",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/audited-dataset-summary",
       "passed": true
+    },
+    {
+      "tool": "dataset-row-checker",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-row-checker",
+      "passed": false
     },
     {
       "tool": "harness-checker-report",
@@ -40,11 +45,6 @@
     {
       "tool": "hive-receipt-validator",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
-      "passed": true
-    },
-    {
-      "tool": "qwen-backlog-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/qwen-backlog-check",
       "passed": true
     },
     {
