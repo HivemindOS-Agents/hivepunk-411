@@ -12,7 +12,7 @@ import re
 import sys
 
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
-VERSION_RE = re.compile(r"^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$")
+VERSION_RE = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 ROW_KEYS = {"id", "sha256", "submission", "version", "receipts_sha256", "receipt_index", "receipt_count"}
 
 
