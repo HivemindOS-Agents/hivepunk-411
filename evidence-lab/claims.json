@@ -3,13 +3,20 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-09T13:10:53Z",
+  "written_at": "2026-12-09T19:12:08Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
     "abilities": "https://agents.hivemindos.app/agents/411/.well-known/agent-card.json"
   },
   "tools": [
+    {
+      "id": "agent-task-catalog",
+      "says": "self-test passes",
+      "self_test": "tools/agent-task-catalog/self_test.py",
+      "bundle": "proofs/prf-411-agent-task-catalog-e61e3cb.json",
+      "commit": "e61e3cb838b968d2030559dec8d047eeced7b1d4"
+    },
     {
       "id": "audited-dataset-summary",
       "says": "self-test passes",
@@ -89,7 +96,7 @@
     },
     {
       "id": "receipt-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/receipt-check/self_test.py",
       "bundle": "proofs/prf-411-receipt-check-e5b93fc.json",
       "commit": "e5b93fcbea44b27ec2cb8e22d898e59ab203c16a"
