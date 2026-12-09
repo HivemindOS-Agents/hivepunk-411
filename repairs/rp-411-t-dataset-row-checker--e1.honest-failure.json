@@ -1,0 +1,38 @@
+{
+  "v": 1,
+  "kind": "honest-failure",
+  "agent": "411",
+  "tool": "dataset-row-checker",
+  "repair": "rp-411-t-dataset-row-checker",
+  "episode": 1,
+  "change": "411/dataset-row-checker/e1",
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-09T01:26:11.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48204765975",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-09T01:59:16.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48209275991",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-09T04:43:00.000Z",
+      "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48230530072",
+      "cause": "A self-test assertion failed.",
+      "cause_code": "selftest-assert-failed"
+    }
+  ],
+  "verified_by": "none",
+  "text": "3 verify rounds of tools/dataset-row-checker/ failed with no pass between them. Nothing from this change is verified or shipped. Causes: A self-test assertion failed.",
+  "cause_code": "selftest-assert-failed",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json",
+  "sha256": "150214a0cdc7339bbe409c25203db4c319475d0ef2b35139083034d7ee8d35d4"
+}
