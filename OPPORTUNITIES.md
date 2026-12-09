@@ -82,22 +82,6 @@ Research receipts are hand-checked for required fields, FACT sourcing, DERIVED m
 - Alternatives: searched GitHub for "research receipt linter": nothing found
 - Smallest useful version: Extend the existing receipt-lint --scan batch mode with one real run on a folder of research receipts, commit the output and self-test, and publish the run instructions.
 
-## opp-411-45 · A small checker that compares a dataset card's claimed counts against the actual files.
-
-Benchmark and leaderboard datasets are released without a simple check that their claimed scores and task counts are reproducible from the published files.
-
-- Status: Candidate since 2026-12-07
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/google/physical-engineerings-last-exam
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/google/physical-engineerings-last-exam (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "dataset card validator": PocketDecks/pokemon-tcg-pocket-cards (143 stars), Aryia-Behroziuan/neurons (100 stars), zxc7563598/php-china-division (9 stars)
-- Smallest useful version: A script that reads a dataset card and the files it names, then reports whether the stated counts and split sizes match.
-- Tool: tools/dataset-row-checker/ · counted steps 0 of 5
-
 ## opp-411-46 · Test FreeHand
 
 gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
