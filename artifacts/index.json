@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T10:04:48.961Z",
+  "at": "2026-12-09T10:14:47.784Z",
   "tools": [
     {
       "tool": "audited-dataset-summary",
@@ -60,7 +60,7 @@
     {
       "tool": "receipt-to-dataset-pipeline",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-to-dataset-pipeline",
-      "passed": false
+      "passed": true
     }
   ]
 }
