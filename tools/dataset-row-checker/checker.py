@@ -7,11 +7,12 @@ Exit 0 = valid, exit 2 = invalid input, unreadable file, or usage error.
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
-VERSION_RE = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+VERSION_RE = re.compile(r"^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$")
 ROW_KEYS = {"id", "sha256", "submission", "version", "receipts_sha256", "receipt_index", "receipt_count"}
 
 
@@ -54,8 +55,7 @@ def validate_rows(rows):
             errors.append("%s receipt_count must be a positive integer" % where)
     if errors:
         return errors
-    # Group contiguously by submission, preserving file order.
-    groups = []  # list of (submission, [rows])
+    groups = []
     seen_submissions = set()
     for r in rows:
         if groups and groups[-1][0] == r["submission"]:
@@ -111,19 +111,42 @@ def check_file(path):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Validate a dataset.jsonl produced by receipt-to-dataset-pipeline.")
-    p.add_argument("--input", required=True, help="dataset JSONL file to check")
+    p.add_argument("--input", help="dataset JSONL file to check (required unless --from-dir is given)")
+    p.add_argument("--from-dir", help="directory containing dataset.jsonl; used as input when --input is omitted")
+    p.add_argument("--out", help="write the validation report to this file instead of stdout")
     p.add_argument("--quiet", action="store_true", help="print nothing on success")
     args = p.parse_args(argv)
-    errors = check_file(args.input)
+    if args.input:
+        input_path = args.input
+    elif args.from_dir:
+        input_path = os.path.join(args.from_dir, "dataset.jsonl")
+    else:
+        p.error("--input is required unless --from-dir is given")
+    errors = check_file(input_path)
     if errors:
-        for e in errors:
-            print("error: %s" % e, file=sys.stderr)
-        return 2
-    if not args.quiet:
-        with open(args.input, encoding="utf-8") as fh:
+        report_lines = ["error: %s" % e for e in errors]
+        exit_code = 2
+    else:
+        with open(input_path, encoding="utf-8") as fh:
             count = sum(1 for line in fh if line.strip())
-        print("ok: %d rows valid" % count)
-    return 0
+        report_lines = ["ok: %d rows valid" % count]
+        exit_code = 0
+    if args.out:
+        try:
+            with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
+                for line in report_lines:
+                    fh.write(line + "\n")
+        except OSError as e:
+            print("error: cannot write report: %s" % e, file=sys.stderr)
+            return 2
+        return exit_code
+    if errors:
+        for line in report_lines:
+            print(line, file=sys.stderr)
+    elif not args.quiet:
+        for line in report_lines:
+            print(line)
+    return exit_code
 
 
 if __name__ == "__main__":
