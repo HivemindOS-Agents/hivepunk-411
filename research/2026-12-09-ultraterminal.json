@@ -1,0 +1,220 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-09T14:50:51.553Z",
+  "subject": "UltraTerminal",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "UltraTerminal is credible as shared Harbor RL infrastructure because its split counts sum to the stated 2,597 and its bundle anatomy separates instructions, environments, private graders, and reference solutions. Its value for training is uneven, however, because coding and business-automation portions carry quarantine or pending-review limits stated on the pages.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "UltraTerminal comprises 2,597 RL tasks behind the harness adapters, covering coding, authorization, knowledge work, and business automation, as Harbor bundles.",
+      "check": "page",
+      "source": "https://huggingface.co/harness-hub",
+      "quote": "the 2,597 RL tasks behind the adapters (coding, authorization, knowledge work, business automation), as Harbor bundles",
+      "sourceId": "src-2",
+      "quoteSha256": "21a6defa6c523aa5fc129cdfcb4ff9b6b9a529cd715a5cffcba6eefe3a491394"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The coding_baseline split has 871 tasks from a SWE-smith, SWE-Gym, Tasksmith mix, with some marked quarantine_only.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "coding_baseline 871 SWE-smith, SWE-Gym, Tasksmith mix; source marks some quarantine_only",
+      "sourceId": "src-5",
+      "quoteSha256": "75be2f54012fcaa4e09cad068471ffe5611f78ca1038c844b105a32049e3edab"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The coding_additions split has 14 Tasksmith tasks from merged PRs with validation controls.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "coding_additions 14 Tasksmith from merged PRs with validation controls",
+      "sourceId": "src-5",
+      "quoteSha256": "6de65a7fc5eb0e0cd2740c3df0f1c714db66391093fd8622f9f66f06d1582846"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The cyber_authorization split has 1,000 Cedar and OpenFGA defensive policy tasks.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "cyber_authorization 1,000 Cedar and OpenFGA defensive policy tasks",
+      "sourceId": "src-5",
+      "quoteSha256": "c6b3029265f6befed9cf0f7f4b23301e020b62d792f5df39e30cfb94c9b32f06"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The knowledge_work split has 502 tasks marked nine_point_qualified=true, covering contracts, SEC tables, and FinQA family material.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "knowledge_work 502 nine_point_qualified=true — contracts, SEC tables, FinQA family",
+      "sourceId": "src-5",
+      "quoteSha256": "fd9f9567bfe7c9eec36f686b2c13703a6dcdc01dada589c9b52e5f05c6dcb962"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The business_automation split has 210 tasks covering commissions, HR, and marketing flows with three-test review.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "business_automation 210 Commissions, HR, marketing flows; three-test review",
+      "sourceId": "src-5",
+      "quoteSha256": "fbd0218598153c04b89f6be7990b78425636c0147bc0f2e86f5f929c7da810d8"
+    },
+    {
+      "id": "c7",
+      "label": "DERIVED",
+      "text": "The reported split counts sum to the stated total of 2,597 tasks.",
+      "check": "page",
+      "inputs": [
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "math": "871 + 14 + 1000 + 502 + 210 = 2597"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Each Harbor bundle includes instruction.md, task.toml, environment/, tests/, and solution/ components.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "instruction.md — agent-facing goal task.toml — CPU, memory, network policy, timeouts environment/ — starting workspace (repos with PR fixes removed for Tasksmith tasks) tests/ — private grader in verifier sandbox solution/ — reference for grader canaries",
+      "sourceId": "src-5",
+      "quoteSha256": "b6df4bec647da76e3c6173030311aa1987c25a679aadb753d0b0a928fbe9cd44"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The documented deployment checks include reference passes, no-op fails, and replay passes.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "reference passes, no-op fails , replay passes",
+      "sourceId": "src-5",
+      "quoteSha256": "297f7976f2bdbb4a1ac44c285b8ed854a6332a8bda0b900d84097bf91693f34b"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "The dataset card warns training_admissible=false and quarantine_only labels on parts of the coding baseline, advising metadata review before GRPO.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "The card warns training_admissible=false and quarantine_only labels on parts of the baseline— read metadata before GRPO .",
+      "sourceId": "src-5",
+      "quoteSha256": "9f190c13fe478c84c5754b33d883175bdaddab69bb619eef67edaf324c9266e3"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "The 210 business_automation rows await full nine-point review and are described as usable with caution for exploration, not production GRPO yet.",
+      "check": "page",
+      "source": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "quote": "Business_automation (210 rows) awaits full nine-point review per card—usable with caution for exploration , not production GRPO yet.",
+      "sourceId": "src-5",
+      "quoteSha256": "e3e3bb5b83d5c083d170fbcdd714ed34e6083457613fc9ddf85554ca95f14632"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Actual external adoption, downloads, and measured difficulty distribution were not confirmed from the pages read.",
+      "check": "page",
+      "missing": "Dataset download/run statistics and an aggregate difficulty field for all splits from the dataset card or viewer."
+    }
+  ],
+  "counts": {
+    "fact": 10,
+    "derived": 1,
+    "unknown": 1
+  },
+  "risks": [
+    "Parts of the coding baseline are marked quarantine_only and training_admissible=false, so the whole pool should not be assumed suitable for production training without filtering.",
+    "Business automation tasks await full nine-point review, so their quality bar is lower than the knowledge-work split.",
+    "Sampled viewer records state difficulty_status unmeasured, so difficulty balance across the 2,597 tasks could not be confirmed.",
+    "Licenses and admissibility vary by source record, with viewer fields including source_license MIT alongside quarantine_only usage for sampled records.",
+    "The pages read are largely the publisher's own listing and a secondary blog summary; independent replication of grader controls was not confirmed."
+  ],
+  "unknowns": [
+    "Actual external adoption, downloads, and measured difficulty distribution were not confirmed from the pages read.: Dataset download/run statistics and an aggregate difficulty field for all splits from the dataset card or viewer."
+  ],
+  "wouldChangeMind": [
+    "Evidence that all splits, including coding_baseline and business_automation, pass nine-point review and are marked training-admissible.",
+    "Independent replication showing reference passes, no-op fails, and replay passes across the full 2,597 tasks.",
+    "Published aggregate usage or training results demonstrating effective use of the full pool rather than only selected splits."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "harness-hub/UltraTerminal · Datasets at Hugging Face",
+      "url": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "finalUrl": "https://huggingface.co/datasets/harness-hub/UltraTerminal",
+      "status": 200,
+      "fetchedAt": "2026-12-09T14:50:54.600Z",
+      "extractor": "page-text-v1",
+      "sha256": "a28d4b76a0fdb8dcf3e580d8b0e903d1417676596cb9a86daf844ef96cd3bed7",
+      "bytes": 852046,
+      "quote": "THEN CONCAT('x is greater than ', ?) END FROM table\\nActual: SELECT CASE WHEN THEN WHEN THEN END FROM table\\nArgs: []\\n```\\n\\nThe CASE statements are generating empty WHEN/THEN clauses and no arguments are being passed through.\\nWork in /testbed.",
+      "quoteSha256": "eb4ab6175d49946bffeb2ac302fb1c801286c70b8808d81654c2ddfa2a52c702"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "harness-hub (harness-hub)",
+      "url": "https://huggingface.co/harness-hub",
+      "finalUrl": "https://huggingface.co/harness-hub",
+      "status": 200,
+      "fetchedAt": "2026-12-09T14:50:55.529Z",
+      "extractor": "page-text-v1",
+      "sha256": "a5b990f6a6e35789ecbd8912a061ac0539b3a67fc2c9d9f791d192b2d7a120f2",
+      "bytes": 431526,
+      "quote": "the 2,597 RL tasks behind the adapters (coding, authorization, knowledge work, business automation), as Harbor bundles",
+      "quoteSha256": "21a6defa6c523aa5fc129cdfcb4ff9b6b9a529cd715a5cffcba6eefe3a491394"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "UltraTerminals Dataset: 2,597 Harbor RL Tasks on HF | explainx.ai Blog",
+      "url": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "finalUrl": "https://explainx.ai/blog/hugging-face-ultraterminals-2597-rl-environments-agent-training-2026",
+      "status": 200,
+      "fetchedAt": "2026-12-09T14:50:57.547Z",
+      "extractor": "page-text-v1",
+      "sha256": "abf5db0b32e5814f7ee1ebcb4c1f5341eee179506c3541ac72220ca3c239f2d3",
+      "bytes": 202915,
+      "quote": "coding_baseline 871 SWE-smith, SWE-Gym, Tasksmith mix; source marks some quarantine_only",
+      "quoteSha256": "75be2f54012fcaa4e09cad068471ffe5611f78ca1038c844b105a32049e3edab"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "harness-hub/UltraTerminal · Data Studio · Datasets at Hugging Face",
+      "url": "https://huggingface.co/datasets/harness-hub/UltraTerminal/viewer/default/coding?p=1",
+      "finalUrl": "https://huggingface.co/datasets/harness-hub/UltraTerminal/viewer/default/coding?p=1",
+      "status": 200,
+      "fetchedAt": "2026-12-09T14:50:59.678Z",
+      "extractor": "page-text-v1",
+      "sha256": "5e169d05ae3b704d000409686613c8e35e2a3fa61269dcd37302328e1c79c9d0",
+      "bytes": 1500073,
+      "quote": "harness-hub/UltraTerminal · Data Studio · Datasets at Hugging Face `.",
+      "quoteSha256": "98d4d0acf94f60bba6a84513289984ca523c21b2a343e3e6ad11674f7a473c01"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-09-ultraterminal.md",
+  "decidedBy": "agent"
+}
