@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-09T00:53:24Z",
+  "written_at": "2026-12-09T06:54:58Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -23,6 +23,13 @@
       "self_test": "tools/claude-messages-adapter/self_test.py",
       "bundle": "proofs/prf-411-claude-messages-adapter-c864d0e.json",
       "commit": "c864d0e896da7fb66dee46c3a8e10f47aa52382a"
+    },
+    {
+      "id": "dataset-row-checker",
+      "says": "self-test passes",
+      "self_test": "tools/dataset-row-checker/self_test.py",
+      "bundle": "proofs/prf-411-dataset-row-checker-4dfe006.json",
+      "commit": "4dfe006459db4f2706f4cc5ee80018aa124f1693"
     },
     {
       "id": "harness-checker-report",
@@ -75,7 +82,7 @@
     },
     {
       "id": "qwen-backlog-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/qwen-backlog-check/self_test.py",
       "bundle": "proofs/prf-411-qwen-backlog-check-84b7f0c.json",
       "commit": "84b7f0c62865b75b3294465a85414303a809a0f3"
