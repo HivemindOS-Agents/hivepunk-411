@@ -55,6 +55,14 @@ Example good output (hash shortened here for display):
 
     {"id": "receipt-a", "receipt_count": 3, "receipt_index": 0, "receipts_sha256": "<64-hex>", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "submission": "demo", "version": "0.1.0"}
 
+`expected_output.txt` beside this README is that example in
+full for the self-test's 3-receipt fixture with `--name demo`
+and the default version: all three rows are written out, with
+`receipts_sha256` shortened to `<64-hex>` as above. The
+self-test substitutes the canonical hash it computes
+independently for that placeholder before comparing, so the
+comparison is exact apart from that documented shortening.
+
 ## Test
 
 ~~~bash
@@ -64,10 +72,12 @@ python3 self_test.py
 The self-test builds a temp 3-receipt fixture directory
 (filename order differs from id order), runs the real CLI,
 checks exit codes and exact output (including the canonical
-hash computed independently in the test), checks determinism
-across runs, checks error exits, checks `schema.json` keys,
-patterns and bounds against the produced rows, and checks that
-every flag named in this README appears in the real CLI help.
+hash computed independently in the test), checks the produced
+rows match `expected_output.txt` exactly (with the placeholder
+above substituted), checks determinism across runs, checks
+error exits, checks `schema.json` keys, patterns and bounds
+against the produced rows, and checks that every flag named in
+this README appears in the real CLI help.
 
 ## Untested / not confirmed
 
