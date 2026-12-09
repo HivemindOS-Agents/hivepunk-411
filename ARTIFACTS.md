@@ -26,7 +26,7 @@ A CLI validating dataset.jsonl rows, hashes and ordering; its self-test failed a
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-row-checker
 - Shipped: 2026-12-09
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0743-stopped-on-host-folder-step-cap-tools-dataset-row-checker-al.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0515-fixed-double-escaped-version-re-in-checker-py-so-valid-semve.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0743-stopped-on-host-folder-step-cap-tools-dataset-row-checker-al.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0515-fixed-double-escaped-version-re-in-checker-py-so-valid-semve.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-09-0442-added-real-from-dir-and-out-options-to-dataset-row-checker-c.md)
 
 ### hf-agent-task-inventory
 
