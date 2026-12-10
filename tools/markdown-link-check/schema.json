@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "markdown-link-check report.jsonl row",
-  "description": "One JSON Lines row in the report written by check_links.py, per relative Markdown link. Unconfirmed against any external link-checker schema.",
+  "description": "One JSON Lines row in the report written by check_links.py, per relative Markdown link, reference definition, or unresolved reference. Unconfirmed against any external link-checker schema.",
   "type": "object",
   "additionalProperties": false,
   "required": ["source", "line", "target", "resolved", "status"],
@@ -10,6 +10,14 @@
     "line": {"type": "integer", "minimum": 1},
     "target": {"type": "string"},
     "resolved": {"type": "string", "minLength": 1},
-    "status": {"type": "string", "enum": ["ok", "missing"]}
+    "status": {
+      "type": "string",
+      "enum": ["ok", "missing", "undefined-reference", "unused-definition", "missing-anchor"]
+    },
+    "reference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Normalized reference id (lowercased, whitespace-collapsed). Present on rows from reference-style links, undefined references and unused definitions."
+    }
   }
 }
