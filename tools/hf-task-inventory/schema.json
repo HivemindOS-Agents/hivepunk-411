@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hf-task-inventory inventory.jsonl row",
+  "description": "One JSON Lines row per task folder found by hf_task_inventory.py. A task folder directly contains an instruction file or a README variant. Unconfirmed against any external task format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "category", "has_self_test", "file_count"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1, "description": "Task folder path relative to --root, using '/'."},
+    "title": {"type": "string", "minLength": 1, "description": "First Markdown heading in the instruction/README file, else its first non-empty line, else the folder name."},
+    "category": {"type": "string", "minLength": 1, "description": "Parent path of the task folder relative to --root, or 'root' for a task directly under --root."},
+    "has_self_test": {"type": "boolean", "description": "True when the task folder directly contains self_test.py."},
+    "file_count": {"type": "integer", "minimum": 1, "description": "Files recursively under the task folder, excluding .git contents, symlinked directories, and the --out file when it lies inside the tree."}
+  }
+}
