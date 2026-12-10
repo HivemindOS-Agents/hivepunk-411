@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hf-dataset-card input row (HF-ready JSONL)",
+  "description": "One JSON Lines row accepted by hf_dataset_card.py. Same shape as the output of inventory-to-hf-rows. Local to this tool; not confirmed against any external dataset schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1, "description": "Task folder path relative to the inventory root; unique per file."},
+    "title": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "has_self_test": {"type": "boolean"},
+    "file_count": {"type": "integer", "minimum": 0},
+    "prompt": {"type": "string", "minLength": 1},
+    "instruction": {"type": "string", "minLength": 1}
+  }
+}
