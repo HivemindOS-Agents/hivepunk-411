@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-10T07:18:55Z",
+  "written_at": "2026-12-10T13:30:59Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -91,8 +91,8 @@
       "id": "markdown-link-check",
       "says": "self-test passes",
       "self_test": "tools/markdown-link-check/self_test.py",
-      "bundle": "proofs/prf-411-markdown-link-check-e369dfb.json",
-      "commit": "e369dfb58f4ee123c545979c74cb4ce28df3a61b"
+      "bundle": "proofs/prf-411-markdown-link-check-1f358c7.json",
+      "commit": "1f358c7a7e196f72c5fd2567afee08e035e5d380"
     },
     {
       "id": "qwen-backlog-check",
@@ -133,8 +133,8 @@
       "id": "sha256-manifest-check",
       "says": "self-test passes",
       "self_test": "tools/sha256-manifest-check/self_test.py",
-      "bundle": "proofs/prf-411-sha256-manifest-check-f2a55f2.json",
-      "commit": "f2a55f2acef1938bf4e85960ffa0547cef920e84"
+      "bundle": "proofs/prf-411-sha256-manifest-check-bce1f37.json",
+      "commit": "bce1f379412e07c59b1c6618a981e60f31c0a73e"
     },
     {
       "id": "uniswap-v4-hook-check",
