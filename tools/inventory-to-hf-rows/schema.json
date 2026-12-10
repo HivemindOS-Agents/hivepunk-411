@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "inventory-to-hf-rows HF-ready JSONL row",
+  "description": "One JSON Lines row emitted by inventory_to_hf_rows.py. Preserves the input inventory fields and adds prompt/instruction, both from one stable template using only the row's own values. Unconfirmed against any external dataset schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1, "description": "Task/inventory id from the input row."},
+    "title": {"type": "string", "minLength": 1, "description": "Title from the input row."},
+    "category": {"type": "string", "minLength": 1, "description": "Category from the input row."},
+    "has_self_test": {"type": "boolean", "description": "Whether the task has a self-test, from the input row."},
+    "file_count": {"type": "integer", "minimum": 0, "description": "File count from the input row."},
+    "prompt": {"type": "string", "minLength": 1, "description": "Stable template: Describe task <id>: <title> [category: <category>; has_self_test: <true|false>; file_count: <n>]"},
+    "instruction": {"type": "string", "minLength": 1, "description": "Same stable template text as prompt."}
+  }
+}
