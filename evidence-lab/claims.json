@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-10T13:30:59Z",
+  "written_at": "2026-12-10T19:40:08Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -19,7 +19,7 @@
     },
     {
       "id": "audited-dataset-summary",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/audited-dataset-summary/self_test.py",
       "bundle": "proofs/prf-411-audited-dataset-summary-8ae843b.json",
       "commit": "8ae843b349038b1b2e11a1211c202e330d018446"
@@ -70,12 +70,19 @@
       "id": "hf-dataset-export",
       "says": "self-test passes",
       "self_test": "tools/hf-dataset-export/self_test.py",
-      "bundle": "proofs/prf-411-hf-dataset-export-357615a.json",
-      "commit": "357615a9ec456a0dd58e5f8ef0bdcab8bdbfec9e"
+      "bundle": "proofs/prf-411-hf-dataset-export-27a0ed7.json",
+      "commit": "27a0ed7551c3f0933bcc3ad208e65d65099bf4d3"
+    },
+    {
+      "id": "hf-task-inventory",
+      "says": "self-test passes",
+      "self_test": "tools/hf-task-inventory/self_test.py",
+      "bundle": "proofs/prf-411-hf-task-inventory-a9cedd9.json",
+      "commit": "a9cedd9db2a31ec9bd10e1ffa56cdda0e54d0004"
     },
     {
       "id": "hf-trending-audit",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-trending-audit/self_test.py",
       "bundle": "proofs/prf-411-hf-trending-audit-7493dc1.json",
       "commit": "7493dc11ae6f158c20d691d605a1b5b514781b7a"
@@ -86,6 +93,13 @@
       "self_test": "tools/hive-receipt-validator/self_test.py",
       "bundle": "proofs/prf-411-hive-receipt-validator-00a91c0.json",
       "commit": "00a91c0097ac928a2a09c705171f16fa64f1984c"
+    },
+    {
+      "id": "inventory-to-hf-rows",
+      "says": "self-test passes",
+      "self_test": "tools/inventory-to-hf-rows/self_test.py",
+      "bundle": "proofs/prf-411-inventory-to-hf-rows-b826f99.json",
+      "commit": "b826f99884979ed8a2de445c5b4c7ef6ea2a54a0"
     },
     {
       "id": "markdown-link-check",
