@@ -48,6 +48,9 @@ directories produce no rows, and an empty tree produces an
 empty manifest with exit 0. If the output or verify manifest
 path lies inside the root it is excluded from the scan, so
 re-running with the manifest inside the tree stays stable.
+A root-level file named `manifest.jsonl` is also always
+skipped by the scan, so verifying an external copy of the
+manifest does not report an inside-root manifest as extra.
 
 Example row:
 
@@ -60,6 +63,8 @@ sorted: `path`, `status` (`missing` = in manifest, not on
 disk; `mismatch` = size or sha256 differs; `extra` = on
 disk, not in manifest), `expected_sha256`, `expected_size`,
 `actual_sha256`, `actual_size` (null where not applicable).
+A root-level `manifest.jsonl` inside the tree is skipped, not
+reported as extra. A clean verify exits 0 with empty output.
 
 ## Test
 
