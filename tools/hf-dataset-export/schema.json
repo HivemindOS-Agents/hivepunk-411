@@ -1,17 +1,24 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "hf-dataset-card input row (HF-ready JSONL)",
-  "description": "One JSON Lines row accepted by hf_dataset_card.py. Same shape as the output of inventory-to-hf-rows. Local to this tool; not confirmed against any external dataset schema.",
+  "title": "hf-dataset-bundle-check manifest",
+  "description": "Sorted-key JSON manifest emitted by hf_dataset_bundle_check.py on exit 0. 'rows' is the validated row count, already checked against the card 'Rows: N' line. Each data-file row is validated separately against the inventory-to-hf-rows schema exactly: required id,title,category,has_self_test,file_count,prompt,instruction; non-empty strings; boolean has_self_test; integer file_count >= 0; no extra fields; no duplicate ids. That row shape is local to this tool family and not confirmed against any external dataset schema.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"],
+  "required": ["files", "rows"],
   "properties": {
-    "id": {"type": "string", "minLength": 1, "description": "Task folder path relative to the inventory root; unique per file."},
-    "title": {"type": "string", "minLength": 1},
-    "category": {"type": "string", "minLength": 1},
-    "has_self_test": {"type": "boolean"},
-    "file_count": {"type": "integer", "minimum": 0},
-    "prompt": {"type": "string", "minLength": 1},
-    "instruction": {"type": "string", "minLength": 1}
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "size"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "description": "Bundle-relative path with '/' separators."},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "size": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "rows": {"type": "integer", "minimum": 1, "description": "Validated data rows; emitted only when non-empty (empty-valid exits 1 with no manifest)."}
   }
 }
