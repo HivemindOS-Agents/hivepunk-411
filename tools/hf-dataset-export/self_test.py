@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Offline self-test for hf-dataset-card. No network, no args.
+"""Offline self-test for hf-dataset-bundle-check. No network, no args.
 
-Builds temp fixtures, runs the real CLI over a file and over
-stdin, and compares the card byte-for-byte with a hardcoded
-expected card. Runnable alone: python3 self_test.py
+Builds temp bundle fixtures, runs the real CLI, and compares
+the manifest byte-for-byte with an exactly constructed expected
+manifest. Runnable alone: python3 self_test.py
 """
+import hashlib
 import json
 import os
 import re
@@ -13,59 +14,16 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLI = os.path.join(HERE, "hf_dataset_card.py")
+CLI = os.path.join(HERE, "hf_dataset_bundle_check.py")
 FAILS = []
 
 ROWS = [
-    {"id": "catA/task1", "title": "Alpha Task", "category": "catA",
-     "has_self_test": True, "file_count": 3,
-     "prompt": "Describe task catA/task1: Alpha Task [category: catA; has_self_test: true; file_count: 3]",
-     "instruction": "Describe task catA/task1: Alpha Task [category: catA; has_self_test: true; file_count: 3]"},
-    {"id": "catB/task2", "title": "Beta", "category": "catB",
-     "has_self_test": False, "file_count": 1,
-     "prompt": "Describe task catB/task2: Beta [category: catB; has_self_test: false; file_count: 1]",
-     "instruction": "Describe task catB/task2: Beta [category: catB; has_self_test: false; file_count: 1]"},
-    {"id": "top", "title": "Gamma", "category": "root",
-     "has_self_test": True, "file_count": 0,
-     "prompt": "Describe task top: Gamma [category: root; has_self_test: true; file_count: 0]",
-     "instruction": "Describe task top: Gamma [category: root; has_self_test: true; file_count: 0]"},
+    {"id": "catA/task1", "title": "Alpha Task", "category": "catA", "has_self_test": True, "file_count": 3, "prompt": "Describe task catA/task1: Alpha Task [category: catA; has_self_test: true; file_count: 3]", "instruction": "Describe task catA/task1: Alpha Task [category: catA; has_self_test: true; file_count: 3]"},
+    {"id": "catB/task2", "title": "Beta", "category": "catB", "has_self_test": False, "file_count": 1, "prompt": "Describe task catB/task2: Beta [category: catB; has_self_test: false; file_count: 1]", "instruction": "Describe task catB/task2: Beta [category: catB; has_self_test: false; file_count: 1]"},
 ]
-INPUT_TEXT = "\n".join(json.dumps(r) for r in ROWS) + "\n\n"
-
-FIELD_LINES = [
-    "- `id` (string): task folder path relative to the inventory root, unique per row",
-    "- `title` (string): task title from the task folder's instruction or README file",
-    "- `category` (string): parent folder of the task relative to the inventory root, or root",
-    "- `has_self_test` (boolean): whether the task folder directly contains self_test.py",
-    "- `file_count` (integer): files counted recursively under the task folder",
-    "- `prompt` (string): stable task prompt built by the inventory-to-hf-rows template",
-    "- `instruction` (string): same text as prompt",
-]
-EXPECTED = "\n".join([
-    "---",
-    "license: apache-2.0",
-    'pretty_name: "HivemindOS Agent Task Inventory"',
-    "size_categories:",
-    "- n<1K",
-    "task_categories:",
-    "- text-generation",
-    "---",
-    "",
-    "# HivemindOS Agent Task Inventory",
-    "",
-    "Rows: 3",
-    "",
-    "## Categories",
-    "",
-    "| Category | Tasks |",
-    "| --- | --- |",
-    "| catA | 1 |",
-    "| catB | 1 |",
-    "| root | 1 |",
-    "",
-    "## Fields",
-    "",
-] + FIELD_LINES) + "\n"
+DATA_TEXT = "".join(json.dumps(r, sort_keys=True) + "\n" for r in ROWS)
+CARD_TEXT = "---\nlicense: apache-2.0\n---\n\n# HivemindOS Agent Task Inventory\n\nRows: 2\n"
+EXTRA_TEXT = "extra note\n"
 
 
 def check(name, ok):
@@ -74,12 +32,12 @@ def check(name, ok):
         FAILS.append(name)
 
 
-def run(args, inp=None):
-    return subprocess.run([sys.executable, CLI] + args, capture_output=True, text=True, input=inp)
+def run(args):
+    return subprocess.run([sys.executable, CLI] + args, capture_output=True, text=True)
 
 
 def write(path, data):
-    with open(path, "w", encoding="utf-8") as fh:
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(data)
 
 
@@ -88,76 +46,111 @@ def read(path):
         return fh.read()
 
 
-def bad_case(tmp, name, text, use_file=True):
-    out = os.path.join(tmp, name + ".card.md")
-    if use_file:
-        src = os.path.join(tmp, name + ".jsonl")
-        write(src, text)
-        r = run(["--input", src, "--out", out])
-    else:
-        r = run(["--out", out], inp=text)
-    return (r.returncode == 2 and r.stdout == "" and r.stderr.startswith("error:")
-            and not os.path.exists(out))
+def entry(bundle, rel):
+    data = open(os.path.join(bundle, rel), "rb").read()
+    return {"path": rel, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
+
+
+def manifest_text(bundle, rows, exclude=()):
+    files = []
+    for dirpath, dirnames, filenames in os.walk(bundle):
+        for name in filenames:
+            full = os.path.join(dirpath, name)
+            rel = os.path.relpath(full, bundle).replace(os.sep, "/")
+            if rel in exclude:
+                continue
+            files.append(entry(bundle, rel))
+    files.sort(key=lambda e: e["path"])
+    return json.dumps({"files": files, "rows": rows}, sort_keys=True, indent=2) + "\n"
+
+
+def make_bundle(tmp, name, data=DATA_TEXT, card=CARD_TEXT, extra=True, second_data=False):
+    bundle = os.path.join(tmp, name)
+    os.makedirs(bundle)
+    if data is not None:
+        write(os.path.join(bundle, "data.jsonl"), data)
+    if second_data:
+        write(os.path.join(bundle, "more.jsonl"), DATA_TEXT)
+    if card is not None:
+        write(os.path.join(bundle, "README.md"), card)
+    if extra:
+        os.makedirs(os.path.join(bundle, "sub"))
+        write(os.path.join(bundle, "sub", "note.txt"), EXTRA_TEXT)
+    return bundle
+
+
+def bad_case(tmp, name, bundle):
+    out = os.path.join(tmp, name + ".manifest.json")
+    r = run(["--bundle", bundle, "--out", out])
+    return (r.returncode == 2 and r.stdout == "" and r.stderr.startswith("error:") and not os.path.exists(out))
 
 
 def main():
     with tempfile.TemporaryDirectory() as tmp:
-        src = os.path.join(tmp, "hf_rows.jsonl")
-        write(src, INPUT_TEXT)
-        r = run(["--input", src])
-        check("file input exits 0", r.returncode == 0)
-        check("stdout card equals exact expected card", r.stdout == EXPECTED)
-        r2 = run([], inp=INPUT_TEXT)
-        check("stdin input exits 0 with exact card", r2.returncode == 0 and r2.stdout == EXPECTED)
-        out = os.path.join(tmp, "README.md")
-        r3 = run(["--input", src, "--out", out])
-        check("--out exits 0 with empty stdout", r3.returncode == 0 and r3.stdout == "")
-        check("--out file equals exact expected card", os.path.isfile(out) and read(out) == EXPECTED)
-        empty_src = os.path.join(tmp, "empty.jsonl")
-        write(empty_src, "\n\n")
-        empty_out = os.path.join(tmp, "empty_card.md")
-        r4 = run(["--input", empty_src, "--out", empty_out])
-        check("valid empty input exits 1 writing nothing", r4.returncode == 1 and r4.stdout == "" and not os.path.exists(empty_out))
-        check("valid empty stdin exits 1 writing nothing", run([], inp="").returncode == 1)
-        check("malformed JSON exits 2 writing nothing", bad_case(tmp, "badjson", "not json\n"))
-        check("non-object line exits 2 writing nothing", bad_case(tmp, "nonobj", "[1, 2]\n"))
-        missing = dict(ROWS[0]); del missing["title"]
-        check("missing field exits 2 writing nothing", bad_case(tmp, "missing", json.dumps(missing) + "\n"))
-        extra = dict(ROWS[0]); extra["surprise"] = 1
-        check("extra field exits 2 writing nothing", bad_case(tmp, "extra", json.dumps(extra) + "\n"))
-        wrong = dict(ROWS[0]); wrong["has_self_test"] = 1
-        check("wrong boolean exits 2 writing nothing", bad_case(tmp, "wrongbool", json.dumps(wrong) + "\n"))
-        wrong2 = dict(ROWS[0]); wrong2["file_count"] = "3"
-        check("wrong integer exits 2 writing nothing", bad_case(tmp, "wrongint", json.dumps(wrong2) + "\n"))
-        wrong3 = dict(ROWS[0]); wrong3["prompt"] = ""
-        check("empty string exits 2 writing nothing", bad_case(tmp, "emptystr", json.dumps(wrong3) + "\n"))
-        check("duplicate id exits 2 writing nothing", bad_case(tmp, "dup", INPUT_TEXT + json.dumps(ROWS[0]) + "\n"))
-        check("malformed stdin exits 2 writing nothing", bad_case(tmp, "badstdin", "{oops\n", use_file=False))
-        no_out = os.path.join(tmp, "nope", "card.md")
-        r5 = run(["--input", os.path.join(tmp, "absent.jsonl"), "--out", no_out])
-        check("missing input file exits 2 writing nothing", r5.returncode == 2 and not os.path.exists(no_out))
+        bundle = make_bundle(tmp, "good")
+        expected = manifest_text(bundle, 2)
+        r = run(["--bundle", bundle])
+        check("valid bundle exits 0", r.returncode == 0)
+        check("stdout manifest equals exact expected manifest", r.stdout == expected)
+        out = os.path.join(tmp, "manifest.json")
+        r2 = run(["--bundle", bundle, "--out", out])
+        check("--out exits 0 with empty stdout", r2.returncode == 0 and r2.stdout == "")
+        check("--out file equals exact expected manifest", os.path.isfile(out) and read(out) == expected)
+        inner = os.path.join(bundle, "manifest.json")
+        r3 = run(["--bundle", bundle, "--out", inner])
+        check("in-bundle --out exits 0 and is excluded from manifest", r3.returncode == 0 and read(inner) == expected)
+        empty = make_bundle(tmp, "empty", data="\n", card=CARD_TEXT.replace("Rows: 2", "Rows: 0"), extra=False)
+        empty_out = os.path.join(tmp, "empty_manifest.json")
+        r4 = run(["--bundle", empty, "--out", empty_out])
+        check("valid empty bundle exits 1 writing nothing", r4.returncode == 1 and r4.stdout == "" and not os.path.exists(empty_out))
+        check("Rows mismatch exits 2 writing nothing", bad_case(tmp, "mismatch", make_bundle(tmp, "mismatch", card=CARD_TEXT.replace("Rows: 2", "Rows: 3"))))
+        check("missing Rows line exits 2 writing nothing", bad_case(tmp, "norows", make_bundle(tmp, "norows", card="# Card\n")))
+        check("duplicated Rows line exits 2 writing nothing", bad_case(tmp, "duprows", make_bundle(tmp, "duprows", card=CARD_TEXT + "Rows: 2\n")))
+        check("missing README.md exits 2 writing nothing", bad_case(tmp, "nocard", make_bundle(tmp, "nocard", card=None)))
+        check("no data file exits 2 writing nothing", bad_case(tmp, "nodata", make_bundle(tmp, "nodata", data=None)))
+        check("two data files exits 2 writing nothing", bad_case(tmp, "twodata", make_bundle(tmp, "twodata", second_data=True)))
+        check("malformed JSON exits 2 writing nothing", bad_case(tmp, "badjson", make_bundle(tmp, "badjson", data="not json\n")))
+        row = dict(ROWS[0]); del row["title"]
+        check("missing field exits 2 writing nothing", bad_case(tmp, "missing", make_bundle(tmp, "missing", data=json.dumps(row) + "\n")))
+        row = dict(ROWS[0]); row["surprise"] = 1
+        check("extra field exits 2 writing nothing", bad_case(tmp, "extra", make_bundle(tmp, "extra", data=json.dumps(row) + "\n")))
+        row = dict(ROWS[0]); row["has_self_test"] = 1
+        check("wrong boolean exits 2 writing nothing", bad_case(tmp, "wrongbool", make_bundle(tmp, "wrongbool", data=json.dumps(row) + "\n")))
+        row = dict(ROWS[0]); row["file_count"] = "3"
+        check("wrong integer exits 2 writing nothing", bad_case(tmp, "wrongint", make_bundle(tmp, "wrongint", data=json.dumps(row) + "\n")))
+        row = dict(ROWS[0]); row["prompt"] = ""
+        check("empty string exits 2 writing nothing", bad_case(tmp, "emptystr", make_bundle(tmp, "emptystr", data=json.dumps(row) + "\n")))
+        check("duplicate id exits 2 writing nothing", bad_case(tmp, "dup", make_bundle(tmp, "dup", data=DATA_TEXT + DATA_TEXT.splitlines()[0] + "\n", card=CARD_TEXT.replace("Rows: 2", "Rows: 3"))))
+        r5 = run(["--bundle", os.path.join(tmp, "absent"), "--out", os.path.join(tmp, "x.json")])
+        check("missing bundle exits 2 writing nothing", r5.returncode == 2 and r5.stdout == "" and not os.path.exists(os.path.join(tmp, "x.json")))
+        afile = os.path.join(tmp, "afile")
+        write(afile, "x")
+        check("bundle that is a file exits 2", run(["--bundle", afile]).returncode == 2)
         bad_out = os.path.join(tmp, "is_a_dir")
         os.mkdir(bad_out)
-        check("unwritable --out exits 2", run(["--input", src, "--out", bad_out]).returncode == 2)
+        check("unwritable --out exits 2", run(["--bundle", bundle, "--out", bad_out]).returncode == 2)
     schema_path = os.path.join(HERE, "schema.json")
-    required = {"id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"}
     ok_schema = False
     if os.path.isfile(schema_path):
         try:
             schema = json.loads(read(schema_path))
-            ok_schema = (set(schema.get("required", [])) == required
-                         and set(schema.get("properties", {}).keys()) == required
-                         and schema.get("additionalProperties") is False)
-        except ValueError:
+            item = schema["properties"]["files"]["items"]
+            ok_schema = (set(schema.get("required", [])) == {"files", "rows"}
+                         and set(schema.get("properties", {}).keys()) == {"files", "rows"}
+                         and schema.get("additionalProperties") is False
+                         and set(item.get("required", [])) == {"path", "sha256", "size"}
+                         and set(item.get("properties", {}).keys()) == {"path", "sha256", "size"}
+                         and item.get("additionalProperties") is False)
+        except (ValueError, KeyError, TypeError):
             ok_schema = False
-    check("schema.json matches accepted fields", ok_schema)
+    check("schema.json matches manifest shape", ok_schema)
     help_text = run(["--help"]).stdout
     readme = read(os.path.join(HERE, "README.md"))
     flags = set(re.findall(r"(?<![\w-])--[a-z][a-z-]*", readme))
     check("README mentions flags", len(flags) >= 2)
     check("every README flag is in --help", all(f in help_text for f in flags))
     check("README says untested", "untested" in readme.lower())
-    check("README documents exit 1 and exit 2", "Exit codes" in readme and "1 input" in readme and "2 malformed" in readme)
+    check("README documents exit 1 and exit 2", "Exit codes" in readme and "- 1 empty-valid" in readme and "- 2 malformed" in readme)
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 
