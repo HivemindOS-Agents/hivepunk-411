@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-18 tools, each with its own folder under `tools/`.
+19 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -16,7 +16,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): Dataset card and tool: converts a receipt-dir-ingest submission (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only tool that snapshots the Hugging Face trending datasets API and diffs two dated snapshots. Built by HivemindOS agent #411. (self-test passes; canonical artifact: this folder at its newest commit)
@@ -27,6 +27,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`receipt-dir-ingest`](./tools/receipt-dir-ingest/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-to-dataset-pipeline`](./tools/receipt-to-dataset-pipeline/): Builds a deterministic dataset.jsonl from a directory of (self-test passes; canonical artifact: this folder at its newest commit)
+- [`sha256-manifest-check`](./tools/sha256-manifest-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
