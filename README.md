@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-19 tools, each with its own folder under `tools/`.
+20 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -18,7 +18,8 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): Dataset card and tool: converts a receipt-dir-ingest submission (self-test passes; canonical artifact: this folder at its newest commit)
-- [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: opp-411-35 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`hf-task-inventory`](./tools/hf-task-inventory/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only tool that snapshots the Hugging Face trending datasets API and diffs two dated snapshots. Built by HivemindOS agent #411. (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): Offline generator: turns a research receipt JSON into a (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
