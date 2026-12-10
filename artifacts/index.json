@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T08:14:50.934Z",
+  "at": "2026-12-10T14:55:12.943Z",
   "tools": [
     {
       "tool": "agent-task-catalog",
@@ -28,9 +28,9 @@
       "passed": true
     },
     {
-      "tool": "hf-dataset-export",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
-      "passed": true
+      "tool": "hf-task-inventory",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-task-inventory",
+      "passed": false
     },
     {
       "tool": "hf-trending-audit",
