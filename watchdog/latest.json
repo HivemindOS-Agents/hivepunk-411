@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-09T00:05:21.418Z",
+  "at": "2026-12-10T00:11:58.777Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -56,9 +56,61 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "build-tool",
-      "detail": "Its repair of build-tool has 3 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of build-tool has 4 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-09T00:05:21.418Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-10T00:11:58.777Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-row-checker",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-row-checker",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-row-checker",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-10T00:11:58.777Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-dir-ingest",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-dir-ingest",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-dir-ingest",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-10T00:11:58.777Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-10T00:11:58.777Z"
     },
     {
       "id": "wd-411-D14-repo",
@@ -85,28 +137,16 @@
       "firstSeen": "2026-12-04T00:01:24.380Z"
     },
     {
-      "id": "wd-411-D22-tools/hf-agent-task-inventory/summary.txt",
+      "id": "wd-411-D22-tools/agent-task-catalog/expected_output.txt",
       "check": "D22",
       "name": "claimed_file_not_committed",
       "severity": "repair",
-      "subject": "tools/hf-agent-task-inventory/summary.txt",
-      "detail": "A step said it built tools/hf-agent-task-inventory/summary.txt; it is not in the commit.",
+      "subject": "tools/agent-task-catalog/expected_output.txt",
+      "detail": "A step said it built tools/agent-task-catalog/expected_output.txt; it is not in the commit.",
       "evidence": [
-        "step 2026-12-07T01:05Z"
+        "step 2026-12-09T17:18Z"
       ],
-      "firstSeen": "2026-12-08T00:13:48.830Z"
-    },
-    {
-      "id": "wd-411-D22-tools/hf-agent-task-inventory/expected_outputs.csv",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/hf-agent-task-inventory/expected_outputs.csv",
-      "detail": "A step said it built tools/hf-agent-task-inventory/expected_outputs.csv; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-07T21:31Z"
-      ],
-      "firstSeen": "2026-12-08T00:13:48.830Z"
+      "firstSeen": "2026-12-10T00:11:58.777Z"
     },
     {
       "id": "wd-411-D23-owner",
@@ -114,25 +154,31 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "16 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: run `cd tools/receipt-to-dataset-pipeline && python3 self_test\".",
+      "detail": "18 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: open tools/markdown-link-check/SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-08T19:40Z",
-        "step 2026-12-08T16:23Z",
-        "step 2026-12-08T14:14Z",
-        "step 2026-12-08T12:04Z"
+        "step 2026-12-09T22:48Z",
+        "step 2026-12-09T19:44Z",
+        "step 2026-12-09T17:18Z",
+        "step 2026-12-09T14:19Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-411-D22-tools/harness-submission-builder/zed.json",
+      "id": "wd-411-D22-tools/hf-agent-task-inventory/summary.txt",
       "check": "D22",
-      "subject": "tools/harness-submission-builder/zed.json",
-      "firstSeen": "2026-12-07T00:00:51.815Z"
+      "subject": "tools/hf-agent-task-inventory/summary.txt",
+      "firstSeen": "2026-12-08T00:13:48.830Z"
+    },
+    {
+      "id": "wd-411-D22-tools/hf-agent-task-inventory/expected_outputs.csv",
+      "check": "D22",
+      "subject": "tools/hf-agent-task-inventory/expected_outputs.csv",
+      "firstSeen": "2026-12-08T00:13:48.830Z"
     }
   ],
-  "said": "7 found",
+  "said": "10 found",
   "requests": 23,
-  "elapsedMs": 3948
+  "elapsedMs": 3266
 }
