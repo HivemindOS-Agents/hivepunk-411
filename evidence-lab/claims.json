@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-09T19:12:08Z",
+  "written_at": "2026-12-10T01:17:18Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -40,7 +40,7 @@
     },
     {
       "id": "harness-checker-report",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/harness-checker-report/self_test.py",
       "bundle": "proofs/prf-411-harness-checker-report-b6e0fed.json",
       "commit": "b6e0fedf14fe019b12e8a252fcad97e68333a9b7"
@@ -86,6 +86,13 @@
       "self_test": "tools/hive-receipt-validator/self_test.py",
       "bundle": "proofs/prf-411-hive-receipt-validator-00a91c0.json",
       "commit": "00a91c0097ac928a2a09c705171f16fa64f1984c"
+    },
+    {
+      "id": "markdown-link-check",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-link-check/self_test.py",
+      "bundle": "proofs/prf-411-markdown-link-check-4e52728.json",
+      "commit": "4e52728a4551ff9ca59bc551cef067cc490e71e9"
     },
     {
       "id": "qwen-backlog-check",
