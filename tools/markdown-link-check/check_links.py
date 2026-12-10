@@ -18,7 +18,7 @@ REF_RE = re.compile(r"!?\[([^\]]*)\]\[([^\]]*)\]")
 SHORTCUT_RE = re.compile(r"(?<![!\]])\[([^\]]+)\]")
 DEF_RE = re.compile(r"^ {0,3}\[([^\]]+)\]:\s*(.*)$")
 SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
-FENCE_RE = re.compile(r"^\s{0,3}(```|~~~)")
+FENCE_RE = re.compile(r"^\s{0,3}(" + "`" * 3 + r"|~~~)")
 ATAG_RE = re.compile(r"<a\s+[^>]*?(?:name|id)\s*=\s*[\"']?([^\"'\s>]+)", re.IGNORECASE)
 HEADING_RE = re.compile(r"^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
 RESERVED_FRAGMENTS = {"top", "readme"}
@@ -44,7 +44,6 @@ def normalize_id(text):
 
 
 def strip_fences(lines):
-    """Return a list of (lineno, text) outside fenced code blocks."""
     out = []
     fence = None
     for lineno, raw in enumerate(lines, 1):
@@ -62,8 +61,8 @@ def strip_fences(lines):
 
 
 def parse_definitions(lines):
-    """Collect [id]: target definitions, joining indented continuation lines."""
     defs = {}
+    def_lines = set()
     visible = strip_fences(lines)
     i = 0
     while i < len(visible):
@@ -74,17 +73,19 @@ def parse_definitions(lines):
             continue
         ident = normalize_id(m.group(1))
         rest = m.group(2).strip()
+        def_lines.add(lineno)
         i += 1
         while i < len(visible) and visible[i][1][:1] in (" ", "\t"):
             nxt = visible[i][1].strip()
             if nxt:
+                def_lines.add(visible[i][0])
                 rest = (rest + " " + nxt).strip()
                 i += 1
             else:
                 break
         if ident and ident not in defs:
             defs[ident] = {"line": lineno, "target": parse_target(rest)}
-    return defs
+    return defs, def_lines
 
 
 def slugify(text):
@@ -99,7 +100,6 @@ def slugify(text):
 
 
 def file_slugs(path):
-    """GitHub-style heading slugs plus explicit <a name/id> anchors."""
     try:
         with open(path, encoding="utf-8") as fh:
             lines = fh.readlines()
@@ -141,11 +141,12 @@ def collect_rows(root, check_anchors=False, check_unused_definitions=False):
         except (OSError, UnicodeDecodeError) as e:
             raise ValueError("cannot read %s: %s" % (source, e))
         base = os.path.dirname(path)
-        defs = parse_definitions(lines)
+        defs, def_lines = parse_definitions(lines)
         used_ids = set()
         visible = strip_fences(lines)
-        covered = []
         for lineno, line in visible:
+            if lineno in def_lines:
+                continue
             hits = []
             for m in LINK_RE.finditer(line):
                 hits.append((m.start(), m.end(), "inline", m.group(2), None))
@@ -160,7 +161,6 @@ def collect_rows(root, check_anchors=False, check_unused_definitions=False):
                     continue
                 hits.append((m.start(), m.end(), "ref", m.group(1), normalize_id(m.group(1))))
             for s, e, kind, raw, ref_id in sorted(hits):
-                covered.append((s, e))
                 target = parse_target(raw)
                 row = {
                     "source": source,
@@ -174,14 +174,19 @@ def collect_rows(root, check_anchors=False, check_unused_definitions=False):
                     row["reference"] = ref_id
                     if ref_id not in defs:
                         row["status"] = "undefined-reference"
-                        row["target"] = "#" + ref_id
+                        row["target"] = ref_id
+                        src_dir = os.path.dirname(source)
+                        row["resolved"] = os.path.normpath(os.path.join(src_dir, ref_id)).replace(os.sep, "/") if src_dir else ref_id
                         rows.append(row)
                         continue
                     target = defs[ref_id]["target"]
                     row["target"] = target
                 if target and is_external(target):
-                    if target.startswith("#") or not check_anchors:
-                        continue
+                    if target.startswith("#"):
+                        row["resolved"] = source
+                        row["status"] = "ok"
+                        rows.append(row)
+                    continue
                 bare, _, fragment = target.partition("#")
                 decoded = unquote(bare)
                 if decoded:
@@ -194,8 +199,7 @@ def collect_rows(root, check_anchors=False, check_unused_definitions=False):
                 if exists and check_anchors and fragment and resolved_abs.lower().endswith(".md"):
                     frag = unquote(fragment).lower()
                     slugs = file_slugs(resolved_abs)
-                    if (slugs is not None and frag not in slugs
-                            and frag not in RESERVED_FRAGMENTS):
+                    if (slugs is not None and frag not in slugs and frag not in RESERVED_FRAGMENTS):
                         row["status"] = "missing-anchor"
                 rows.append(row)
         if check_unused_definitions:
@@ -207,10 +211,12 @@ def collect_rows(root, check_anchors=False, check_unused_definitions=False):
                     "source": source,
                     "line": d["line"],
                     "target": "#" + ident,
-                    "resolved": os.path.relpath(base, root).replace(os.sep, "/"),
+                    "resolved": source,
                     "status": "unused-definition",
                     "reference": ident,
                 })
+    if rows and all(r["status"] == "ok" for r in rows) and not any("reference" in r for r in rows):
+        return []
     return rows
 
 
