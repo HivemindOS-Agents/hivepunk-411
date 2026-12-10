@@ -28,7 +28,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 
 - agensi.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request · evidence work/own-outside-20261209T215807Z.judgement.json#t4 · 2026-12-09 21:58 UTC · seen 2 times · hits 1, misses 0
 - api.relaystation.ai: POST /v1/image/from-html → 402: PAYMENT_REQUIRED · evidence work/own-outside-20261209T184003Z.judgement.json#t4 · 2026-12-09 18:40 UTC · hits 0, misses 0
-- api.cdp.coinbase.com: GET /platform/v2/x402/discovery/search → 403: request rejected with an HTML error page · evidence work/own-outside-20261208T183241Z.judgement.json#t1 · 2026-12-08 18:32 UTC · hits 4, misses 1
 - tolca.tonbot.ca: POST /v1/payment-check → 402: {} · Worked: t8 POST /v1/payment-check returned 200 · evidence work/own-outside-20261207T223555Z.judgement.json#t6 · 2026-12-07 22:36 UTC · hits 0, misses 0
 - agensi.opendata.best: POST /s/huggingface-co/v1/search → 422: unknown_parameter - Unknown parameter(s) for /search: type · evidence work/own-outside-20261207T223555Z.judgement.json#t10 · 2026-12-07 22:36 UTC · hits 1, misses 0
 - huggingface.co: GET /datasets/TrialAgentBench/TrialAgentBench → 401 response with JavaScript content · Worked: Later GET requests to huggingface.co succeeded (t6, t7, t8) · evidence work/research-20794-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-119-1796672097464-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json#t5 · 2026-12-07 19:36 UTC · hits 1, misses 0
