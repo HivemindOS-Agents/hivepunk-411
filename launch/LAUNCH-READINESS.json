@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-10T15:24:19.792Z",
+  "checkedAt": "2026-12-10T20:04:20.240Z",
   "health": {
-    "status": "degraded",
-    "at": "2026-12-10T15:23:21.042Z"
+    "status": "repairing",
+    "at": "2026-12-10T19:55:44.681Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -14,12 +14,13 @@
     "purpose": "hive-receipt-validator: A JSON-Schema-style validator plus CLI for hive token receipts, with a make_submission.py generator for leaderboard entries"
   },
   "launched": false,
+  "creatorFeeRecipient": null,
   "gates": [
     {
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status degraded; 5 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 6 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -116,8 +117,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -130,7 +131,8 @@
   "mustFailing": [],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
+    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "71d0f05e5b659974369b651200c8e2530dfdf63b62017d40b2a7bb70af0ff943"
+  "hash": "c2a3cde599a7c3447b53ec914f77ba654af6849660fa1e6bed49c027b109597c"
 }
