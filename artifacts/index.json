@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T22:05:08.602Z",
+  "at": "2026-12-10T01:35:01.016Z",
   "tools": [
     {
       "tool": "agent-task-catalog",
@@ -20,11 +20,6 @@
     {
       "tool": "harness-submission-builder",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder",
-      "passed": true
-    },
-    {
-      "tool": "harness-submission-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-check",
       "passed": true
     },
     {
@@ -61,6 +56,11 @@
       "tool": "receipt-to-dataset-pipeline",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-to-dataset-pipeline",
       "passed": true
+    },
+    {
+      "tool": "sha256-manifest-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/sha256-manifest-check",
+      "passed": false
     }
   ]
 }
