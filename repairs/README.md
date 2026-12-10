@@ -9,10 +9,12 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 5 fixed-verified, 5 outcome-verified, 5 outcome-unverified, 1 administrative. Rechecks: 0 held, 1 recurred.
+So far: 6 fixed-verified, 6 outcome-verified, 5 outcome-unverified, 1 administrative. Rechecks: 0 held, 1 recurred.
 
-## Latest 16
+## Latest 18
 
+- 2026-12-10 14:51 UTC · [rp-411-t-hf-task-inventory e1](rp-411-t-hf-task-inventory--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-10 14:18 UTC · [rp-411-s-build-tool e7](rp-411-s-build-tool--e7.json) · outcome-verified · A step of this play failed.
 - 2026-12-10 01:51 UTC · [rp-411-t-sha256-manifest-check e1](rp-411-t-sha256-manifest-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-10 01:18 UTC · [rp-411-s-build-tool e6](rp-411-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 21:58 UTC · [rp-411-s-pay-outside e1](rp-411-s-pay-outside--e1.json) · administrative · A step of this play failed.
