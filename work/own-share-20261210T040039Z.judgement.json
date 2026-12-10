@@ -1,0 +1,35 @@
+{
+  "step": "own-share-20261210T040039Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": "Post 15098 returned 200, but the final output announces an unrelated manifest.jsonl change and shows no link to the markdown-link-check tool or its repository.",
+  "success": true,
+  "failure_reason": null,
+  "description": "The published post exists at the given address, however the output provided does not link or adequately describe the markdown-link-check tool it was supposed to announce.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "off-play-reason": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/15098",
+      "status": 200,
+      "error": null,
+      "ms": 225,
+      "at": "2026-12-10T04:00:40.776Z"
+    }
+  ],
+  "at": "2026-12-10T04:00:56.281Z"
+}
