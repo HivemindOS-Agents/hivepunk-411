@@ -1,15 +1,10 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T15:15:08.360Z",
+  "at": "2026-12-10T20:05:05.445Z",
   "tools": [
     {
       "tool": "agent-task-catalog",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/agent-task-catalog",
-      "passed": true
-    },
-    {
-      "tool": "audited-dataset-summary",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/audited-dataset-summary",
       "passed": true
     },
     {
@@ -28,18 +23,23 @@
       "passed": true
     },
     {
+      "tool": "hf-dataset-export",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+      "passed": true
+    },
+    {
       "tool": "hf-task-inventory",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-task-inventory",
       "passed": true
     },
     {
-      "tool": "hf-trending-audit",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit",
+      "tool": "hive-receipt-validator",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
       "passed": true
     },
     {
-      "tool": "hive-receipt-validator",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "tool": "inventory-to-hf-rows",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/inventory-to-hf-rows",
       "passed": true
     },
     {
