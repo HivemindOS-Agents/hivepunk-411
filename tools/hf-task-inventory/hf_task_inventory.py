@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Inventory task folders under a root directory.
 
-A task folder is any directory (at any depth under --root) that directly
-contains an instruction file (instruction.md, instruction.txt, instruction,
-instructions.md, instructions.txt, INSTRUCTIONS.md) or a README variant
-(README.md, README.txt, README, readme.md, readme.txt, readme). Files are
-data and are never executed. Standard library only, offline.
+A task folder is any directory (1 or 2 components below --root, i.e.
+TASK or CATEGORY/TASK) that directly contains an instruction file
+(instruction.md, instruction.txt, instruction, instructions.md,
+instructions.txt, INSTRUCTIONS.md) or a README variant (README.md,
+README.txt, README, readme.md, readme.txt, readme). Folders deeper
+than two components below --root are not task folders. The root
+itself is not a task. Files are data and are never executed.
+Standard library only, offline.
 
 Exit 0 = at least one task folder found, 1 = root valid but no task
 folders found (empty output), 2 = usage/input/output error (no output
@@ -24,6 +27,7 @@ CANDIDATES = [
     'readme.md', 'readme.txt', 'readme',
 ]
 HEADING_RE = re.compile(r'^#{1,6}\s+(.+?)\s*#*\s*$')
+MAX_DEPTH = 2
 
 
 def task_file(dirpath):
@@ -75,18 +79,21 @@ def scan(root, skip_abs):
         raise ValueError('cannot read directory: %s' % e)
 
     for dirpath, dirnames, _filenames in os.walk(root, onerror=onerror):
-        dirnames[:] = sorted(d for d in dirnames if d != '.git' and not os.path.islink(os.path.join(dirpath, d)))
         rel = os.path.relpath(dirpath, root).replace(os.sep, '/')
-        if rel == '.':
-            rel_id = ''
+        rel_id = '' if rel == '.' else rel
+        depth = 0 if not rel_id else rel_id.count('/') + 1
+        if depth >= MAX_DEPTH:
+            # Deeper folders cannot be task folders; do not descend for
+            # task detection. file_count() still walks a task folder's
+            # own subtree separately, so its count is unaffected.
+            dirnames[:] = []
         else:
-            rel_id = rel
+            dirnames[:] = sorted(d for d in dirnames if d != '.git' and not os.path.islink(os.path.join(dirpath, d)))
+        if not rel_id or depth > MAX_DEPTH:
+            continue
         candidate = task_file(dirpath)
         if candidate is None:
             continue
-        if rel_id == '':
-            continue
-        # Root itself is not a task: id must name the folder under root.
         folder_name = os.path.basename(dirpath)
         parent = os.path.dirname(rel_id)
         category = parent if parent else 'root'
