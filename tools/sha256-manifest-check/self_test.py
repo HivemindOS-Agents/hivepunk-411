@@ -109,38 +109,31 @@ def main():
         out2 = os.path.join(tmp, 'manifest2.jsonl')
         run('--root', root, '--out', out2)
         check('deterministic across runs', os.path.isfile(out2) and read(out2) == got)
-        # exclude flag
         rx = run('--root', root, '--exclude', 'z.md')
         check('exclude skips named file', rx.returncode == 0 and 'z.md' not in rx.stdout and 'a.txt' in rx.stdout)
-        # manifest inside root stays stable on rerun
         inner = os.path.join(root, 'manifest.jsonl')
         run('--root', root, '--out', inner)
         first_inner = read(inner)
         run('--root', root, '--out', inner)
         check('manifest inside root excluded and stable', first_inner == expected and read(inner) == expected)
         check('clean verify exits 0 with empty output', run('--root', root, '--verify', out).returncode == 0 and run('--root', root, '--verify', out).stdout == '')
-        # empty tree
         empty = os.path.join(tmp, 'empty')
         os.makedirs(empty)
         re_ = run('--root', empty)
         check('empty tree exits 0 with empty output', re_.returncode == 0 and re_.stdout == '')
-        # tamper -> mismatch exit 1 with exact row
         write(os.path.join(root, 'a.txt'), 'HELLO\n')
         rv = run('--root', root, '--verify', out)
         check('tamper exits 1 with exact mismatch row', rv.returncode == 1 and rv.stdout == problem_text('a.txt', 'mismatch', 'hello\n', 'HELLO\n'))
         write(os.path.join(root, 'a.txt'), 'hello\n')
-        # missing file -> exit 1
         os.remove(os.path.join(root, 'z.md'))
         rv = run('--root', root, '--verify', out)
         check('missing exits 1 with exact missing row', rv.returncode == 1 and rv.stdout == problem_text('z.md', 'missing', '# Z\n', None))
         write(os.path.join(root, 'z.md'), '# Z\n')
-        # extra file -> exit 1
         write(os.path.join(root, 'new.txt'), 'new')
         rv = run('--root', root, '--verify', out)
         check('extra exits 1 with exact extra row', rv.returncode == 1 and rv.stdout == problem_text('new.txt', 'extra', None, 'new'))
         os.remove(os.path.join(root, 'new.txt'))
         check('restored tree verifies clean again', run('--root', root, '--verify', out).returncode == 0)
-        # error cases: exit 2 and no output file / no partial report
         no_out = os.path.join(tmp, 'should_not_exist.jsonl')
         check('missing --root exits 2', run().returncode == 2)
         check('missing --root with --out writes nothing', run('--out', no_out).returncode == 2 and not os.path.exists(no_out))
