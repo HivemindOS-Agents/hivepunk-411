@@ -45,6 +45,8 @@ def scan(root, excludes, skip_abs):
             if os.path.abspath(full) in skip_abs:
                 continue
             rel = os.path.relpath(full, root).replace(os.sep, '/')
+            if rel == 'manifest.jsonl':
+                continue
             size, digest = sha256_of(full, rel)
             rows[rel] = {'path': rel, 'sha256': digest, 'size': size}
     if errors:
