@@ -23,7 +23,8 @@ Flags (the same list `python3 check_links.py --help` prints):
 - `--check-anchors` also verify `#fragment` targets against GitHub-style heading slugs in the target `.md` file
 - `--check-unused-definitions` also report reference definitions that no link uses
 
-Exit 0 means every reported row has status `ok`. Exit 1 means
+Exit 0 means every reported row has status `ok` (a clean
+inline-only tree reports no rows). Exit 1 means
 one or more rows have status `missing`,
 `undefined-reference`, `missing-anchor`, or (with
 `--check-unused-definitions`) `unused-definition`; the full
@@ -37,8 +38,8 @@ is no partial success claim.
 
 Recursively finds `*.md` files (skipping a `.git` directory),
 sorted by path relative to the root. Fenced code blocks
-(``` or ~~~) are skipped, so examples inside them produce no
-rows. Three link forms are parsed:
+are skipped, so examples inside them produce no rows.
+Three link forms are parsed:
 
 - inline `[text](target)` and images `![alt](target)`;
 - reference-style `[text][id]`, collapsed `[text][]`
@@ -52,21 +53,22 @@ may continue on an indented following line, may wrap its
 target in `<...>`, and may carry an optional quoted or
 parenthesized title. A reference whose id has no definition
 in the same file is reported once with status
-`undefined-reference` (no filesystem check is attempted). A
-definition that no link in the file uses is reported with
-status `unused-definition` only when
+`undefined-reference`. A definition that no link in the file
+uses is reported with status `unused-definition` only when
 `--check-unused-definitions` is passed; without the flag it
 produces no row.
 
 External targets (a scheme such as `https:` or `mailto:`, a
-protocol-relative `//` target) and anchor-only targets
-starting with `#` are ignored and produce no row, exactly as
-before. For the remaining relative targets, any `#fragment`
-suffix is stripped for the existence check, an optional
-quoted title after the target is ignored, angle-bracket
-targets `<...>` are unwrapped, and percent-escapes are
-decoded. The target is resolved against the directory
-containing the Markdown file and checked with the filesystem.
+protocol-relative `//` target) are ignored and produce no
+row, with or without `--check-anchors`. Anchor-only targets
+starting with `#` are reported with status `ok` and
+`resolved` set to the source file itself. For the remaining
+relative targets, any `#fragment` suffix is stripped for the
+existence check, an optional quoted title after the target
+is ignored, angle-bracket targets `<...>` are unwrapped,
+and percent-escapes are decoded. The target is resolved
+against the directory containing the Markdown file and
+checked with the filesystem.
 
 ## Anchors (--check-anchors)
 
@@ -88,6 +90,8 @@ stripped and never checked.
 One JSON object per reported link or definition, keys sorted,
 in source-path, line-number and position-on-line order, with
 unused-definition rows appended after the links of each file.
+A tree whose only rows would be ok inline links produces
+empty output at exit 0; reference rows are always reported.
 See `schema.json` beside this README for the row shape:
 `source`, `line`, `target`, `resolved`, `status`, plus the
 optional `reference` id on reference rows. `source` and
@@ -135,7 +139,7 @@ appears in the real CLI help.
   this tool.
 - The heading-slug rules are reimplemented from documented
   GitHub behaviour; they are not confirmed against GitHub's
-  own slugger. Untested cases: setext (`===`/`---`) headings,
+  own slugger. Untested cases: setext headings,
   headings inside HTML blocks, footnote-style definitions,
   CRLF files, and non-ASCII slug folding.
 - Shortcut references can be ambiguous with ordinary bracketed
