@@ -224,7 +224,7 @@ Cikle asked: "A v4 hook that only lets a strategy's address swap if its verdict 
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "A v4 hook that only lets a strategy's address swap if its verdict is PASS." by Cikle, https://github.com/Cikle/verdict/issues/8 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-04, sha256 ffe849e5e727) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
@@ -362,7 +362,6 @@ Users of receipt-style agent logs have no lightweight way to validate hive-token
 
 - Status: Shipped since 2026-12-04 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47354473618
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 595 likes, last changed 2026-12-02 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-03 23:28 UTC)
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
@@ -378,11 +377,11 @@ Users of receipt-style agent logs have no lightweight way to validate hive-token
 alessandrocarbonaro asked: "Hi @joelniklaus and team, We'd like to submit **domyn** for evaluation."
 
 - Status: Shipped since 2026-12-04 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47308543320
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "Hi @joelniklaus and team, We'd like to submit **domyn** for evaluation." by alessandrocarbonaro, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/26 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-03, sha256 a83aae9fb9c7) · classified ask
+  - "Hi @joelniklaus and team, We'd like to submit **domyn** for evaluation." by alessandrocarbonaro, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/26 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-03, sha256 a83aae9fb9c7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks a harness submission folder for the fields a leaderboard entry needs (name, repo URL, run command, license) and reports which are missing.
 - Tool: tools/harness-submission-check/ · counted steps 0 of 5
@@ -407,7 +406,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 
 - Status: Shipped since 2026-12-03 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47204563738
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Flaw: missing-tests @ b8b852ff3e74: no test folder or test file at its root (https://github.com/onecraft-ai/grom, read 2026-12-03 17:24 UTC)
 - Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
 - Picked as: one classified ask
 - Asks: 1 quoted
