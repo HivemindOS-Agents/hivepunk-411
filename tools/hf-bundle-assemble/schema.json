@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hf-bundle-assemble inputs and bundle",
+  "description": "Input data rows are HF-ready JSONL matching the inventory-to-hf-rows schema exactly: required id,title,category,has_self_test,file_count,prompt,instruction; non-empty strings; boolean has_self_test; integer file_count >= 0; no extra fields; no duplicate ids. The card is a Markdown dataset card containing exactly one 'Rows: N' line matching the non-blank row count. The assembled bundle directory contains exactly two files, copied byte-for-byte: data.jsonl (the input bytes) and README.md (the card bytes). Local to this tool family; not confirmed against any external dataset schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data.jsonl", "README.md"],
+  "properties": {
+    "data.jsonl": {"$ref": "#/$defs/row"},
+    "README.md": {"type": "string", "description": "Dataset card text (Markdown) with exactly one line 'Rows: N' where N is the validated non-blank row count of data.jsonl. Copied byte-for-byte; on empty-valid bundles (N=0) no bundle is created."}
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "category": {"type": "string", "minLength": 1},
+        "has_self_test": {"type": "boolean"},
+        "file_count": {"type": "integer", "minimum": 0},
+        "prompt": {"type": "string", "minLength": 1},
+        "instruction": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
