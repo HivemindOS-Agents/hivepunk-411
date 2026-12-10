@@ -90,7 +90,6 @@ def schema_ok(rows):
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         root = os.path.join(tmp, 'tree')
-        # --- old inline-link fixture (must behave exactly as before) ---
         write(os.path.join(root, 'a.md'),
               '# A\n[ok](b.md)\n[nope](nope.md)\n[ext](https://example.com/x)\n[anchor](#local)\n![img](img.png)\n')
         write(os.path.join(root, 'b.md'), '# B\n')
@@ -110,15 +109,11 @@ def main():
         r2 = run('--root', root, '--out', out)
         check('--out equals stdout and exits 1', r2.returncode == 1 and read(out) == expected)
         check('anchor check on this tree adds nothing', run('--root', root, '--check-anchors').stdout == expected)
-
-        # --- clean tree: exit 0, empty output ---
         clean = os.path.join(tmp, 'clean')
         write(os.path.join(clean, 'a.md'), '[ok](b.md)\n[ext](mailto:x@y.z)\n')
         write(os.path.join(clean, 'b.md'), '# B\n')
         rc = run('--root', clean)
         check('clean tree exits 0 with empty output', rc.returncode == 0 and rc.stdout == '')
-
-        # --- reference-style links ---
         refs = os.path.join(tmp, 'refs')
         write(os.path.join(refs, 'a.md'),
               '# A\n[one][id1]\n[Two][]\n[id3]\n[id1]: b.md\n[id3]: <sub/c.md> "Title"\n')
@@ -134,8 +129,6 @@ def main():
         rr2 = run('--root', refs, '--check-unused-definitions')
         expected_unused = expected_refs + row('a.md', 3, 'two', 'two', 'undefined-reference', 'two') if False else expected_refs
         check('no unused definition when all used', rr2.stdout == expected_unused)
-
-        # --- unused definition ---
         unused = os.path.join(tmp, 'unused')
         write(os.path.join(unused, 'a.md'), '# A\n[used][u]\n[u]: b.md\n[dead]: c.md\n')
         write(os.path.join(unused, 'b.md'), '# B\n')
@@ -145,8 +138,6 @@ def main():
         ru2 = run('--root', unused, '--check-unused-definitions')
         check('unused definition reported with flag, exit 1',
               ru2.returncode == 1 and ru2.stdout == row('a.md', 2, 'b.md', 'b.md', 'ok', 'u') + row('a.md', 4, '#dead', 'a.md', 'unused-definition', 'dead'))
-
-        # --- anchors ---
         anch = os.path.join(tmp, 'anch')
         write(os.path.join(anch, 't.md'),
               '# Hello World\n## Dup\n## Dup\n<a name="manual"></a>\n')
@@ -174,8 +165,6 @@ def main():
         rb = run('--root', anch, '--check-anchors')
         check('missing anchor exact row, exit 1', rb.returncode == 1 and rb.stdout == expected_anch)
         check('schema accepts anchor rows', schema_ok([json.loads(x) for x in expected_anch.splitlines()]))
-
-        # --- error cases (exit 2, no output file) ---
         no_out = os.path.join(tmp, 'should_not_exist.jsonl')
         check('missing --root exits 2', run().returncode == 2)
         check('missing --root with --out writes nothing', run('--out', no_out).returncode == 2 and not os.path.exists(no_out))
@@ -185,7 +174,6 @@ def main():
         bad_out = os.path.join(tmp, 'is_a_dir')
         os.mkdir(bad_out)
         check('unwritable --out exits 2', run('--root', root, '--out', bad_out).returncode == 2)
-
     help_text = run('--help').stdout
     readme = read(os.path.join(HERE, 'README.md'))
     flags = set(re.findall(r'(?<![\w-])--[a-z][a-z-]*', readme))
