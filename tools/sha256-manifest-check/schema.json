@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sha256-manifest-check manifest.jsonl row",
+  "description": "One JSON Lines row in the manifest written by sha256_manifest_check.py in create mode. Verify mode instead emits problem rows with path, status, expected/actual sha256 and size; see README. Unconfirmed against any external manifest format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["path", "sha256", "size"],
+  "properties": {
+    "path": {"type": "string", "minLength": 1},
+    "size": {"type": "integer", "minimum": 0},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}
