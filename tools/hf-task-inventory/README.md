@@ -8,8 +8,10 @@ Files are data and are never executed.
 
 ## What counts as a task folder
 
-Any directory under `--root` (at any depth, the root itself
-excluded) that directly contains one of:
+Any directory 1 or 2 components below `--root` (a task directly
+under the root, or under one category folder; the root itself
+excluded, and folders deeper than two components ignored) that
+directly contains one of:
 
 - an instruction file: `instruction.md`, `instruction.txt`,
   `instruction`, `instructions.md`, `instructions.txt`,
