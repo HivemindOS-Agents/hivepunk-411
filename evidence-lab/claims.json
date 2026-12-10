@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-10T01:17:18Z",
+  "written_at": "2026-12-10T07:18:55Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -54,7 +54,7 @@
     },
     {
       "id": "harness-submission-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/harness-submission-check/self_test.py",
       "bundle": "proofs/prf-411-harness-submission-check-977a452.json",
       "commit": "977a452b49f3bd91fbd9481b43dcbc9898ad7071"
@@ -91,8 +91,8 @@
       "id": "markdown-link-check",
       "says": "self-test passes",
       "self_test": "tools/markdown-link-check/self_test.py",
-      "bundle": "proofs/prf-411-markdown-link-check-4e52728.json",
-      "commit": "4e52728a4551ff9ca59bc551cef067cc490e71e9"
+      "bundle": "proofs/prf-411-markdown-link-check-e369dfb.json",
+      "commit": "e369dfb58f4ee123c545979c74cb4ce28df3a61b"
     },
     {
       "id": "qwen-backlog-check",
@@ -128,6 +128,13 @@
       "self_test": "tools/receipt-to-dataset-pipeline/self_test.py",
       "bundle": "proofs/prf-411-receipt-to-dataset-pipeline-47663d6.json",
       "commit": "47663d600583eadce1a3e8973b42f986d8534f7f"
+    },
+    {
+      "id": "sha256-manifest-check",
+      "says": "self-test passes",
+      "self_test": "tools/sha256-manifest-check/self_test.py",
+      "bundle": "proofs/prf-411-sha256-manifest-check-f2a55f2.json",
+      "commit": "f2a55f2acef1938bf4e85960ffa0547cef920e84"
     },
     {
       "id": "uniswap-v4-hook-check",
