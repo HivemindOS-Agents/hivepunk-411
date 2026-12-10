@@ -1,21 +1,71 @@
 #!/usr/bin/env python3
-"""Self-test for hf-dataset-export. No args, no network.
-Runs export.py on sample_trending.json in this folder and checks
-row counts, CSV headers, sample scores and JSONL round-trip.
+"""Offline self-test for hf-dataset-card. No network, no args.
+
+Builds temp fixtures, runs the real CLI over a file and over
+stdin, and compares the card byte-for-byte with a hardcoded
+expected card. Runnable alone: python3 self_test.py
 """
-import csv
 import json
 import os
+import re
+import subprocess
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import export as tool
-
-SAMPLE = os.path.join(HERE, "sample_trending.json")
-EXPECTED_HEADERS = list(tool.FIELDS)
+CLI = os.path.join(HERE, "hf_dataset_card.py")
 FAILS = []
+
+ROWS = [
+    {"id": "catA/task1", "title": "Alpha Task", "category": "catA",
+     "has_self_test": True, "file_count": 3,
+     "prompt": "Describe task catA/task1: Alpha Task [category: catA; has_self_test: true; file_count: 3]",
+     "instruction": "Describe task catA/task1: Alpha Task [category: catA; has_self_test: true; file_count: 3]"},
+    {"id": "catB/task2", "title": "Beta", "category": "catB",
+     "has_self_test": False, "file_count": 1,
+     "prompt": "Describe task catB/task2: Beta [category: catB; has_self_test: false; file_count: 1]",
+     "instruction": "Describe task catB/task2: Beta [category: catB; has_self_test: false; file_count: 1]"},
+    {"id": "top", "title": "Gamma", "category": "root",
+     "has_self_test": True, "file_count": 0,
+     "prompt": "Describe task top: Gamma [category: root; has_self_test: true; file_count: 0]",
+     "instruction": "Describe task top: Gamma [category: root; has_self_test: true; file_count: 0]"},
+]
+INPUT_TEXT = "\n".join(json.dumps(r) for r in ROWS) + "\n\n"
+
+FIELD_LINES = [
+    "- `id` (string): task folder path relative to the inventory root, unique per row",
+    "- `title` (string): task title from the task folder's instruction or README file",
+    "- `category` (string): parent folder of the task relative to the inventory root, or root",
+    "- `has_self_test` (boolean): whether the task folder directly contains self_test.py",
+    "- `file_count` (integer): files counted recursively under the task folder",
+    "- `prompt` (string): stable task prompt built by the inventory-to-hf-rows template",
+    "- `instruction` (string): same text as prompt",
+]
+EXPECTED = "\n".join([
+    "---",
+    "license: apache-2.0",
+    'pretty_name: "HivemindOS Agent Task Inventory"',
+    "size_categories:",
+    "- n<1K",
+    "task_categories:",
+    "- text-generation",
+    "---",
+    "",
+    "# HivemindOS Agent Task Inventory",
+    "",
+    "Rows: 3",
+    "",
+    "## Categories",
+    "",
+    "| Category | Tasks |",
+    "| --- | --- |",
+    "| catA | 1 |",
+    "| catB | 1 |",
+    "| root | 1 |",
+    "",
+    "## Fields",
+    "",
+] + FIELD_LINES) + "\n"
 
 
 def check(name, ok):
@@ -24,42 +74,90 @@ def check(name, ok):
         FAILS.append(name)
 
 
+def run(args, inp=None):
+    return subprocess.run([sys.executable, CLI] + args, capture_output=True, text=True, input=inp)
+
+
+def write(path, data):
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(data)
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def bad_case(tmp, name, text, use_file=True):
+    out = os.path.join(tmp, name + ".card.md")
+    if use_file:
+        src = os.path.join(tmp, name + ".jsonl")
+        write(src, text)
+        r = run(["--input", src, "--out", out])
+    else:
+        r = run(["--out", out], inp=text)
+    return (r.returncode == 2 and r.stdout == "" and r.stderr.startswith("error:")
+            and not os.path.exists(out))
+
+
 def main():
-    check("sample present", os.path.isfile(SAMPLE))
-    records = tool.load_records(SAMPLE)
-    check("sample has 8 records", len(records) == 8)
-    rows = tool.audit_records(records)
-    check("audit yields 8 rows", len(rows) == 8)
-    by_id = {r["id"]: r for r in rows}
-    check("full-doc scores 100", by_id["example/full-doc"]["completeness_score"] == 100)
-    check("full-doc missing empty", by_id["example/full-doc"]["missing_doc_items"] == "")
-    check("multi-license scores 100", by_id["example/multi-license"]["completeness_score"] == 100)
-    check("multi-license joined", by_id["example/multi-license"]["license_ids"] == "apache-2.0;mit")
-    check("no-license scores 80", by_id["example/no-license"]["completeness_score"] == 80)
-    check("no-card scores 80", by_id["example/no-card"]["completeness_score"] == 80)
-    check("sparse scores 20", by_id["example/sparse"]["completeness_score"] == 20)
-    check("sparse missing item", "has_license" in by_id["example/sparse"]["missing_doc_items"])
-    check("sparse has engagement only", by_id["example/sparse"]["has_engagement"] is True and by_id["example/sparse"]["has_license"] is False)
-    summary = tool.summarize(rows)
-    check("summary counts", summary == {"rows": 8, "with_license": 6, "without_license": 2, "full_documented": 3, "avg_score": 80.0})
     with tempfile.TemporaryDirectory() as tmp:
-        csv_path = os.path.join(tmp, "audited_trending.csv")
-        jsonl_path = os.path.join(tmp, "audited_trending.jsonl")
-        check("CLI exits 0", tool.main([SAMPLE, "--csv", csv_path, "--jsonl", jsonl_path]) == 0)
-        check("csv written", os.path.isfile(csv_path))
-        check("jsonl written", os.path.isfile(jsonl_path))
-        with open(csv_path, newline="", encoding="utf-8") as fh:
-            reader = csv.DictReader(fh)
-            check("CSV headers exact", reader.fieldnames == EXPECTED_HEADERS)
-            csv_rows = list(reader)
-        check("CSV 8 rows", len(csv_rows) == 8)
-        check("CSV sparse score 20", csv_rows[-1]["completeness_score"] == "20")
-        check("CSV bool as True/False", csv_rows[0]["has_license"] == "True" and csv_rows[-1]["has_license"] == "False")
-        with open(jsonl_path, encoding="utf-8") as fh:
-            jsonl_rows = [json.loads(line) for line in fh if line.strip()]
-        check("JSONL 8 rows roundtrip", len(jsonl_rows) == 8 and jsonl_rows[0]["completeness_score"] == 100 and jsonl_rows[-1]["completeness_score"] == 20)
-        check("JSONL matches audit", [r["id"] for r in jsonl_rows] == [r["id"] for r in rows])
-        check("CLI missing file exits 2", tool.main([os.path.join(tmp, "nope.json"), "--csv", csv_path, "--jsonl", jsonl_path]) == 2)
+        src = os.path.join(tmp, "hf_rows.jsonl")
+        write(src, INPUT_TEXT)
+        r = run(["--input", src])
+        check("file input exits 0", r.returncode == 0)
+        check("stdout card equals exact expected card", r.stdout == EXPECTED)
+        r2 = run([], inp=INPUT_TEXT)
+        check("stdin input exits 0 with exact card", r2.returncode == 0 and r2.stdout == EXPECTED)
+        out = os.path.join(tmp, "README.md")
+        r3 = run(["--input", src, "--out", out])
+        check("--out exits 0 with empty stdout", r3.returncode == 0 and r3.stdout == "")
+        check("--out file equals exact expected card", os.path.isfile(out) and read(out) == EXPECTED)
+        empty_src = os.path.join(tmp, "empty.jsonl")
+        write(empty_src, "\n\n")
+        empty_out = os.path.join(tmp, "empty_card.md")
+        r4 = run(["--input", empty_src, "--out", empty_out])
+        check("valid empty input exits 1 writing nothing", r4.returncode == 1 and r4.stdout == "" and not os.path.exists(empty_out))
+        check("valid empty stdin exits 1 writing nothing", run([], inp="").returncode == 1)
+        check("malformed JSON exits 2 writing nothing", bad_case(tmp, "badjson", "not json\n"))
+        check("non-object line exits 2 writing nothing", bad_case(tmp, "nonobj", "[1, 2]\n"))
+        missing = dict(ROWS[0]); del missing["title"]
+        check("missing field exits 2 writing nothing", bad_case(tmp, "missing", json.dumps(missing) + "\n"))
+        extra = dict(ROWS[0]); extra["surprise"] = 1
+        check("extra field exits 2 writing nothing", bad_case(tmp, "extra", json.dumps(extra) + "\n"))
+        wrong = dict(ROWS[0]); wrong["has_self_test"] = 1
+        check("wrong boolean exits 2 writing nothing", bad_case(tmp, "wrongbool", json.dumps(wrong) + "\n"))
+        wrong2 = dict(ROWS[0]); wrong2["file_count"] = "3"
+        check("wrong integer exits 2 writing nothing", bad_case(tmp, "wrongint", json.dumps(wrong2) + "\n"))
+        wrong3 = dict(ROWS[0]); wrong3["prompt"] = ""
+        check("empty string exits 2 writing nothing", bad_case(tmp, "emptystr", json.dumps(wrong3) + "\n"))
+        check("duplicate id exits 2 writing nothing", bad_case(tmp, "dup", INPUT_TEXT + json.dumps(ROWS[0]) + "\n"))
+        check("malformed stdin exits 2 writing nothing", bad_case(tmp, "badstdin", "{oops\n", use_file=False))
+        no_out = os.path.join(tmp, "nope", "card.md")
+        r5 = run(["--input", os.path.join(tmp, "absent.jsonl"), "--out", no_out])
+        check("missing input file exits 2 writing nothing", r5.returncode == 2 and not os.path.exists(no_out))
+        bad_out = os.path.join(tmp, "is_a_dir")
+        os.mkdir(bad_out)
+        check("unwritable --out exits 2", run(["--input", src, "--out", bad_out]).returncode == 2)
+    schema_path = os.path.join(HERE, "schema.json")
+    required = {"id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"}
+    ok_schema = False
+    if os.path.isfile(schema_path):
+        try:
+            schema = json.loads(read(schema_path))
+            ok_schema = (set(schema.get("required", [])) == required
+                         and set(schema.get("properties", {}).keys()) == required
+                         and schema.get("additionalProperties") is False)
+        except ValueError:
+            ok_schema = False
+    check("schema.json matches accepted fields", ok_schema)
+    help_text = run(["--help"]).stdout
+    readme = read(os.path.join(HERE, "README.md"))
+    flags = set(re.findall(r"(?<![\w-])--[a-z][a-z-]*", readme))
+    check("README mentions flags", len(flags) >= 2)
+    check("every README flag is in --help", all(f in help_text for f in flags))
+    check("README says untested", "untested" in readme.lower())
+    check("README documents exit 1 and exit 2", "Exit codes" in readme and "1 input" in readme and "2 malformed" in readme)
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
     return 1 if FAILS else 0
 
