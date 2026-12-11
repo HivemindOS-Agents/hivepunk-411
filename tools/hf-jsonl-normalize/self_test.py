@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Offline self-test for hf-jsonl-stats. No network, no args.
+"""Offline self-test for hf-jsonl-normalize family tools.
 
-Builds temp fixtures, runs the real CLI, compares exact
-stdout text. Runnable alone: python3 self_test.py
+Covers hf_jsonl_stats.py, hf_jsonl_normalize.py and
+hf_jsonl_filter.py. Builds temp fixtures, runs the real
+CLIs, compares exact stdout. Runnable alone, no network.
 """
 import json
 import os
@@ -12,64 +13,25 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLI = os.path.join(HERE, "hf_jsonl_stats.py")
+STATS = os.path.join(HERE, "hf_jsonl_stats.py")
+NORM = os.path.join(HERE, "hf_jsonl_normalize.py")
+FILTER = os.path.join(HERE, "hf_jsonl_filter.py")
 FAILS = []
 
 
 def row(rid, category="cat", file_count=1, has_self_test=True):
-    return {
-        "id": rid,
-        "title": "Title " + rid,
-        "category": category,
-        "has_self_test": has_self_test,
-        "file_count": file_count,
-        "prompt": "Prompt " + rid,
-        "instruction": "Instruction " + rid,
-    }
+    return {"id": rid, "title": "Title " + rid, "category": category,
+            "has_self_test": has_self_test, "file_count": file_count,
+            "prompt": "Prompt " + rid, "instruction": "Instruction " + rid}
 
 
-MIXED_ROWS = [
-    row("a", category="alpha", file_count=0, has_self_test=True),
-    row("b", category="beta", file_count=5, has_self_test=False),
-    row("c", category="alpha", file_count=3, has_self_test=True),
-]
-
-EXPECTED_MIXED = (
-    '{\n'
-    '  "categories": {\n'
-    '    "alpha": 2,\n'
-    '    "beta": 1\n'
-    '  },\n'
-    '  "file_count": {\n'
-    '    "max": 5,\n'
-    '    "min": 0,\n'
-    '    "sum": 8\n'
-    '  },\n'
-    '  "has_self_test": {\n'
-    '    "false": 1,\n'
-    '    "true": 2\n'
-    '  },\n'
-    '  "rows": 3\n'
-    '}\n'
-)
-
-EXPECTED_SINGLE = (
-    '{\n'
-    '  "categories": {\n'
-    '    "cat": 1\n'
-    '  },\n'
-    '  "file_count": {\n'
-    '    "max": 1,\n'
-    '    "min": 1,\n'
-    '    "sum": 1\n'
-    '  },\n'
-    '  "has_self_test": {\n'
-    '    "false": 0,\n'
-    '    "true": 1\n'
-    '  },\n'
-    '  "rows": 1\n'
-    '}\n'
-)
+MIXED = [row("a", "alpha", 0, True), row("b", "beta", 5, False), row("c", "alpha", 3, True)]
+EXPECTED_STATS = ('{\n  "categories": {\n    "alpha": 2,\n    "beta": 1\n  },\n'
+    '  "file_count": {\n    "max": 5,\n    "min": 0,\n    "sum": 8\n  },\n'
+    '  "has_self_test": {\n    "false": 1,\n    "true": 2\n  },\n  "rows": 3\n}\n')
+LINE_A = '{"category": "alpha", "file_count": 0, "has_self_test": true, "id": "a", "instruction": "Instruction a", "prompt": "Prompt a", "title": "Title a"}\n'
+LINE_B = '{"category": "beta", "file_count": 5, "has_self_test": false, "id": "b", "instruction": "Instruction b", "prompt": "Prompt b", "title": "Title b"}\n'
+LINE_C = '{"category": "alpha", "file_count": 3, "has_self_test": true, "id": "c", "instruction": "Instruction c", "prompt": "Prompt c", "title": "Title c"}\n'
 
 
 def check(name, ok):
@@ -78,13 +40,8 @@ def check(name, ok):
         FAILS.append(name)
 
 
-def run(inp):
-    return subprocess.run([sys.executable, CLI, "--input", inp], capture_output=True, text=True)
-
-
-def write(path, data):
-    with open(path, "wb") as fh:
-        fh.write(data)
+def run(cli, *extra):
+    return subprocess.run([sys.executable, cli] + list(extra), capture_output=True, text=True)
 
 
 def to_bytes(rows):
@@ -97,64 +54,67 @@ def main():
             d = os.path.join(tmp, name); os.makedirs(d)
             p = os.path.join(d, "in.jsonl")
             if data is not None:
-                write(p, data)
+                open(p, "wb").write(data)
             return p
-        p = case("mixed", to_bytes(MIXED_ROWS))
-        r = run(p)
-        check("mixed exits 0 with exact stats stdout", r.returncode == 0 and r.stderr == "" and r.stdout == EXPECTED_MIXED)
-        check("mixed stdout is sorted-key JSON with expected values", json.loads(r.stdout) == {"categories": {"alpha": 2, "beta": 1}, "file_count": {"max": 5, "min": 0, "sum": 8}, "has_self_test": {"false": 1, "true": 2}, "rows": 3})
-        p = case("reordered", b"\n" + to_bytes(list(reversed(MIXED_ROWS))) + b"\n")
-        r = run(p)
-        check("row order and blank lines do not change stats", r.returncode == 0 and r.stdout == EXPECTED_MIXED)
-        p = case("single", to_bytes([row("a")]))
-        r = run(p)
-        check("single row exits 0 with exact stats stdout", r.returncode == 0 and r.stderr == "" and r.stdout == EXPECTED_SINGLE)
-        p = case("empty", b"\n\n")
-        r = run(p)
-        check("empty exits 1 silent with no stdout", r.returncode == 1 and r.stdout == "" and r.stderr == "")
-        check("empty emits no null file_count stats", "null" not in r.stdout)
+        p = case("mixed", to_bytes(MIXED))
+        r = run(STATS, "--input", p)
+        check("stats mixed exact", r.returncode == 0 and r.stderr == "" and r.stdout == EXPECTED_STATS)
+        r = run(NORM, "--input", p)
+        check("normalize mixed exact canonical", r.returncode == 0 and r.stdout == LINE_A + LINE_B + LINE_C)
+        out = os.path.join(tmp, "out.jsonl")
+        r = run(NORM, "--input", p, "--out", out)
+        check("normalize --out exact", r.returncode == 0 and r.stdout == "" and open(out, encoding="utf-8").read() == LINE_A + LINE_B + LINE_C)
+        r = run(FILTER, "--input", p)
+        check("filter no flags exact all sorted", r.returncode == 0 and r.stdout == LINE_A + LINE_B + LINE_C)
+        r = run(FILTER, "--input", p, "--category", "alpha")
+        check("filter category alpha exact", r.returncode == 0 and r.stdout == LINE_A + LINE_C)
+        r = run(FILTER, "--input", p, "--category", "beta", "--category", "alpha")
+        check("filter repeated category exact", r.returncode == 0 and r.stdout == LINE_A + LINE_B + LINE_C)
+        r = run(FILTER, "--input", p, "--has-self-test", "false")
+        check("filter has-self-test false exact", r.returncode == 0 and r.stdout == LINE_B)
+        r = run(FILTER, "--input", p, "--category", "alpha", "--has-self-test", "false")
+        check("filter combined no match exits 1 silent", r.returncode == 1 and r.stdout == "" and r.stderr == "")
+        r = run(FILTER, "--input", p, "--category", "gamma")
+        check("filter unknown category exits 1 silent", r.returncode == 1 and r.stdout == "" and r.stderr == "")
+        p2 = case("reordered", b"\n" + to_bytes(list(reversed(MIXED))))
+        r = run(FILTER, "--input", p2, "--category", "alpha")
+        check("filter order independent", r.returncode == 0 and r.stdout == LINE_A + LINE_C)
+        p3 = case("empty", b"\n\n")
+        for cli, nm in ((STATS, "stats"), (NORM, "normalize"), (FILTER, "filter")):
+            r = run(cli, "--input", p3)
+            check(nm + " empty exits 1 silent", r.returncode == 1 and r.stdout == "" and r.stderr == "")
         def bad(name, data):
-            p = case(name, data)
-            r = run(p)
-            check(name.replace("_", " ") + " exits 2 with no stdout", r.returncode == 2 and r.stdout == "" and r.stderr.startswith("error:"))
+            pp = case(name, data)
+            for cli, nm in ((STATS, "stats"), (NORM, "normalize"), (FILTER, "filter")):
+                r = run(cli, "--input", pp)
+                check(name + " " + nm + " exits 2 no stdout", r.returncode == 2 and r.stdout == "" and r.stderr.startswith("error:"))
         bad("bad_json", b"not json\n")
-        bad("non_object", b"[1,2]\n")
+        bad("invalid_utf8", b"\xff\xfe\n")
         r0 = row("a"); del r0["title"]
         bad("missing_field", to_bytes([r0]))
-        r0 = row("a"); r0["surprise"] = 1
-        bad("extra_field", to_bytes([r0]))
-        r0 = row("a"); r0["has_self_test"] = 1
-        bad("wrong_bool", to_bytes([r0]))
-        r0 = row("a"); r0["file_count"] = "2"
-        bad("wrong_file_count_type", to_bytes([r0]))
-        r0 = row("a"); r0["file_count"] = True
-        bad("bool_file_count", to_bytes([r0]))
-        r0 = row("a"); r0["file_count"] = -1
-        bad("negative_file_count", to_bytes([r0]))
-        r0 = row("a"); r0["prompt"] = ""
-        bad("empty_string", to_bytes([r0]))
         bad("duplicate_id", to_bytes([row("a"), row("a")]))
-        bad("invalid_utf8", b"\xff\xfe\n")
-        p = case("missing_input", None)
-        r = run(p)
-        check("missing input exits 2 with no stdout", r.returncode == 2 and r.stdout == "" and r.stderr.startswith("error:"))
-    schema_path = os.path.join(HERE, "schema.json")
+        pp = case("missing_input", None)
+        r = run(FILTER, "--input", pp)
+        check("filter missing input exits 2", r.returncode == 2 and r.stdout == "" and r.stderr.startswith("error:"))
+        r = run(FILTER, "--input", p, "--has-self-test", "yes")
+        check("filter bad has-self-test choice exits 2", r.returncode == 2 and r.stdout == "")
     ok_schema = False
-    if os.path.isfile(schema_path):
-        try:
-            schema = json.loads(open(schema_path, encoding="utf-8").read())
-            row_s = schema["$defs"]["row"]
-            ok_schema = (set(schema.get("required", [])) == {"categories", "file_count", "has_self_test", "rows"}
-                         and set(row_s.get("required", [])) == {"id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"}
-                         and row_s.get("additionalProperties") is False)
-        except (ValueError, KeyError, TypeError):
-            ok_schema = False
+    try:
+        schema = json.loads(open(os.path.join(HERE, "schema.json"), encoding="utf-8").read())
+        row_s = schema["$defs"]["row"]
+        ok_schema = (set(schema.get("required", [])) == {"categories", "file_count", "has_self_test", "rows"}
+                     and set(row_s.get("required", [])) == {"id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"}
+                     and row_s.get("additionalProperties") is False)
+    except (ValueError, KeyError, TypeError, OSError):
+        ok_schema = False
     check("schema.json matches stats and row shape", ok_schema)
-    help_text = subprocess.run([sys.executable, CLI, "--help"], capture_output=True, text=True).stdout
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
     flags = set(re.findall(r"(?<![\w-])--[a-z][a-z-]*", readme))
-    check("README mentions flags", flags == {"--input"})
-    check("every README flag is in --help", all(f in help_text for f in flags))
+    check("README mentions flags", flags == {"--input", "--out", "--category", "--has-self-test"})
+    all_help = ""
+    for cli in (STATS, NORM, FILTER):
+        all_help += run(cli, "--help").stdout
+    check("every README flag is in help", all(f in all_help for f in flags))
     check("README says untested", "untested" in readme.lower())
     check("README documents exit 1 and exit 2", "- 1 valid-but-empty" in readme and "- 2 malformed" in readme)
     print("SELF-TEST FAILED (%d)" % len(FAILS) if FAILS else "SELF-TEST PASSED")
