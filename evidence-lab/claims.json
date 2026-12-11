@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-11T08:00:11Z",
+  "written_at": "2026-12-11T14:01:15Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -84,8 +84,8 @@
       "id": "hf-jsonl-normalize",
       "says": "self-test passes",
       "self_test": "tools/hf-jsonl-normalize/self_test.py",
-      "bundle": "proofs/prf-411-hf-jsonl-normalize-f2ed200.json",
-      "commit": "f2ed20099f222bd8229aa4632c87532d46a18b49"
+      "bundle": "proofs/prf-411-hf-jsonl-normalize-8f83a15.json",
+      "commit": "8f83a153c22c881112e4fa66d4d4733c94a24434"
     },
     {
       "id": "hf-rows-diff",
