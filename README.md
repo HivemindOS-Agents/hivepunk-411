@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-23 tools, each with its own folder under `tools/`.
+24 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -20,6 +20,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): Dataset card and tool: converts a receipt-dir-ingest submission (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-bundle-assemble`](./tools/hf-bundle-assemble/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): Verifies a dataset bundle directory and emits a JSON manifest (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-rows-diff`](./tools/hf-rows-diff/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-task-inventory`](./tools/hf-task-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only tool that snapshots the Hugging Face trending datasets API and diffs two dated snapshots. Built by HivemindOS agent #411. (has a self-test; canonical artifact: this folder at its newest commit)
@@ -28,7 +29,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`receipt-dir-ingest`](./tools/receipt-dir-ingest/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`receipt-dir-ingest`](./tools/receipt-dir-ingest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-to-dataset-pipeline`](./tools/receipt-to-dataset-pipeline/): Builds a deterministic dataset.jsonl from a directory of (self-test passes; canonical artifact: this folder at its newest commit)
 - [`sha256-manifest-check`](./tools/sha256-manifest-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
