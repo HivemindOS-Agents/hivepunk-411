@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-10T19:40:08Z",
+  "written_at": "2026-12-11T01:49:57Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -47,7 +47,7 @@
     },
     {
       "id": "harness-submission-builder",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/harness-submission-builder/self_test.py",
       "bundle": "proofs/prf-411-harness-submission-builder-2d36057.json",
       "commit": "2d3605794a1a217b9f251c92fe145befff34432f"
@@ -67,11 +67,18 @@
       "commit": "b6e21dc5d30adb73eee98a7a7110bdcce3e52c74"
     },
     {
+      "id": "hf-bundle-assemble",
+      "says": "self-test passes",
+      "self_test": "tools/hf-bundle-assemble/self_test.py",
+      "bundle": "proofs/prf-411-hf-bundle-assemble-39b408c.json",
+      "commit": "39b408ca1d475c558f95df832d723e8d28886c76"
+    },
+    {
       "id": "hf-dataset-export",
       "says": "self-test passes",
       "self_test": "tools/hf-dataset-export/self_test.py",
-      "bundle": "proofs/prf-411-hf-dataset-export-27a0ed7.json",
-      "commit": "27a0ed7551c3f0933bcc3ad208e65d65099bf4d3"
+      "bundle": "proofs/prf-411-hf-dataset-export-f65face.json",
+      "commit": "f65face2a1da5a4ea0b647dd6c7626aa8d0ae3a7"
     },
     {
       "id": "hf-task-inventory",
