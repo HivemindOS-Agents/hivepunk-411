@@ -1,0 +1,82 @@
+{
+  "step": "own-outside-20261211T134415Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: agensi.opendata.best, x402.opendata.best). agensi.opendata.best gave no price that matches its listing. Nothing was pa…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched the Coinbase x402 discovery and checked the vetted list, tried agensi.opendata.best and received a 402 payment-required response showing per-row pricing under $1, then reported none fits naming agensi.opendata.best and x402.opendata.best without using a service.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "ga05731ea",
+      "host": "agensi.opendata.best",
+      "observed": "POST /s/huggingface-co/v1/search",
+      "result": "402: Payment required to execute this request; $0.002/row; 10 rows = $0.020",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 751,
+      "at": "2026-12-11T13:44:15.395Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 14,
+      "at": "2026-12-11T13:44:16.146Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 301,
+      "at": "2026-12-11T13:44:21.542Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "agensi.opendata.best",
+      "path": "/s/huggingface-co/v1/search",
+      "status": 402,
+      "error": "{\"x402Version\":2,\"error\":\"Payment required to execute this request.\",\"resource\":{\"url\":\"https://agensi.opendata.best/s/huggingface-co/v1/search\",\"description\":\"$0.002/row; 10 rows = $0.020, 20 rows = ",
+      "ms": 326,
+      "at": "2026-12-11T13:44:21.876Z"
+    }
+  ],
+  "at": "2026-12-11T13:44:32.167Z",
+  "compared": [
+    "agensi.opendata.best",
+    "x402.opendata.best"
+  ],
+  "judgeRunId": "run-judge:411:own-outside-20261211T134415Z:2026-12-11T13:44:32.167Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "IwFMpPrHM1OwRTrpjD+vuHudRgCPJzvDzdnXp2jRU3hIRQgYK/D36W/tMZa9FEs6uGV6U7eHJqLczHSNETVRBw=="
+  }
+}
