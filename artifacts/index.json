@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T07:05:11.295Z",
+  "at": "2026-12-11T08:05:12.193Z",
   "tools": [
     {
       "tool": "agent-task-catalog",
@@ -30,7 +30,7 @@
     {
       "tool": "hf-jsonl-normalize",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "hf-rows-diff",
