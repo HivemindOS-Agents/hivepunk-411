@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T20:05:05.445Z",
+  "at": "2026-12-11T02:15:15.987Z",
   "tools": [
     {
       "tool": "agent-task-catalog",
@@ -13,13 +13,13 @@
       "passed": true
     },
     {
-      "tool": "harness-submission-builder",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-submission-builder",
+      "tool": "hf-agent-task-inventory",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory",
       "passed": true
     },
     {
-      "tool": "hf-agent-task-inventory",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory",
+      "tool": "hf-bundle-assemble",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-bundle-assemble",
       "passed": true
     },
     {
