@@ -18,7 +18,7 @@ python3 hf_tool_inventory.py --root /path/to/repo
 python3 hf_tool_inventory.py --root /path/to/repo --out data/tools.jsonl
 ~~~
 
-Flags (the same list `--help` prints):
+Flags (the same list the help output prints):
 
 - `--root DIR` repository root containing a `tools/` directory (required)
 - `--out FILE` write canonical JSONL there instead of stdout
