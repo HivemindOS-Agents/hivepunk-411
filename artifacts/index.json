@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T02:15:15.987Z",
+  "at": "2026-12-11T05:25:02.067Z",
   "tools": [
     {
       "tool": "agent-task-catalog",
@@ -28,13 +28,13 @@
       "passed": true
     },
     {
-      "tool": "hf-task-inventory",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-task-inventory",
+      "tool": "hf-rows-diff",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-rows-diff",
       "passed": true
     },
     {
-      "tool": "hive-receipt-validator",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "tool": "hf-task-inventory",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-task-inventory",
       "passed": true
     },
     {
