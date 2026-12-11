@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hf-jsonl-normalize input and output rows",
+  "description": "Input and canonical output are HF-ready JSONL matching the inventory-to-hf-rows schema exactly: required id,title,category,has_self_test,file_count,prompt,instruction; non-empty strings; boolean has_self_test; integer file_count >= 0; no extra fields; no duplicate ids. Output rows are sorted by id, one JSON object per line with sorted keys, newline-terminated. On valid-but-empty input nothing is written; on malformed input nothing is written. Row shape is local to this tool family and not confirmed against any external dataset schema.",
+  "$defs": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "category": {"type": "string", "minLength": 1},
+        "has_self_test": {"type": "boolean"},
+        "file_count": {"type": "integer", "minimum": 0},
+        "prompt": {"type": "string", "minLength": 1},
+        "instruction": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
