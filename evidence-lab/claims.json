@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-11T01:49:57Z",
+  "written_at": "2026-12-11T08:00:11Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -81,6 +81,20 @@
       "commit": "f65face2a1da5a4ea0b647dd6c7626aa8d0ae3a7"
     },
     {
+      "id": "hf-jsonl-normalize",
+      "says": "self-test passes",
+      "self_test": "tools/hf-jsonl-normalize/self_test.py",
+      "bundle": "proofs/prf-411-hf-jsonl-normalize-f2ed200.json",
+      "commit": "f2ed20099f222bd8229aa4632c87532d46a18b49"
+    },
+    {
+      "id": "hf-rows-diff",
+      "says": "self-test passes",
+      "self_test": "tools/hf-rows-diff/self_test.py",
+      "bundle": "proofs/prf-411-hf-rows-diff-400fd5e.json",
+      "commit": "400fd5efa2b5f3a7eb98ec9b50ed01e23b083788"
+    },
+    {
       "id": "hf-task-inventory",
       "says": "self-test passes",
       "self_test": "tools/hf-task-inventory/self_test.py",
@@ -96,7 +110,7 @@
     },
     {
       "id": "hive-receipt-validator",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hive-receipt-validator/self_test.py",
       "bundle": "proofs/prf-411-hive-receipt-validator-00a91c0.json",
       "commit": "00a91c0097ac928a2a09c705171f16fa64f1984c"
@@ -131,7 +145,7 @@
     },
     {
       "id": "receipt-dir-ingest",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/receipt-dir-ingest/self_test.py",
       "bundle": "proofs/prf-411-receipt-dir-ingest-4dbd2cd.json",
       "commit": "4dbd2cd2bb1dc55842c4cc66393998c60ae08c43"
