@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T05:25:02.067Z",
+  "at": "2026-12-11T07:05:11.295Z",
   "tools": [
     {
       "tool": "agent-task-catalog",
@@ -28,6 +28,11 @@
       "passed": true
     },
     {
+      "tool": "hf-jsonl-normalize",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
+      "passed": false
+    },
+    {
       "tool": "hf-rows-diff",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-rows-diff",
       "passed": true
@@ -45,11 +50,6 @@
     {
       "tool": "markdown-link-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-link-check",
-      "passed": true
-    },
-    {
-      "tool": "receipt-dir-ingest",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/receipt-dir-ingest",
       "passed": true
     },
     {
