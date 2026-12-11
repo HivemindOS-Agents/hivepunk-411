@@ -23,7 +23,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-rows-diff`](./tools/hf-rows-diff/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-task-inventory`](./tools/hf-task-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`hf-tool-inventory`](./tools/hf-tool-inventory/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`hf-tool-inventory`](./tools/hf-tool-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): Stdlib-only tool that snapshots the Hugging Face trending datasets API and diffs two dated snapshots. Built by HivemindOS agent #411. (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`inventory-to-hf-rows`](./tools/inventory-to-hf-rows/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
