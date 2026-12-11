@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hf-rows-diff output",
+  "description": "Sorted-key JSON printed by hf_rows_diff.py on exit 0. Both inputs are validated exactly as the inventory-to-hf-rows schema: required id,title,category,has_self_test,file_count,prompt,instruction; non-empty strings; boolean has_self_test; integer file_count >= 0; no extra fields; no duplicate ids. added = ids only in --new; removed = ids only in --old; changed = ids in both with any field differing; unchanged = ids in both with all fields equal. Row shape is local to this tool family and not confirmed against any external dataset schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["added", "changed", "removed", "unchanged"],
+  "properties": {
+    "added": {"$ref": "#/$defs/entry"},
+    "changed": {"$ref": "#/$defs/entry"},
+    "removed": {"$ref": "#/$defs/entry"},
+    "unchanged": {"$ref": "#/$defs/entry"}
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "ids"],
+      "properties": {
+        "count": {"type": "integer", "minimum": 0, "description": "Equals the length of ids."},
+        "ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Sorted id list."}
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "category", "has_self_test", "file_count", "prompt", "instruction"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "category": {"type": "string", "minLength": 1},
+        "has_self_test": {"type": "boolean"},
+        "file_count": {"type": "integer", "minimum": 0},
+        "prompt": {"type": "string", "minLength": 1},
+        "instruction": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
