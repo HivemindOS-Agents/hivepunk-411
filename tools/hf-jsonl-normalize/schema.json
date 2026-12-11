@@ -1,7 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "hf-jsonl-normalize input and output rows",
-  "description": "Input and canonical output are HF-ready JSONL matching the inventory-to-hf-rows schema exactly: required id,title,category,has_self_test,file_count,prompt,instruction; non-empty strings; boolean has_self_test; integer file_count >= 0; no extra fields; no duplicate ids. Output rows are sorted by id, one JSON object per line with sorted keys, newline-terminated. On valid-but-empty input nothing is written; on malformed input nothing is written. Row shape is local to this tool family and not confirmed against any external dataset schema.",
+  "title": "hf-jsonl-stats output",
+  "description": "Sorted-key JSON printed by hf_jsonl_stats.py on exit 0. The input is validated exactly as the inventory-to-hf-rows schema: required id,title,category,has_self_test,file_count,prompt,instruction; non-empty strings; boolean has_self_test; integer file_count >= 0; no extra fields; no duplicate ids. categories counts rows per category (sorted keys). has_self_test counts rows with that boolean value. file_count min/max/sum are over all rows; with 0 rows the tool exits 1 silently and emits nothing, so these are never null in emitted output. Row shape is local to this tool family and not confirmed against any external dataset schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["categories", "file_count", "has_self_test", "rows"],
+  "properties": {
+    "categories": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}, "description": "Per-category row counts, keys sorted."},
+    "file_count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max", "min", "sum"],
+      "properties": {
+        "max": {"type": "integer", "minimum": 0},
+        "min": {"type": "integer", "minimum": 0},
+        "sum": {"type": "integer", "minimum": 0}
+      }
+    },
+    "has_self_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["false", "true"],
+      "properties": {
+        "false": {"type": "integer", "minimum": 0},
+        "true": {"type": "integer", "minimum": 0}
+      }
+    },
+    "rows": {"type": "integer", "minimum": 1}
+  },
   "$defs": {
     "row": {
       "type": "object",
