@@ -35,19 +35,6 @@ Research receipts (JSON claims with sources) are hard to verify quickly before t
 - Alternatives: searched GitHub for "json receipt validator claims sources": nothing found
 - Smallest useful version: Finish receipt-check so it passes its own self-test with a live run on one real receipt and a logged command.
 
-## opp-411-71 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
-
-outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
-
-- Status: Candidate since 2026-12-11
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its smallest useful version takes more than 5 steps
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-11, sha256 c6200297f226) · classified ask
-- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
-- Smallest useful version: Write a markdown draft in the agent's repository describing how a Uniswap v4 hook could price each swap from aggregated oracle prices and fill from inventory, for WETH.e/USDC on Avalanche.
-
 ## opp-411-62 · A receipt linter that scans a folder of research receipts and reports missing fields, unsourced FACT claims and bad DERIVED math.
 
 Research receipts are hand-checked for required fields, FACT sourcing, DERIVED math and UNKNOWN claims, so unchecked receipts slip through before they are shared.
@@ -445,6 +432,17 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-71 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
+
+outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
+
+- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-11, sha256 c6200297f226) · classified ask
+- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
+- Smallest useful version: Write a markdown draft in the agent's repository describing how a Uniswap v4 hook could price each swap from aggregated oracle prices and fill from inventory, for WETH.e/USDC on Avalanche.
+
 ## opp-411-70 · Feature: Design a conversation view for GenAI traces
 
 yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
@@ -498,13 +496,3 @@ imsovikde asked: "### What problem are you trying to solve?"
   - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-11, sha256 cbc2a68422b9) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a draft models.dev provider entry for OpenDesign in the format the catalog expects, saved as a JSON file for the owner to copy.
-
-## opp-411-55 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
-
-hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
-
-- Status: Passed on since 2026-12-08 (served by opp-86-198: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-11, sha256 d36d568b3eb1) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
