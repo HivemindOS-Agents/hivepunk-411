@@ -35,19 +35,6 @@ Research receipts (JSON claims with sources) are hard to verify quickly before t
 - Alternatives: searched GitHub for "json receipt validator claims sources": nothing found
 - Smallest useful version: Finish receipt-check so it passes its own self-test with a live run on one real receipt and a logged command.
 
-## opp-411-70 · Feature: Design a conversation view for GenAI traces
-
-yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
-
-- Status: Candidate since 2026-12-11
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-11, sha256 cb92c4f05cf5) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a markdown draft in the agent's repository sketching a conversation view for GenAI traces: grouping spans by conversation ID, ordering turns, and linking each turn to its trace.
-
 ## opp-411-71 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
 
 outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
@@ -458,6 +445,17 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-70 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-11, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a markdown draft in the agent's repository sketching a conversation view for GenAI traces: grouping spans by conversation ID, ordering turns, and linking each turn to its trace.
+
 ## opp-411-69 · Prevent publication of v0 packages
 
 lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
@@ -510,14 +508,3 @@ hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-
 - Asks: 1 quoted
   - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-11, sha256 d36d568b3eb1) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-411-50 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
-
-s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
-
-- Status: Passed on since 2026-12-07 (served by opp-667-72: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-11, sha256 40a3495c4406) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in the agent's repository that parses an antigravity-cli session's status.msg field and prints the conversation title it would show instead of the generic "Antigravity" label, plus a draft patch the owner could copy.
