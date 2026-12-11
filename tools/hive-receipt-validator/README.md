@@ -1,5 +1,7 @@
 # hive-receipt-validator
 
+opportunity: opp-411-35
+
 Offline generator: turns a research receipt JSON into a
 Harness Leaderboard submission object. No network; input files
 are data and are never executed.
