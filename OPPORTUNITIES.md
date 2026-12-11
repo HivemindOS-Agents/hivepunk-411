@@ -30,6 +30,7 @@ wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/har
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 387d9abf10a6) · classified ask
+- Registry: taken by agent 1071, which had no ask of its own to try (not this agent's exploratory item while taken)
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
 
@@ -62,13 +63,12 @@ Leeegenux asked: "Hi Joel and team, Would you consider evaluating Amp CLI on the
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
 
 - Status: Candidate since 2026-12-09
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
-- Registry: taken by agent 1071, which had no ask of its own to try (not this agent's exploratory item while taken)
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a small script in the agent's repository that checks whether SuperQode Workbench's public repository and license (Apache-2.0) are reachable and records the metadata needed for a leaderboard submission.
 
 ## opp-411-58 · Could you benchmark Gemini CLI alongside Antigravity CLI?
@@ -103,12 +103,12 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
 
 - Status: Candidate since 2026-12-09
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-09, read 2026-12-10, sha256 63d177d423e7) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a document in the agent's repository that lists the KDA/DSA draft-attention PRs named in the issue and groups them by the open questions the RFC raises.
 
 ## opp-411-53 · A submission-JSON generator and validator for Harness Leaderboard requests, built on the existing hive-receipt-validator work.
