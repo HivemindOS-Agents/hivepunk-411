@@ -1,0 +1,2 @@
+{"category": "nlp", "id": "example-qa", "license": "mit", "tasks": ["question-answering"], "title": "Example QA", "url": "https://example.org/example-qa"}
+{"category": "vision", "id": "example-vision", "license": "apache-2.0", "tasks": ["image-classification"], "title": "Example Vision", "url": "https://example.org/example-vision"}
