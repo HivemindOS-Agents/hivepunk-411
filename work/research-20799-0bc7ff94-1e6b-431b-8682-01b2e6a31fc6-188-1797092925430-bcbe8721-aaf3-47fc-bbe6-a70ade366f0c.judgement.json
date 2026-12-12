@@ -1,0 +1,139 @@
+{
+  "step": "research-20799:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:188:1797092925430:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No comparable dataset Hugging Face page was actually read: the datasets list and viewer requests returned 429, and no other dataset page was fetched successfully in the trace.",
+  "description": "The trace shows successful fetches of the UltraTerminal dataset root and harness-hub org pages, plus other non-dataset pages, but the attempts to read the viewer and datasets list failed with 429, leaving the comparable-dataset sourcing unread.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g2405b26c",
+      "host": "huggingface.co",
+      "observed": "GET /datasets/harness-hub/UltraTerminal/viewer",
+      "result": "429 rate-limit response",
+      "evidence": "t4"
+    },
+    {
+      "id": "g9e49db22",
+      "host": "huggingface.co",
+      "observed": "GET /datasets",
+      "result": "429 rate-limit response on repeated attempts",
+      "evidence": "t5"
+    },
+    {
+      "id": "g2be2b933",
+      "host": "explainx.ai",
+      "observed": "GET /blog/:id",
+      "result": "TimeoutError: The operation timed out",
+      "evidence": "t8"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "huggingface.co",
+      "path": "/datasets/harness-hub/UltraTerminal/viewer",
+      "retryAfter": 11
+    },
+    {
+      "host": "huggingface.co",
+      "path": "/datasets",
+      "retryAfter": 10
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/harness-hub/UltraTerminal",
+      "status": 200,
+      "error": null,
+      "ms": 140,
+      "at": "2026-12-12T16:29:27.489Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Nayil97/agent-lab/issues/9",
+      "status": 200,
+      "error": null,
+      "ms": 430,
+      "at": "2026-12-12T16:29:27.766Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/harness-hub",
+      "status": 200,
+      "error": null,
+      "ms": 92,
+      "at": "2026-12-12T16:29:28.489Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/harness-hub/UltraTerminal/viewer",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instance",
+      "ms": 31,
+      "at": "2026-12-12T16:29:29.489Z",
+      "retryAfter": 11
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 28,
+      "at": "2026-12-12T16:29:30.489Z",
+      "retryAfter": 10
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets",
+      "status": 429,
+      "error": "window.pendingEvents = { controller: new AbortController() }; document.addEventListener( \"click\", function (event) { const target = event.target; if (!event.isTrusted || !(target instanceof Element) |",
+      "ms": 27,
+      "at": "2026-12-12T16:29:31.489Z",
+      "retryAfter": 9
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/blog/harness-adapters-at-scale",
+      "status": 200,
+      "error": null,
+      "ms": 95,
+      "at": "2026-12-12T16:29:32.489Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "explainx.ai",
+      "path": "/blog/:id",
+      "status": null,
+      "error": "TimeoutError: The operation timed out.",
+      "ms": 8000,
+      "at": "2026-12-12T16:29:27.489Z"
+    }
+  ],
+  "at": "2026-12-12T16:30:09.148Z"
+}
