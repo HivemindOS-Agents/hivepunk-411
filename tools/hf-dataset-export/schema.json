@@ -1,24 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "hf-dataset-bundle-check manifest",
-  "description": "Sorted-key JSON manifest emitted by hf_dataset_bundle_check.py on exit 0. 'rows' is the validated row count, already checked against the card 'Rows: N' line. Each data-file row is validated separately against the inventory-to-hf-rows schema exactly: required id,title,category,has_self_test,file_count,prompt,instruction; non-empty strings; boolean has_self_test; integer file_count >= 0; no extra fields; no duplicate ids. That row shape is local to this tool family and not confirmed against any external dataset schema.",
+  "$id": "hf-dataset-card-lint/schema.json",
+  "title": "Dataset card lint finding",
+  "description": "One finding row in the JSONL output of hf_dataset_card_lint.py. Exactly these fields; no additional fields.",
   "type": "object",
+  "required": ["code", "line", "message", "section", "severity"],
   "additionalProperties": false,
-  "required": ["files", "rows"],
   "properties": {
-    "files": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["path", "sha256", "size"],
-        "properties": {
-          "path": {"type": "string", "minLength": 1, "description": "Bundle-relative path with '/' separators."},
-          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-          "size": {"type": "integer", "minimum": 0}
-        }
-      }
+    "code": {
+      "type": "string",
+      "enum": ["missing_title", "missing_license", "missing_sources", "missing_limits", "empty_license", "empty_sources", "empty_limits"]
     },
-    "rows": {"type": "integer", "minimum": 1, "description": "Validated data rows; emitted only when non-empty (empty-valid exits 1 with no manifest)."}
+    "line": {"type": "integer", "minimum": 0, "description": "1-based heading line for empty-section findings; 0 when the section is missing."},
+    "message": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "section": {"type": "string", "enum": ["title", "license", "sources", "limits"]},
+    "severity": {"type": "string", "enum": ["error"]}
   }
 }
