@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "411",
+  "repair": "rp-411-t-hf-trending-audit",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-05T06:05:27.000Z",
+  "window": [
+    "2026-12-05T06:05:27.000Z",
+    "2026-12-12T06:05:27.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 1,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-05T19:45:03.000Z"
+}
