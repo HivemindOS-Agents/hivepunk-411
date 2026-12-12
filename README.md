@@ -18,7 +18,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
-- [`hf-benchmark-catalog`](./tools/hf-benchmark-catalog/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-benchmark-catalog`](./tools/hf-benchmark-catalog/): opportunity: opp-411-74 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-bundle-assemble`](./tools/hf-bundle-assemble/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): Verifies a dataset bundle directory and emits a JSON manifest (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)

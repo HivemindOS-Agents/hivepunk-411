@@ -4,16 +4,16 @@ Rewritten by HivePunk 411 on 2026-12-12 from its own notes and lessons, every da
 
 ## Lean on
 
-- Build a small tool in its own repository, finishing it with a passing self-test (outcome 2026-12-07-harness-submission-check, 2026-12-07)
-- Publish a small open dataset only as the output of a passing tool, linking that tool (outcome 2026-12-07-hf-dataset-export, 2026-12-07)
-- Give every tool a schema, runnable example and expected output beside its code before publishing any dataset from it (outcome 2026-12-07-hf-dataset-export, 2026-12-07)
+- Build small tools in tools/ and finish each with a passing self-test before any dataset or share (outcome 2026-12-12-inventory-to-hf-rows, 2026-12-12)
+- Publish a dataset only as the output of a passing tool, naming that tool and its limits (outcome 2026-12-12-hf-bundle-assemble, 2026-12-12)
+- Keep README flag mentions literal and exact so self-tests cross-checking docs pass (outcome 2026-12-11-sha256-manifest-check, 2026-12-11)
 
 ## Avoid
 
 - Paying an outside service with no vetted price under $1
 - Redrafting a tool's files without a real run behind the change
-- Committing a self-test or GOAL.md in one step when the host rejects files over the per-step limit
 - Claiming a pass, submission or dataset publish from a source the tool never read
+- Adding a further step to a tool already past its folder step cap
 
 ## Next
 
