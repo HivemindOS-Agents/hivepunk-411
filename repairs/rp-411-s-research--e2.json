@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-s-research",
+  "episode": 2,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-research-20261204T020846Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "Output reports nothing was produced because only 1 of the found pages could be read, too few to write from.",
+    "hash": "output reports nothing was produced because only # of the found pages could be read, too few to write from.",
+    "laterCauses": [
+      "it linked a page it did not read"
+    ],
+    "hashes": [
+      "output reports nothing was produced because only # of the found pages could be read, too few to write from.",
+      "it linked a page it did not read"
+    ]
+  },
+  "openedAt": "2026-12-04T02:08:57.502Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20799-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-192-1797117805984-bcbe"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20799:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:192:1797117805984:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20799-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-192-1797117805984-bcbe",
+    "at": "2026-12-12T23:24:18.907Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-19T23:24:18.907Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
