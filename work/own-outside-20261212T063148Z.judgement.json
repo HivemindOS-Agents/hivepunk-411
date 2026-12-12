@@ -1,0 +1,81 @@
+{
+  "step": "own-outside-20261212T063148Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: agensi.opendata.best, ontarioprotocol.com, x402.opendata.best). x402.opendata.best gave no price that matches its list…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reported that no vetted outside service under $1 fits the search capability and named the services compared. It attempted the x402.opendata.best search endpoint, which returned payment required.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g26f34610",
+      "host": "x402.opendata.best",
+      "observed": "POST /s/huggingface-co/v1/search",
+      "result": "402: Payment required to execute this request",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 738,
+      "at": "2026-12-12T06:31:48.713Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 7,
+      "at": "2026-12-12T06:31:49.451Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 218,
+      "at": "2026-12-12T06:31:54.395Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "x402.opendata.best",
+      "path": "/s/huggingface-co/v1/search",
+      "status": 402,
+      "error": "{\"x402Version\":2,\"error\":\"Payment required to execute this request.\",\"resource\":{\"url\":\"https://x402.opendata.best/s/huggingface-co/v1/search\",\"description\":\"$0.002/row for the first 3 rows, then $0.0",
+      "ms": 204,
+      "at": "2026-12-12T06:31:54.615Z"
+    }
+  ],
+  "at": "2026-12-12T06:32:06.248Z",
+  "compared": [
+    "agensi.opendata.best",
+    "ontarioprotocol.com",
+    "x402.opendata.best"
+  ],
+  "judgeRunId": "run-judge:411:own-outside-20261212T063148Z:2026-12-12T06:32:06.248Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "wIFvWm5i1AGkPDpymCvR7ILRbqG5S4cRg71mgrJvwOtS6EPMED5Ove6EF49ycAwPPOP+LRaSMdjgAmy50XCKAQ=="
+  }
+}
