@@ -96,9 +96,58 @@ def main():
     # Sample file in folder must validate.
     sample = os.path.join(HERE, "sample_benchmarks.jsonl")
     check("sample file present", os.path.isfile(sample))
+    sample_stdout = None
     if os.path.isfile(sample):
         r = run(["--in", sample])
+        sample_stdout = r.stdout
         check("sample validates", r.returncode == 0 and r.stdout.count("\n") >= 1)
+    # schema.json and expected_output.jsonl artifacts in this folder.
+    want_fields = {"id", "title", "category", "license", "tasks", "url"}
+    schema_path = os.path.join(HERE, "schema.json")
+    check("schema.json present", os.path.isfile(schema_path))
+    schema = None
+    if os.path.isfile(schema_path):
+        try:
+            schema = json.load(open(schema_path, encoding="utf-8"))
+        except ValueError:
+            schema = None
+        check("schema.json parses as object", isinstance(schema, dict))
+    if isinstance(schema, dict):
+        props = schema.get("properties") if isinstance(schema.get("properties"), dict) else {}
+        check("schema required fields match record", set(schema.get("required", [])) == want_fields)
+        check("schema property fields match record", set(props) == want_fields)
+        check("schema forbids extra fields", schema.get("additionalProperties") is False)
+        tasks_schema = props.get("tasks", {})
+        url_schema = props.get("url", {})
+        check("schema tasks is array of non-empty strings", tasks_schema.get("type") == "array" and isinstance(tasks_schema.get("items"), dict) and tasks_schema["items"].get("type") == "string")
+        check("schema url is string with http pattern", url_schema.get("type") == "string" and "https?" in str(url_schema.get("pattern", "")))
+        str_ok = all(props.get(f, {}).get("type") == "string" for f in ("id", "title", "category", "license", "url"))
+        check("schema other fields are strings", str_ok)
+    expected_path = os.path.join(HERE, "expected_output.jsonl")
+    check("expected_output.jsonl present", os.path.isfile(expected_path))
+    if os.path.isfile(expected_path):
+        expected_file = open(expected_path, encoding="utf-8").read()
+        check("expected_output matches CLI output for sample", sample_stdout is not None and expected_file == sample_stdout)
+        exp_rows = []
+        parse_ok = True
+        for line in expected_file.splitlines():
+            if not line.strip():
+                continue
+            try:
+                exp_rows.append(json.loads(line))
+            except ValueError:
+                parse_ok = False
+        check("expected_output rows parse as JSON", parse_ok and len(exp_rows) >= 1)
+        if parse_ok:
+            check("expected_output rows have exactly schema fields", all(set(x) == want_fields for x in exp_rows) and all(isinstance(x, dict) for x in exp_rows))
+            check("expected_output rows canonical sorted keys", expected_file == "".join(json.dumps(x, sort_keys=True) + "\n" for x in exp_rows))
+            check("expected_output rows sorted by category then id", exp_rows == sorted(exp_rows, key=lambda x: (x.get("category", ""), x.get("id", ""))))
+            # Feeding expected output back through the CLI is a fixed point.
+            with tempfile.TemporaryDirectory() as tmp2:
+                exp_in = os.path.join(tmp2, "expected_in.jsonl")
+                write(exp_in, expected_file)
+                r2 = run(["--in", exp_in])
+                check("expected_output revalidates unchanged", r2.returncode == 0 and r2.stdout == expected_file)
     if FAILURES:
         print("SELF-TEST FAILED (%d)" % len(FAILURES))
         return 1
