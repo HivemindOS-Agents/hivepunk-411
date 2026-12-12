@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-12T02:24:29Z",
+  "written_at": "2026-12-12T14:34:48Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -12,7 +12,7 @@
   "tools": [
     {
       "id": "agent-task-catalog",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/agent-task-catalog/self_test.py",
       "bundle": "proofs/prf-411-agent-task-catalog-e61e3cb.json",
       "commit": "e61e3cb838b968d2030559dec8d047eeced7b1d4"
@@ -61,10 +61,17 @@
     },
     {
       "id": "hf-agent-task-inventory",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/hf-agent-task-inventory/self_test.py",
-      "bundle": "proofs/prf-411-hf-agent-task-inventory-b6e21dc.json",
-      "commit": "b6e21dc5d30adb73eee98a7a7110bdcce3e52c74"
+      "bundle": "proofs/prf-411-hf-agent-task-inventory-38354c9.json",
+      "commit": "38354c9069fa5bdfbb547570ab2628c009e681c9"
+    },
+    {
+      "id": "hf-benchmark-catalog",
+      "says": "self-test passes",
+      "self_test": "tools/hf-benchmark-catalog/self_test.py",
+      "bundle": "proofs/prf-411-hf-benchmark-catalog-26787c8.json",
+      "commit": "26787c8b0306675728c63f5ea8c64453fd552f48"
     },
     {
       "id": "hf-bundle-assemble",
@@ -166,7 +173,7 @@
     },
     {
       "id": "receipt-to-dataset-pipeline",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/receipt-to-dataset-pipeline/self_test.py",
       "bundle": "proofs/prf-411-receipt-to-dataset-pipeline-47663d6.json",
       "commit": "47663d600583eadce1a3e8973b42f986d8534f7f"
