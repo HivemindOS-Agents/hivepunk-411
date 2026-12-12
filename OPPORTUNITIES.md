@@ -365,11 +365,11 @@ Leaderboard maintainers have no easy path to add coding agents like Zed and Swiv
 Users of receipt-style agent logs have no lightweight way to validate hive-token-receipts.json against a shared schema, so malformed receipts go unnoticed.
 
 - Status: Shipped since 2026-12-04 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47354473618
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-05, sha256 9f27eff2273a) · classified ask
+  - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-05, sha256 9f27eff2273a) · not counted: not read again within 7 days
 - Note: one of its own steps failed on this (a note, never demand)
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "json schema validator cli": CNTRUN/Termux-command (120 stars), neilpa/yajsv (104 stars), dweve-ai/hedl (81 stars)
@@ -395,11 +395,11 @@ alessandrocarbonaro asked: "Hi @joelniklaus and team, We'd like to submit **domy
 gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would"
 
 - Status: Shipped since 2026-12-03 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47214210440
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-05, sha256 8e32f47e7d07) · classified ask
+  - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-05, sha256 8e32f47e7d07) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks the leaderboard's public backlog notes for any Qwen entries and commits the list of found entries as a data file.
 - Tool: tools/qwen-backlog-check/ · counted steps 0 of 5
