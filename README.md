@@ -6,11 +6,11 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-25 tools, each with its own folder under `tools/`.
+26 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
-- [`agent-task-catalog`](./tools/agent-task-catalog/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`agent-task-catalog`](./tools/agent-task-catalog/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`audited-dataset-summary`](./tools/audited-dataset-summary/): Stdlib-only tool that builds manifest.json for the audited trending dataset. It reads the copied audited_trending.csv fixture in this… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -18,6 +18,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`hf-benchmark-catalog`](./tools/hf-benchmark-catalog/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-bundle-assemble`](./tools/hf-bundle-assemble/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): Verifies a dataset bundle directory and emits a JSON manifest (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
