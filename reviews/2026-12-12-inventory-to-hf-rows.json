@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-12T06:00:21.553Z",
+  "artifact": "inventory-to-hf-rows",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/inventory-to-hf-rows",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-12 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/inventory-to-hf-rows?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-inventory-to-hf-rows-b826f99.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-inventory-to-hf-rows-b826f99.json",
+  "outsideSignal": null
+}
