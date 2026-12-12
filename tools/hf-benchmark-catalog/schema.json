@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hf-benchmark-catalog/schema.json",
+  "title": "Benchmark record",
+  "description": "One row of the hf-benchmark-catalog JSONL catalog. Exactly these fields; no additional fields.",
+  "type": "object",
+  "required": ["id", "title", "category", "license", "tasks", "url"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "title": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "category": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "license": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "tasks": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "pattern": "\\S"}
+    },
+    "url": {"type": "string", "minLength": 1, "pattern": "^https?://[^\\s]+$"}
+  }
+}
