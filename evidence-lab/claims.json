@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-11T20:12:23Z",
+  "written_at": "2026-12-12T02:24:29Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,7 +33,7 @@
     },
     {
       "id": "dataset-row-checker",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/dataset-row-checker/self_test.py",
       "bundle": "proofs/prf-411-dataset-row-checker-4dfe006.json",
       "commit": "4dfe006459db4f2706f4cc5ee80018aa124f1693"
@@ -61,7 +61,7 @@
     },
     {
       "id": "hf-agent-task-inventory",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-agent-task-inventory/self_test.py",
       "bundle": "proofs/prf-411-hf-agent-task-inventory-b6e21dc.json",
       "commit": "b6e21dc5d30adb73eee98a7a7110bdcce3e52c74"
@@ -102,11 +102,18 @@
       "commit": "a9cedd9db2a31ec9bd10e1ffa56cdda0e54d0004"
     },
     {
+      "id": "hf-tool-inventory",
+      "says": "self-test passes",
+      "self_test": "tools/hf-tool-inventory/self_test.py",
+      "bundle": "proofs/prf-411-hf-tool-inventory-7ac51fa.json",
+      "commit": "7ac51fa8b2ff5a11ea29183c299a2b5893a0143a"
+    },
+    {
       "id": "hf-trending-audit",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/hf-trending-audit/self_test.py",
-      "bundle": "proofs/prf-411-hf-trending-audit-7493dc1.json",
-      "commit": "7493dc11ae6f158c20d691d605a1b5b514781b7a"
+      "bundle": "proofs/prf-411-hf-trending-audit-e1ed53b.json",
+      "commit": "e1ed53bd7e2d5fd967675ec73c472ea9fbcb7c3c"
     },
     {
       "id": "hive-receipt-validator",
