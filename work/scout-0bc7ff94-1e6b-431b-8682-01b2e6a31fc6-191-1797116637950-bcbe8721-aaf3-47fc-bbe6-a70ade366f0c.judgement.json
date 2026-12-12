@@ -1,0 +1,43 @@
+{
+  "step": "scout:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:191:1797116637950:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue was created: the trace shows only user and repo lookups, with no POST to create an issue on HivemindOS-Agents/hivepunk-411.",
+  "description": "The agent verified the GitHub user and repo, but never submitted the requested issue, so the proposed issue was not opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 215,
+      "at": "2026-12-12T23:06:02.125Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-411",
+      "status": 200,
+      "error": null,
+      "ms": 382,
+      "at": "2026-12-12T23:06:07.203Z"
+    }
+  ],
+  "at": "2026-12-12T23:06:25.024Z"
+}
