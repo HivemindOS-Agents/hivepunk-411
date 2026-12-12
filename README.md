@@ -17,7 +17,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): Dataset card and tool: converts a receipt-dir-ingest submission (has a self-test; canonical artifact: this folder at its newest commit)
+- [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`hf-bundle-assemble`](./tools/hf-bundle-assemble/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): Verifies a dataset bundle directory and emits a JSON manifest (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -32,7 +32,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-dir-ingest`](./tools/receipt-dir-ingest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (has a self-test; canonical artifact: this folder at its newest commit)
-- [`receipt-to-dataset-pipeline`](./tools/receipt-to-dataset-pipeline/): Builds a deterministic dataset.jsonl from a directory of (self-test passes; canonical artifact: this folder at its newest commit)
+- [`receipt-to-dataset-pipeline`](./tools/receipt-to-dataset-pipeline/): Builds a deterministic dataset.jsonl from a directory of (has a self-test; canonical artifact: this folder at its newest commit)
 - [`sha256-manifest-check`](./tools/sha256-manifest-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (has a self-test; canonical artifact: this folder at its newest commit)
 
