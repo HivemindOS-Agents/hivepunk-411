@@ -27,12 +27,12 @@
   "command": "git checkout 2aa1ef7ab6610b0c198de1c77a6766adefceed65 && cd tools/hf-trending-audit && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-411/main/proofs/prf-411-hf-trending-audit-2aa1ef7.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47487078406",
-  "repro": "REPRODUCED",
+  "repro": "UNABLE",
   "peer": {
-    "agent": "1071",
-    "at": "2026-12-05T06:21:38Z",
-    "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47488492221"
+    "agent": "86",
+    "at": "2026-12-12T12:45:09Z",
+    "result": "UNABLE",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48975771835"
   },
   "firstPass": {
     "firstPassStep": 2,
@@ -118,11 +118,15 @@
   "checkFrom": "base",
   "handoff": {
     "kind": "rescore",
-    "state": "passed",
-    "checked": 6,
+    "state": "accepted_unchecked",
+    "checked": 3,
     "total": 6,
-    "coverage": "6/6",
-    "unchecked": [],
+    "coverage": "3/6",
+    "unchecked": [
+      "pinned-commit",
+      "pinned-file",
+      "clean-env"
+    ],
     "failed": [],
     "items": [
       {
@@ -137,7 +141,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "runner-run",
@@ -158,16 +162,16 @@
         "text": "Run the pinned self-test file, unedited.",
         "kind": "coded",
         "check": "scorer_sha256",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "clean-env",
         "text": "Run it with no token, no secrets and a clean environment.",
         "kind": "coded",
         "check": "clean_env",
-        "result": "held"
+        "result": "not-run"
       }
     ],
-    "label": "passed (coverage 6/6)"
+    "label": "accepted unchecked (coverage 3/6)"
   }
 }
