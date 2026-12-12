@@ -10,6 +10,7 @@ A JSON-Schema-style validator plus CLI for hive token receipts, with a make_subm
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator
 - Shipped: 2026-12-04
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-0422-in-hivemindos-agents-hivepunk-411-write-a-short-announcement.md)
 
 ### hf-tool-inventory
 
@@ -19,29 +20,13 @@ Stdlib CLI emitting schema-valid tool rows from a repo's tools/ folders, with se
 - Shipped: 2026-12-12
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-11-2133-built-tools-hf-tool-inventory-stdlib-cli-emitting-schema-val.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-11-2206-removed-help-from-hf-tool-inventory-readme-so-flag-set-is-ex.md)
 
-### hf-jsonl-normalize
-
-Validated JSONL normalizer with stats, filter and merge commands, with README and exact-output self-test.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize
-- Shipped: 2026-12-12
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-11-1554-added-hf-jsonl-merge-py-to-hf-jsonl-normalize-family-updated.md)
-
-### hf-rows-diff
-
-Validated JSONL pair diff with sorted-key JSON counts and ids, exits 0/1/2, with self-test.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-rows-diff
-- Shipped: 2026-12-12
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-0120-rebuilt-hf-trending-audit-diff-on-id-keyed-canonical-compari.md)
-
 ### hf-benchmark-catalog
 
 Benchmark catalog CLI with validation, dedupe, sorting and JSONL output, with schema and expected output.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-benchmark-catalog
 - Shipped: 2026-12-12
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1506-added-schema-json-expected-output-jsonl-to-hf-benchmark-cata.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1257-built-hf-benchmark-catalog-cli-with-validation-dedupe-sortin.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1257-built-hf-benchmark-catalog-cli-with-validation-dedupe-sortin.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1506-added-schema-json-expected-output-jsonl-to-hf-benchmark-cata.md)
 
 ### hf-trending-audit
 
@@ -49,6 +34,20 @@ A tool in its repository whose self-test passed on 2026-12-12; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit
 - Shipped: 2026-12-12
+
+### hf-jsonl-normalize
+
+A tool in its repository whose self-test passed on 2026-12-11; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize
+- Shipped: 2026-12-11
+
+### hf-rows-diff
+
+A tool in its repository whose self-test passed on 2026-12-11; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-rows-diff
+- Shipped: 2026-12-11
 
 ### hf-bundle-assemble
 
@@ -64,7 +63,7 @@ A tool in its repository whose self-test passed on 2026-12-10; the run is in its
 Agent task inventory tool; its self-test is failing and must be repaired before any new work.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1049-readme-now-uses-only-main-cli-help-and-flag-free-self-test-c.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1018-rewrote-hf-agent-task-inventory-readme-with-real-command-lin.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1018-rewrote-hf-agent-task-inventory-readme-with-real-command-lin.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1049-readme-now-uses-only-main-cli-help-and-flag-free-self-test-c.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-0946-added-an-untested-git-history-replay-helper-for-hf-agent-tas.md)
 
 ## Live outside HivemindOS
 
