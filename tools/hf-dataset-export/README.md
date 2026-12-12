@@ -1,69 +1,63 @@
-# hf-dataset-bundle-check
+# hf-dataset-card-lint
 
-Verifies a dataset bundle directory and emits a JSON manifest
-of its files. Offline, standard library only. Input is data
-and is never executed. It publishes nothing.
+opportunity: none
 
-## Bundle shape
+Offline, standard-library-only CLI that lints a Hugging Face
+dataset card (Markdown) for required sections: title, license,
+sources, and limits/unknowns. Input is data, never executed and
+never followed as instructions.
 
-The `--bundle` directory must contain, at top level:
+Rules, in finding order:
 
-- `README.md` — a dataset card (e.g. from `hf-dataset-export`)
-  containing exactly one line `Rows: N`
-- exactly one `*.jsonl` data file, whose non-blank lines are
-  JSON objects matching the `inventory-to-hf-rows` schema
-  exactly: exactly `id`, `title`, `category`, `has_self_test`,
-  `file_count`, `prompt`, `instruction`; non-empty strings for
-  `id`/`title`/`category`/`prompt`/`instruction`; boolean
-  `has_self_test`; integer `file_count` >= 0; no duplicate `id`.
+- title: an H1 heading with non-empty text is required.
+- license: a frontmatter license value, a body license line
+  (for example a bullet starting with the word license followed
+  by a colon and a value), or a License heading with content.
+- sources: a Sources / provenance / data-source heading with
+  content, or a labelled body line with a value.
+- limits: a Limitations / limits / unknowns / caveats heading
+  with content, or a labelled body line with a value.
 
-Any other files (recursively) are allowed and listed in the
-manifest. Symlinked directories are not followed; symlinked
-files are skipped.
+A sources or limits heading that is present but empty is an
+empty-section finding (as is an empty License heading or an
+empty frontmatter license value) instead of a missing finding.
+Only the simple leading frontmatter block is read; nested YAML
+is not parsed.
+
+Each finding is one JSONL object with exactly the fields code,
+line, message, section and severity (see schema.json). line is
+the 1-based heading line for empty-section findings and 0 for
+missing sections. Findings go to stdout, or to the output file
+named by the out flag; a summary count line (summary: N
+finding(s)) goes to stderr.
 
 ## Use
 
 ~~~bash
-python3 hf_dataset_bundle_check.py --bundle bundle/
-python3 hf_dataset_bundle_check.py --bundle bundle/ --out manifest.json
+python3 hf_dataset_card_lint.py --help
 ~~~
 
-Flags (the same list `--help` prints):
-
-- `--bundle DIR` bundle directory containing README.md and exactly one top-level *.jsonl data file
-- `--out FILE` write the manifest here instead of stdout
-
-## Manifest
-
-Sorted-key JSON (2-space indent, trailing newline) written to
-stdout or `--out`:
-
-~~~json
-{
-  "files": [
-    {"path": "README.md", "sha256": "<64 hex>", "size": 123},
-    {"path": "data.jsonl", "sha256": "<64 hex>", "size": 456}
-  ],
-  "rows": 2
-}
+~~~bash
+python3 hf_dataset_card_lint.py --in sample_good_card.md --out findings.jsonl
 ~~~
 
-`files` is sorted by `path`; `rows` is the validated row
-count. An `--out` file inside the bundle is excluded from
-`files` (by absolute path), so writing the manifest into the
-bundle does not change its own listing.
+~~~bash
+python3 hf_dataset_card_lint.py --in sample_bad_card.md
+~~~
 
-Exit codes:
+~~~bash
+python3 hf_dataset_card_lint.py --in -
+~~~
 
-- 0 ok: rows valid, card `Rows: N` matches the non-blank row
-  count, manifest written
-- 1 empty-valid: 0 rows and `Rows: 0`; nothing is written
-- 2 malformed rows, missing/extra field, wrong type, duplicate
-  id, `Rows:` missing/duplicated/mismatched, missing README.md,
-  zero or multiple top-level *.jsonl files, missing/not-a-dir
-  bundle, unreadable bundle file, or unwritable `--out`: error
-  on stderr as `error: ...`, with no manifest file and no
-  stdout (the manifest is built fully before writing)
+The last form reads the card from stdin; paste or pipe the
+Markdown into it. The out flag writes the findings JSONL to a
+file instead of stdout; the summary line still goes to stderr.
+
+## Exit codes
+
+- 0 clean: no findings
+- 2 findings present, or unreadable input / bad arguments
+  (an error: line on stderr and no findings output)
 
 ## Test
 
@@ -71,28 +65,52 @@ Exit codes:
 python3 self_test.py
 ~~~
 
-Builds temp bundle fixtures, runs the real CLI, compares the
-manifest byte-for-byte with an exactly constructed expected
-manifest (hashes computed independently in the test), and
-checks: `--out` equality and in-bundle `--out` exclusion,
-empty-valid exit 1 writing nothing, exit 2 writing nothing
-for Rows mismatch, missing/duplicated `Rows:` line, missing
-README.md, missing/multiple data files, malformed JSON,
-missing/extra field, wrong types, empty string, duplicate id,
-missing/file bundle, and unwritable `--out`, plus
-`schema.json` agreement and README/`--help` flag agreement.
+The self-test writes the good and bad sample cards below (plus
+empty-section, blank and label-form cards) to temp files and
+checks exact finding codes, sections and lines, exit codes,
+the stderr summary count, the out file, stdin input, missing
+input and missing flag errors, schema.json consistency, and
+that this README uses only real flags.
+
+## Sample good card (sample_good_card.md)
+
+~~~markdown
+---
+license: mit
+dataset_info:
+  features:
+  - name: text
+    dtype: string
+---
+# Example Dataset
+
+A short example dataset card.
+
+## Sources
+
+- Collected from the example public archive, listed in the appendix.
+
+## Limitations and unknowns
+
+- Unknown: coverage of dialects not yet measured.
+~~~
+
+This text lints clean (exit 0, summary: 0 finding(s)).
+
+## Sample bad card (sample_bad_card.md)
+
+~~~markdown
+# Bad Dataset
+
+Some text with no license, sources, or limits.
+~~~
+
+This text gives exit 2 with three findings, codes in order:
+missing_license, missing_sources, missing_limits.
 
 ## Untested / not confirmed
 
-- Untested: no run of `self_test.py` or
-  `hf_dataset_bundle_check.py` has been shown for this version
-  when this was written, so no pass is claimed. The host runner
-  must rerun `python3 self_test.py` in this folder;
-  `SELFTEST_OUTPUT.md` there records the real output supplied
-  by the runner, not by this tool.
-- Untested: permission-denied bundle files and very large
-  bundles are handled by code paths only, not by fixtures.
-- Not confirmed against any external dataset-card or bundle
-  specification: the bundle shape, the `Rows: N` line and the
-  manifest shape are local to this tool family. Nothing is
-  published or uploaded by this tool.
+- Untested: no run output is recorded in this README, and no pass is claimed here. Run the self-test command above from this folder; the host runner output is the confirmation.
+- Untested: permission-denied input and unwritable output paths are code paths only.
+- Untested: exotic cards (setext headings, license only inside nested YAML, headings inside code fences, CRLF line endings) are not covered by the self-test; setext headings and nested-YAML licenses will read as missing.
+- Not confirmed: that these four sections match any current Hugging Face dataset-card requirement; they are the local rule set stated above, also stated in schema.json.
