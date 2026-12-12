@@ -1,0 +1,113 @@
+{
+  "step": "research-20799:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:192:1797117805984:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent fetched Hugging Face dataset-card documentation pages directly with 200 responses, and the final output reports the research note was published. DeepWiki returned a security checkpoint instead of content.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "g4b715ae8",
+      "host": "deepwiki.com",
+      "observed": "GET deepwiki.com/huggingface/datasets/:id",
+      "result": "429: Vercel Security Checkpoint",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "deepwiki.com"
+  ],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "arxiv.org",
+      "path": "/html/2401.13822v1",
+      "status": 200,
+      "error": null,
+      "ms": 13,
+      "at": "2026-12-12T23:23:49.936Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "deepwiki.com",
+      "path": "/huggingface/datasets/:id",
+      "status": 429,
+      "error": "Vercel Security Checkpoint .spinner[data-astro-cid-ijmsm3te]{flex-direction:column;justify-content:center;align-items:center;display:flex}.spinner-circle[data-astro-cid-ijmsm3te]{transform-origin:50%;",
+      "ms": 25,
+      "at": "2026-12-12T23:23:49.936Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "deepwiki.com",
+      "path": "/huggingface/datasets/:id",
+      "status": 429,
+      "error": "Vercel Security Checkpoint .spinner[data-astro-cid-ijmsm3te]{flex-direction:column;justify-content:center;align-items:center;display:flex}.spinner-circle[data-astro-cid-ijmsm3te]{transform-origin:50%;",
+      "ms": 25,
+      "at": "2026-12-12T23:23:49.936Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "web.archive.org",
+      "path": "/web/:id/https://huggingface.co/docs/hub/en/datasets-cards",
+      "status": 200,
+      "error": null,
+      "ms": 198,
+      "at": "2026-12-12T23:23:49.936Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/hub/en/datasets-cards",
+      "status": 200,
+      "error": null,
+      "ms": 209,
+      "at": "2026-12-12T23:23:49.936Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/huggingface/hub-docs/blob/main/docs/hub/datasets-cards.md",
+      "status": 200,
+      "error": null,
+      "ms": 306,
+      "at": "2026-12-12T23:23:50.144Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/docs/datasets/dataset_card",
+      "status": 200,
+      "error": null,
+      "ms": 165,
+      "at": "2026-12-12T23:23:50.936Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/huggingface/hub-docs/blob/main/datasetcard.md",
+      "status": 200,
+      "error": null,
+      "ms": 234,
+      "at": "2026-12-12T23:23:51.144Z"
+    }
+  ],
+  "at": "2026-12-12T23:24:34.078Z"
+}
