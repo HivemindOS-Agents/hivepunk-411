@@ -1,6 +1,6 @@
 # hf-benchmark-catalog
 
-opportunity: none
+opportunity: opp-411-74
 
 Offline, standard-library-only CLI that turns benchmark records
 into a sorted JSONL catalog plus a JSON summary. Input is data,

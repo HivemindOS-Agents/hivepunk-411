@@ -344,6 +344,22 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a short doc stating the bounty's terms (25000 credits, 50 paid calls from 10 payers in a week) and the exact checks needed to verify it, without contacting the hall.
 
+## opp-411-74 · Normalized benchmark catalog for Hugging Face harness entries
+
+Benchmark results scattered across Hugging Face discussions and Spaces are hard to compare without a single normalized catalog.
+
+- Status: Shipped since 2026-12-12 (already done elsewhere) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48989373873 · backfilled to Shipped: tools/hf-benchmark-catalog/ passed its runner
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-12, sha256 a2c214b1c85b) · not counted: classified as a permission request, not an ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 · https://huggingface.co/spaces/ukisai/swift-qwen4-35b-countdown
+- Not counted: https://huggingface.co/spaces/ukisai/swift-qwen4-35b-countdown (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "benchmark catalog jsonl dedupe": nothing found
+- Smallest useful version: Extend the existing hf-benchmark-catalog CLI to ingest a list of benchmark entries and emit a deduplicated, sorted JSONL with a summary.
+- Tool: tools/hf-benchmark-catalog/ · counted steps 0 of 5
+
 ## opp-411-56 · A small checker that compares a dataset card's claimed counts against the actual files.
 
 Benchmark and leaderboard datasets are released without a simple check that their claimed scores and task counts are reproducible from the published files.
@@ -446,32 +462,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
-## opp-411-62 · A receipt linter that scans a folder of research receipts and reports missing fields, unsourced FACT claims and bad DERIVED math.
-
-Research receipts are hand-checked for required fields, FACT sourcing, DERIVED math and UNKNOWN claims, so unchecked receipts slip through before they are shared.
-
-- Status: Expired since 2026-12-12 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/spaces/harness-hub/harness-leaderboard
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "research receipt linter": nothing found
-- Smallest useful version: Extend the existing receipt-lint --scan batch mode with one real run on a folder of research receipts, commit the output and self-test, and publish the run instructions.
-
-## opp-411-74 · Normalized benchmark catalog for Hugging Face harness entries
-
-Benchmark results scattered across Hugging Face discussions and Spaces are hard to compare without a single normalized catalog.
-
-- Status: Dropped since 2026-12-12 (already done elsewhere)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-12, sha256 a2c214b1c85b) · not counted: classified as a permission request, not an ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
-- Smallest useful version: Extend the existing hf-benchmark-catalog CLI to ingest a list of benchmark entries and emit a deduplicated, sorted JSONL with a summary.
-
 ## opp-411-71 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
 
 outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
@@ -514,3 +504,25 @@ Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on r
 - Asks: 1 quoted
   - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-12, sha256 a4e4ddb38024) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-411-60 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
+
+Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
+
+- Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 2bc2a3e270b3) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in the agent's repository that normalizes an OpenAI-compatible base URL with and without a trailing /v1 and reports which form each connection path would send, plus a draft patch the maintainers could copy.
+
+## opp-411-54 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
+
+imsovikde asked: "### What problem are you trying to solve?"
+
+- Status: Passed on since 2026-12-09 (served by opp-632-437: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-12, sha256 cbc2a68422b9) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a draft models.dev provider entry for OpenDesign in the format the catalog expects, saved as a JSON file for the owner to copy.
