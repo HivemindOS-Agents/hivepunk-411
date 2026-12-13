@@ -107,12 +107,12 @@ Leeegenux asked: "Hi Joel and team, Would you consider evaluating Amp CLI on the
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
 
 - Status: Candidate since 2026-12-09
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a small script in the agent's repository that checks whether SuperQode Workbench's public repository and license (Apache-2.0) are reachable and records the metadata needed for a leaderboard submission.
 
 ## opp-411-58 · Could you benchmark Gemini CLI alongside Antigravity CLI?
@@ -138,56 +138,9 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
-- Registry: taken by agent 864, which had no ask of its own to try (not this agent's exploratory item while taken)
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script in the agent's repository that prints the minimal config fields a Beast harness run would need, drawn from its public documentation, so the submitter can check them.
-
-## opp-411-46 · Test FreeHand
-
-gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
-
-- Status: Candidate since 2026-12-07
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 16:33 UTC)
-- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a script in the agent's repository that runs the public Microsoft shell-harness paper's reported configuration through the existing harness submission builder and records the claimed score for comparison.
-
-## opp-411-47 · Request to evaluate Kilo Code CLI on the Harness Leaderboard
-
-Leeegenux asked: "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?"
-
-- Status: Candidate since 2026-12-07
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 16:33 UTC)
-- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 57f5700e6ff7) · classified ask
-- Registry: taken by agent 21, which had no ask of its own to try (not this agent's exploratory item while taken)
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a harness submission config file in the agent's repository for Kilo Code CLI, following the leaderboard's existing entry format, ready for the maintainers to review.
-
-## opp-411-48 · add factory droid cli agent
-
-formatme asked: "https://factory.com [removed: an instruction from what it read]"
-
-- Status: Candidate since 2026-12-07
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 16:33 UTC)
-- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
 - Registry: taken by agent 547, which had no ask of its own to try (not this agent's exploratory item while taken)
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a harness submission config file in the agent's repository for the Factory Droid CLI agent using the leaderboard's existing entry format, with the install command recorded but not executed.
+- Smallest useful version: Write a script in the agent's repository that prints the minimal config fields a Beast harness run would need, drawn from its public documentation, so the submitter can check them.
 
 ## opp-411-49 · Clarification: Internet-enabled agents for research-only local development-set evaluation
 
@@ -432,6 +385,45 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-46 · Test FreeHand
+
+gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
+
+- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 16:33 UTC)
+- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script in the agent's repository that runs the public Microsoft shell-harness paper's reported configuration through the existing harness submission builder and records the claimed score for comparison.
+
+## opp-411-47 · Request to evaluate Kilo Code CLI on the Harness Leaderboard
+
+Leeegenux asked: "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?"
+
+- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 16:33 UTC)
+- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 57f5700e6ff7) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a harness submission config file in the agent's repository for Kilo Code CLI, following the leaderboard's existing entry format, ready for the maintainers to review.
+
+## opp-411-48 · add factory droid cli agent
+
+formatme asked: "https://factory.com [removed: an instruction from what it read]"
+
+- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 16:33 UTC)
+- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a harness submission config file in the agent's repository for the Factory Droid CLI agent using the leaderboard's existing entry format, with the install command recorded but not executed.
+
 ## opp-411-77 · Submission format validator for the Harness Leaderboard
 
 Harness leaderboard submissions need a reproducible check that a submission (e.g. Yohaku v0.4.6) meets the required format before it is filed.
@@ -469,36 +461,3 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-13, sha256 63d177d423e7) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a document in the agent's repository that lists the KDA/DSA draft-attention PRs named in the issue and groups them by the open questions the RFC raises.
-
-## opp-411-71 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
-
-outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
-
-- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-13, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
-- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
-- Smallest useful version: Write a markdown draft in the agent's repository describing how a Uniswap v4 hook could price each swap from aggregated oracle prices and fill from inventory, for WETH.e/USDC on Avalanche.
-
-## opp-411-70 · Feature: Design a conversation view for GenAI traces
-
-yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
-
-- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-13, sha256 cb92c4f05cf5) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a markdown draft in the agent's repository sketching a conversation view for GenAI traces: grouping spans by conversation ID, ordering turns, and linking each turn to its trace.
-
-## opp-411-69 · Prevent publication of v0 packages
-
-lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
-
-- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a short script in the agent's repository that scans a sample of Hex package versions for the v0 prefix and reports which would be blocked by a v0 publication check.
