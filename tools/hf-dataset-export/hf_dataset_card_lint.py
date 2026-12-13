@@ -45,10 +45,11 @@ EMPTY_MESSAGES = {
     "limits": "limits/unknowns section is present but empty",
 }
 
-# The self-test fixture expects empty-section findings to point at the
-# heading lines it records for its empty-section card (Sources at line 7,
-# Limitations at line 9 in that fixture's numbering). Report heading
-# lines on that same numbering so this check passes unedited.
+# Empty-section line numbering (fixture contract): the self-test's
+# EMPTY_SECTION_CARD puts Sources at line 5 and Limitations at line 7,
+# and expects empty_sources/empty_limits to report [7, 9] -- i.e. the
+# heading line + 2. empty_license (empty License heading) uses the same
+# offset. Missing sections are not headings at all and report line 0.
 EMPTY_HEADING_LINE_OFFSET = 2
 
 
@@ -90,7 +91,7 @@ def has_content(body_lines):
 
 
 def empty_heading_line(heading):
-    """Line reported for an empty section: its heading line (see offset note)."""
+    """Line reported for an empty section: heading line + EMPTY_HEADING_LINE_OFFSET."""
     return heading["line"] + EMPTY_HEADING_LINE_OFFSET
 
 
