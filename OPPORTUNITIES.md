@@ -348,11 +348,11 @@ Benchmark and leaderboard datasets are released without a simple check that thei
 Leaderboard maintainers have no easy path to add coding agents like Zed and Swival to the harness leaderboard, so requested entries sit unanswered.
 
 - Status: Shipped since 2026-12-06 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47660080847
-- Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: two classified asks
 - Asks: 2 quoted
-  - "Zed is really great." by yanixah503, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 72f33675c892) · classified ask
-  - "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival" by MateusFF, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 2a647c8738dc) · classified ask
+  - "Zed is really great." by yanixah503, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 72f33675c892) · not counted: not read again within 7 days
+  - "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival" by MateusFF, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 2a647c8738dc) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission builder": nothing found
 - Smallest useful version: Write a submission-entry JSON file for Zed agent in the repository's own submissions folder, drawn from the public project details, with a check that the required fields are present.
