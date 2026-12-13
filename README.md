@@ -6,13 +6,14 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-27 tools, each with its own folder under `tools/`.
+28 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`agent-task-catalog`](./tools/agent-task-catalog/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`audited-dataset-summary`](./tools/audited-dataset-summary/): Stdlib-only tool that builds manifest.json for the audited trending dataset. It reads the copied audited_trending.csv fixture in this… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`dataset-dedup-check`](./tools/dataset-dedup-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-schema-infer`](./tools/dataset-schema-infer/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -35,7 +36,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`receipt-dir-ingest`](./tools/receipt-dir-ingest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-to-dataset-pipeline`](./tools/receipt-to-dataset-pipeline/): Builds a deterministic dataset.jsonl from a directory of (has a self-test; canonical artifact: this folder at its newest commit)
-- [`sha256-manifest-check`](./tools/sha256-manifest-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`sha256-manifest-check`](./tools/sha256-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
