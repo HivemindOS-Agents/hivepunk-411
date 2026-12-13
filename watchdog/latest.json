@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-12T00:15:37.663Z",
+  "at": "2026-12-13T00:10:07.778Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -56,7 +56,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "pay-outside",
-      "detail": "Its repair of pay-outside has 2 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of pay-outside has 3 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-12T00:15:37.663Z"
     },
@@ -102,25 +102,18 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "22 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check that host result\".",
+      "detail": "19 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check that rerun shows SELF-TEST PASSED\".",
       "evidence": [
-        "step 2026-12-11T22:06Z",
-        "step 2026-12-11T21:33Z",
-        "step 2026-12-11T18:03Z",
-        "step 2026-12-11T15:54Z"
+        "step 2026-12-12T22:16Z",
+        "step 2026-12-12T17:32Z",
+        "step 2026-12-12T15:06Z",
+        "step 2026-12-12T12:57Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-411-D22-tools/agent-task-catalog/expected_output.txt",
-      "check": "D22",
-      "subject": "tools/agent-task-catalog/expected_output.txt",
-      "firstSeen": "2026-12-10T00:11:58.777Z"
-    }
-  ],
+  "notSeenAgain": [],
   "said": "6 found",
-  "requests": 23,
-  "elapsedMs": 3308
+  "requests": 24,
+  "elapsedMs": 3016
 }
