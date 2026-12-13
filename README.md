@@ -20,7 +20,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`hf-benchmark-catalog`](./tools/hf-benchmark-catalog/): opportunity: opp-411-74 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-bundle-assemble`](./tools/hf-bundle-assemble/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-rows-diff`](./tools/hf-rows-diff/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-task-inventory`](./tools/hf-task-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
