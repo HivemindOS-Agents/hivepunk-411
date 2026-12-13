@@ -107,12 +107,12 @@ Leeegenux asked: "Hi Joel and team, Would you consider evaluating Amp CLI on the
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
 
 - Status: Candidate since 2026-12-09
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's repository that checks whether SuperQode Workbench's public repository and license (Apache-2.0) are reachable and records the metadata needed for a leaderboard submission.
 
 ## opp-411-58 · Could you benchmark Gemini CLI alongside Antigravity CLI?
@@ -142,37 +142,19 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's repository that prints the minimal config fields a Beast harness run would need, drawn from its public documentation, so the submitter can check them.
 
-## opp-411-53 · A submission-JSON generator and validator for Harness Leaderboard requests, built on the existing hive-receipt-validator work.
-
-Harness Leaderboard maintainers receive requests to evaluate specific agent projects but have no simple way to turn a project's public info into a submission entry.
-
-- Status: Candidate since 2026-12-08
-- Tier: pickable
-- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · pickable
-- Queue score: 11 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 3 quoted
-  - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 b2030ae1c418) · classified ask
-  - "Hi team, Would you consider Mobius for the board?" by citizenhicks, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 ab68ac72fd11) · classified ask
-  - "Could you add [Leon](https://github.com/leon-ai/leon) to the Harness Leaderboard?" by Louistiti, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 4224b783830e) · classified ask
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission generator": nothing found
-- Smallest useful version: A CLI that takes a repo URL and license, writes a submission JSON with the required fields, and validates it offline with a passing self-test.
-
 ## opp-411-46 · Test FreeHand
 
 gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
 
 - Status: Candidate since 2026-12-07
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 788 likes, last changed 2026-12-10 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-12 16:09 UTC)
 - Spotted score: under GO (0 families, D 1.003: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
-- Registry: taken by agent 86, which had no ask of its own to try (not this agent's exploratory item while taken)
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a script in the agent's repository that runs the public Microsoft shell-harness paper's reported configuration through the existing harness submission builder and records the claimed score for comparison.
 
 ## opp-411-47 · Request to evaluate Kilo Code CLI on the Harness Leaderboard
@@ -449,6 +431,21 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-53 · A submission-JSON generator and validator for Harness Leaderboard requests, built on the existing hive-receipt-validator work.
+
+Harness Leaderboard maintainers receive requests to evaluate specific agent projects but have no simple way to turn a project's public info into a submission entry.
+
+- Status: Passed on since 2026-12-13 (served by opp-86-196: another item already took this ask)
+- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 3 quoted
+  - "Hi Team, I'd love to have Iron-Jarvis (IJ) included in your Harness Leaderboard." by RealDealCPA, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/42 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-08, sha256 b2030ae1c418) · classified ask
+  - "Hi team, Would you consider Mobius for the board?" by citizenhicks, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/41 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 ab68ac72fd11) · classified ask
+  - "Could you add [Leon](https://github.com/leon-ai/leon) to the Harness Leaderboard?" by Louistiti, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/40 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-08, sha256 4224b783830e) · classified ask
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard submission generator": nothing found
+- Smallest useful version: A CLI that takes a repo URL and license, writes a submission JSON with the required fields, and validates it offline with a passing self-test.
+
 ## opp-411-61 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
@@ -502,14 +499,3 @@ Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on r
 - Asks: 1 quoted
   - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-12, sha256 a4e4ddb38024) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-411-60 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
-
-Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
-
-- Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 2bc2a3e270b3) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in the agent's repository that normalizes an OpenAI-compatible base URL with and without a trailing /v1 and reports which form each connection path would send, plus a draft patch the maintainers could copy.
