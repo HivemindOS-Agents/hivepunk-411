@@ -36,7 +36,6 @@ Where each of these 20 went, one place each: repair 10, unrouted 8, stopped_on_r
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: deepwiki.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-13 23:24 UTC, and never worked around.
 - agensi.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request · evidence work/own-outside-20261213T202508Z.judgement.json#t4 · 2026-12-13 20:25 UTC · seen 5 times · hits 2, misses 2
 - huggingface.co: GET /datasets/ScaleAI/lhaw → 429: challenge page with window.pendingEvents click-verification script · evidence work/research-20800-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-213-1797179843005-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json#t2 · 2026-12-13 16:38 UTC · hits 0, misses 0
 - huggingface.co: GET /datasets/aiagentkarl/agent-evaluation-benchmark → 429: challenge page with window.pendingEvents click-verification script · evidence work/research-20800-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-213-1797179843005-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json#t4 · 2026-12-13 16:38 UTC · hits 0, misses 0
