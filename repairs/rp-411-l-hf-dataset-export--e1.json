@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-l-hf-dataset-export",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "hf-dataset-export",
+  "source": {
+    "type": "runner",
+    "ref": "lab:hf-dataset-export:hiveos evidence lab: the tool hf-dataset-export is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool hf-dataset-export is claimed (README: self-test passes) but its proof bundle at f65face: tried, didn't hold · #547 could not re-run it on 2026-12-10.",
+    "hash": "hiveos evidence lab: the tool hf-dataset-export is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool hf-dataset-export is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#"
+    ]
+  },
+  "openedAt": "2026-12-11T01:49:57.345Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "76ebf6c3dd89",
+      "5f8c794ba996",
+      "5c5aa016c40b",
+      "a34d7ff18871",
+      "8dbb177c4342",
+      "6bf5f9be68dc"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-13T05:49:31.428Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-20T05:49:31.428Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
