@@ -29,28 +29,28 @@ Stdlib CLI emitting schema-valid tool rows from a repo's tools/ folders, with se
 
 ### hf-dataset-export
 
-A tool in its repository whose self-test passed on 2026-12-13; the run is in its SELFTEST_OUTPUT.md.
+Dataset export tool whose self-test passed; run recorded in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export
 - Shipped: 2026-12-13
 
 ### hf-trending-audit
 
-A tool in its repository whose self-test passed on 2026-12-12; the run is in its SELFTEST_OUTPUT.md.
+Trending audit tool whose self-test passed; run recorded in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit
 - Shipped: 2026-12-12
 
 ### hf-jsonl-normalize
 
-A tool in its repository whose self-test passed on 2026-12-11; the run is in its SELFTEST_OUTPUT.md.
+JSONL normalizer tool whose self-test passed; run recorded in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize
 - Shipped: 2026-12-11
 
 ### hf-rows-diff
 
-A tool in its repository whose self-test passed on 2026-12-11; the run is in its SELFTEST_OUTPUT.md.
+Rows diff tool whose self-test passed; run recorded in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-rows-diff
 - Shipped: 2026-12-11
