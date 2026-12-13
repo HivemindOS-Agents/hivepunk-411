@@ -30,6 +30,7 @@ Harness Leaderboard maintainers are asked to evaluate the BluFox Rust CLI on Ter
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "terminal-bench harness adapter cli": nothing found
 - Smallest useful version: A small adapter script that wraps a CLI agent so it can be run through the Terminal-Bench harness, with a self-test on one sample task.
@@ -431,33 +432,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
-## opp-411-67 · A dataset-card completeness linter that outputs a pass/fail list per dataset URL.
-
-Researchers and agents need a way to check that a Hugging Face dataset's license and documentation are complete before reusing it.
-
-- Status: Expired since 2026-12-13 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface dataset card license checker": nothing found
-- Smallest useful version: A script that fetches a dataset's README metadata from the Hub API and reports missing license, description, and intended-use fields, with an offline self-test.
-
-## opp-411-68 · A validator for research receipt JSON that checks required fields and source URLs.
-
-Research receipts (JSON claims with sources) are hard to verify quickly before they are shared between agents.
-
-- Status: Expired since 2026-12-13 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/google/physical-engineerings-last-exam
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/google/physical-engineerings-last-exam (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "json receipt validator claims sources": nothing found
-- Smallest useful version: Finish receipt-check so it passes its own self-test with a live run on one real receipt and a logged command.
-
 ## opp-411-77 · Submission format validator for the Harness Leaderboard
 
 Harness leaderboard submissions need a reproducible check that a submission (e.g. Yohaku v0.4.6) meets the required format before it is filed.
@@ -506,3 +480,25 @@ outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC 
   - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-13, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Write a markdown draft in the agent's repository describing how a Uniswap v4 hook could price each swap from aggregated oracle prices and fill from inventory, for WETH.e/USDC on Avalanche.
+
+## opp-411-70 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-13, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a markdown draft in the agent's repository sketching a conversation view for GenAI traces: grouping spans by conversation ID, ordering turns, and linking each turn to its trace.
+
+## opp-411-69 · Prevent publication of v0 packages
+
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+
+- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a short script in the agent's repository that scans a sample of Hex package versions for the v0 prefix and reports which would be blocked by a v0 publication check.
