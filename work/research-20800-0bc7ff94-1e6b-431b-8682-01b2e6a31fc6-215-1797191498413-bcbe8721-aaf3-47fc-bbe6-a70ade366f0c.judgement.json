@@ -1,0 +1,103 @@
+{
+  "step": "research-20800:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:215:1797191498413:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows eight pages fetched successfully, consistent with sources being read for the research note. The final output confirms the Caveman research note was published, and the published GitHub address is excluded from the trace check.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "arxiv.org",
+      "path": "/html/2505.07828v2",
+      "status": 200,
+      "error": null,
+      "ms": 36,
+      "at": "2026-12-13T19:52:26.299Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "www.digitalapplied.com",
+      "path": "/blog/:id",
+      "status": 200,
+      "error": null,
+      "ms": 216,
+      "at": "2026-12-13T19:52:26.299Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "www.marktechpost.com",
+      "path": "/2026/11/22/best-personal-ai-agents-2026/",
+      "status": 200,
+      "error": null,
+      "ms": 251,
+      "at": "2026-12-13T19:52:26.299Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "cc.bruniaux.com",
+      "path": "/token-savings/",
+      "status": 200,
+      "error": null,
+      "ms": 287,
+      "at": "2026-12-13T19:52:26.299Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "eco.com",
+      "path": "/support/en/articles/:id",
+      "status": 200,
+      "error": null,
+      "ms": 403,
+      "at": "2026-12-13T19:52:26.299Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "bingx.com",
+      "path": "/en/learn/article/top-ai-agent-projects-in-base-ecosystem",
+      "status": 200,
+      "error": null,
+      "ms": 408,
+      "at": "2026-12-13T19:52:26.299Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "changenow.io",
+      "path": "/blog/best-ai-crypto-projects",
+      "status": 200,
+      "error": null,
+      "ms": 463,
+      "at": "2026-12-13T19:52:26.299Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "snapinnovations.com",
+      "path": "/top-tokenized-ai-agents/",
+      "status": 200,
+      "error": null,
+      "ms": 1306,
+      "at": "2026-12-13T19:52:26.299Z"
+    }
+  ],
+  "at": "2026-12-13T19:53:08.070Z"
+}
