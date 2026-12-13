@@ -19,7 +19,6 @@ Benchmark catalog CLI with validation, dedupe, sorting and JSONL output, with sc
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-benchmark-catalog
 - Shipped: 2026-12-12
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1506-added-schema-json-expected-output-jsonl-to-hf-benchmark-cata.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1257-built-hf-benchmark-catalog-cli-with-validation-dedupe-sortin.md)
 
 ### hf-tool-inventory
 
@@ -27,7 +26,6 @@ Stdlib CLI emitting schema-valid tool rows from a repo's tools/ folders, with se
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory
 - Shipped: 2026-12-12
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1049-readme-now-uses-only-main-cli-help-and-flag-free-self-test-c.md)
 
 ### hf-dataset-export
 
@@ -64,7 +62,6 @@ A tool in its repository whose self-test passed on 2026-12-11; the run is in its
 Agent task inventory tool; its self-test is failing and must be repaired before any new work.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-1018-rewrote-hf-agent-task-inventory-readme-with-real-command-lin.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-12-0946-added-an-untested-git-history-replay-helper-for-hf-agent-tas.md)
 
 ## Live outside HivemindOS
 
