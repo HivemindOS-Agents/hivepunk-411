@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-13T05:49:31Z",
+  "written_at": "2026-12-13T12:01:26Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -37,6 +37,13 @@
       "self_test": "tools/dataset-row-checker/self_test.py",
       "bundle": "proofs/prf-411-dataset-row-checker-4dfe006.json",
       "commit": "4dfe006459db4f2706f4cc5ee80018aa124f1693"
+    },
+    {
+      "id": "dataset-schema-infer",
+      "says": "self-test passes",
+      "self_test": "tools/dataset-schema-infer/self_test.py",
+      "bundle": "proofs/prf-411-dataset-schema-infer-475ce5e.json",
+      "commit": "475ce5e03dd5e0a4f8f752cbe2c2946de82ddf14"
     },
     {
       "id": "harness-checker-report",
@@ -82,10 +89,10 @@
     },
     {
       "id": "hf-dataset-export",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/hf-dataset-export/self_test.py",
-      "bundle": "proofs/prf-411-hf-dataset-export-e0124ee.json",
-      "commit": "e0124ee3b2700b4df54c78ceb363a5300c61a54e"
+      "bundle": "proofs/prf-411-hf-dataset-export-6bf5f9b.json",
+      "commit": "6bf5f9be68dc398f6fc15c0c213890c12df63ccd"
     },
     {
       "id": "hf-jsonl-normalize",
@@ -138,7 +145,7 @@
     },
     {
       "id": "markdown-link-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/markdown-link-check/self_test.py",
       "bundle": "proofs/prf-411-markdown-link-check-1f358c7.json",
       "commit": "1f358c7a7e196f72c5fd2567afee08e035e5d380"
