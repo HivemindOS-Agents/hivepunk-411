@@ -1,0 +1,186 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-13T19:52:24.077Z",
+  "subject": "Caveman",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Caveman is worth knowing because it has unusually concrete third-party evaluation for a token-saving tool — a pinned suite with oracle checks — but the same page shows headline-claim drift and task-dependent results, so its savings should be treated as conditional, not universal.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The catalogue lists 43 token-saving projects.",
+      "check": "page",
+      "source": "https://cc.bruniaux.com/token-savings/",
+      "quote": "Catalogue of token-saving tools 43 projects, each with its own claim and any third-party result found.",
+      "sourceId": "src-2",
+      "quoteSha256": "ff45c63e58fa807e9676a92a113aaacee1f22468b1816a8f0c37090c2a408780"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "A project is listed when it is public, not archived, aimed at coding agents, and has at least 100 GitHub stars, or was measured by one of the benchmarks below, or is already covered by the guide.",
+      "check": "page",
+      "source": "https://cc.bruniaux.com/token-savings/",
+      "quote": "A project is listed when it is public, not archived, aimed at coding agents, and has at least 100 GitHub stars, or was measured by one of the benchmarks below, or is already covered by the guide.",
+      "sourceId": "src-2",
+      "quoteSha256": "5c98abd0fba9f5f7777cdd3a799ac2b407fb8c3dcadb72c1d26df7c768fee7b3"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "GitHub stars measure attention, not quality.",
+      "check": "page",
+      "source": "https://cc.bruniaux.com/token-savings/",
+      "quote": "GitHub stars measure attention, not quality.",
+      "sourceId": "src-2",
+      "quoteSha256": "bd46c26ecc3c1b8f9b4d0fe105b68c65d4e9a6679d17011458df83d37ee0e57f"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Caveman is a rule-file skill that makes the agent answer in terse caveman prose, now bundled with a local proxy that shrinks tool output the agent reads and a middleware library for application code.",
+      "check": "page",
+      "source": "https://cc.bruniaux.com/token-savings/",
+      "quote": "Rule-file skill that makes the agent answer in terse caveman prose, now bundled with a local proxy that shrinks tool output the agent reads and a middleware library for application code.",
+      "sourceId": "src-2",
+      "quoteSha256": "dffb71beef3f530ace08b763376d274946472935d12bc8f0696887d8a9a23f79"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Caveman's project claim is -33.2%, measured on provider-reported input tokens through its proxy over a pinned 54-run Claude Code suite (885,793 to 591,673).",
+      "check": "page",
+      "source": "https://cc.bruniaux.com/token-savings/",
+      "quote": "Project claim -33.2% Measured on: provider-reported input tokens through its proxy over a pinned 54-run Claude Code suite (885,793 to 591,673); for the skill alone the README reports 50% fewer output tokens at the median against an 'Answer concisely.' control",
+      "sourceId": "src-2",
+      "quoteSha256": "c0e280f7331ffbb8ee95fda6c8bbbd2385d22039d3cfa772be57922cb64f11c5"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The pinned 54-run Claude Code suite had 6 cases x 3 runs x 3 arms, every answer checked against an exact oracle, 18 of 18 answer checks passed, with a case-clustered 95% interval of 14.6% to 48.5%.",
+      "check": "page",
+      "source": "https://cc.bruniaux.com/token-savings/",
+      "quote": "Pinned 54-run Claude Code suite: 6 cases x 3 runs x 3 arms, every answer checked against an exact oracle, 18 of 18 answer checks passed, case-clustered 95% interval 14.6% to 48.5%.",
+      "sourceId": "src-2",
+      "quoteSha256": "76a4bd4886f5bb4e4850b7c1c0decab52f9812d9958931c92dc9045ca48f006f"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Per-case results were CSV outlier -55.1%, log needle -50.2%, YAML drift -46.2%, test output -27.8%, deployment JSON -26.4%, and dashboard HTML +9.9%.",
+      "check": "page",
+      "source": "https://cc.bruniaux.com/token-savings/",
+      "quote": "Per case: CSV outlier -55.1%, log needle -50.2%, YAML drift -46.2%, test output -27.8%, deployment JSON -26.4%, dashboard HTML +9.9%.",
+      "sourceId": "src-2",
+      "quoteSha256": "01a967c018aa25b6c7eb67a23a83622b80255b764a159a195529243e35e3d1c1"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The catalogue lists Caveman at 109k GitHub stars with 6 third-party results.",
+      "check": "page",
+      "source": "https://cc.bruniaux.com/token-savings/",
+      "quote": "33.2% of input tokens through its proxy, 54 pinned runs 6 third-party results −7.95% median cost ★ 109k GitHub stars",
+      "sourceId": "src-2",
+      "quoteSha256": "6c3a8af0b49ddf05893ce760fc38428aa009e321b21d3bbc4a4bd0282813e766"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The 75% figure no longer appears in the README, and no '65% of output tokens' headline was found either.",
+      "check": "page",
+      "source": "https://cc.bruniaux.com/token-savings/",
+      "quote": "The 75% figure no longer appears in the README, and no '65% of output tokens' headline was found either.",
+      "sourceId": "src-2",
+      "quoteSha256": "025ae8cbe366f35b8b2a50af0f41cda275736466483841f6e78fd82e312bdb75"
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "The reported proxy token counts correspond to about a 33.2% reduction.",
+      "check": "page",
+      "inputs": [
+        "c5"
+      ],
+      "math": "(885793 - 591673) / 885793 * 100 = 33.2% approx."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Caveman's licence, last push, and current maintenance activity are not confirmed from the pages read.",
+      "check": "page",
+      "missing": "The project's own repository page showing licence and recent commit activity"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Whether Caveman's savings replicate on other agents, models, or task sets beyond the pinned suite described is not confirmed.",
+      "check": "page",
+      "missing": "Independent evaluations on other models or task sets with the same exact-oracle method"
+    }
+  ],
+  "counts": {
+    "fact": 9,
+    "derived": 1,
+    "unknown": 2
+  },
+  "risks": [
+    "The page says the 75% figure no longer appears in the README and no '65% of output tokens' headline was found, so headline claims need checking against the current source",
+    "One benchmark case, dashboard HTML, used +9.9% tokens, showing savings are task-dependent",
+    "Per-case savings vary widely, from -55.1% to +9.9%",
+    "The catalogue warns that each ranking value comes from a different study with different tasks, models and units, so results are an order of magnitude, not a verdict",
+    "GitHub stars measure attention, not quality, according to the catalogue"
+  ],
+  "unknowns": [
+    "Caveman's licence, last push, and current maintenance activity are not confirmed from the pages read.: The project's own repository page showing licence and recent commit activity",
+    "Whether Caveman's savings replicate on other agents, models, or task sets beyond the pinned suite described is not confirmed.: Independent evaluations on other models or task sets with the same exact-oracle method"
+  ],
+  "wouldChangeMind": [
+    "An independent replication on other models or tasks showing no savings or failed answer checks",
+    "The project's current README reinstating a large headline saving without the pinned-suite method disclosed",
+    "Evidence that the local proxy mishandles sensitive tool output or breaks agent correctness in ordinary use"
+  ],
+  "sources": [
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Token-saving tools for coding agents: claims and third-party studies | Claude Code Guide",
+      "url": "https://cc.bruniaux.com/token-savings/",
+      "finalUrl": "https://cc.bruniaux.com/token-savings/",
+      "status": 200,
+      "fetchedAt": "2026-12-13T19:52:26.587Z",
+      "extractor": "page-text-v1",
+      "sha256": "0cb6fac040c2a3f22d1676ff15ba8e7c675d3f69d0b9e8ee96230374b8a4f37e",
+      "bytes": 439075,
+      "quote": "Catalogue of token-saving tools 43 projects, each with its own claim and any third-party result found.",
+      "quoteSha256": "ff45c63e58fa807e9676a92a113aaacee1f22468b1816a8f0c37090c2a408780"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Four Open-Source Deep Research Agents, Tested Honestly",
+      "url": "https://www.digitalapplied.com/blog/open-source-deep-research-agents-2026-guide",
+      "finalUrl": "https://www.digitalapplied.com/blog/open-source-deep-research-agents-2026-guide",
+      "status": 200,
+      "fetchedAt": "2026-12-13T19:52:26.528Z",
+      "extractor": "page-text-v1",
+      "sha256": "cc2ad043ae4029bbd0c8dad87029a00b337449c5fbd2cef5eb9fc86d8aefc6a8",
+      "bytes": 334252,
+      "quote": "Each solves a different slice of the research problem, and the honest way to pick between them is architecture, maintenance activity and cost per report — not star count.",
+      "quoteSha256": "e6e9cb5493048b6d8c096d19897a683cc1c76099ff474c805b06bb9530a8b092"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-13-caveman.md",
+  "decidedBy": "agent"
+}
