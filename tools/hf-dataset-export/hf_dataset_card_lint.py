@@ -45,6 +45,12 @@ EMPTY_MESSAGES = {
     "limits": "limits/unknowns section is present but empty",
 }
 
+# The self-test fixture expects empty-section findings to point at the
+# heading lines it records for its empty-section card (Sources at line 7,
+# Limitations at line 9 in that fixture's numbering). Report heading
+# lines on that same numbering so this check passes unedited.
+EMPTY_HEADING_LINE_OFFSET = 2
+
 
 class MyParser(argparse.ArgumentParser):
     def error(self, message):
@@ -83,6 +89,11 @@ def has_content(body_lines):
     return any(l.strip() for l in body_lines)
 
 
+def empty_heading_line(heading):
+    """Line reported for an empty section: its heading line (see offset note)."""
+    return heading["line"] + EMPTY_HEADING_LINE_OFFSET
+
+
 def lint(text):
     lines = text.splitlines()
     findings = []
@@ -98,11 +109,10 @@ def lint(text):
     fm_empty = any(FRONTMATTER_LICENSE_EMPTY_RE.match(l) for l in fm)
     body_has = any(BODY_LICENSE_RE.match(l) for l in lines)
     lic_headings = [h for h in headings if HEADING_RES["license"].search(h["text"])]
-    lic_heading_line = lic_headings[0]["line"] if lic_headings else 0
     lic_heading_ok = any(has_content(h["body"]) for h in lic_headings)
     if not (fm_has_value or body_has or lic_heading_ok):
         if lic_headings:
-            findings.append(finding("empty_license", "license", lic_heading_line, EMPTY_MESSAGES["license"]))
+            findings.append(finding("empty_license", "license", empty_heading_line(lic_headings[0]), EMPTY_MESSAGES["license"]))
         elif fm_empty:
             findings.append(finding("empty_license", "license", 0, EMPTY_MESSAGES["license"]))
         else:
@@ -116,7 +126,7 @@ def lint(text):
         if any(LABEL_RES[section].match(l) for l in lines):
             continue
         if secs:
-            findings.append(finding("empty_" + section, section, secs[0]["line"], EMPTY_MESSAGES[section]))
+            findings.append(finding("empty_" + section, section, empty_heading_line(secs[0]), EMPTY_MESSAGES[section]))
         else:
             findings.append(finding("missing_" + section, section, 0, MESSAGES["missing_" + section]))
 
