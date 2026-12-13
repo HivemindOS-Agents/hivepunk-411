@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T22:25:12.196Z",
+  "at": "2026-12-13T00:35:16.508Z",
   "tools": [
     {
       "tool": "hf-agent-task-inventory",
@@ -20,7 +20,7 @@
     {
       "tool": "hf-dataset-export",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "hf-jsonl-normalize",
