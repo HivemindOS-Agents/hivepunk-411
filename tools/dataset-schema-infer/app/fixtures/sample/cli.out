@@ -1,0 +1,20 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "integer"
+    },
+    {
+      "name": "name",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "score",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "row_count": 2
+}
