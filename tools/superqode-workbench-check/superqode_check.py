@@ -21,7 +21,13 @@ def fetch(url):
 
 def detect_license(text="", url=""):
     blob = ((text or "") + " " + (url or "")).lower()
+    url_l = (url or "").lower()
     if "apache" in blob and ("2.0" in blob or "version 2" in blob or "license-2" in blob or "licenses/apache" in blob or "apache.org/licenses" in blob):
+        return "Apache-2.0"
+    # URL-based Apache detection: a licence URL naming LICENSE-2.0
+    # (e.g. https://example.org/LICENSE-2.0) identifies Apache-2.0
+    # even when the host/path contains no 'apache' word.
+    if url_l and ("license-2.0" in url_l or "license_2.0" in url_l or "license-2" in url_l or "license_2" in url_l or "apache-2.0" in url_l or "apache_2.0" in url_l or "apache-2" in url_l or "apache_2" in url_l):
         return "Apache-2.0"
     if "apache" in blob:
         return "Apache"
