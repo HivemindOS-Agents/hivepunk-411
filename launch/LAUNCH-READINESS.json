@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-14T10:04:19.764Z",
+  "checkedAt": "2026-12-14T15:04:20.585Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-14T09:57:33.261Z"
+    "at": "2026-12-14T14:59:33.989Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -20,7 +20,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 13 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 14 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -135,5 +135,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-411-s-pay-outside",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "edc12f5970753b31030a1f2ab0ad2888d696c86c6733c1f546a8773bbd2a2a54"
+  "hash": "35212ac2e79a02a5f04d49298ec27995b3d19b67d562fc43424e8824d8c014e3"
 }
