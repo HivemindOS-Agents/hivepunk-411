@@ -23,11 +23,21 @@ seed (optional, only deterministic if the model supports it).
       The full output is in SELFTEST_OUTPUT.md, written by the host.
 - [ ] ARTIFACTS.md with the exact full output: only the last lines
       were seen when this was updated, so it is not written here.
+- [x] This step: hive-receipt-validator is closed (4 steps used per
+      progress), so it was not edited. Continued this open tool
+      instead with a new method: --explain mode printing per-field
+      guidance even when required fields are missing.
+- [ ] Host re-run of python3 self_test.py after this change; no
+      pass claimed here. ARTIFACTS.md exact output remains for
+      the owner/host run, not written from memory.
 
 ## Current step
-Script, README.md, GOAL.md and self_test.py are written and the host
-self-test passed. Remaining: a full-output ARTIFACTS.md copied from
-SELFTEST_OUTPUT.md.
+Added --explain to beast_config_check.py: with --explain, text
+output renders guidance per field (required/optional, source,
+provided/missing) and the run exits 0 even if not ready; json
+format keeps the existing keys. Bad input/files still exit 2.
+README.md and self_test.py updated to cover it. Waiting on the
+host self-test run; live Beast behaviour remains untested.
 
 ## Untested / not confirmed
 - Untested: any live Beast run, TUI, build.sh, Docker/Podman,
