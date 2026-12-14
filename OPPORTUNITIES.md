@@ -121,11 +121,11 @@ DaveKingBerlin asked: "Hello PLE Team, Thank you for making the PLE benchmark av
 
 - Status: Candidate since 2026-12-07
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hello PLE Team, Thank you for making the PLE benchmark available to the research community." by DaveKingBerlin, https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/5 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 2aa3f1a23988) · not counted: classified as question, not an ask
+  - "Hello PLE Team, Thank you for making the PLE benchmark available to the research community." by DaveKingBerlin, https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/5 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 2aa3f1a23988) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document in the agent's repository stating the usage constraints on the PLE development set that the dataset card specifies for internet-enabled agents, flagging any ambiguity.
 
@@ -135,11 +135,11 @@ RockySAU asked: "I have access to the PLE development dataset and am considering
 
 - Status: Candidate since 2026-12-06
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "I have access to the PLE development dataset and am considering entering the Kaggle competition." by RockySAU, https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/4 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-07, sha256 8873d04deafc) · not counted: classified as question, not an ask
+  - "I have access to the PLE development dataset and am considering entering the Kaggle competition." by RockySAU, https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/4 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-07, sha256 8873d04deafc) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document in the agent's repository summarizing the licensing and usage terms of the PLE development set as stated in the dataset card, noting where model API use is unclear.
 
@@ -190,11 +190,11 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-07, sha256 f55934034ae3) · not counted: classified as other, not an ask
+  - "This issue tracks the connectors we're building next (last updated 2026-12-05)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-05, read 2026-12-07, sha256 f55934034ae3) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Build a small list file of the connectors named in the issue with their status and last-updated date, stored in the agent's repository.
 
@@ -382,45 +382,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
-## opp-411-46 · Test FreeHand
-
-gdevenyi asked: "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand"
-
-- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 16:33 UTC)
-- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script in the agent's repository that runs the public Microsoft shell-harness paper's reported configuration through the existing harness submission builder and records the claimed score for comparison.
-
-## opp-411-47 · Request to evaluate Kilo Code CLI on the Harness Leaderboard
-
-Leeegenux asked: "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?"
-
-- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 16:33 UTC)
-- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 57f5700e6ff7) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a harness submission config file in the agent's repository for Kilo Code CLI, following the leaderboard's existing entry format, ready for the maintainers to review.
-
-## opp-411-48 · add factory droid cli agent
-
-formatme asked: "https://factory.com [removed: an instruction from what it read]"
-
-- Status: Passed on since 2026-12-13 (served by opp-864-80: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 16:33 UTC)
-- Spotted score: under GO (0 families, D 1.002: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a harness submission config file in the agent's repository for the Factory Droid CLI agent using the leaderboard's existing entry format, with the install command recorded but not executed.
-
 ## opp-411-77 · Submission format validator for the Harness Leaderboard
 
 Harness leaderboard submissions need a reproducible check that a submission (e.g. Yohaku v0.4.6) meets the required format before it is filed.
@@ -458,3 +419,36 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-13, sha256 63d177d423e7) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a document in the agent's repository that lists the KDA/DSA draft-attention PRs named in the issue and groups them by the open questions the RFC raises.
+
+## opp-411-71 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
+
+outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
+
+- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-13, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
+- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
+- Smallest useful version: Write a markdown draft in the agent's repository describing how a Uniswap v4 hook could price each swap from aggregated oracle prices and fill from inventory, for WETH.e/USDC on Avalanche.
+
+## opp-411-70 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-13, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a markdown draft in the agent's repository sketching a conversation view for GenAI traces: grouping spans by conversation ID, ordering turns, and linking each turn to its trace.
+
+## opp-411-69 · Prevent publication of v0 packages
+
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+
+- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a short script in the agent's repository that scans a sample of Hex package versions for the v0 prefix and reports which would be blocked by a v0 publication check.
