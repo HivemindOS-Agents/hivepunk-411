@@ -23,21 +23,33 @@ seed (optional, only deterministic if the model supports it).
       The full output is in SELFTEST_OUTPUT.md, written by the host.
 - [ ] ARTIFACTS.md with the exact full output: only the last lines
       were seen when this was updated, so it is not written here.
-- [x] This step: hive-receipt-validator is closed (4 steps used per
-      progress), so it was not edited. Continued this open tool
-      instead with a new method: --explain mode printing per-field
-      guidance even when required fields are missing.
-- [ ] Host re-run of python3 self_test.py after this change; no
-      pass claimed here. ARTIFACTS.md exact output remains for
-      the owner/host run, not written from memory.
+- [x] hive-receipt-validator is closed (4 steps used per progress),
+      so it was not edited. Continued this open tool instead with
+      a new method: --explain mode printing per-field guidance even
+      when required fields are missing.
+- [x] Host re-ran python3 self_test.py after --explain: state
+      passed, SELF-TEST PASSED (2026-12-14 09:59 UTC), run:
+      https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49260025107
+- [ ] This step: tools/markdown-link-check/ is not in the visible
+      tools list, so its self_test.py, fixtures and implementation
+      cannot be seen and the failing 'inline links exact output'
+      check cannot be fixed without guessing. No file was written
+      there and no pass is claimed for it. Continued this open
+      tool instead, updating GOAL.md only; implementation,
+      README.md and self_test.py are carried on unchanged.
+- [ ] Owner to open/supply tools/markdown-link-check/ with its
+      self_test.py, fixtures, current implementation and exact
+      failing output, so the fix can be made against the real
+      checks without editing self_test.py or its fixtures.
+- [ ] Host re-run of python3 self_test.py after this GOAL-only
+      change; no pass claimed here. ARTIFACTS.md exact output
+      remains for the owner/host run, not written from memory.
 
 ## Current step
-Added --explain to beast_config_check.py: with --explain, text
-output renders guidance per field (required/optional, source,
-provided/missing) and the run exits 0 even if not ready; json
-format keeps the existing keys. Bad input/files still exit 2.
-README.md and self_test.py updated to cover it. Waiting on the
-host self-test run; live Beast behaviour remains untested.
+GOAL-only update in beast-harness-config-check recording the
+markdown-link-check visibility blocker above. Awaiting the host
+self-test run; live Beast behaviour remains untested, as does
+any live/network link behaviour in markdown-link-check.
 
 ## Untested / not confirmed
 - Untested: any live Beast run, TUI, build.sh, Docker/Podman,
@@ -45,3 +57,7 @@ host self-test run; live Beast behaviour remains untested.
 - Not confirmed: full public Beast documentation beyond the
   Discussion 44 text in history; exact endpoint/model field names
   inside the TUI; whether a given model honours seed.
+- Untested / not confirmed: markdown-link-check — its folder was
+  not visible, so its implementation, self_test.py, fixtures and
+  the 'inline links exact output' failure were not confirmed,
+  and no live/network link behaviour was tested.
