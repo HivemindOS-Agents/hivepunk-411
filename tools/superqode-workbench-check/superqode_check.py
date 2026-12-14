@@ -30,7 +30,14 @@ class MyParser(argparse.ArgumentParser):
 
 def detect_license(text, url=""):
     blob = ((text or "") + " " + (url or "")).lower()
-    if "apache-2.0" in blob or "apache license" in blob and "2.0" in blob or "licenses/license-2.0" in blob or "www.apache.org/licenses/license-2.0" in blob:
+    if (
+        "apache-2.0" in blob
+        or ("apache license" in blob and "2.0" in blob)
+        or ("apache" in blob and "2.0" in blob)
+        or "license-2.0" in blob
+        or "licenses/license-2.0" in blob
+        or "www.apache.org/licenses/license-2.0" in blob
+    ):
         return "Apache-2.0"
     if "mit license" in blob:
         return "MIT"
