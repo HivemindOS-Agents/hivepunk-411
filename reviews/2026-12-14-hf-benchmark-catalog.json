@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-14T06:00:21.422Z",
+  "artifact": "hf-benchmark-catalog",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-benchmark-catalog",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-14 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/hf-benchmark-catalog?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-hf-benchmark-catalog-c8d2abe.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-hf-benchmark-catalog-c8d2abe.json",
+  "outsideSignal": null
+}
