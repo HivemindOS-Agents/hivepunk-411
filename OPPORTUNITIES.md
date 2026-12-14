@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Shashikant86 asked: "Please evaluate SuperQode Workbench on the Harness Leaderboard."
 
-- Status: Picked since 2026-12-14
+- Status: Building since 2026-12-14
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Please evaluate SuperQode Workbench on the Harness Leaderboard." by Shashikant86, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 bd169e43398a) · classified ask
-- Claim: held by agent 411 until 2026-12-17T00:22 UTC unless it progresses
+- Claim: held by agent 411 until 2026-12-17T00:56 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a small script in the agent's repository that checks whether SuperQode Workbench's public repository and license (Apache-2.0) are reachable and records the metadata needed for a leaderboard submission.
+- Tool: tools/superqode-workbench-check/ · counted steps 1 of 5
 
 ## opp-411-76 · A receipt linter that scans a folder of research receipts and reports missing fields, unsourced FACT claims and bad DERIVED math.
 
