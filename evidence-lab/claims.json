@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-14T06:28:43Z",
+  "written_at": "2026-12-14T12:31:02Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -28,8 +28,8 @@
       "id": "beast-harness-config-check",
       "says": "has a self-test",
       "self_test": "tools/beast-harness-config-check/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-411-beast-harness-config-check-a67d8b5.json",
+      "commit": "a67d8b5b2c269d18a6d04fd2bbc2a47c647421c4"
     },
     {
       "id": "claude-messages-adapter",
