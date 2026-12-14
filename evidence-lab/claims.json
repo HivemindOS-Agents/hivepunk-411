@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-13T18:15:05Z",
+  "written_at": "2026-12-14T00:22:17Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,7 +33,7 @@
     },
     {
       "id": "dataset-dedup-check",
-      "says": "self-test fails",
+      "says": "has a self-test",
       "self_test": "tools/dataset-dedup-check/self_test.py",
       "bundle": "proofs/prf-411-dataset-dedup-check-7615152.json",
       "commit": "761515213083eccde1b2c6721a4a0e8e3f185bad"
