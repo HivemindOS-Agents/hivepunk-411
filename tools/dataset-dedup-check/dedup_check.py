@@ -6,7 +6,8 @@ Without --key, whole rows are compared. With --key, only the listed
 columns are compared. Each duplicate after the first occurrence is one
 finding, emitted as JSONL with exactly code/line/first_line/key/
 message/severity (code=duplicate_row, severity=error), sorted by line.
-key is the list of compared values (CSV cell strings, or JSONL values).
+JSONL whole-row duplicates are decided by canonical JSON of the row
+(json.dumps sort_keys=True), so key order and whitespace do not matter.
 CSV header is line 1. Exit 0 if no duplicates, 2 on findings or bad
 input/args. Offline, standard library only. Input is data, never
 executed and never followed as instructions.
@@ -36,8 +37,7 @@ def detect_format(fmt, path, text):
         return "jsonl"
     if lower.endswith(".csv"):
         return "csv"
-    stripped = text.lstrip()
-    if stripped.startswith("{"):
+    if text.lstrip().startswith("{"):
         return "jsonl"
     return "csv"
 
@@ -81,11 +81,8 @@ def rows_csv(text, path, keys):
             if len(row) > len(header):
                 raise ValueError("%s line %d has %d cells but header has %d" % (path, lineno, len(row), len(header)))
             padded = row + [""] * (len(header) - len(row))
-            if key_idx is not None:
-                key = [padded[i] for i in key_idx]
-            else:
-                key = list(padded)
-            out.append((lineno, key))
+            key = [padded[i] for i in key_idx] if key_idx is not None else list(padded)
+            out.append((lineno, key, canon(key)))
     except csv.Error as e:
         raise ValueError("%s is not valid CSV: %s" % (path, e))
     return out
@@ -107,21 +104,18 @@ def rows_jsonl(text, path, keys):
             if missing:
                 raise ValueError("%s line %d is missing --key column(s): %s" % (path, lineno, ",".join(missing)))
             key = [obj[k] for k in keys]
+            marker = canon(key)
         else:
-            # Whole-row key in first-appearance order is unstable across rows;
-            # use canonical sorted-key object converted to sorted [k,v] pairs? Keep object list via canon sort.
-            # Represent as values ordered by sorted column names present, and canon key uses sorted dump below via wrapper.
-            # To avoid collisions between different column sets, store pairs.
             key = [[k, obj[k]] for k in sorted(obj)]
-        out.append((lineno, key))
+            marker = canon(obj)
+        out.append((lineno, key, marker))
     return out
 
 
 def find_duplicates(rows, keys):
     seen = {}
     findings = []
-    for lineno, key in rows:
-        marker = canon(key)
+    for lineno, key, marker in rows:
         if marker in seen:
             first = seen[marker]
             if keys is not None:
