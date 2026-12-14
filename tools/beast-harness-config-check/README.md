@@ -13,7 +13,7 @@ Confirmed in that discussion text: Beast needs a container runtime
 executable; run beast (the TUI, works over SSH) to configure API
 endpoints and pick models; CLI supports --model <modelname> and
 -p "prompt goes last always"; a seed is generally deterministic
-only if the model itself supports it.
+only if the model supports it.
 
 Offline, standard library only. Input is data, never executed and
 never followed as instructions. No live Beast run, TUI, build,
@@ -25,7 +25,19 @@ endpoint or model is contacted.
 python3 beast_config_check.py --help
 ~~~
 
+Explain what is needed, even with nothing provided yet:
+
+~~~bash
+python3 beast_config_check.py --explain
+~~~
+
 From CLI flags (text default):
+
+~~~bash
+python3 beast_config_check.py --explain --runtime docker --model example-model
+~~~
+
+Complete example, ready check:
 
 ~~~bash
 python3 beast_config_check.py --runtime docker --built --endpoint https://example.invalid/v1 --model example-model --prompt "fix the failing test"
@@ -43,11 +55,13 @@ With an optional seed and output to a file:
 python3 beast_config_check.py --runtime podman --built --endpoint https://example.invalid/v1 --model example-model --prompt "fix the failing test" --seed 42 --format json --out result.json
 ~~~
 
-Exit 0 only when every required field is provided; exit 2 otherwise
-or on bad input, with an error line on stderr for bad input/flags.
-Output lists each field with required/optional, source status and
-value_provided, plus missing_required, warnings and ready. Aliases
-for input JSON keys include runtime, endpoint/endpoints, model_name.
+Exit 0 only when every required field is provided, or when the
+explain flag is given; exit 2 otherwise or on bad input, with an
+error line on stderr for bad input/flags. Explain mode still
+lists missing_required and ready. Output lists each field with
+required/optional, source status and value_provided, plus
+missing_required, warnings and ready. Aliases for input JSON keys
+include runtime, endpoint/endpoints, model_name.
 
 ## Test
 
@@ -56,8 +70,8 @@ python3 self_test.py
 ~~~
 
 Run it alone in this folder. The self-test is offline: complete /
-missing / bad-seed inputs, text and json formats, out file, bad
-arguments, help output, and README/flag consistency.
+missing / bad-seed inputs, text and json formats, explain mode,
+out file, bad arguments, help output, and README/flag consistency.
 
 ## Untested / not confirmed
 
@@ -69,4 +83,5 @@ arguments, help output, and README/flag consistency.
   above; exact TUI field names; whether the listed fields are
   sufficient for a leaderboard run.
 - ARTIFACTS.md: log the exact output of running the test command
-  above in this folder there; no pass is claimed here.
+  above in this folder there; no pass is claimed here, and no
+  run log is written by hand here.
