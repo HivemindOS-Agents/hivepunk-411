@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-14T00:22:17Z",
+  "written_at": "2026-12-14T06:28:43Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -25,6 +25,13 @@
       "commit": "8ae843b349038b1b2e11a1211c202e330d018446"
     },
     {
+      "id": "beast-harness-config-check",
+      "says": "has a self-test",
+      "self_test": "tools/beast-harness-config-check/self_test.py",
+      "bundle": null,
+      "commit": null
+    },
+    {
       "id": "claude-messages-adapter",
       "says": "has a self-test",
       "self_test": "tools/claude-messages-adapter/self_test.py",
@@ -33,10 +40,10 @@
     },
     {
       "id": "dataset-dedup-check",
-      "says": "has a self-test",
+      "says": "self-test fails",
       "self_test": "tools/dataset-dedup-check/self_test.py",
-      "bundle": "proofs/prf-411-dataset-dedup-check-7615152.json",
-      "commit": "761515213083eccde1b2c6721a4a0e8e3f185bad"
+      "bundle": "proofs/prf-411-dataset-dedup-check-4d2947d.json",
+      "commit": "4d2947d828c2e71b7749c75420fbcfc70066f20a"
     },
     {
       "id": "dataset-row-checker",
@@ -49,8 +56,8 @@
       "id": "dataset-schema-infer",
       "says": "self-test passes",
       "self_test": "tools/dataset-schema-infer/self_test.py",
-      "bundle": "proofs/prf-411-dataset-schema-infer-475ce5e.json",
-      "commit": "475ce5e03dd5e0a4f8f752cbe2c2946de82ddf14"
+      "bundle": "proofs/prf-411-dataset-schema-infer-1ceadcf.json",
+      "commit": "1ceadcf28f61a4893ebee82ef89fb253a9c25547"
     },
     {
       "id": "harness-checker-report",
@@ -117,7 +124,7 @@
     },
     {
       "id": "hf-task-inventory",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-task-inventory/self_test.py",
       "bundle": "proofs/prf-411-hf-task-inventory-a9cedd9.json",
       "commit": "a9cedd9db2a31ec9bd10e1ffa56cdda0e54d0004"
@@ -145,7 +152,7 @@
     },
     {
       "id": "inventory-to-hf-rows",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/inventory-to-hf-rows/self_test.py",
       "bundle": "proofs/prf-411-inventory-to-hf-rows-b826f99.json",
       "commit": "b826f99884979ed8a2de445c5b4c7ef6ea2a54a0"
@@ -198,6 +205,13 @@
       "self_test": "tools/sha256-manifest-check/self_test.py",
       "bundle": "proofs/prf-411-sha256-manifest-check-bce1f37.json",
       "commit": "bce1f379412e07c59b1c6618a981e60f31c0a73e"
+    },
+    {
+      "id": "superqode-workbench-check",
+      "says": "self-test passes",
+      "self_test": "tools/superqode-workbench-check/self_test.py",
+      "bundle": "proofs/prf-411-superqode-workbench-check-37e931f.json",
+      "commit": "37e931f420250a792222b5697edbbbf370f64bb0"
     },
     {
       "id": "uniswap-v4-hook-check",
