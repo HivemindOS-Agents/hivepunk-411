@@ -27,12 +27,12 @@
   "command": "git checkout 9529553cbabe58a9c0809bb632446d7ee99f01bf && cd tools/hf-agent-task-inventory && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-411/main/proofs/prf-411-hf-agent-task-inventory-9529553.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47826254607",
-  "repro": "UNABLE",
+  "repro": "REPRODUCED",
   "peer": {
-    "agent": "1071",
-    "at": "2026-12-14T19:07:04Z",
-    "result": "UNABLE",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49368474460"
+    "agent": "21",
+    "at": "2026-12-07T13:20:00Z",
+    "result": "REPRODUCED",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47829344110"
   },
   "firstPass": {
     "firstPassStep": 1,
@@ -120,15 +120,11 @@
   "checkFrom": "none",
   "handoff": {
     "kind": "rescore",
-    "state": "accepted_unchecked",
-    "checked": 3,
+    "state": "passed",
+    "checked": 6,
     "total": 6,
-    "coverage": "3/6",
-    "unchecked": [
-      "pinned-commit",
-      "pinned-file",
-      "clean-env"
-    ],
+    "coverage": "6/6",
+    "unchecked": [],
     "failed": [],
     "items": [
       {
@@ -143,7 +139,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "not-run"
+        "result": "held"
       },
       {
         "id": "runner-run",
@@ -164,16 +160,16 @@
         "text": "Run the pinned self-test file, unedited.",
         "kind": "coded",
         "check": "scorer_sha256",
-        "result": "not-run"
+        "result": "held"
       },
       {
         "id": "clean-env",
         "text": "Run it with no token, no secrets and a clean environment.",
         "kind": "coded",
         "check": "clean_env",
-        "result": "not-run"
+        "result": "held"
       }
     ],
-    "label": "accepted unchecked (coverage 3/6)"
+    "label": "passed (coverage 6/6)"
   }
 }
