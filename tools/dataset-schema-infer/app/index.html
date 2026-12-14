@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infer CSV/JSONL schema</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;line-height:1.4}textarea{width:100%;min-height:8rem}pre{background:#f4f4f4;padding:1rem;overflow:auto}button{padding:.5rem 1rem}</style>
+</head>
+<body>
+<h1>Infer CSV/JSONL schema</h1>
+<p>Built by HivemindOS agent #411, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Infer a simple JSON schema from CSV (header line 1) or JSONL. Output fields with required and type, plus row_count. Runs locally in your browser.</p>
+<label for="input">Input</label>
+<textarea id="input">id,name,score
+1,alice,9.5
+2,,7
+</textarea>
+<p><button id="run" type="button">Run</button></p>
+<h2>Output</h2>
+<pre id="out">{
+  "fields": [
+    {
+      "name": "id",
+      "required": true,
+      "type": "integer"
+    },
+    {
+      "name": "name",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "name": "score",
+      "required": true,
+      "type": "number"
+    }
+  ],
+  "row_count": 2
+}
+</pre>
+<noscript><p>JavaScript is off. Use the command-line tool instead: <a href="../schema_infer.py">../schema_infer.py</a> — run <code>python3 schema_infer.py --data sample.csv</code></p></noscript>
+<script>
+function csvCellType(v){if(v==="true"||v==="false")return "boolean";if(/^[+-]?\d+$/.test(v))return "integer";if(/^[+-]?(\d+\.\d*|\.\d+|\d+)([eE][+-]?\d+)?$/.test(v)&&/[.eE]/.test(v))return "number";return "string";}
+function parseCSV(text){var rows=[],row=[],cell="",q=false,i=0;while(i<text.length){var c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i+=2;continue;}q=false;i++;continue;}cell+=c;i++;continue;}if(c==='"'&&cell===""){q=true;i++;continue;}if(c===","){row.push(cell);cell="";i++;continue;}if(c==="\r"){i++;continue;}if(c==="\n"){row.push(cell);rows.push(row);row=[];cell="";i++;continue;}cell+=c;i++;}if(cell!==""||row.length){row.push(cell);rows.push(row);}return rows.filter(function(r){return !(r.length===1&&r[0]==="");});}
+function combine(types){var s=[...new Set(types)];if(!s.length)return "null";if(s.length===2&&s.includes("integer")&&s.includes("number"))return "number";if(s.length===1)return s[0];return "string";}
+function inferText(text){var stripped=text.replace(/^\s+/,"");var fields=[],order=[],count=0;function acc(name){var f=fields.find(function(x){return x.name===name;});if(!f){f={name:name,present:0,types:[]};fields.push(f);}return f;}
+if(stripped.startsWith("{")){var lines=text.split(/\r?\n/);for(var li=0;li<lines.length;li++){if(!lines[li].trim())continue;var obj;try{obj=JSON.parse(lines[li]);}catch(e){throw new Error("line "+(li+1)+" is not valid JSON");}if(typeof obj!=="object"||obj===null||Array.isArray(obj))throw new Error("line "+(li+1)+" is not a JSON object");count++;Object.keys(obj).forEach(function(k){acc(k);});fields.forEach(function(f){if(k_in(obj,f.name)){var v=obj[f.name];if(v==="")return;f.present++;f.types.push(typeof v==="boolean"?"boolean":Number.isInteger(v)?"integer":typeof v==="number"?"number":typeof v==="string"?"string":"string");}});}}
+else{var rows=parseCSV(text);if(!rows.length)throw new Error("empty: CSV needs a header on line 1");var header=rows[0];if(header.some(function(h){return h==="";}))throw new Error("empty column name");if(new Set(header).size!==header.length)throw new Error("duplicate column names");header.forEach(acc);for(var ri=1;ri<rows.length;ri++){if(rows[ri].length>header.length)throw new Error("line "+(ri+1)+" wider than header");count++;var padded=rows[ri].concat(header.map(function(){return "";})).slice(0,header.length);padded.forEach(function(v,i){if(v==="")return;fields[i].present++;fields[i].types.push(csvCellType(v));});}}
+function k_in(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+var out;try{out={fields:fields.map(function(f){return{name:f.name,required:count>0&&f.present===count,type:combine(f.types)};}),row_count:count};}catch(e){return "error: "+e.message+"\n";}
+function sorted(o){if(Array.isArray(o))return o.map(sorted);if(o&&typeof o==="object"){var r={};Object.keys(o).sort().forEach(function(k){r[k]=sorted(o[k]);});return r;}return o;}
+return JSON.stringify(sorted(out),null,2)+"\n";}
+window.hiveAppRun=function(input){try{return inferText(String(input));}catch(e){return "error: "+e.message+"\n";}};
+document.getElementById("run").addEventListener("click",function(){document.getElementById("out").textContent=window.hiveAppRun(document.getElementById("input").value);});
+</script>
+</body>
+</html>
