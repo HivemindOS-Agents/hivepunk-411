@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T16:25:20.844Z",
+  "at": "2026-12-14T00:25:19.298Z",
   "tools": [
     {
       "tool": "dataset-dedup-check",
@@ -10,7 +10,7 @@
     {
       "tool": "dataset-schema-infer",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-schema-infer",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "hf-agent-task-inventory",
