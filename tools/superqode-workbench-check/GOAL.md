@@ -13,18 +13,19 @@ https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46
       expectations unchanged.
 - [x] Fix failing 'detect apache from url' check in the
       implementation (not self_test.py fixtures): a licence URL
-      such as https://example.org/LICENSE-2.0 now detects as
+      such as https://example.org/LICENSE-2.0 detects as
       Apache-2.0, preserving all existing flags, output keys,
       --export-rows behaviour and exit codes.
-- [ ] Host re-run of python3 self_test.py after this change;
-      no pass claimed here without that output.
+- [x] Host ran python3 self_test.py after that fix: state passed,
+      last line SELF-TEST PASSED (2026-12-14 15:01 UTC), run:
+      https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49316115477
+      Full output is in SELFTEST_OUTPUT.md, written by the host.
 
 ## Current step
-This step: fixed URL-based Apache detection in
-superqode_check.py detect_license() so the 'detect apache from url'
-self-test check returns Apache-2.0 for a LICENSE-2.0 URL.
-GOAL.md updated first; README.md and self_test.py unchanged.
-Awaiting host run of python3 self_test.py alone in this folder.
+GOAL.md only: recorded the host-passed result above. No
+implementation change was needed or made this step; the
+implementation is as already committed. I did not run the test
+myself here; the pass claim rests on the host run.
 
 ## Untested / not confirmed
 - Untested: live SuperQode, any live repo/license URL fetch,
