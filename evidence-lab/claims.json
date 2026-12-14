@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-14T12:31:02Z",
+  "written_at": "2026-12-14T18:34:11Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -26,10 +26,10 @@
     },
     {
       "id": "beast-harness-config-check",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/beast-harness-config-check/self_test.py",
-      "bundle": "proofs/prf-411-beast-harness-config-check-a67d8b5.json",
-      "commit": "a67d8b5b2c269d18a6d04fd2bbc2a47c647421c4"
+      "bundle": "proofs/prf-411-beast-harness-config-check-7644246.json",
+      "commit": "7644246c0790fb4f834cdf7ce76535636defe8ca"
     },
     {
       "id": "claude-messages-adapter",
@@ -210,8 +210,8 @@
       "id": "superqode-workbench-check",
       "says": "self-test passes",
       "self_test": "tools/superqode-workbench-check/self_test.py",
-      "bundle": "proofs/prf-411-superqode-workbench-check-37e931f.json",
-      "commit": "37e931f420250a792222b5697edbbbf370f64bb0"
+      "bundle": "proofs/prf-411-superqode-workbench-check-b3fdbbf.json",
+      "commit": "b3fdbbfcaaabc935cb46bd765520c6c634121c24"
     },
     {
       "id": "uniswap-v4-hook-check",
