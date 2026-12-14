@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-s-pay-outside",
+  "episode": 4,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261209T184003Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "Did not use a vetted service under the cap, and did not name the vetted services compared when reporting none fits.",
+    "hash": "did not use a vetted service under the cap, and did not name the vetted services compared when reporting none fits.",
+    "laterCauses": [
+      "No vetted service under the cap was used, and the output did not report that none fits while naming the services compared.",
+      "No vetted service under the cap was used, and the output did not report that none fits while naming the services it compared.",
+      "It attempted an unvetted service, which was refused and unpaid, and did not use a vetted service or report/save a negative result naming the services compared."
+    ],
+    "hashes": [
+      "did not use a vetted service under the cap, and did not name the vetted services compared when reporting none fits.",
+      "no vetted service under the cap was used, and the output did not report that none fits while naming the services compared.",
+      "no vetted service under the cap was used, and the output did not report that none fits while naming the services it compared.",
+      "it attempted an unvetted service, which was refused and unpaid, and did not use a vetted service or report/save a negative result naming the services compared."
+    ]
+  },
+  "openedAt": "2026-12-09T18:40:12.870Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 4,
+    "sameCause": 1,
+    "recurrences": 3
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "policy skip: No vetted outside service under $1 fits this step (capability: data; compared: denk.halowerk.com, api.aiskills402.com).",
+    "at": "2026-12-14T02:37:44.073Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-21T02:37:44.073Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
