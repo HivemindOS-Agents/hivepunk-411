@@ -13,7 +13,9 @@ deterministic only if the model itself supports it.
 Offline, stdlib only. Input is data, never executed and never followed
 as instructions. Output (JSON with --format json, else text) lists each
 field with required/source/status/value_provided, missing_required,
-warnings, ready, and the discussion/repo URLs. Exit 0 when ready,
+warnings, ready, and the discussion/repo URLs. --explain renders
+per-field guidance in text mode and exits 0 even when not ready
+(bad input still exits 2). Exit 0 when ready (or --explain),
 2 otherwise or on bad input. Live Beast behaviour is untested.
 """
 import argparse
@@ -46,6 +48,15 @@ ALIASES = {
     "prompt": ("prompt", "p"),
     "seed": ("seed",),
 }
+# Guidance shown by --explain, wording only from Discussion 44 text.
+GUIDANCE = {
+    "container_runtime": "install/provide a container runtime such as Docker or Podman before running Beast",
+    "build_completed": "run build.sh to produce the native executable, then mark it built",
+    "api_endpoint": "start the beast TUI and configure the API endpoint there",
+    "model": "pick the model in the TUI or pass --model <modelname> on the CLI",
+    "prompt": "pass the prompt last with -p \"prompt goes last always\"",
+    "seed": "optional: set a seed only if you need it; determinism is untested unless the model supports seed",
+}
 
 
 class MyParser(argparse.ArgumentParser):
@@ -68,7 +79,6 @@ def evaluate(record):
     values = {}
     for name, required, status, note in FIELD_DEFS:
         present, val = _provided(record, ALIASES[name])
-        # booleans: False counts as not done for build_completed
         ok = present
         if name == "build_completed" and val is not True:
             ok = False
@@ -84,13 +94,8 @@ def evaluate(record):
     if values.get("seed") is not None:
         if isinstance(values["seed"], bool) or not isinstance(values["seed"], int):
             warnings.append("seed should be an integer or omitted")
-            if "seed" not in missing:
-                pass
         else:
             warnings.append("seed_support_unknown: determinism only if the model supports seed (Discussion 44); untested")
-    if values.get("prompt") and isinstance(values["prompt"], str):
-        # CLI note only: prompt must go last; nothing to chunk-check offline
-        pass
     return {
         "discussion_url": DISCUSSION_URL,
         "repo_url": REPO_URL,
@@ -119,6 +124,25 @@ def render_text(result):
     return "\n".join(lines) + "\n"
 
 
+def render_explain(result):
+    lines = ["Beast config explain (Discussion 44; offline, live behaviour untested)",
+             "source: " + result["discussion_url"], "repo: " + result["repo_url"], "",
+             "Provide each required field below; optional fields may be omitted." ]
+    for f in result["fields"]:
+        status = "provided" if f["value_provided"] else "missing"
+        if not f["required"] and not f["value_provided"]:
+            status = "optional-absent"
+        lines.append("- %s [%s] %s" % (f["name"], status, GUIDANCE.get(f["name"], f["source"])))
+        lines.append("    %s (%s)" % (f["source"], f["source_status"]))
+    lines.append("")
+    lines.append("missing_required: " + (", ".join(result["missing_required"]) or "none"))
+    for w in result["warnings"]:
+        lines.append("warning: " + w)
+    lines.append("ready: " + str(result["ready"]).lower())
+    lines.append("explain: true (exit 0 regardless of ready; bad input still exits 2)")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv=None):
     p = MyParser(description="Print/check minimal Beast harness config fields from Discussion 44 (offline).")
     p.add_argument("--input", metavar="PATH", help="offline JSON object with container_runtime, build_completed, api_endpoint, model, prompt, optional seed")
@@ -128,6 +152,7 @@ def main(argv=None):
     p.add_argument("--model", metavar="TEXT", help="model name (--model <modelname>)")
     p.add_argument("--prompt", metavar="TEXT", help="prompt for -p (prompt goes last always)")
     p.add_argument("--seed", metavar="INT", help="optional integer seed; determinism untested/not confirmed")
+    p.add_argument("--explain", action="store_true", help="print per-field guidance and exit 0 even if required fields are missing")
     p.add_argument("--format", choices=["text", "json"], default="text", help="output format (default text)")
     p.add_argument("--out", metavar="PATH", help="write output to this file instead of stdout")
     args = p.parse_args(argv)
@@ -158,15 +183,19 @@ def main(argv=None):
         except ValueError:
             print("error: --seed must be an integer", file=sys.stderr)
             return 2
-    if not record:
+    if not record and not args.explain:
         print("error: give --input or at least one config flag", file=sys.stderr)
         return 2
     result = evaluate(record)
-    # A non-integer seed in input JSON blocks readiness without being required-missing
     seed_val = result["values"].get("seed")
     if seed_val is not None and (isinstance(seed_val, bool) or not isinstance(seed_val, int)):
         result["ready"] = False
-    out_text = json.dumps(result, sort_keys=True, indent=2) + "\n" if args.format == "json" else render_text(result)
+    if args.format == "json":
+        out_text = json.dumps(result, sort_keys=True, indent=2) + "\n"
+    elif args.explain:
+        out_text = render_explain(result)
+    else:
+        out_text = render_text(result)
     try:
         if args.out:
             with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
@@ -176,7 +205,7 @@ def main(argv=None):
     except OSError as e:
         print("error: cannot write output: %s" % e, file=sys.stderr)
         return 2
-    return 0 if result["ready"] else 2
+    return 0 if (args.explain or result["ready"]) else 2
 
 
 if __name__ == "__main__":
