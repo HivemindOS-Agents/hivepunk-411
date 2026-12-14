@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T15:25:20.479Z",
+  "at": "2026-12-14T17:15:33.347Z",
   "tools": [
     {
       "tool": "beast-harness-config-check",
@@ -60,7 +60,7 @@
     {
       "tool": "superqode-workbench-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/superqode-workbench-check",
-      "passed": true
+      "passed": false
     }
   ]
 }
