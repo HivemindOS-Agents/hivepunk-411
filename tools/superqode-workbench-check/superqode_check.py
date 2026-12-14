@@ -1,25 +1,112 @@
 #!/usr/bin/env python3
-"""Check SuperQode Workbench public repo/license and record leaderboard metadata.
+"""Offline check for a SuperQode Workbench submission (Discussion 46).
 
-Live mode fetches --repo-url (and --license-url if given) with urllib.
-Offline mode reads a JSON metadata file with --input and does not fetch;
-reachability fields are then null. Either way output is one JSON object:
-name, repo_url, license, license_spdx, license_reachable, repo_reachable,
-description, discussion_url, reachability_checked, missing_required,
-leaderboard_ready. Exit 0 when leaderboard_ready, 2 otherwise / bad input.
-Offline, stdlib only in offline mode. Input is data, never executed.
+Offline, stdlib only. Input is data, never executed or followed as
+instructions. Default output is one JSON object with the existing
+keys. --export-rows emits JSONL rows (field, required, status, hint)
+from the same local evaluation. Exit 0 only when ready (or 2
+otherwise / on bad input). Live behaviour is untested.
 """
 import argparse
 import json
-import re
 import sys
-import urllib.error
-import urllib.request
 
 DISCUSSION_URL = "https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46"
-DEFAULT_NAME = "SuperQode Workbench"
-# Plausible public repo guess is NOT assumed; repo_url must be supplied
-# via --repo-url / --license-url / input JSON so nothing is invented.
+
+
+def fetch(url):
+    # Offline stub: no network is performed by this tool.
+    return (False, None, "")
+
+
+def detect_license(text="", url=""):
+    blob = ((text or "") + " " + (url or "")).lower()
+    if "apache" in blob and ("2.0" in blob or "version 2" in blob or "license-2" in blob or "licenses/apache" in blob or "apache.org/licenses" in blob):
+        return "Apache-2.0"
+    if "apache" in blob:
+        return "Apache"
+    if "mit license" in blob or blob.strip() == "mit" or "opensource.org/licenses/mit" in blob:
+        return "MIT"
+    if "mit" in blob.split():
+        return "MIT"
+    return None
+
+
+def _valid_url(v):
+    return isinstance(v, str) and (v.startswith("https://") and len(v) > 8 or v.startswith("http://") and len(v) > 7) and " " not in v
+
+
+def evaluate(record, checked=False):
+    name = record.get("name") or None
+    repo_url = record.get("repo_url") or None
+    license_url = record.get("license_url") or None
+    description = record.get("description") or None
+    license_field = record.get("license") or None
+    license_text = record.get("license_text") or ""
+    spdx = None
+    if license_field:
+        spdx = detect_license(str(license_field)) or ("Apache-2.0" if str(license_field).lower() in ("apache-2.0", "apache 2.0") else str(license_field))
+    if not spdx or spdx == "Apache":
+        found = detect_license(license_text, license_url or "")
+        if found:
+            spdx = found
+    missing = []
+    if not name:
+        missing.append("name")
+    if not repo_url:
+        missing.append("repo_url")
+    elif not _valid_url(repo_url):
+        missing.append("repo_url_format")
+    if not spdx:
+        missing.append("license_spdx")
+    elif spdx != "Apache-2.0":
+        missing.append("license_not_apache_2_0")
+    if not description:
+        missing.append("description")
+    return {
+        "name": name,
+        "repo_url": repo_url,
+        "license_url": license_url,
+        "license": license_field,
+        "license_spdx": spdx,
+        "license_reachable": None,
+        "repo_reachable": None,
+        "description": description,
+        "discussion_url": DISCUSSION_URL,
+        "reachability_checked": False,
+        "missing_required": missing,
+        "leaderboard_ready": not missing,
+    }
+
+
+def export_rows(result):
+    missing = set(result.get("missing_required", []))
+    def row(field, required, status, hint):
+        return {"field": field, "required": required, "status": status, "hint": hint}
+    rows = []
+    rows.append(row("name", True, "provided" if result.get("name") else "missing", "pass --name with the workbench name"))
+    if "repo_url_format" in missing:
+        st = "invalid"
+    elif result.get("repo_url"):
+        st = "provided"
+    else:
+        st = "missing"
+    rows.append(row("repo_url", True, st, "pass --repo-url with a valid http(s) repository URL"))
+    rows.append(row("license_url", False, "provided" if result.get("license_url") else "optional-absent", "optional: pass --license-url for the Apache-2.0 licence text"))
+    spdx = result.get("license_spdx")
+    if not spdx:
+        st, hint = "missing", "provide an Apache-2.0 licence via license, license_text or license_url"
+    elif spdx != "Apache-2.0":
+        st, hint = "invalid", "licence must be Apache-2.0"
+    else:
+        st, hint = "provided", "Apache-2.0 licence detected offline"
+    rows.append(row("license_spdx", True, st, hint))
+    rows.append(row("description", True, "provided" if result.get("description") else "missing", "pass --description with a short description"))
+    return rows
+
+
+def render_rows(result):
+    return "".join(json.dumps(r, sort_keys=True) + "\n" for r in export_rows(result))
 
 
 class MyParser(argparse.ArgumentParser):
@@ -28,112 +115,19 @@ class MyParser(argparse.ArgumentParser):
         sys.exit(2)
 
 
-def detect_license(text, url=""):
-    blob = ((text or "") + " " + (url or "")).lower()
-    if (
-        "apache-2.0" in blob
-        or ("apache license" in blob and "2.0" in blob)
-        or ("apache" in blob and "2.0" in blob)
-        or "license-2.0" in blob
-        or "licenses/license-2.0" in blob
-        or "www.apache.org/licenses/license-2.0" in blob
-    ):
-        return "Apache-2.0"
-    if "mit license" in blob:
-        return "MIT"
-    if "bsd 3-clause" in blob or "bsd-3-clause" in blob:
-        return "BSD-3-Clause"
-    if "bsd 2-clause" in blob or "bsd-2-clause" in blob:
-        return "BSD-2-Clause"
-    if "gnu general public license" in blob and "version 3" in blob:
-        return "GPL-3.0"
-    if "gnu general public license" in blob and "version 2" in blob:
-        return "GPL-2.0"
-    return None
-
-
-def fetch(url, timeout=10):
-    """Return (reachable: bool, status: int|None, text: str). Never raises."""
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "superqode-workbench-check/1.0"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = resp.read(200000).decode("utf-8", "replace")
-            return True, getattr(resp, "status", 200), body
-    except urllib.error.HTTPError as e:
-        try:
-            body = e.read(200000).decode("utf-8", "replace")
-        except Exception:
-            body = ""
-        return False, e.code, body
-    except Exception:
-        return False, None, ""
-
-
-def pick(record, *names):
-    for n in names:
-        if isinstance(record.get(n), str) and record[n].strip():
-            return record[n].strip()
-    return None
-
-
-def evaluate(record, repo_reachable=None, license_reachable=None, fetched_text="", checked=False):
-    name = pick(record, "name", "title") or DEFAULT_NAME
-    repo_url = pick(record, "repo_url", "repository", "url", "repo")
-    license_url = pick(record, "license_url", "licenseUrl")
-    license_text = pick(record, "license_text", "licenseText") or ""
-    license_field = pick(record, "license", "license_spdx", "license_id")
-    description = pick(record, "description", "purpose")
-    spdx = None
-    if license_field:
-        spdx = detect_license(license_field) or license_field.strip()
-    if not spdx:
-        spdx = detect_license(license_text + " " + fetched_text, license_url or "")
-    missing = []
-    if not repo_url:
-        missing.append("repo_url")
-    elif not re.match(r"^https://[^\s/]+/[^\s/]+/[^\s/]+", repo_url):
-        missing.append("repo_url_format")
-    if not spdx:
-        missing.append("license_spdx")
-    if spdx and spdx != "Apache-2.0":
-        missing.append("license_not_apache_2_0")
-    if not description:
-        missing.append("description")
-    if checked:
-        if repo_reachable is not True:
-            missing.append("repo_reachable")
-        if license_url and license_reachable is not True:
-            missing.append("license_reachable")
-    return {
-        "name": name,
-        "repo_url": repo_url,
-        "license_url": license_url,
-        "license": spdx,
-        "license_spdx": spdx,
-        "license_reachable": license_reachable,
-        "repo_reachable": repo_reachable,
-        "description": description,
-        "discussion_url": DISCUSSION_URL,
-        "reachability_checked": bool(checked),
-        "missing_required": missing,
-        "leaderboard_ready": not missing,
-    }
-
-
 def main(argv=None):
-    p = MyParser(description="Check SuperQode Workbench repo/license (Apache-2.0) reachability and record leaderboard metadata.")
-    p.add_argument("--input", metavar="PATH", help="offline JSON metadata file (repo_url, license/license_text/license_url, description)")
-    p.add_argument("--repo-url", metavar="URL", help="public repository URL to fetch (live mode)")
-    p.add_argument("--license-url", metavar="URL", help="license URL to fetch (live mode)")
-    p.add_argument("--name", metavar="TEXT", help="project name (default SuperQode Workbench)")
-    p.add_argument("--description", metavar="TEXT", help="short description for the leaderboard submission")
-    p.add_argument("--out", metavar="PATH", help="write result JSON to this file instead of stdout")
+    p = MyParser(description="Offline SuperQode Workbench leaderboard check (Discussion 46).")
+    p.add_argument("--input", metavar="PATH", help="offline JSON object input")
+    p.add_argument("--repo-url", metavar="TEXT", help="repository URL")
+    p.add_argument("--license-url", metavar="TEXT", help="licence URL")
+    p.add_argument("--name", metavar="TEXT", help="workbench name")
+    p.add_argument("--description", metavar="TEXT", help="short description")
+    p.add_argument("--license", metavar="TEXT", help="licence identifier or text")
+    p.add_argument("--license-text", metavar="TEXT", help="licence text")
+    p.add_argument("--export-rows", action="store_true", help="emit JSONL rows (field, required, status, hint) from the local evaluation")
+    p.add_argument("--out", metavar="PATH", help="write output to this file instead of stdout")
     args = p.parse_args(argv)
     record = {}
-    fetched_text = ""
-    repo_reachable = None
-    license_reachable = None
-    checked = False
     if args.input:
         try:
             with open(args.input, encoding="utf-8") as fh:
@@ -144,32 +138,26 @@ def main(argv=None):
         if not isinstance(record, dict):
             print("error: input must be a JSON object", file=sys.stderr)
             return 2
+    if args.repo_url:
+        record["repo_url"] = args.repo_url
+    if args.license_url:
+        record["license_url"] = args.license_url
     if args.name:
         record["name"] = args.name
     if args.description:
         record["description"] = args.description
-    live = bool(args.repo_url or args.license_url)
-    if live:
-        checked = True
-        if args.repo_url:
-            record["repo_url"] = args.repo_url
-            repo_reachable, _st, body = fetch(args.repo_url)
-            fetched_text += body + " "
-        if args.license_url:
-            record["license_url"] = args.license_url
-            license_reachable, _st2, body2 = fetch(args.license_url)
-            fetched_text += body2 + " "
-        elif args.repo_url:
-            lic_url = args.repo_url.rstrip("/") + "/blob/HEAD/LICENSE"
-            license_reachable, _st3, body3 = fetch(lic_url)
-            if license_reachable:
-                record.setdefault("license_url", lic_url)
-                fetched_text += body3 + " "
-    elif not args.input:
-        print("error: give --input for offline mode or --repo-url for live mode", file=sys.stderr)
+    if args.license:
+        record["license"] = args.license
+    if args.license_text:
+        record["license_text"] = args.license_text
+    if not record and not args.export_rows:
+        print("error: give --input or at least one config flag", file=sys.stderr)
         return 2
-    result = evaluate(record, repo_reachable, license_reachable, fetched_text, checked)
-    out_text = json.dumps(result, sort_keys=True, indent=2) + "\n"
+    result = evaluate(record, checked=False)
+    if args.export_rows:
+        out_text = render_rows(result)
+    else:
+        out_text = json.dumps(result, sort_keys=True, indent=2) + "\n"
     try:
         if args.out:
             with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
