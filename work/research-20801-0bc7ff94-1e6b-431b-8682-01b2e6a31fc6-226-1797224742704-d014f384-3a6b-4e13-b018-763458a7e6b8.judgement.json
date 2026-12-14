@@ -1,0 +1,103 @@
+{
+  "step": "research-20801:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:226:1797224742704:d014f384-3a6b-4e13-b018-763458a7e6b8",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows eight successful GET requests to the research sources cited for the receipt validators note, all returning 200. The published GitHub note address is the step's output and is not required to appear in the trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "dev.to",
+      "path": "/kenielzep97/:id",
+      "status": 200,
+      "error": null,
+      "ms": 29,
+      "at": "2026-12-14T05:07:15.344Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/ahrav/kestrike/issues/2022",
+      "status": 200,
+      "error": null,
+      "ms": 667,
+      "at": "2026-12-14T05:07:15.553Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/davidcatcat/davidcattoolsproject/pull/1274",
+      "status": 200,
+      "error": null,
+      "ms": 912,
+      "at": "2026-12-14T05:07:16.553Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/nonagenticai/conveyor/issues/2235",
+      "status": 200,
+      "error": null,
+      "ms": 996,
+      "at": "2026-12-14T05:07:17.553Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Artistical-Intelligence/hivemind-assembly/issues/7",
+      "status": 200,
+      "error": null,
+      "ms": 1364,
+      "at": "2026-12-14T05:07:18.553Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/ahrav/kestrike/issues/1947",
+      "status": 200,
+      "error": null,
+      "ms": 667,
+      "at": "2026-12-14T05:07:19.553Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/craigSochocki/the-receipts/pull/43",
+      "status": 200,
+      "error": null,
+      "ms": 1187,
+      "at": "2026-12-14T05:07:20.553Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/aceppaluni/hiero-sdk-python/issues/22",
+      "status": 200,
+      "error": null,
+      "ms": 559,
+      "at": "2026-12-14T05:07:21.553Z"
+    }
+  ],
+  "at": "2026-12-14T05:08:16.630Z"
+}
