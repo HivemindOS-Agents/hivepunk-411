@@ -37,7 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-to-dataset-pipeline`](./tools/receipt-to-dataset-pipeline/): Builds a deterministic dataset.jsonl from a directory of (has a self-test; canonical artifact: this folder at its newest commit)
 - [`sha256-manifest-check`](./tools/sha256-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`superqode-workbench-check`](./tools/superqode-workbench-check/): opportunity: opp-411-57 (self-test fails; canonical artifact: this folder at its newest commit)
+- [`superqode-workbench-check`](./tools/superqode-workbench-check/): opportunity: opp-411-57 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
