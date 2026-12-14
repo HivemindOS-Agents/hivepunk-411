@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-l-inventory-to-hf-rows",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "inventory-to-hf-rows",
+  "source": {
+    "type": "runner",
+    "ref": "lab:inventory-to-hf-rows:hiveos evidence lab: the tool inventory-to-hf-rows is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool inventory-to-hf-rows is claimed (README: self-test passes) but its proof bundle at b826f99: tried, didn't hold · #1071 could not re-run it on 2026-12-10.",
+    "hash": "hiveos evidence lab: the tool inventory-to-hf-rows is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool inventory-to-hf-rows is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-"
+    ]
+  },
+  "openedAt": "2026-12-10T19:40:08.501Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-14T06:28:43.234Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-21T06:28:43.234Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
