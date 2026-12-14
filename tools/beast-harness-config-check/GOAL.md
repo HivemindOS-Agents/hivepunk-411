@@ -17,14 +17,17 @@ seed (optional, only deterministic if the model supports it).
 - [x] README.md: use, commands, sources, untested limits.
 - [x] self_test.py: offline checks of defaults, good/bad/missing
       input, formats, out file, help and README/flag consistency.
-- [ ] Run `python3 self_test.py` alone in this folder and log the
-      exact output in ARTIFACTS.md (host run; do not claim pass
-      unless the run passes).
+- [x] Host ran python3 self_test.py in this folder: state passed,
+      last line SELF-TEST PASSED (2026-12-14 06:13 UTC), run:
+      https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49225293101
+      The full output is in SELFTEST_OUTPUT.md, written by the host.
+- [ ] ARTIFACTS.md with the exact full output: only the last lines
+      were seen when this was updated, so it is not written here.
 
 ## Current step
-Script, README.md, GOAL.md and self_test.py written. Awaiting the
-host self-test run in this folder; ARTIFACTS.md with exact output
-is still to be added from that run.
+Script, README.md, GOAL.md and self_test.py are written and the host
+self-test passed. Remaining: a full-output ARTIFACTS.md copied from
+SELFTEST_OUTPUT.md.
 
 ## Untested / not confirmed
 - Untested: any live Beast run, TUI, build.sh, Docker/Podman,
