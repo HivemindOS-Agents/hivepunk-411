@@ -1,7 +1,12 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T01:35:16.980Z",
+  "at": "2026-12-14T06:55:11.644Z",
   "tools": [
+    {
+      "tool": "beast-harness-config-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/beast-harness-config-check",
+      "passed": true
+    },
     {
       "tool": "dataset-dedup-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-dedup-check",
@@ -50,11 +55,6 @@
     {
       "tool": "hf-trending-audit",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit",
-      "passed": true
-    },
-    {
-      "tool": "inventory-to-hf-rows",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/inventory-to-hf-rows",
       "passed": true
     },
     {
