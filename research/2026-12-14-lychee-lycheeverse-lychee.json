@@ -1,0 +1,208 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-14T10:15:36.551Z",
+  "subject": "lychee (lycheeverse/lychee)",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Lychee is an established, broadly distributed Rust link checker that already covers CLI, library, GitHub Action and offline checking, so a small offline markdown tool only justifies itself on simplicity, zero-install or tailored diagnostics, not on basic link extraction. Recent activity is real but maintenance-heavy, so longevity looks plausible yet unquantified in user terms from these pages.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "lycheeverse/lychee has 4 raw commits in the last 30 days, 2 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/lycheeverse/lychee/commits?per_page=50&since=2026-11-14T10:15:46.511Z",
+      "sourceId": "src-6"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is f5748e0, on 2026-12-14.",
+      "check": "shipping",
+      "source": "https://github.com/lycheeverse/lychee/commit/f5748e05b8b67be6644716791b4d27fd8d73e03d"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Lychee is a fast, async, stream-based link checker written in Rust that finds broken hyperlinks and mail addresses in websites, Markdown, HTML and other formats, available as a CLI, library and GitHub Action.",
+      "check": "page",
+      "source": "https://github.com/lycheeverse/lychee",
+      "quote": "⚡ A fast, async, stream-based link checker written in Rust ⚡ Finds broken hyperlinks and mail addresses in websites and Markdown, HTML, and other file formats! Available as command-line utility, library and GitHub Action .",
+      "sourceId": "src-1",
+      "quoteSha256": "ff7f147e1c5ed62734bc6cc71e61782b7e26b40d92b97519f4fd116ce4b9252e"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The lycheeverse/lychee repository page shows 2,214 commits.",
+      "check": "page",
+      "source": "https://github.com/lycheeverse/lychee",
+      "quote": "Latest commit History 2,214 Commits 2,214 Commits",
+      "sourceId": "src-1",
+      "quoteSha256": "001fe972086cb56f2106437b6b6a08e21fe987b0440b9d058c7b03d13e15652d"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Pre-built binaries are provided for Linux, macOS and Windows for every release, and Docker use is docker pull lycheeverse/lychee.",
+      "check": "page",
+      "source": "https://github.com/lycheeverse/lychee",
+      "quote": "We provide binaries for Linux, macOS, and Windows for every release. You can download them from the releases page .",
+      "sourceId": "src-1",
+      "quoteSha256": "0665c657ea325bf333c32cf0015d48f2462d6050c0e4414f1585cd173170d9a9"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Building from source on APT/dpkg systems requires installing gcc, pkg-config, libc6-dev, libssl-dev plus the Rust toolchain before cargo install lychee.",
+      "check": "page",
+      "source": "https://github.com/lycheeverse/lychee",
+      "quote": "apt install gcc pkg-config libc6-dev libssl-dev Compile and install lychee cargo install lychee",
+      "sourceId": "src-1",
+      "quoteSha256": "e1e817554b8b0edfd001df0fb140009e2d0471c3be3fcf00809b1659a652466c"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "An older README documents an offline mode: lychee --offline path/to/directory blocks network requests while checking a directory.",
+      "check": "page",
+      "source": "https://github.com/mre/lychee",
+      "quote": "# check links in directory but block network requests lychee --offline path/to/directory",
+      "sourceId": "src-5",
+      "quoteSha256": "6a67d9f07f1c812f7c8f36d5abf6ec4a3b6a242f7d7cbb6d5ebabd5d3fc562c7"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The older README documents recursive directory checks, specific files, website checks, remote files and shell globbing.",
+      "check": "page",
+      "source": "https://github.com/mre/lychee",
+      "quote": "Recursively check all links in supported files inside the current directory lychee .",
+      "sourceId": "src-5",
+      "quoteSha256": "4653b92ccc0eb912e4b01431feb78828c6f525c4169b07660a840f5e5e44baf7"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "lycheeverse/lychee has 4 raw commits in the last 30 days, 2 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/lycheeverse/lychee/commits?per_page=50&since=2026-11-14T10:15:46.511Z",
+      "sourceId": "src-6"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The latest real commit is f5748e0, on 2026-12-14, with message 'Fix issues after dependency update'.",
+      "check": "page",
+      "source": "https://api.github.com/repos/lycheeverse/lychee/commits?per_page=50&since=2026-11-14T10:15:46.511Z",
+      "sourceId": "src-6"
+    },
+    {
+      "id": "c9",
+      "label": "DERIVED",
+      "text": "A small offline markdown-link-check tool would overlap lychee's documented --offline directory checking, so its case must rest on simplicity or tailored output rather than basic offline checking.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c5",
+        "c6"
+      ],
+      "math": "c1 shows markdown checking; c5 shows offline markdown/directory checking already exists; therefore offline checking alone is not a differentiator."
+    },
+    {
+      "id": "c10",
+      "label": "DERIVED",
+      "text": "Recent maintenance is dependency-driven: the latest real commit fixes issues after a dependency update that bundled 18 updates.",
+      "check": "page",
+      "inputs": [
+        "c8"
+      ],
+      "math": "API page lists f5748e0 'Fix issues after dependency update' preceded by f2c6818 'bump the dependencies group ... with 18 updates' on 2026-12-14."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Stars, download counts, user numbers and release cadence for lychee are not stated in the pages read.",
+      "check": "page",
+      "missing": "GitHub repo metadata / release page / crates.io or package-manager download statistics"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Comparative accuracy, speed and false-positive rate versus a small offline tool are not stated in the pages read.",
+      "check": "page",
+      "missing": "Benchmarks or head-to-head tests on the same markdown corpus, including offline mode"
+    }
+  ],
+  "counts": {
+    "fact": 10,
+    "derived": 2,
+    "unknown": 2
+  },
+  "risks": [
+    "Dependency churn: recent commits include a bump of 18 dependency updates and 'Fix issues after dependency update', suggesting maintenance burden follows upstream crates [https://api.github.com/repos/lycheeverse/lychee/commits?per_page=50&since=2026-11-14T10:15:46.511Z]",
+    "Building from source requires a Rust toolchain plus gcc, pkg-config, libc6-dev and libssl-dev on Debian/Ubuntu-style systems, per the README [https://github.com/lycheeverse/lychee]",
+    "Full website/online checking implies network dependence and possible rate-limiting or false positives; the pages do not quantify accuracy [https://github.com/lycheeverse/lychee]",
+    "Scope is broad (multiple formats, websites, globbing, recursion), so a small offline tool cannot match features easily and risks duplicating --offline [https://github.com/mre/lychee]",
+    "No stars, download counts, release cadence or security audit are stated in the pages read, so adoption beyond commits and install channels is unconfirmed"
+  ],
+  "unknowns": [
+    "Stars, download counts, user numbers and release cadence for lychee are not stated in the pages read.: GitHub repo metadata / release page / crates.io or package-manager download statistics",
+    "Comparative accuracy, speed and false-positive rate versus a small offline tool are not stated in the pages read.: Benchmarks or head-to-head tests on the same markdown corpus, including offline mode"
+  ],
+  "wouldChangeMind": [
+    "Benchmarks showing lychee --offline is slow, inaccurate or hard to embed versus a small tool would strengthen the case for building a new tool.",
+    "Evidence of stalled releases or unmerged real-work commits beyond the 30-day window in c7 would weaken the longevity thesis.",
+    "Release/download data showing very low adoption would change the traction assessment, which currently rests only on commits and install channels."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - lycheeverse/lychee: ⚡ Fast, async, stream-based link checker written in Rust. Finds broken URLs and mail addresses inside Markdown,",
+      "url": "https://github.com/lycheeverse/lychee",
+      "finalUrl": "https://github.com/lycheeverse/lychee",
+      "status": 200,
+      "fetchedAt": "2026-12-14T10:15:41.309Z",
+      "extractor": "page-text-v1",
+      "sha256": "8c11459764bd75ca09decdb8f0516aba3321b7f093124c082b0421ef987832b4",
+      "bytes": 673932,
+      "quote": "⚡ A fast, async, stream-based link checker written in Rust ⚡ Finds broken hyperlinks and mail addresses in websites and Markdown, HTML, and other file formats! Available as command-line utility, library and GitHub Action .",
+      "quoteSha256": "ff7f147e1c5ed62734bc6cc71e61782b7e26b40d92b97519f4fd116ce4b9252e"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "GitHub - mre/lychee: 🔗 A glorious link checker · GitHub",
+      "url": "https://github.com/mre/lychee",
+      "finalUrl": "https://github.com/mre/lychee",
+      "status": 200,
+      "fetchedAt": "2026-12-14T10:15:45.694Z",
+      "extractor": "page-text-v1",
+      "sha256": "7b4c478a8d1bff8f6d61f6f163e4d69d1eef9bd0f36468aa6de340ef1b1cdf5e",
+      "bytes": 529790,
+      "quote": "# check links in directory but block network requests lychee --offline path/to/directory",
+      "quoteSha256": "6a67d9f07f1c812f7c8f36d5abf6ec4a3b6a242f7d7cbb6d5ebabd5d3fc562c7"
+    },
+    {
+      "id": "src-6",
+      "type": "api",
+      "title": "GitHub commits of lycheeverse/lychee",
+      "url": "https://api.github.com/repos/lycheeverse/lychee/commits?per_page=50&since=2026-11-14T10:15:46.511Z",
+      "fetchedAt": "2026-12-14T10:15:36.551Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "05889b4a86ce4d4f0da00ee25a17135284bb406125e279eae7e30330026a593c"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-14-lychee-lycheeverse-lychee.md",
+  "decidedBy": "agent"
+}
