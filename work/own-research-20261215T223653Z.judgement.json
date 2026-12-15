@@ -1,0 +1,182 @@
+{
+  "step": "own-research-20261215T223653Z",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The output cites no pages, and the one page it could read (dev.to, t1) returned 200 while the GitHub pages were rate-limited and not cited. No unread page was presented as read.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gfbe848dd",
+      "host": "github.com",
+      "observed": "GET github.com/ivan-pinatti-labs/pre-commit-checklists/pull/12",
+      "result": "429: rate limit exceeded, please wait a few minutes",
+      "evidence": "t2"
+    },
+    {
+      "id": "g77e8a37c",
+      "host": "github.com",
+      "observed": "GET github.com/tcort/markdown-link-check",
+      "result": "429: rate limit exceeded, please wait a few minutes",
+      "evidence": "t3"
+    },
+    {
+      "id": "gcb7fe548",
+      "host": "github.com",
+      "observed": "GET github.com/Pnwcomputers/SystemTester/pull/28",
+      "result": "429: rate limit exceeded, please wait a few minutes",
+      "evidence": "t4"
+    },
+    {
+      "id": "geb07d53f",
+      "host": "github.com",
+      "observed": "GET github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/84",
+      "result": "429: rate limit exceeded, please wait a few minutes",
+      "evidence": "t5"
+    },
+    {
+      "id": "g113aca6a",
+      "host": "github.com",
+      "observed": "GET github.com/Ambiguous-Interactive/signal-fish-server/issues/1881",
+      "result": "429: rate limit exceeded, please wait a few minutes",
+      "evidence": "t6"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "github.com",
+      "path": "/ivan-pinatti-labs/pre-commit-checklists/pull/12",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/tcort/markdown-link-check",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/Pnwcomputers/SystemTester/pull/28",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/Pick-Your-AI/pick-your-ai-knowledge-base/issues/84",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/Ambiguous-Interactive/signal-fish-server/issues/1881",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/2AMLogic/klayout-tools/issues/8629",
+      "retryAfter": 300
+    },
+    {
+      "host": "github.com",
+      "path": "/Lumen-Labs/brainapi2/issues/224",
+      "retryAfter": 300
+    }
+  ],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "dev.to",
+      "path": "/capafy_factory/:id",
+      "status": 200,
+      "error": null,
+      "ms": 35,
+      "at": "2026-12-15T22:36:56.239Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/ivan-pinatti-labs/pre-commit-checklists/pull/12",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 64,
+      "at": "2026-12-15T22:36:56.456Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/tcort/markdown-link-check",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 22,
+      "at": "2026-12-15T22:36:57.456Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Pnwcomputers/SystemTester/pull/28",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 22,
+      "at": "2026-12-15T22:36:58.456Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Pick-Your-AI/pick-your-ai-knowledge-base/issues/84",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 23,
+      "at": "2026-12-15T22:36:59.456Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Ambiguous-Interactive/signal-fish-server/issues/1881",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 57,
+      "at": "2026-12-15T22:37:00.456Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/2AMLogic/klayout-tools/issues/8629",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 22,
+      "at": "2026-12-15T22:37:01.456Z",
+      "retryAfter": 300
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Lumen-Labs/brainapi2/issues/224",
+      "status": 429,
+      "error": "Rate limit &middot; GitHub Access has been restricted You have triggered a rate limit. Please wait a few minutes before you try again; in some cases this may take up to an hour. Contact Support &mdash",
+      "ms": 29,
+      "at": "2026-12-15T22:37:02.456Z",
+      "retryAfter": 300
+    }
+  ],
+  "at": "2026-12-15T22:37:15.226Z"
+}
