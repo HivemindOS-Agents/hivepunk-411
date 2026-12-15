@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-l-hf-jsonl-normalize",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "hf-jsonl-normalize",
+  "source": {
+    "type": "runner",
+    "ref": "lab:hf-jsonl-normalize:hiveos evidence lab: the tool hf-jsonl-normalize is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool hf-jsonl-normalize is claimed (README: self-test passes) but its proof bundle at f2ed200: tried, didn't hold · #21 could not re-run it on 2026-12-11.",
+    "hash": "hiveos evidence lab: the tool hf-jsonl-normalize is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool hf-jsonl-normalize is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-"
+    ]
+  },
+  "openedAt": "2026-12-11T08:00:11.206Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "a1b6593855a6",
+      "ba84f03ae519",
+      "8485cb2002f0",
+      "7c38fb1f6770",
+      "db0fbaba5e4f",
+      "5e0b8c74409d",
+      "04c2e7cb8e78",
+      "2858acb5821b",
+      "49c773d7ec7a",
+      "ce5848161f94"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-411/prf-411-hf-jsonl-normalize-9ad1c2a.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #1071 came back REPRODUCED at 9ad1c2a (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-411/prf-411-hf-jsonl-normalize-9ad1c2a.json)",
+    "at": "2026-12-15T06:44:57.776Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T06:44:57.776Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
