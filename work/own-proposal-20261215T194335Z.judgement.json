@@ -1,0 +1,83 @@
+{
+  "step": "own-proposal-20261215T194335Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No GitHub issue was opened; the trace shows only read requests and no issue creation.",
+  "description": "The agent only fetched user and repository information for hivementality-ai/hivemind and searched issues, with no POST creating an issue on HivemindOS-Agents/hivepunk-411. The final output reports the proposal step failed rather than confirming an opened issue.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 211,
+      "at": "2026-12-15T19:43:38.891Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/hivementality-ai/hivemind",
+      "status": 200,
+      "error": null,
+      "ms": 420,
+      "at": "2026-12-15T19:43:44.326Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/hivementality-ai/hivemind/readme",
+      "status": 200,
+      "error": null,
+      "ms": 207,
+      "at": "2026-12-15T19:43:45.326Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/hivementality-ai/hivemind/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 204,
+      "at": "2026-12-15T19:43:46.326Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/hivementality-ai/hivemind/issues",
+      "status": 200,
+      "error": null,
+      "ms": 475,
+      "at": "2026-12-15T19:43:47.326Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 288,
+      "at": "2026-12-15T19:43:48.326Z"
+    }
+  ],
+  "at": "2026-12-15T19:44:05.756Z"
+}
