@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-31 tools, each with its own folder under `tools/`.
+32 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -18,13 +18,14 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-schema-infer`](./tools/dataset-schema-infer/): opportunity: opp-411-88 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`harness-request-checker`](./tools/harness-request-checker/): opportunity: opp-411-81 (self-test fails; canonical artifact: this folder at its newest commit)
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`hf-benchmark-catalog`](./tools/hf-benchmark-catalog/): opportunity: opp-411-74 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-bundle-assemble`](./tools/hf-bundle-assemble/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-rows-diff`](./tools/hf-rows-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-task-inventory`](./tools/hf-task-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-tool-inventory`](./tools/hf-tool-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
