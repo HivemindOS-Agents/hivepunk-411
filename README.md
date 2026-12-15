@@ -30,7 +30,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-tool-inventory`](./tools/hf-tool-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): Offline statistics for local research receipts (self-test passes; canonical artifact: this folder at its newest commit)
-- [`hive-research-receipt-lint`](./tools/hive-research-receipt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hive-research-receipt-lint`](./tools/hive-research-receipt-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`inventory-to-hf-rows`](./tools/inventory-to-hf-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (has a self-test; canonical artifact: this folder at its newest commit)
