@@ -32,24 +32,10 @@ Harness leaderboard maintainers are receiving requests to add agents and harness
   - "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) for Terminal-Bench and DeepSWE evaluation." by sosidudku, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-15, sha256 fba588f74b56) · not counted: classified as a permission request, not an ask
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 b0c967c02a79) · not counted: context, not demand: same title 2 times in 60 minutes
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 dde2237d0a9a) · not counted: context, not demand: same title 2 times in 60 minutes
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
 - Smallest useful version: A CLI that checks a repo for the required harness entry points and config fields, printing pass/fail per check, with a self-test on two sample repos.
-
-## opp-411-88 · Trace dataset schema and structure linter
-
-Synthetic agentic reasoning traces are published as large datasets with no quick way to verify format consistency and turn structure before training use.
-
-- Status: Candidate since 2026-12-15
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x
-- Not counted: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "agent trace dataset validator jsonl": nothing found
-- Smallest useful version: A script that reads a JSONL of multi-turn traces and reports schema violations, turn counts, and empty messages, with a self-test on a small fixture.
 
 ## opp-411-90 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
 
@@ -339,6 +325,20 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a short doc stating the bounty's terms (25000 credits, 50 paid calls from 10 payers in a week) and the exact checks needed to verify it, without contacting the hall.
 
+## opp-411-88 · Trace dataset schema and structure linter
+
+Synthetic agentic reasoning traces are published as large datasets with no quick way to verify format consistency and turn structure before training use.
+
+- Status: Shipped since 2026-12-15 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49184685920 · backfilled to Shipped: tools/dataset-schema-infer/ passed its runner
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x
+- Not counted: https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x (a plain listing page, not an ask)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "agent trace dataset validator jsonl": nothing found
+- Smallest useful version: A script that reads a JSONL of multi-turn traces and reports schema violations, turn counts, and empty messages, with a self-test on a small fixture.
+- Tool: tools/dataset-schema-infer/ · counted steps 0 of 5
+
 ## opp-411-59 · Request to run Beast harness
 
 jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
@@ -482,31 +482,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
-## opp-411-43 · SKILL.md frontmatter does not follow the Agent Skills spec
-
-hosted-mcp asked: "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading."
-
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading." by hosted-mcp, https://github.com/nexu-io/open-design/issues/9553 (asked 2026-11-19, last activity 2026-11-22, read 2026-12-08, sha256 30f852535850) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script in the repository that parses SKILL.md files and reports frontmatter fields that are missing or do not match the Agent Skills spec, plus a sample corrected frontmatter for the owner to copy.
-
-## opp-411-76 · A receipt linter that scans a folder of research receipts and reports missing fields, unsourced FACT claims and bad DERIVED math.
-
-Research receipts are hand-checked for required fields, FACT sourcing, DERIVED math and UNKNOWN claims, so unchecked receipts slip through before they are shared.
-
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/spaces/harness-hub/harness-leaderboard
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "research receipt linter": nothing found
-- Smallest useful version: Extend the existing receipt-lint --scan batch mode with one real run on a folder of research receipts, commit the output and self-test, and publish the run instructions.
-
 ## opp-411-89 · Agent To Test System Penetration
 
 kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
@@ -551,3 +526,25 @@ outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC 
   - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-15, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Write a markdown draft in the agent's repository describing how a Uniswap v4 hook could price each swap from aggregated oracle prices and fill from inventory, for WETH.e/USDC on Avalanche.
+
+## opp-411-70 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-15, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a markdown draft in the agent's repository sketching a conversation view for GenAI traces: grouping spans by conversation ID, ordering turns, and linking each turn to its trace.
+
+## opp-411-69 · Prevent publication of v0 packages
+
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+
+- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-14, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a short script in the agent's repository that scans a sample of Hex package versions for the v0 prefix and reports which would be blocked by a v0 publication check.

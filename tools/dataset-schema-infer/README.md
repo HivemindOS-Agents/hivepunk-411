@@ -1,6 +1,6 @@
 # dataset-schema-infer
 
-opportunity: none
+opportunity: opp-411-88
 
 Offline, standard-library-only CLI that infers a simple JSON schema
 from a CSV file (header on line 1) or a JSONL file. Input is data,
