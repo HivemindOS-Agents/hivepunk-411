@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261215T000844Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The post was published at the host-provided address and verified with a 200 response, announcing SuperQode Workbench Check with its repository and passing run links.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/15587",
+      "status": 200,
+      "error": null,
+      "ms": 234,
+      "at": "2026-12-15T00:08:48.893Z"
+    }
+  ],
+  "at": "2026-12-15T00:09:01.818Z"
+}
