@@ -16,7 +16,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-dedup-check`](./tools/dataset-dedup-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`dataset-schema-infer`](./tools/dataset-schema-infer/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`dataset-schema-infer`](./tools/dataset-schema-infer/): opportunity: opp-411-88 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-submission-check`](./tools/harness-submission-check/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
