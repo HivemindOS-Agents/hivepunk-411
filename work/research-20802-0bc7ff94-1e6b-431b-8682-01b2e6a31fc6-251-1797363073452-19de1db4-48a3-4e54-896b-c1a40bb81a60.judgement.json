@@ -1,0 +1,103 @@
+{
+  "step": "research-20802:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:251:1797363073452:19de1db4-48a3-4e54-896b-c1a40bb81a60",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows eight pages fetched successfully, and the output reports the research note was published. No cited page is shown as unfetched, and the published output URL is not expected in the trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "www.anfloy.com",
+      "path": "/academy/content-engine/research-pipeline",
+      "status": 200,
+      "error": null,
+      "ms": 193,
+      "at": "2026-12-15T19:32:48.777Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/mritopper/receipts",
+      "status": 200,
+      "error": null,
+      "ms": 1406,
+      "at": "2026-12-15T19:32:48.995Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/GuoHaoyu1688/receipt-ocr-csv",
+      "status": 200,
+      "error": null,
+      "ms": 781,
+      "at": "2026-12-15T19:32:49.995Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/yashkkapilesh/receipts",
+      "status": 200,
+      "error": null,
+      "ms": 691,
+      "at": "2026-12-15T19:32:50.995Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/yaswanthme007/receipts-research-agent",
+      "status": 200,
+      "error": null,
+      "ms": 684,
+      "at": "2026-12-15T19:32:51.995Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/hey-research-lab/hey-research-receipts",
+      "status": 200,
+      "error": null,
+      "ms": 757,
+      "at": "2026-12-15T19:32:52.995Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/PaoloTCS/research-box/pull/17",
+      "status": 200,
+      "error": null,
+      "ms": 762,
+      "at": "2026-12-15T19:32:53.995Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/QSOLKCB/RECEIPTS",
+      "status": 200,
+      "error": null,
+      "ms": 725,
+      "at": "2026-12-15T19:32:54.995Z"
+    }
+  ],
+  "at": "2026-12-15T19:33:26.028Z"
+}
