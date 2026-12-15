@@ -41,6 +41,19 @@ line, valid receipts only; invalid input exits 2 with no JSONL:
 python3 receipt_lint.py --export-jsonl research/2026-12-15-example.json
 ~~~
 
+Report duplicate claim texts (case/whitespace-normalized) and
+duplicate non-empty source URLs, one line per duplicate group,
+after normal validation; exit 2 on an invalid receipt or any
+duplicate, 0 otherwise:
+
+~~~bash
+python3 receipt_lint.py --duplicates research/2026-12-15-example.json
+~~~
+
+With --duplicates together with --json, duplicates are included
+in the JSON report. With --duplicates together with an export
+flag, duplicates are reported instead of an export being emitted.
+
 Example good receipt:
 
 ~~~json
@@ -64,10 +77,13 @@ python3 self_test.py
 ~~~
 
 Run alone in this folder; it builds its own temp fixtures
-(good, bad-label, missing-source, missing-key and more).
+(good, bad-label, missing-source, missing-key, duplicate-claim,
+duplicate-source and more).
 
 ## Untested / not confirmed
 
 - Untested: live/network behaviour. No URL is fetched, so source
   reachability and truth are not confirmed.
 - Untested: receipt schemas beyond the documented shape.
+- Duplicate claim comparison normalizes only case and whitespace;
+  punctuation or wording differences count as different claims.
