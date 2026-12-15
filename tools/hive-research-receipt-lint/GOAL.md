@@ -10,68 +10,38 @@ receipt. It passes (exit 0, PASS report) only when:
   FACT, DERIVED or UNKNOWN
 - every FACT claim has a source URL (source, source_url or url
   starting http:// or https://)
-It exits 2 with a FAIL report on any violation or unreadable input.
+It exits 2 with a FAIL report on any violation or unreadable input,
+including a claim label outside FACT/DERIVED/UNKNOWN, in every mode
+(validation runs before any export or duplicates output).
 It never fetches the source URLs.
 
-Offline --export-rows mode, from a valid receipt only, emits one
-CSV row per claim with header claim,label,source (source taken
-from source, source_url or url, else empty). An invalid receipt
-emits no CSV rows and keeps the existing exit 2 behaviour.
-Existing flags --help and --json and their exit codes are preserved.
+Offline --export-rows mode (CSV claim,label,source) and --export-jsonl
+mode (one JSON object per claim) emit output from a valid receipt
+only; an invalid receipt emits nothing and exits 2. Flags --help and
+--json and their exit codes are preserved.
 
-Offline --export-jsonl mode, from a valid receipt only, emits one
-JSON object per claim with keys claim,label,source (source taken
-from source, source_url or url, else empty), one object per line.
-An invalid receipt emits no JSONL lines and keeps the existing
-exit 2 behaviour. Existing flags --help, --json and
---export-rows and their exit codes are preserved.
-
-Offline --duplicates mode: after normal receipt validation it
-reports duplicate claim texts (compared after case-folding and
-collapsing/stripping whitespace; empty claim texts ignored) and
-duplicate non-empty source URLs (source/source_url/url, stripped;
-empty sources ignored), one line per duplicate group, in order of
-first occurrence. It exits 2 on an invalid receipt or on any
-duplicate group, and 0 otherwise. With --duplicates together with
---json it reports duplicates in the JSON object; together with an
-export flag it reports duplicates instead of emitting an export.
-Existing flags --help, --json, --export-rows and --export-jsonl
-and their behaviour when used without --duplicates are preserved.
+Offline --duplicates mode: after normal validation reports duplicate
+claim texts (case/whitespace-normalized) and duplicate non-empty
+source URLs, one line per group. Exit 2 on invalid receipt or any
+duplicate, else 0. On an invalid receipt with no duplicates, the
+output must not contain the word duplicate.
 
 ## Tasks
-- [x] receipt_lint.py: text report by default, machine report with
-      the json flag, exit 0 on pass / 2 on any violation.
-- [x] receipt_lint.py: --export-rows CSV (claim,label,source) from
-      a valid receipt only; no CSV and exit 2 on any violation.
-- [x] receipt_lint.py: --export-jsonl JSONL (claim,label,source)
-      from a valid receipt only; no JSONL and exit 2 on violation.
-- [x] receipt_lint.py: --duplicates reporting duplicate normalized
-      claim texts and duplicate non-empty source URLs, one line
-      per group; exit 2 on invalid receipt or any duplicate.
-- [x] README.md with literal flag mentions matching the CLI,
-      including --export-rows, --export-jsonl and --duplicates.
-- [x] self_test.py: runs alone in this folder with its own temp
-      fixtures covering good, bad-label, missing-source,
-      missing-key, wrong decidedBy, bad JSON, help, README checks,
-      --export-rows good/bad/quoting cases, --export-jsonl
-      good/bad cases, and --duplicates good/no-duplicates,
-      duplicate-claim, duplicate-source and invalid cases.
-- [ ] Host run of python3 self_test.py; no pass claimed here.
+- [x] text/--json report, exit 0 / 2.
+- [x] --export-rows, --export-jsonl.
+- [x] --duplicates.
+- [x] README.md with literal flag mentions.
+- [x] self_test.py with temp fixtures.
+- [ ] Fix: self-test failure 'cli duplicates bad json exit2' (stray
+      'duplicate groups: 0' line); host re-run needed.
 
 ## Current step
-Add offline --duplicates: GOAL.md updated first, then
-receipt_lint.py, README.md and self_test.py. Awaiting host
-self-test result (written by the host to SELFTEST_OUTPUT.md).
+Repair receipt_lint.py only: print the 'duplicate groups:' line only
+when duplicate groups exist. Awaiting host self-test result in
+SELFTEST_OUTPUT.md; no pass claimed here.
 
 ## Untested / not confirmed
-- Untested: live/network behaviour - source URLs are only checked
-  for shape, never fetched, so reachability is not confirmed.
-- Untested: receipt schemas beyond the documented shape (object
-  with claims list of objects carrying label and, for FACT, source).
-- Not confirmed: whether other receipt producers use different
-  claim/source key names beyond source/source_url/url.
-- Duplicate comparison is only case/whitespace normalization for
-  claim text and stripping for sources; punctuation or wording
-  differences still count as different claims.
-- Not run here: python3 self_test.py was not run by this step, so
-  no exact-output log or pass is claimed; the host run is required.
+- Untested: network behaviour (none; URLs shape-checked only).
+- Untested: receipt schemas beyond the documented shape.
+- Duplicate comparison is only case/whitespace normalization.
+- python3 self_test.py was not run by this step.
