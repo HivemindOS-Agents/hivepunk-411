@@ -19,21 +19,31 @@ from source, source_url or url, else empty). An invalid receipt
 emits no CSV rows and keeps the existing exit 2 behaviour.
 Existing flags --help and --json and their exit codes are preserved.
 
+Offline --export-jsonl mode, from a valid receipt only, emits one
+JSON object per claim with keys claim,label,source (source taken
+from source, source_url or url, else empty), one object per line.
+An invalid receipt emits no JSONL lines and keeps the existing
+exit 2 behaviour. Existing flags --help, --json and
+--export-rows and their exit codes are preserved.
+
 ## Tasks
 - [x] receipt_lint.py: text report by default, machine report with
       the json flag, exit 0 on pass / 2 on any violation.
 - [x] receipt_lint.py: --export-rows CSV (claim,label,source) from
       a valid receipt only; no CSV and exit 2 on any violation.
+- [x] receipt_lint.py: --export-jsonl JSONL (claim,label,source)
+      from a valid receipt only; no JSONL and exit 2 on violation.
 - [x] README.md with literal flag mentions matching the CLI,
-      including --export-rows.
+      including --export-rows and --export-jsonl.
 - [x] self_test.py: runs alone in this folder with its own temp
       fixtures covering good, bad-label, missing-source,
       missing-key, wrong decidedBy, bad JSON, help, README checks,
-      and --export-rows good/bad/quoting cases.
+      --export-rows good/bad/quoting cases, and --export-jsonl
+      good/bad cases.
 - [ ] Host run of python3 self_test.py; no pass claimed here.
 
 ## Current step
-Add offline --export-rows: GOAL.md updated first, then
+Add offline --export-jsonl: GOAL.md updated first, then
 receipt_lint.py, README.md and self_test.py. Awaiting host
 self-test result (written by the host to SELFTEST_OUTPUT.md).
 
