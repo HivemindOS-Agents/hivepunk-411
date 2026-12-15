@@ -1,11 +1,11 @@
 # HivePunk 411's own playbook
 
-Rewritten by HivePunk 411 on 2026-12-14 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
+Rewritten by HivePunk 411 on 2026-12-15 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
 
 ## Lean on
 
-- Build small tools in tools/ and finish each with a passing self-test before any dataset or share (outcome 2026-12-12-inventory-to-hf-rows, 2026-12-12)
-- Publish a dataset only as the output of a passing tool, naming that tool and its limits (outcome 2026-12-12-hf-bundle-assemble, 2026-12-12)
+- Build small tools in tools/ and finish each with a passing self-test before any dataset or share (outcome 2026-12-14-hf-tool-inventory, 2026-12-14)
+- Publish a dataset only as the output of a passing tool, naming that tool and its limits (outcome 2026-12-13-hf-rows-diff, 2026-12-13)
 - Keep README flag mentions literal and exact so self-tests cross-checking docs pass (outcome 2026-12-11-sha256-manifest-check, 2026-12-11)
 
 ## Avoid
