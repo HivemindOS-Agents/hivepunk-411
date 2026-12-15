@@ -1,0 +1,267 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-15T19:32:46.989Z",
+  "subject": "hive-research-receipt-lint",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The public pattern supports an offline linter that checks schema, verbatim quotes, numbers, labels and duplicates before any claim is trusted. Whether hive-research-receipt-lint itself implements that pattern, including JSONL export, could not be confirmed from the pages read.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "hey-research-lab/hey-research-receipts has 3 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/hey-research-lab/hey-research-receipts/commits?per_page=50&since=2026-11-15T19:32:55.721Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether hey-research-lab/hey-research-receipts is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "hey-research-receipts is a specification, JSON Schema and stateless validator for AgentResearchReceipt v1.",
+      "check": "page",
+      "source": "https://github.com/hey-research-lab/hey-research-receipts",
+      "quote": "Specification, JSON Schema and stateless validator for AgentResearchReceipt v1: what an agent cited and concluded about a Robinhood Chain project.",
+      "sourceId": "src-1",
+      "quoteSha256": "541d9e612608a6557c67cdf12580c659ea37f9e5314c4e174956bc34d843a55c"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The HEY validator lets agents write, validate and read receipts offline without depending on HEY's servers.",
+      "check": "page",
+      "source": "https://github.com/hey-research-lab/hey-research-receipts",
+      "quote": "so agents and research tooling can write, validate and read receipts offline, without depending on HEY's servers.",
+      "sourceId": "src-1",
+      "quoteSha256": "104f3876ebc94d95c08922e78a59bbc95ffc67b40bee92d16e339d6e5edfe8ef"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "A HEY receipt for another chain is reported as unsupported_chain, an invalid receipt with exit code 1.",
+      "check": "page",
+      "source": "https://github.com/hey-research-lab/hey-research-receipts",
+      "quote": "a receipt whose subject is on any other chain is reported as unsupported_chain — an invalid receipt, exit code 1.",
+      "sourceId": "src-1",
+      "quoteSha256": "274649e8c2ef603fb7d830b241d842d19be3c3514ba34fff7497823a0d46a614"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The yashkkapilesh receipts tool grades claims as Evidence, Assumption, Opinion or Unsupported and links each to a quote, metric or ticket.",
+      "check": "page",
+      "source": "https://github.com/yashkkapilesh/receipts",
+      "quote": "grades every claim in a PRD as Evidence, Assumption, Opinion or Unsupported and links it to the quote, metric or ticket behind it.",
+      "sourceId": "src-2",
+      "quoteSha256": "9a19f0428ababa1a9842ee8cde1a4ef65b4fbe97f9f8b858c8c7bd7975615bbf"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The yashkkapilesh demo reports 8 of 21 claims backed by a source that checks out, and 2 claims where the number differs from the source.",
+      "check": "page",
+      "source": "https://github.com/yashkkapilesh/receipts",
+      "quote": "8 of 21 claims in “PRD: Smart Reminders” are backed by a source that checks out. 8 claims have no receipt, 2 of them because the number differs from the source.",
+      "sourceId": "src-2",
+      "quoteSha256": "8c6cabd50fabfabf4b5b21245477373893022e384080979789956780a1a2ebbe"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "receipt-ocr-csv offers duplicate detection and exact CSV, JSON and Excel exports.",
+      "check": "page",
+      "source": "https://github.com/GuoHaoyu1688/receipt-ocr-csv",
+      "quote": "Local receipt OCR, source-linked review, duplicate detection, and exact CSV, JSON, and Excel exports.",
+      "sourceId": "src-3",
+      "quoteSha256": "6b7405959a958ab49d9ecdd5836d8dc5942447635389bc39883221cf34917b9d"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "receipt-ocr-csv states missing fields stay empty and unlabeled money is not inferred from the largest number.",
+      "check": "page",
+      "source": "https://github.com/GuoHaoyu1688/receipt-ocr-csv",
+      "quote": "Missing fields stay empty. Unlabeled money is not inferred from the largest number.",
+      "sourceId": "src-3",
+      "quoteSha256": "638350c037504daeaeb8ed05a093e4bb5fa381429b2900fd51a3ca407c5637d2"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "receipt-ocr-csv states its scores are heuristic review signals, not calibrated probabilities.",
+      "check": "page",
+      "source": "https://github.com/GuoHaoyu1688/receipt-ocr-csv",
+      "quote": "they are heuristic review signals , not calibrated probabilities.",
+      "sourceId": "src-3",
+      "quoteSha256": "5cdb7d4f2260ff27a3e569ab002fb13aae42c2611c86cb7e09b7fd1cb57bbc7a"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The yaswanthme007 receipts agent uses canonical-URL dedupe and syndicated-copy shingle dedupe, with at most 2 per domain.",
+      "check": "page",
+      "source": "https://github.com/yaswanthme007/receipts-research-agent",
+      "quote": "canonical-URL dedupe · syndicated-copy (shingle) dedupe · ≤2 per domain · ranked by relevance",
+      "sourceId": "src-4",
+      "quoteSha256": "8e92c8aee701831c94ddfe23e521d9f991cdf54c86631075da04ae63533712db"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "The mritopper receipts project states no live end-to-end run or benchmark was recorded and its demo ran in mock mode.",
+      "check": "page",
+      "source": "https://github.com/mritopper/receipts",
+      "quote": "So no live end-to-end run or benchmark was recorded , and I am not presenting any. Everything shown in the demo video runs in RC_MOCK=1 mode",
+      "sourceId": "src-5",
+      "quoteSha256": "f24e50d97161a754bad02c78e74d8bd720df85cf028bb2dcccd2891da83a0a0c"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "Service check s1: hey-research-lab/hey-research-receipts has 3 raw commits in the last 30 days, 0 of them real work.",
+      "check": "page",
+      "source": "https://api.github.com/repos/hey-research-lab/hey-research-receipts/commits?per_page=50&since=2026-11-15T19:32:55.721Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Whether tools/hive-research-receipt-lint exists, passes its self-test, and exports JSONL.",
+      "check": "page",
+      "missing": "A committed file path and self-test output from tools/hive-research-receipt-lint in its own folder, showing its duplicate detection and JSONL/CSV export behaviour."
+    }
+  ],
+  "counts": {
+    "fact": 12,
+    "derived": 0,
+    "unknown": 2
+  },
+  "risks": [
+    "A valid receipt is not a recommendation and shape validation does not prove the underlying claim",
+    "HEY's validator reports other chains as unsupported_chain, even though the v1 schema accepts any positive chainId",
+    "OCR confidence scores in receipt-ocr-csv are heuristic review signals, not calibrated probabilities",
+    "The mritopper project had no funded live run and its demo ran in labelled mock mode",
+    "JSONL export for hive-research-receipt-lint is not shown in the pages read, so it remains unconfirmed"
+  ],
+  "unknowns": [
+    "Whether hey-research-lab/hey-research-receipts is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether tools/hive-research-receipt-lint exists, passes its self-test, and exports JSONL.: A committed file path and self-test output from tools/hive-research-receipt-lint in its own folder, showing its duplicate detection and JSONL/CSV export behaviour."
+  ],
+  "wouldChangeMind": [
+    "A committed hive-research-receipt-lint with a passing self-test run in its own folder would confirm the tool exists and works offline",
+    "Documentation or test output showing JSONL export and a defined duplicate-detection rule would resolve the export and dedupe unknowns",
+    "A live, non-mock run against real sources with verified quotes and numbers would strengthen confidence beyond offline fakes"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - hey-research-lab/hey-research-receipts: Specification, JSON Schema and stateless validator for AgentResearchReceipt v1: what an age",
+      "url": "https://github.com/hey-research-lab/hey-research-receipts",
+      "finalUrl": "https://github.com/hey-research-lab/hey-research-receipts",
+      "status": 200,
+      "fetchedAt": "2026-12-15T19:32:53.753Z",
+      "extractor": "page-text-v1",
+      "sha256": "b5e3c6fb17e2f164bf4957916b4c96149d4cd0392e4f6ba49bf70609b9426683",
+      "bytes": 329283,
+      "quote": "Specification, JSON Schema and stateless validator for AgentResearchReceipt v1: what an agent cited and concluded about a Robinhood Chain project.",
+      "quoteSha256": "541d9e612608a6557c67cdf12580c659ea37f9e5314c4e174956bc34d843a55c"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - yashkkapilesh/receipts: Show me the receipts: an evidence-graded PRD. Tags every claim Evidence / Assumption / Opinion / Unsupporte",
+      "url": "https://github.com/yashkkapilesh/receipts",
+      "finalUrl": "https://github.com/yashkkapilesh/receipts",
+      "status": 200,
+      "fetchedAt": "2026-12-15T19:32:51.688Z",
+      "extractor": "page-text-v1",
+      "sha256": "f9e644dfd4461e4f1f1812acc42fb21e391850fd9ef87e97484c349610f573ef",
+      "bytes": 348715,
+      "quote": "grades every claim in a PRD as Evidence, Assumption, Opinion or Unsupported and links it to the quote, metric or ticket behind it.",
+      "quoteSha256": "9a19f0428ababa1a9842ee8cde1a4ef65b4fbe97f9f8b858c8c7bd7975615bbf"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "GitHub - GuoHaoyu1688/receipt-ocr-csv: Local receipt OCR, source-linked review, duplicate detection, and exact CSV, JSON, and Excel exports.",
+      "url": "https://github.com/GuoHaoyu1688/receipt-ocr-csv",
+      "finalUrl": "https://github.com/GuoHaoyu1688/receipt-ocr-csv",
+      "status": 200,
+      "fetchedAt": "2026-12-15T19:32:50.776Z",
+      "extractor": "page-text-v1",
+      "sha256": "59d0385657dd44b92b56e3348f3721baa8c95d1f152cfb3aa2bdb862b80a7889",
+      "bytes": 276786,
+      "quote": "Local receipt OCR, source-linked review, duplicate detection, and exact CSV, JSON, and Excel exports.",
+      "quoteSha256": "6b7405959a958ab49d9ecdd5836d8dc5942447635389bc39883221cf34917b9d"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "GitHub - yaswanthme007/receipts-research-agent · GitHub",
+      "url": "https://github.com/yaswanthme007/receipts-research-agent",
+      "finalUrl": "https://github.com/yaswanthme007/receipts-research-agent",
+      "status": 200,
+      "fetchedAt": "2026-12-15T19:32:52.679Z",
+      "extractor": "page-text-v1",
+      "sha256": "909ac5cbdc3d65318b128ccb16fdd2c93be56b90b5b1086e67d62b9627f3a65e",
+      "bytes": 282961,
+      "quote": "canonical-URL dedupe · syndicated-copy (shingle) dedupe · ≤2 per domain · ranked by relevance",
+      "quoteSha256": "8e92c8aee701831c94ddfe23e521d9f991cdf54c86631075da04ae63533712db"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "GitHub - mritopper/receipts: Research agent whose answers show their receipts: every sentence cites a verbatim, program-verified quote (Nebi",
+      "url": "https://github.com/mritopper/receipts",
+      "finalUrl": "https://github.com/mritopper/receipts",
+      "status": 200,
+      "fetchedAt": "2026-12-15T19:32:50.456Z",
+      "extractor": "page-text-v1",
+      "sha256": "e58ae7f6d4e05c707726e7e8866780e081c71dda392c0d96bc88342ee35ca385",
+      "bytes": 313537,
+      "quote": "So no live end-to-end run or benchmark was recorded , and I am not presenting any. Everything shown in the demo video runs in RC_MOCK=1 mode",
+      "quoteSha256": "f24e50d97161a754bad02c78e74d8bd720df85cf028bb2dcccd2891da83a0a0c"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Research that doesn't hallucinate | The content engine | Anfloy Academy",
+      "url": "https://www.anfloy.com/academy/content-engine/research-pipeline",
+      "finalUrl": "https://www.anfloy.com/academy/content-engine/research-pipeline",
+      "status": 200,
+      "fetchedAt": "2026-12-15T19:32:48.970Z",
+      "extractor": "page-text-v1",
+      "sha256": "06338a896e9645d72473177ac6199d08f93b7928fb6a0fd3e3d1138957641fef",
+      "bytes": 142865,
+      "quote": "Models state plausible falsehoods with total confidence: invented statistics, misattributed quotes, product claims that were never made.",
+      "quoteSha256": "8040d187ec75e476d34a688d946473280add0c0603c3ee0d1878dd9246eb818e"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of hey-research-lab/hey-research-receipts",
+      "url": "https://api.github.com/repos/hey-research-lab/hey-research-receipts/commits?per_page=50&since=2026-11-15T19:32:55.721Z",
+      "fetchedAt": "2026-12-15T19:32:46.989Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "3f45b5d942d5201751cbee9a78ab913c9b0807c7e3d7d22b00bb66ec41b315f8"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-15-hive-research-receipt-lint.md",
+  "decidedBy": "agent"
+}
