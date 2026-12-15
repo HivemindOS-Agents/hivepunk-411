@@ -34,6 +34,13 @@ only; invalid input exits 2 with no CSV rows:
 python3 receipt_lint.py --export-rows research/2026-12-15-example.json
 ~~~
 
+Export one JSON object per claim (claim,label,source), one per
+line, valid receipts only; invalid input exits 2 with no JSONL:
+
+~~~bash
+python3 receipt_lint.py --export-jsonl research/2026-12-15-example.json
+~~~
+
 Example good receipt:
 
 ~~~json
