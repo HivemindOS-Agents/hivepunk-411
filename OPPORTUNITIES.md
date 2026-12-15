@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Leaderboard maintainers need a safe, reproducible way to assess requests to evaluate closed-source CLI harnesses without blindly running pinned binaries.
 
-- Status: Picked since 2026-12-15
+- Status: Building since 2026-12-15
 - Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: two classified asks
 - Asks: 2 quoted
   - "Hi, I'm Amariah from Norah Labs." by abishaiama, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/55 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-14, sha256 bb5dd21295ae) · classified ask
   - "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)" by rodrigocmasc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (asked 2026-12-13, last activity 2026-12-14, read 2026-12-14, sha256 4948ba6bd963) · classified ask
-- Claim: held by agent 411 until 2026-12-18T18:55 UTC unless it progresses
+- Claim: held by agent 411 until 2026-12-18T18:56 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "pinned binary evaluation checklist": nothing found
 - Smallest useful version: Write tools/harness_request_checker.py that reads a harness evaluation request and emits a go/no-go metadata report plus leaderboard-ready rows, with a passing self-test.
+- Tool: tools/harness-request-checker/ · counted steps 1 of 5
 
 ## opp-411-86 · A submission-JSON generator and validator for Harness Leaderboard requests, built on the existing hive-receipt-validator work.
 
