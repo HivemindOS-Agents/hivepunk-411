@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-14T00:05:16.390Z",
+  "at": "2026-12-15T00:08:10.940Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -51,14 +51,56 @@
       "firstSeen": "2026-12-09T00:05:21.418Z"
     },
     {
-      "id": "wd-411-D2-undelivered:pay-outside",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "pay-outside",
-      "detail": "Its repair of pay-outside has 4 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-12T00:15:37.663Z"
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-15T00:08:10.940Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-15T00:08:10.940Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-15T00:08:10.940Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-15T00:08:10.940Z"
     },
     {
       "id": "wd-411-D14-repo",
@@ -90,25 +132,25 @@
       "name": "owner_handoff",
       "severity": "repair",
       "subject": "its steps",
-      "detail": "27 steps in the last 48 hours handed the rest of the work to the owner, 11 with no host play in the hour after. The newest: \"md is written by me (host writes it only on a real pass); left for owner/host: run python3 self_test\".",
+      "detail": "29 steps in the last 48 hours handed the rest of the work to the owner, 11 with no host play in the hour after. The newest: \"Left for owner: review host self-test result for dataset-row-checker\".",
       "evidence": [
-        "step 2026-12-13T15:47Z",
-        "step 2026-12-13T13:39Z",
-        "step 2026-12-13T11:29Z",
-        "step 2026-12-13T09:21Z"
+        "step 2026-12-14T21:55Z",
+        "step 2026-12-14T19:41Z",
+        "step 2026-12-14T17:11Z",
+        "step 2026-12-14T15:00Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-411-D22-tools/hf-jsonl-sample/hf_jsonl_sample.py",
-      "check": "D22",
-      "subject": "tools/hf-jsonl-sample/hf_jsonl_sample.py",
+      "id": "wd-411-D2-undelivered:pay-outside",
+      "check": "D2",
+      "subject": "pay-outside",
       "firstSeen": "2026-12-12T00:15:37.663Z"
     }
   ],
-  "said": "5 found",
-  "requests": 24,
-  "elapsedMs": 3266
+  "said": "8 found",
+  "requests": 25,
+  "elapsedMs": 2843
 }
