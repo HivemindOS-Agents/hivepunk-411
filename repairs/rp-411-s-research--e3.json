@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-s-research",
+  "episode": 3,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-research-20261204T020846Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "Output reports nothing was produced because only 1 of the found pages could be read, too few to write from.",
+    "hash": "output reports nothing was produced because only # of the found pages could be read, too few to write from.",
+    "laterCauses": [
+      "it linked a page it did not read",
+      "No comparable dataset Hugging Face page was actually read: the datasets list and viewer requests returned 429, and no other dataset page was fetched successfully in the trace.",
+      "Nothing came of it: it could read only 1 of the pages it found, too few to write from."
+    ],
+    "hashes": [
+      "output reports nothing was produced because only # of the found pages could be read, too few to write from.",
+      "it linked a page it did not read",
+      "no comparable dataset hugging face page was actually read: the datasets list and viewer requests returned # and no other dataset page was fetched successfully i",
+      "nothing came of it: it could read only # of the pages it found, too few to write from."
+    ]
+  },
+  "openedAt": "2026-12-04T02:08:57.502Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 4,
+    "sameCause": 1,
+    "recurrences": 2
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20800-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-215-1797191498413-bcbe"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20800:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:215:1797191498413:bcbe8721-aaf3-47fc-bbe6-a70ade366f0c); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20800-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-215-1797191498413-bcbe",
+    "at": "2026-12-13T19:52:54.936Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-20T19:52:54.936Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
