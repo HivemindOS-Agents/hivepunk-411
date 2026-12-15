@@ -31,6 +31,13 @@ def parse_csv(text):
         return []
 
 
+def parse_jsonl(text):
+    try:
+        return [json.loads(line) for line in text.splitlines() if line.strip()]
+    except Exception:
+        return None
+
+
 def good_receipt():
     return {
         "thesis": "Example thesis.",
@@ -46,6 +53,13 @@ def good_receipt():
     }
 
 
+EXPECTED_OBJECTS = [
+    {"claim": "X is true.", "label": "FACT", "source": "https://example.invalid/x"},
+    {"claim": "Y follows.", "label": "DERIVED", "source": ""},
+    {"claim": "Z unknown.", "label": "UNKNOWN", "source": ""},
+]
+
+
 def main():
     sys.path.insert(0, HERE)
     import receipt_lint as mod
@@ -56,6 +70,12 @@ def main():
     check("unit claim_rows source_url/url", mod.claim_rows(alt)[0][2] == "https://example.invalid/a" and mod.claim_rows(alt)[1][2] == "https://example.invalid/b")
     comma = good_receipt(); comma["claims"][0]["claim"] = 'X, "quoted" is true.'
     check("unit csv quoting roundtrip", parse_csv(mod.render_csv_rows(comma))[1][0] == 'X, "quoted" is true.')
+    check("unit claim_objects good", mod.claim_objects(good_receipt()) == EXPECTED_OBJECTS)
+    check("unit render_jsonl good", parse_jsonl(mod.render_jsonl(good_receipt())) == EXPECTED_OBJECTS)
+    check("unit render_jsonl keys exact", all(set(o) == {"claim", "label", "source"} for o in mod.claim_objects(good_receipt())))
+    check("unit render_jsonl source_url/url", [o["source"] for o in mod.claim_objects(alt)][:2] == ["https://example.invalid/a", "https://example.invalid/b"])
+    check("unit render_jsonl quoting roundtrip", parse_jsonl(mod.render_jsonl(comma))[0]["claim"] == 'X, "quoted" is true.')
+    check("unit render_jsonl empty claims", mod.render_jsonl({**good_receipt(), "claims": []}) == "")
     bad_label = good_receipt(); bad_label["claims"][0]["label"] = "GUESS"
     check("unit bad-label", any("label" in v for v in mod.lint_receipt(bad_label)))
     no_source = good_receipt(); del no_source["claims"][0]["source"]
@@ -114,7 +134,39 @@ def main():
         check("cli export-rows bad json exit2 no csv", r.returncode == 2 and "claim,label,source" not in r.stdout)
         r = run(["--export-rows", os.path.join(tmp, "absent.json")])
         check("cli export-rows missing file exit2 no csv", r.returncode == 2 and "claim,label,source" not in r.stdout)
-        # preserved bad cases without export-rows
+        # export-jsonl good cases
+        r = run(["--export-jsonl", good])
+        objs = parse_jsonl(r.stdout)
+        check("cli export-jsonl good exit0 objects", r.returncode == 0 and objs == EXPECTED_OBJECTS)
+        check("cli export-jsonl one per line no header", r.returncode == 0 and len(r.stdout.strip().splitlines()) == 3 and "claim,label,source" not in r.stdout and all(set(o) == {"claim", "label", "source"} for o in (objs or [])))
+        r = run([good, "--export-jsonl"])
+        check("cli export-jsonl flag after file", r.returncode == 0 and parse_jsonl(r.stdout) == EXPECTED_OBJECTS)
+        r = run(["--export-jsonl", write("comma2.json", comma_r)])
+        check("cli export-jsonl quoting", r.returncode == 0 and (parse_jsonl(r.stdout) or [{}])[0].get("claim") == 'X, "quoted" is true.')
+        alt_r = good_receipt(); alt_r["claims"][0] = {"claim": "A.", "label": "FACT", "source_url": "https://example.invalid/a"}
+        r = run(["--export-jsonl", write("alt-source.json", alt_r)])
+        check("cli export-jsonl source_url", r.returncode == 0 and (parse_jsonl(r.stdout) or [{}])[0].get("source") == "https://example.invalid/a")
+        empty_r = {**good_receipt(), "claims": []}
+        r = run(["--export-jsonl", write("empty.json", empty_r)])
+        check("cli export-jsonl empty claims exit0 no lines", r.returncode == 0 and r.stdout == "")
+        # export-jsonl bad cases: no JSONL lines, exit 2, existing FAIL report preserved
+        r = run(["--export-jsonl", write("bad-label3.json", bl)])
+        check("cli export-jsonl bad-label exit2 no jsonl", r.returncode == 2 and r.stdout.startswith("FAIL ") and not any(line.startswith('{\"claim\"') for line in r.stdout.splitlines()) and "label" in r.stdout)
+        r = run(["--export-jsonl", write("missing-source4.json", ms)])
+        check("cli export-jsonl missing-source exit2 no jsonl", r.returncode == 2 and r.stdout.startswith("FAIL ") and not any(line.startswith('{\"claim\"') for line in r.stdout.splitlines()) and "source URL" in r.stdout)
+        r = run(["--export-jsonl", "--json", write("missing-source5.json", ms)])
+        try:
+            out = json.loads(r.stdout)
+        except ValueError:
+            out = None
+        check("cli export-jsonl bad with --json exit2 json no jsonl", r.returncode == 2 and isinstance(out, dict) and out.get("ok") is False and not any(line.startswith('{\"claim\"') for line in r.stdout.splitlines()))
+        r = run(["--export-jsonl", write("missing-key3.json", mk)])
+        check("cli export-jsonl missing-key exit2 no jsonl", r.returncode == 2 and not any(line.startswith('{\"claim\"') for line in r.stdout.splitlines()) and "thesis" in r.stdout)
+        r = run(["--export-jsonl", write("broken3.json", "{no")])
+        check("cli export-jsonl bad json exit2 no jsonl", r.returncode == 2 and not any(line.startswith('{\"claim\"') for line in r.stdout.splitlines()))
+        r = run(["--export-jsonl", os.path.join(tmp, "absent2.json")])
+        check("cli export-jsonl missing file exit2 no jsonl", r.returncode == 2 and not any(line.startswith('{\"claim\"') for line in r.stdout.splitlines()))
+        # preserved bad cases without export modes
         r = run([write("bad-label2.json", bl)])
         check("cli bad-label exit2 FAIL", r.returncode == 2 and r.stdout.startswith("FAIL ") and "label" in r.stdout)
         r = run(["--json", write("missing-source3.json", ms)])
@@ -138,16 +190,17 @@ def main():
         r = run([])
         check("cli no file exit2", r.returncode == 2)
     r = run(["--help"])
-    check("help exit0 lists flags", r.returncode == 0 and "--help" in r.stdout and "--json" in r.stdout and "--export-rows" in r.stdout)
+    check("help exit0 lists flags", r.returncode == 0 and "--help" in r.stdout and "--json" in r.stdout and "--export-rows" in r.stdout and "--export-jsonl" in r.stdout)
     real = set(re.findall(r"--[a-zA-Z][a-zA-Z-]*", r.stdout))
-    check("real flags found", {"--help", "--json", "--export-rows"} <= real)
+    check("real flags found", {"--help", "--json", "--export-rows", "--export-jsonl"} <= real)
     readme = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
-    check("README commands", "python3 receipt_lint.py --help" in readme and "python3 receipt_lint.py --json" in readme and "python3 receipt_lint.py --export-rows" in readme and "python3 self_test.py" in readme)
+    check("README commands", "python3 receipt_lint.py --help" in readme and "python3 receipt_lint.py --json" in readme and "python3 receipt_lint.py --export-rows" in readme and "python3 receipt_lint.py --export-jsonl" in readme and "python3 self_test.py" in readme)
     check("README says untested", "untested" in readme.lower())
     check("README flags match CLI", set(re.findall(r"--[a-zA-Z][a-zA-Z-]*", readme)) <= real)
     goal = open(os.path.join(HERE, "GOAL.md"), encoding="utf-8").read()
     check("GOAL sections", "## Checkable goal" in goal and "## Tasks" in goal and "## Current step" in goal)
     check("GOAL mentions export-rows", "--export-rows" in goal and "claim,label,source" in goal)
+    check("GOAL mentions export-jsonl", "--export-jsonl" in goal)
     if FAILURES:
         print("SELF-TEST FAILED (%d)" % len(FAILURES))
         return 1
