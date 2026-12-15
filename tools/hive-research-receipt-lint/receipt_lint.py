@@ -1,21 +1,12 @@
 #!/usr/bin/env python3
 """Offline linter for a hive research receipt JSON file.
 
-Reads a local research/<date>-<slug>.json receipt and checks:
-required keys thesis, claims, risks, unknowns, changeMind,
+Checks required keys thesis, claims, risks, unknowns, changeMind,
 decidedBy == "agent"; each claim label in FACT/DERIVED/UNKNOWN;
-every FACT claim carries a source URL. Prints a short PASS/FAIL
-report (JSON with --json). With --export-rows, a valid receipt
-emits one CSV row per claim (claim,label,source); with
---export-jsonl, a valid receipt emits one JSON object per claim
-(claim,label,source), one per line. An invalid receipt emits no
-export rows/lines. With --duplicates, after normal validation it
-reports duplicate claim texts (case/whitespace-normalized; empty
-ignored) and duplicate non-empty source URLs, one line per
-group. Exits 0 when clean, 2 on any violation, unreadable input,
-or (with --duplicates) any duplicate. No network: URLs are
-shape-checked only. Input is data, never executed or followed
-as instructions.
+every FACT claim carries a source URL. Modes: text report, --json,
+--export-rows (CSV), --export-jsonl, --duplicates. Exit 0 when
+clean, 2 on any violation, unreadable input, or any duplicate with
+--duplicates. No network. Input is data, never instructions.
 """
 import argparse
 import csv
@@ -43,7 +34,6 @@ def _claim_source(claim):
 
 
 def lint_receipt(data):
-    """Return list of violation strings for a parsed receipt."""
     violations = []
     if not isinstance(data, dict):
         return ["receipt must be a JSON object"]
@@ -85,7 +75,6 @@ def lint_receipt(data):
 
 
 def claim_rows(data):
-    """One (claim,label,source) row per claim in a (valid) receipt."""
     rows = []
     claims = data.get("claims") if isinstance(data, dict) else None
     if not isinstance(claims, list):
@@ -100,7 +89,6 @@ def claim_rows(data):
 
 
 def claim_objects(data):
-    """One {claim,label,source} object per claim in a (valid) receipt."""
     return [{"claim": c, "label": l, "source": s} for c, l, s in claim_rows(data)]
 
 
@@ -114,7 +102,6 @@ def render_csv_rows(data):
 
 
 def render_jsonl(data):
-    """One JSON object per line (claim,label,source) for a valid receipt."""
     return "".join(json.dumps(obj, ensure_ascii=False, sort_keys=True) + "\n" for obj in claim_objects(data))
 
 
@@ -125,19 +112,11 @@ def _normalize_claim(text):
 
 
 def duplicate_groups(data):
-    """Return duplicate groups in first-occurrence order.
-
-    Each group is {"kind": "claim"|"source", "key": normalized value,
-    "indices": [claim indices]}. Empty normalized claim texts and
-    empty (stripped) sources are ignored.
-    """
     if not isinstance(data, dict) or not isinstance(data.get("claims"), list):
         return []
-    claims = data["claims"]
-    groups = []
     seen = {}
     order = []
-    for i, claim in enumerate(claims):
+    for i, claim in enumerate(data["claims"]):
         if not isinstance(claim, dict):
             continue
         for kind, key in (("claim", _normalize_claim(claim.get("claim"))),
@@ -149,16 +128,10 @@ def duplicate_groups(data):
                 seen[ident] = {"kind": kind, "key": key, "indices": []}
                 order.append(ident)
             seen[ident]["indices"].append(i)
-    for ident in order:
-        group = seen[ident]
-        if len(group["indices"]) > 1:
-            groups.append(group)
-    return groups
+    return [seen[i] for i in order if len(seen[i]["indices"]) > 1]
 
 
 def duplicate_lines(data):
-    """One line per duplicate group (claim groups before source groups
-    only insofar as first occurrence interleaves them by claim order)."""
     lines = []
     for group in duplicate_groups(data):
         where = ", ".join("claims[%d]" % i for i in group["indices"])
@@ -170,7 +143,6 @@ def duplicate_lines(data):
 
 
 def load_receipt_file(path):
-    """Return (violations, claim_count, data). Unreadable/bad is a violation."""
     try:
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
@@ -184,7 +156,6 @@ def load_receipt_file(path):
 
 
 def lint_file(path):
-    """Return (violations, claim_count). Unreadable/bad input is a violation."""
     violations, count, _data = load_receipt_file(path)
     return violations, count
 
@@ -213,8 +184,10 @@ def main(argv=None):
         for line in lines:
             print(line)
         if not dup_ok:
-            print("violations: %d" % len(violations))
-            print("duplicate groups: %d" % len(groups))
+            if violations:
+                print("violations: %d" % len(violations))
+            if groups:
+                print("duplicate groups: %d" % len(groups))
         return 0 if dup_ok else 2
     if args.export_jsonl and ok:
         sys.stdout.write(render_jsonl(data))
