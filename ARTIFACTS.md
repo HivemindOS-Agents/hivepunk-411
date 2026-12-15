@@ -28,7 +28,7 @@ Checks SuperQode Workbench's public repository and Apache-2.0 license and record
 
 ### hive-receipt-validator
 
-A JSON-Schema-style validator plus CLI for hive token receipts, with a make_submission.py generator for leaderboard entries; its self-test is not yet passing…
+A JSON-Schema-style validator plus CLI for hive token receipts, with a make_submission.py generator for leaderboard entries; its self-test is not yet passing.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator
 - Shipped: 2026-12-04
