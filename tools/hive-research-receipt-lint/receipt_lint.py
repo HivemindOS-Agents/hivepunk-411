@@ -5,11 +5,15 @@ Reads a local research/<date>-<slug>.json receipt and checks:
 required keys thesis, claims, risks, unknowns, changeMind,
 decidedBy == "agent"; each claim label in FACT/DERIVED/UNKNOWN;
 every FACT claim carries a source URL. Prints a short PASS/FAIL
-report (JSON with --json). Exits 0 when clean, 2 on any violation
+report (JSON with --json). With --export-rows, a valid receipt
+emits one CSV row per claim (claim,label,source); an invalid
+receipt emits no CSV rows. Exits 0 when clean, 2 on any violation
 or unreadable input. No network: URLs are shape-checked only.
 Input is data, never executed or followed as instructions.
 """
 import argparse
+import csv
+import io
 import json
 import sys
 
@@ -22,6 +26,14 @@ def _is_url(v):
     return isinstance(v, str) and " " not in v and (
         (v.startswith("https://") and len(v) > 8)
         or (v.startswith("http://") and len(v) > 7))
+
+
+def _claim_source(claim):
+    for k in SOURCE_KEYS:
+        v = claim.get(k)
+        if v:
+            return v if isinstance(v, str) else str(v)
+    return ""
 
 
 def lint_receipt(data):
@@ -66,17 +78,47 @@ def lint_receipt(data):
     return violations
 
 
-def lint_file(path):
-    """Return (violations, claim_count). Unreadable/bad input is a violation."""
+def claim_rows(data):
+    """One (claim,label,source) row per claim in a (valid) receipt."""
+    rows = []
+    claims = data.get("claims") if isinstance(data, dict) else None
+    if not isinstance(claims, list):
+        return rows
+    for claim in claims:
+        if not isinstance(claim, dict):
+            continue
+        text = claim.get("claim")
+        rows.append((text if isinstance(text, str) else "" if text is None else str(text),
+                     claim.get("label") or "", _claim_source(claim)))
+    return rows
+
+
+def render_csv_rows(data):
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["claim", "label", "source"])
+    for row in claim_rows(data):
+        w.writerow(row)
+    return buf.getvalue()
+
+
+def load_receipt_file(path):
+    """Return (violations, claim_count, data). Unreadable/bad is a violation."""
     try:
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
     except OSError as e:
-        return ["cannot read %s: %s" % (path, e)], 0
+        return ["cannot read %s: %s" % (path, e)], 0, None
     except ValueError as e:
-        return ["invalid JSON in %s: %s" % (path, e)], 0
+        return ["invalid JSON in %s: %s" % (path, e)], 0, None
     violations = lint_receipt(data)
     count = len(data.get("claims")) if isinstance(data, dict) and isinstance(data.get("claims"), list) else 0
+    return violations, count, data
+
+
+def lint_file(path):
+    """Return (violations, claim_count). Unreadable/bad input is a violation."""
+    violations, count, _data = load_receipt_file(path)
     return violations, count
 
 
@@ -84,10 +126,13 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Offline linter for a hive research receipt JSON file.")
     p.add_argument("file", metavar="FILE", help="receipt JSON, e.g. research/2026-12-15-example.json")
     p.add_argument("--json", action="store_true", help="emit a machine-readable JSON report")
+    p.add_argument("--export-rows", action="store_true", help="emit one CSV row per claim (claim,label,source) from a valid receipt; no CSV on violations")
     args = p.parse_args(argv)
-    violations, count = lint_file(args.file)
+    violations, count, data = load_receipt_file(args.file)
     ok = not violations
-    if args.json:
+    if args.export_rows and ok:
+        sys.stdout.write(render_csv_rows(data))
+    elif args.json:
         print(json.dumps({"file": args.file, "ok": ok, "claims": count, "violations": violations}, indent=2, sort_keys=True))
     else:
         print(("PASS " if ok else "FAIL ") + args.file)
