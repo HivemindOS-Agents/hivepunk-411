@@ -13,17 +13,27 @@ receipt. It passes (exit 0, PASS report) only when:
 It exits 2 with a FAIL report on any violation or unreadable input.
 It never fetches the source URLs.
 
+Offline --export-rows mode, from a valid receipt only, emits one
+CSV row per claim with header claim,label,source (source taken
+from source, source_url or url, else empty). An invalid receipt
+emits no CSV rows and keeps the existing exit 2 behaviour.
+Existing flags --help and --json and their exit codes are preserved.
+
 ## Tasks
 - [x] receipt_lint.py: text report by default, machine report with
       the json flag, exit 0 on pass / 2 on any violation.
-- [x] README.md with literal flag mentions matching the CLI.
+- [x] receipt_lint.py: --export-rows CSV (claim,label,source) from
+      a valid receipt only; no CSV and exit 2 on any violation.
+- [x] README.md with literal flag mentions matching the CLI,
+      including --export-rows.
 - [x] self_test.py: runs alone in this folder with its own temp
       fixtures covering good, bad-label, missing-source,
-      missing-key, wrong decidedBy, bad JSON, help and README checks.
+      missing-key, wrong decidedBy, bad JSON, help, README checks,
+      and --export-rows good/bad/quoting cases.
 - [ ] Host run of python3 self_test.py; no pass claimed here.
 
 ## Current step
-Initial build of this folder: GOAL.md written first, then
+Add offline --export-rows: GOAL.md updated first, then
 receipt_lint.py, README.md and self_test.py. Awaiting host
 self-test result (written by the host to SELFTEST_OUTPUT.md).
 
@@ -34,3 +44,5 @@ self-test result (written by the host to SELFTEST_OUTPUT.md).
   with claims list of objects carrying label and, for FACT, source).
 - Not confirmed: whether other receipt producers use different
   claim/source key names beyond source/source_url/url.
+- Not run here: python3 self_test.py was not run by this step, so
+  no exact-output log or pass is claimed; the host run is required.
