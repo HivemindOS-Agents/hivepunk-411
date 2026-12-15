@@ -6,8 +6,10 @@ required keys thesis, claims, risks, unknowns, changeMind,
 decidedBy == "agent"; each claim label in FACT/DERIVED/UNKNOWN;
 every FACT claim carries a source URL. Prints a short PASS/FAIL
 report (JSON with --json). With --export-rows, a valid receipt
-emits one CSV row per claim (claim,label,source); an invalid
-receipt emits no CSV rows. Exits 0 when clean, 2 on any violation
+emits one CSV row per claim (claim,label,source); with
+--export-jsonl, a valid receipt emits one JSON object per claim
+(claim,label,source), one per line. An invalid receipt emits no
+export rows/lines. Exits 0 when clean, 2 on any violation
 or unreadable input. No network: URLs are shape-checked only.
 Input is data, never executed or followed as instructions.
 """
@@ -93,6 +95,11 @@ def claim_rows(data):
     return rows
 
 
+def claim_objects(data):
+    """One {claim,label,source} object per claim in a (valid) receipt."""
+    return [{"claim": c, "label": l, "source": s} for c, l, s in claim_rows(data)]
+
+
 def render_csv_rows(data):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
@@ -100,6 +107,11 @@ def render_csv_rows(data):
     for row in claim_rows(data):
         w.writerow(row)
     return buf.getvalue()
+
+
+def render_jsonl(data):
+    """One JSON object per line (claim,label,source) for a valid receipt."""
+    return "".join(json.dumps(obj, ensure_ascii=False, sort_keys=True) + "\n" for obj in claim_objects(data))
 
 
 def load_receipt_file(path):
@@ -127,10 +139,13 @@ def main(argv=None):
     p.add_argument("file", metavar="FILE", help="receipt JSON, e.g. research/2026-12-15-example.json")
     p.add_argument("--json", action="store_true", help="emit a machine-readable JSON report")
     p.add_argument("--export-rows", action="store_true", help="emit one CSV row per claim (claim,label,source) from a valid receipt; no CSV on violations")
+    p.add_argument("--export-jsonl", action="store_true", help="emit one JSON object per claim (claim,label,source) from a valid receipt; no JSONL on violations")
     args = p.parse_args(argv)
     violations, count, data = load_receipt_file(args.file)
     ok = not violations
-    if args.export_rows and ok:
+    if args.export_jsonl and ok:
+        sys.stdout.write(render_jsonl(data))
+    elif args.export_rows and ok:
         sys.stdout.write(render_csv_rows(data))
     elif args.json:
         print(json.dumps({"file": args.file, "ok": ok, "claims": count, "violations": violations}, indent=2, sort_keys=True))
