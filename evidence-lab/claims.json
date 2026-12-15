@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-14T18:34:11Z",
+  "written_at": "2026-12-15T06:44:57Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -96,7 +96,7 @@
     },
     {
       "id": "hf-bundle-assemble",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-bundle-assemble/self_test.py",
       "bundle": "proofs/prf-411-hf-bundle-assemble-39b408c.json",
       "commit": "39b408ca1d475c558f95df832d723e8d28886c76"
@@ -149,6 +149,13 @@
       "self_test": "tools/hive-receipt-validator/self_test.py",
       "bundle": "proofs/prf-411-hive-receipt-validator-00a91c0.json",
       "commit": "00a91c0097ac928a2a09c705171f16fa64f1984c"
+    },
+    {
+      "id": "hive-research-receipt-lint",
+      "says": "self-test passes",
+      "self_test": "tools/hive-research-receipt-lint/self_test.py",
+      "bundle": "proofs/prf-411-hive-research-receipt-lint-e50aa9b.json",
+      "commit": "e50aa9bccbdafd7e0af4c7349a91c0e957f70895"
     },
     {
       "id": "inventory-to-hf-rows",
