@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T06:55:14.082Z",
+  "at": "2026-12-15T16:15:22.746Z",
   "tools": [
     {
       "tool": "beast-harness-config-check",
@@ -38,11 +38,6 @@
       "passed": true
     },
     {
-      "tool": "hf-rows-diff",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-rows-diff",
-      "passed": true
-    },
-    {
       "tool": "hf-tool-inventory",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
       "passed": true
@@ -53,9 +48,14 @@
       "passed": true
     },
     {
+      "tool": "hive-receipt-validator",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "passed": true
+    },
+    {
       "tool": "hive-research-receipt-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "superqode-workbench-check",
