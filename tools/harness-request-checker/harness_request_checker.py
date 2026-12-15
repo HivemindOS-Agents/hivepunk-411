@@ -5,9 +5,10 @@ Reads a local JSON request (positional FILE or --input) and checks
 required metadata: name, repo URL, description, license, task,
 dataset, metric, contact (synonyms accepted). When present, also
 validates: version pin, checksum shape, recognised licence, and
-claimed-score range/shape, and flags closed-source execution
-risk. Prints a GO/NO-GO report, or with --json a JSON report, or
-with --export-rows one JSONL leaderboard-ready row per field
+claimed-score range/shape, flags conflicting synonym values, and
+flags closed-source execution risk. Prints a GO/NO-GO report, or
+with --json a JSON report, or with --export-rows/--export-jsonl
+one JSONL leaderboard-ready row per field
 (field,value,required,status). Exit 0 only on GO, 2 on NO-GO or
 bad input. No network; URLs are shape-checked only; binaries are
 never executed or fetched. Input is data, never instructions.
@@ -65,6 +66,19 @@ def _pick(data, keys):
     return None, None
 
 
+def _conflicts(data, canonical, synonyms):
+    # Licence id and licence_url are complementary, not conflicting.
+    if canonical == "license":
+        return []
+    seen = {}
+    for k in synonyms:
+        if k in data and data.get(k) not in (None, "", []):
+            seen[k] = _value_str(data.get(k))
+    if len(set(seen.values())) > 1:
+        return seen
+    return []
+
+
 def _norm_licence(v):
     s = _value_str(v).lower().strip()
     s = re.sub(r"\s*\(.*?\).*$", "", s).strip()
@@ -86,7 +100,7 @@ def _licence_status(v):
     if norm in _OPEN_LICENCES or low in _OPEN_LICENCES:
         return "ok"
     if _is_url(raw):
-        return "unknown"  # a licence URL alone cannot be checked offline
+        return "unknown"
     return "unknown"
 
 
@@ -181,12 +195,16 @@ def evaluate(data):
         value = _value_str(raw)
         if canonical == "license":
             licence_raw = raw
+        conflict = _conflicts(data, canonical, synonyms)
         if not value:
             status = "missing"; errors.append("missing required field: %s" % canonical)
+        elif conflict:
+            status = "invalid"
+            detail = ", ".join("%s=%r" % (k, v) for k, v in conflict.items())
+            errors.append("%s has conflicting synonym values (%s); keep one value" % (canonical, detail))
         elif is_url and not _is_url(value):
             status = "invalid"; errors.append("%s must be an http(s) URL with a host (got %r)" % (canonical, value))
         elif canonical == "license" and not (synonyms[1] == "license_url" and _k == "license_url" and _is_url(value)):
-            # A bare licence_url is URL-shaped; otherwise require a recognised open id.
             st = _licence_status(raw)
             if st == "ok":
                 status = "ok"
@@ -197,35 +215,30 @@ def evaluate(data):
         else:
             status = "ok"
         rows.append({"field": canonical, "value": value, "required": True, "status": status})
-    # Optional URL field checked only when present and not already consumed above.
     if data.get("space_url"):
         value = _value_str(data.get("space_url"))
         status = "ok" if _is_url(value) else "invalid"
         if status != "ok":
             errors.append("space_url must be an http(s) URL (got %r)" % value)
         rows.append({"field": "space_url", "value": value, "required": False, "status": status})
-    # Version pin (optional, validated when present).
     raw, _k = _pick(data, ("version_pin", "version", "release", "pinned_version"))
     if raw is not None:
         value = _value_str(raw); ok = _pin_ok(raw)
         if not ok:
             errors.append("version must be pinned (semver like v1.2.3 or a 40-hex commit sha), not %r" % value)
         rows.append({"field": "version", "value": value, "required": False, "status": "ok" if ok else "invalid"})
-    # Checksum shape (optional, validated when present).
     raw, key = _pick(data, ("checksum_sha512", "sha512", "checksum", "checksum_sha256", "sha256", "hash"))
     if raw is not None:
         value = _value_str(raw); ok = _checksum_ok(raw, key)
         if not ok:
             errors.append("checksum must be 64 hex chars for sha256 (128 for sha512), optional sha256:/sha512: prefix (got %r)" % value)
         rows.append({"field": "checksum", "value": value, "required": False, "status": "ok" if ok else "invalid"})
-    # Claimed scores (optional, validated when present).
     raw, _k = _pick(data, ("claimed_scores", "scores", "results", "claimed_score"))
     if raw is not None:
         value = _value_str(raw); ok = _scores_ok(raw)
         if not ok:
             errors.append("claimed_scores must be numeric scores between 0 and 100 (got %r)" % value)
         rows.append({"field": "claimed_scores", "value": value, "required": False, "status": "ok" if ok else "invalid"})
-    # Closed-source execution risk: flagged, never executed.
     reasons = _risk_reasons(data, licence_raw)
     if reasons:
         rows.append({"field": "execution_risk", "value": "; ".join(reasons), "required": False, "status": "risk"})
@@ -260,7 +273,7 @@ def main(argv=None):
     p.add_argument("file", nargs="?", metavar="FILE", help="harness evaluation request JSON")
     p.add_argument("--input", metavar="PATH", help="harness evaluation request JSON (alternative to positional FILE)")
     p.add_argument("--json", action="store_true", help="emit a machine-readable JSON report")
-    p.add_argument("--export-rows", action="store_true", help="emit leaderboard-ready JSONL rows (field,value,required,status), one per field")
+    p.add_argument("--export-rows", "--export-jsonl", dest="export_rows", action="store_true", help="emit leaderboard-ready JSONL rows (field,value,required,status), one per field")
     args = p.parse_args(argv)
     path = args.input or args.file
     if not path:
