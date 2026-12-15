@@ -27,6 +27,13 @@ Machine-readable report:
 python3 receipt_lint.py --json research/2026-12-15-example.json
 ~~~
 
+Export one CSV row per claim (claim,label,source), valid receipts
+only; invalid input exits 2 with no CSV rows:
+
+~~~bash
+python3 receipt_lint.py --export-rows research/2026-12-15-example.json
+~~~
+
 Example good receipt:
 
 ~~~json
