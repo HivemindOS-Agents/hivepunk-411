@@ -8,7 +8,8 @@ It reads a local JSON request (positional FILE or --input) and emits:
   is present and every URL field is URL-shaped),
 - with --json, the same verdict as a JSON object,
 - with --export-rows, leaderboard-ready JSONL rows, one per field
-  (field, value, required, status).
+  (field, value, required, status). --export-jsonl is an alias
+  emitting the same JSONL rows.
 Required fields (synonyms accepted): name/title, repo_url/repo/url/
 github, description, license/license_url, task/task_type,
 dataset/dataset_url, metric/evaluation_metric, contact/author/owner.
@@ -32,6 +33,12 @@ Offline extension validation (only when the fields are present):
   {metric: number} object, or a list of {metric/name, score/value}
   objects; every score must be numeric and between 0 and 100
   inclusive; out-of-range or non-numeric scores are NO-GO.
+- synonym conflicts: when two synonym keys for the same field
+  are both present with different non-empty values (for example
+  name and title, or repo_url and github with different URLs),
+  the field is invalid and the verdict is NO-GO, naming the
+  conflicting keys. The licence group is exempt: a licence id
+  and a licence_url are complementary, not conflicting.
 - closed-source execution risk: open_source/source_code_available
   explicitly false, a binary/download-only execution_mode, or a
   proprietary licence flag adds an execution_risk row with
@@ -42,13 +49,16 @@ Offline extension validation (only when the fields are present):
 
 ## Tasks
 - [x] harness_request_checker.py: text GO/NO-GO report, --json,
-      --export-rows leaderboard rows, --input, exit 0 / 2.
+      --export-rows/--export-jsonl leaderboard rows, --input,
+      exit 0 / 2.
 - [x] Version pin, checksum shape, licence, claimed-score checks.
+- [x] Synonym-conflict checks (licence id/URL exempt).
 - [x] Closed-source execution risk flag (no binary execution).
 - [x] README.md with literal flag mentions matching the CLI.
 - [x] self_test.py with temp fixtures (good, synonyms, missing
       field, bad URL, bad JSON, missing file, pinned, unpinned,
-      bad checksum, bad score, bad licence, closed-source risk).
+      bad checksum, bad score, bad licence, closed-source risk,
+      synonym conflict, export-jsonl).
 - [ ] Host run of python3 self_test.py; no pass claimed here.
 
 ## Current step
