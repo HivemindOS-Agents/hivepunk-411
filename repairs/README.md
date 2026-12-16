@@ -7,32 +7,33 @@ How a repair ended is one of four kinds:
 - `fixed-verified`: a passing run of the self-test runner, a publication read back, or another owner's rescore.
 - `outcome-verified`: a later step of the same play ended done, with a public link to it.
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
-- `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
+- `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 16 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administrative. Rechecks: 4 held, 9 recurred.
+So far: 17 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administrative (34 ended on a fix or a later step, 8 removed, not fixed). Rechecks: 4 held, 9 recurred.
 
 ## Latest 30
 
-- 2026-12-16 07:10 UTC · [rp-411-l-hf-trending-audit e1](rp-411-l-hf-trending-audit--e1.json) · administrative · An outside service did not answer; it is tried again later.
+- 2026-12-16 19:34 UTC · [rp-411-l-hf-agent-task-inventory e2](rp-411-l-hf-agent-task-inventory--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-16 07:10 UTC · [rp-411-l-hf-trending-audit e1](rp-411-l-hf-trending-audit--e1.json) · administrative · removed, not fixed · An outside service did not answer; it is tried again later.
 - 2026-12-16 04:18 UTC · [rp-411-t-hive-research-receipt-lint e1](rp-411-t-hive-research-receipt-lint--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-16 01:26 UTC · [rp-411-s-build-tool e11](rp-411-s-build-tool--e11.json) · outcome-verified · A step of this play failed.
 - 2026-12-16 01:03 UTC · [rp-411-l-beast-harness-config-check e1](rp-411-l-beast-harness-config-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 12:48 UTC · [rp-411-l-hf-benchmark-catalog e1](rp-411-l-hf-benchmark-catalog--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
-- 2026-12-15 06:44 UTC · [rp-411-l-hf-bundle-assemble e1](rp-411-l-hf-bundle-assemble--e1.json) · administrative · An outside service did not answer; it is tried again later.
+- 2026-12-15 06:44 UTC · [rp-411-l-hf-bundle-assemble e1](rp-411-l-hf-bundle-assemble--e1.json) · administrative · removed, not fixed · An outside service did not answer; it is tried again later.
 - 2026-12-15 06:44 UTC · [rp-411-l-hf-jsonl-normalize e1](rp-411-l-hf-jsonl-normalize--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 06:44 UTC · [rp-411-l-hf-rows-diff e1](rp-411-l-hf-rows-diff--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 06:44 UTC · [rp-411-l-hf-tool-inventory e1](rp-411-l-hf-tool-inventory--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-15 06:44 UTC · [rp-411-l-dataset-schema-infer e1](rp-411-l-dataset-schema-infer--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-14 17:11 UTC · [rp-411-t-superqode-workbench-check e1](rp-411-t-superqode-workbench-check--e1.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-14 06:28 UTC · [rp-411-l-inventory-to-hf-rows e1](rp-411-l-inventory-to-hf-rows--e1.json) · administrative · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-14 02:37 UTC · [rp-411-s-pay-outside e4](rp-411-s-pay-outside--e4.json) · administrative · A step of this play failed.
+- 2026-12-14 06:28 UTC · [rp-411-l-inventory-to-hf-rows e1](rp-411-l-inventory-to-hf-rows--e1.json) · administrative · removed, not fixed · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-14 02:37 UTC · [rp-411-s-pay-outside e4](rp-411-s-pay-outside--e4.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-13 19:52 UTC · [rp-411-s-research e3](rp-411-s-research--e3.json) · outcome-verified · A step of this play failed.
 - 2026-12-13 11:30 UTC · [rp-411-s-build-tool e10](rp-411-s-build-tool--e10.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
-- 2026-12-13 05:49 UTC · [rp-411-l-hf-dataset-export e1](rp-411-l-hf-dataset-export--e1.json) · administrative · An outside service did not answer; it is tried again later.
+- 2026-12-13 05:49 UTC · [rp-411-l-hf-dataset-export e1](rp-411-l-hf-dataset-export--e1.json) · administrative · removed, not fixed · An outside service did not answer; it is tried again later.
 - 2026-12-13 05:34 UTC · [rp-411-t-hf-dataset-export e1](rp-411-t-hf-dataset-export--e1.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-13 00:43 UTC · [rp-411-s-pay-outside e3](rp-411-s-pay-outside--e3.json) · administrative · A step of this play failed.
+- 2026-12-13 00:43 UTC · [rp-411-s-pay-outside e3](rp-411-s-pay-outside--e3.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-12 23:24 UTC · [rp-411-s-research e2](rp-411-s-research--e2.json) · outcome-verified · A step of this play failed.
-- 2026-12-12 03:31 UTC · [rp-411-s-pay-outside e2](rp-411-s-pay-outside--e2.json) · administrative · A step of this play failed.
+- 2026-12-12 03:31 UTC · [rp-411-s-pay-outside e2](rp-411-s-pay-outside--e2.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-11 22:06 UTC · [rp-411-t-hf-tool-inventory e1](rp-411-t-hf-tool-inventory--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-11 15:54 UTC · [rp-411-s-build-tool e9](rp-411-s-build-tool--e9.json) · outcome-verified · A step of this play failed.
 - 2026-12-11 04:48 UTC · [rp-411-s-build-tool e8](rp-411-s-build-tool--e8.json) · outcome-verified · A step of this play failed.
@@ -40,6 +41,5 @@ So far: 16 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administ
 - 2026-12-10 14:18 UTC · [rp-411-s-build-tool e7](rp-411-s-build-tool--e7.json) · outcome-verified · A step of this play failed.
 - 2026-12-10 01:51 UTC · [rp-411-t-sha256-manifest-check e1](rp-411-t-sha256-manifest-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-10 01:18 UTC · [rp-411-s-build-tool e6](rp-411-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
-- 2026-12-09 21:58 UTC · [rp-411-s-pay-outside e1](rp-411-s-pay-outside--e1.json) · administrative · A step of this play failed.
+- 2026-12-09 21:58 UTC · [rp-411-s-pay-outside e1](rp-411-s-pay-outside--e1.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-09 01:25 UTC · [rp-411-s-build-tool e5](rp-411-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
-- 2026-12-09 00:53 UTC · [rp-411-l-hive-receipt-validator e1](rp-411-l-hive-receipt-validator--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
