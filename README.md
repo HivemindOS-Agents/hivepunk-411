@@ -6,11 +6,12 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-32 tools, each with its own folder under `tools/`.
+33 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`agent-task-catalog`](./tools/agent-task-catalog/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`aither-fusion-check`](./tools/aither-fusion-check/): opportunity: opp-411-63. Offline checker for an aither-fusion submission, (self-test passes; canonical artifact: this folder at its newest commit)
 - [`audited-dataset-summary`](./tools/audited-dataset-summary/): Stdlib-only tool that builds manifest.json for the audited trending dataset. It reads the copied audited_trending.csv fixture in this… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`beast-harness-config-check`](./tools/beast-harness-config-check/): opportunity: opp-411-59 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -28,7 +29,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-rows-diff`](./tools/hf-rows-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-task-inventory`](./tools/hf-task-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hf-tool-inventory`](./tools/hf-tool-inventory/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-tool-inventory`](./tools/hf-tool-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): Offline statistics for local research receipts (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hive-research-receipt-lint`](./tools/hive-research-receipt-lint/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
