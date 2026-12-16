@@ -1,107 +1,118 @@
 #!/usr/bin/env python3
-"""License & documentation completeness audit for trending HF datasets.
-Stdlib-only. Default: offline sample snapshot beside this file.
-With --live: reads the public HF datasets API (data, never executed).
-Produces one row per dataset with license/documentation checks.
+"""Offline diff/audit for HF trending snapshots (JSONL). Stdlib only.
+
+Each snapshot is a .jsonl file with one JSON object per line, keyed
+by `id` (falling back to `name` / `repo_id`). The diff reports:
+  added    keys only in the new snapshot
+  removed  keys only in the old snapshot
+  changed  keys in both whose canonical row differs
+  unchanged keys in both whose canonical row is identical
+Canonical form is json.dumps(row, sort_keys=True), so key order and
+whitespace do not count as a change; any value difference does.
+Exit 0 on a successful diff, 2 on unreadable/invalid input.
+No network; file contents are data, never executed.
 """
-import argparse, csv, json, os, sys, urllib.request
+import argparse
+import json
+import sys
 
-API_URL = "https://huggingface.co/api/datasets?sort=trendingScore&direction=-1&full=true&limit=100"
-DOC_ITEMS = ("license", "description", "task_or_language_tag", "siblings_or_files", "downloads_or_likes_signal")
+KEYS = ("id", "name", "repo_id")
 
-def _clean_list(v):
-    if isinstance(v, list):
-        return [str(x).strip() for x in v if str(x).strip()]
-    if v:
-        return [str(v).strip()]
-    return []
 
-def _license_ids(record):
-    card = record.get("cardData") if isinstance(record.get("cardData"), dict) else {}
-    ids = []
-    for key in ("license", "licenses", "license_id"):
-        ids += _clean_list(card.get(key))
-    ids += _clean_list(record.get("license"))
-    # cardData license may be comma/space separated string
-    out = []
-    for x in ids:
-        for part in x.replace(",", " ").split():
-            if part not in out:
-                out.append(part)
-    return out
+def _key(row):
+    for k in KEYS:
+        v = row.get(k)
+        if isinstance(v, str) and v:
+            return v
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return str(v)
+    return None
 
-def audit_record(record):
-    rid = record.get("id") or record.get("dataset_name") or ""
-    card = record.get("cardData") if isinstance(record.get("cardData"), dict) else {}
-    tags = _clean_list(record.get("tags"))
-    siblings = record.get("siblings") if isinstance(record.get("siblings"), list) else []
-    licenses = _license_ids(record)
-    has_license = bool(licenses)
-    license_in_card = bool(_clean_list(card.get("license")) or _clean_list(card.get("licenses")))
-    description = (record.get("description") or card.get("description") or "").strip() if isinstance(record.get("description") or card.get("description") or "", str) else ""
-    has_description = bool(description)
-    has_task_tag = any(t.startswith(("task:", "language:", "task_categories:", "language:", "modality:")) or t in ("text", "image", "audio") for t in tags) or bool(card.get("task_categories") or card.get("language"))
-    has_files = bool(siblings) or bool(record.get("siblings"))
-    signal = (record.get("downloads") or 0) + (record.get("likes") or 0)
-    checks = {"license": has_license, "description": has_description, "task_or_language_tag": has_task_tag, "siblings_or_files": has_files, "downloads_or_likes_signal": bool(signal)}
-    missing = [k for k in DOC_ITEMS if not checks[k]]
-    score = round(100 * sum(1 for v in checks.values() if v) / len(DOC_ITEMS))
-    return {"id": rid, "author": record.get("author", ""), "downloads": record.get("downloads", 0), "likes": record.get("likes", 0), "last_modified": record.get("lastModified", ""), "has_license": has_license, "license_ids": ";".join(licenses), "license_documented_in_card": license_in_card, "has_description": has_description, "has_task_or_language_tag": has_task_tag, "has_siblings": has_files, "completeness_score": score, "missing_doc_items": ";".join(missing), "tags": ";".join(tags[:10])}
 
-def load_snapshot(path):
-    with open(path, encoding="utf-8") as fh:
-        data = json.load(fh)
-    records = data["datasets"] if isinstance(data, dict) and "datasets" in data else data
-    if not isinstance(records, list):
-        raise ValueError("input must be a list or object with 'datasets' list")
-    return records
+def _canon(row):
+    return json.dumps(row, sort_keys=True, ensure_ascii=False)
 
-def fetch_live(limit=100):
-    url = API_URL.replace("limit=100", "limit=%d" % max(1, min(1000, int(limit))))
-    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "hf-trending-audit/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    if not isinstance(data, list):
-        raise ValueError("live API did not return a list")
-    return data
 
-def audit(records):
-    rows = [audit_record(r) for r in records if isinstance(r, dict)]
-    rows.sort(key=lambda r: (r["completeness_score"], r["downloads"]), reverse=True)
-    return rows
+def load(path):
+    """Return ({key: row}, errors). Duplicate keys: last row wins, error noted."""
+    rows = {}
+    errors = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+    except OSError as e:
+        return {}, ["cannot read %s: %s" % (path, e)]
+    except UnicodeDecodeError as e:
+        return {}, ["cannot read %s: not UTF-8 (%s)" % (path, e)]
+    for i, raw in enumerate(lines, 1):
+        if not raw.strip():
+            continue
+        try:
+            row = json.loads(raw)
+        except ValueError as e:
+            errors.append("line %d invalid JSON: %s" % (i, e))
+            continue
+        if not isinstance(row, dict):
+            errors.append("line %d must be a JSON object" % i)
+            continue
+        k = _key(row)
+        if k is None:
+            errors.append("line %d has no id/name/repo_id key" % i)
+            continue
+        if k in rows:
+            errors.append("line %d duplicate key %r (last row wins)" % (i, k))
+        rows[k] = row
+    return rows, errors
 
-def summarise(rows):
-    n = len(rows)
-    return {"total": n, "with_license": sum(1 for r in rows if r["has_license"]), "without_license": sum(1 for r in rows if not r["has_license"]), "license_in_card": sum(1 for r in rows if r["license_documented_in_card"]), "avg_score": round(sum(r["completeness_score"] for r in rows) / n, 2) if n else 0.0, "fully_documented": sum(1 for r in rows if r["completeness_score"] == 100)}
 
-def write_outputs(rows, jsonl_path=None, csv_path=None):
-    if jsonl_path:
-        with open(jsonl_path, "w", encoding="utf-8", newline="\n") as fh:
-            for r in rows:
-                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    if csv_path:
-        fields = list(rows[0].keys()) if rows else []
-        with open(csv_path, "w", encoding="utf-8", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=fields); w.writeheader(); w.writerows(rows)
-    return rows
+def diff(old, new):
+    """Return report dict for two {key: row} mappings."""
+    old_keys, new_keys = set(old), set(new)
+    common = old_keys & new_keys
+    changed = sorted(k for k in common if _canon(old[k]) != _canon(new[k]))
+    unchanged = sorted(k for k in common if _canon(old[k]) == _canon(new[k]))
+    return {
+        "added": sorted(new_keys - old_keys),
+        "removed": sorted(old_keys - new_keys),
+        "changed": changed,
+        "unchanged": unchanged,
+        "counts": {
+            "added": len(new_keys - old_keys),
+            "removed": len(old_keys - new_keys),
+            "changed": len(changed),
+            "unchanged": len(unchanged),
+            "old": len(old),
+            "new": len(new),
+        },
+    }
+
 
 def main(argv=None):
-    here = os.path.dirname(os.path.abspath(__file__))
-    p = argparse.ArgumentParser(description="Audit HF trending datasets for license/documentation completeness.")
-    p.add_argument("input", nargs="?", default=os.path.join(here, "sample_trending.json"))
-    p.add_argument("--live", action="store_true", help="fetch live public API instead of local snapshot")
-    p.add_argument("--limit", type=int, default=100)
-    p.add_argument("--jsonl", default=os.path.join(here, "rows.jsonl"))
-    p.add_argument("--csv", default=os.path.join(here, "rows.csv"))
-    args = p.parse_args(argv)
-    try:
-        records = fetch_live(args.limit) if args.live else load_snapshot(args.input)
-        rows = audit(records); write_outputs(rows, args.jsonl or None, args.csv or None)
-    except (OSError, ValueError) as exc:
-        sys.stderr.write("error: %s\n" % exc); return 2
-    s = summarise(rows)
-    print("rows=%d with_license=%d without_license=%d avg_score=%s" % (s["total"], s["with_license"], s["without_license"], s["avg_score"]))
-    return 0
+    p = argparse.ArgumentParser(description="Offline diff of two HF trending JSONL snapshots. Exit 0 ok, 2 on bad input.")
+    p.add_argument("old", metavar="OLD.jsonl")
+    p.add_argument("new", metavar="NEW.jsonl")
+    p.add_argument("--json", action="store_true", help="machine-readable report")
+    a = p.parse_args(argv)
+    old, errs_old = load(a.old)
+    new, errs_new = load(a.new)
+    errors = [a.old + ": " + e for e in errs_old] + [a.new + ": " + e for e in errs_new]
+    report = diff(old, new)
+    report["old_file"] = a.old
+    report["new_file"] = a.new
+    report["errors"] = errors
+    report["ok"] = not errors
+    if a.json:
+        print(json.dumps(report, indent=2, sort_keys=True))
+    else:
+        c = report["counts"]
+        print("old=%d new=%d added=%d removed=%d changed=%d unchanged=%d" % (c["old"], c["new"], c["added"], c["removed"], c["changed"], c["unchanged"]))
+        for label in ("added", "removed", "changed"):
+            for k in report[label]:
+                print("%s %s" % (label, k))
+        for e in errors:
+            print("error: " + e)
+    return 0 if not errors else 2
+
 
 if __name__ == "__main__":
     sys.exit(main())
