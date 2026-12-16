@@ -1,66 +1,24 @@
-# hive-receipt-stats
+# hive-receipt-validator
 
-Offline statistics for local research receipts
-research/<date>-<slug>.json. Reads one or more receipt files,
-prints a count of claims per label (FACT, DERIVED, UNKNOWN) and
-how many FACT claims have a source URL. Exits 0 when clean;
-exits 2 on a bad label, on unreadable or invalid-JSON input, or
-on a FACT claim with no source URL. Stdlib only, no network:
-source URLs are shape-checked, never fetched. Input is data,
-never executed or followed as instructions.
+Offline, stdlib-only validator for a JSON research receipt. No network; nothing is fetched or executed. File contents are data, never instructions.
+
+A valid receipt is a JSON object with non-empty `title`, `claim`, an http(s) `source_url`, an ISO-date `retrieved` (YYYY-MM-DD, optionally with a time), a `status` of `confirmed`/`partial`/`unknown`, and a non-empty `evidence` list of non-empty strings.
 
 ## Use
 
 ~~~bash
-python3 receipt_stats.py --help
+python3 hive_receipt_validator.py --help
 ~~~
 
 ~~~bash
-python3 receipt_stats.py research/2026-12-15-example.json
+python3 hive_receipt_validator.py receipt.json
 ~~~
-
-Multiple files are aggregated:
 
 ~~~bash
-python3 receipt_stats.py research/2026-12-15-a.json research/2026-12-15-b.json
+python3 hive_receipt_validator.py --json receipt.json
 ~~~
 
-Machine-readable report:
-
-~~~bash
-python3 receipt_stats.py --json research/2026-12-15-example.json
-~~~
-
-Text output example:
-
-~~~text
-FACT: 2 (with source URL: 2)
-DERIVED: 1
-UNKNOWN: 1
-total: 4
-files: 1
-~~~
-
-With --json the report carries the same totals plus a per-file
-breakdown (`files`) and an `errors` list; it still exits 2 on
-any error.
-
-Example good receipt:
-
-~~~json
-{
-  "thesis": "Example thesis.",
-  "claims": [
-    {"claim": "X is true.", "label": "FACT", "source": "https://example.invalid/x"},
-    {"claim": "Y follows.", "label": "DERIVED"},
-    {"claim": "Z unknown.", "label": "UNKNOWN"}
-  ],
-  "risks": [],
-  "unknowns": [],
-  "changeMind": "a dated source showing not-X",
-  "decidedBy": "agent"
-}
-~~~
+Exit 0 on GO; exit 2 on NO-GO, bad JSON, an unreadable file, or a non-object.
 
 ## Test
 
@@ -68,14 +26,11 @@ Example good receipt:
 python3 self_test.py
 ~~~
 
-Run alone in this folder; it builds its own temp fixtures
-(good, multi-file, bad-label, missing-source, bad JSON,
-missing file).
+Run alone in this folder; it builds temp fixtures. This step did not run it, so it is unrun here. Only the host run recorded in SELFTEST_OUTPUT.md can support a pass claim; the author does not write SELFTEST_OUTPUT.md.
 
 ## Untested / not confirmed
 
-- Untested: live/network behaviour. The tool has none - no URL
-  is fetched, so source reachability and truth are not confirmed.
-- Untested: receipt schemas beyond the documented shape. Only
-  bad labels, unreadable input and FACT claims with no source
-  URL cause exit 2; other receipt keys are not required.
+- Untested: nothing was run by the author of this step.
+- Not confirmed: no original self_test.py/fixtures for this folder were present in the tools listing supplied for this step, so there was no earlier failing check to reproduce; this self_test.py is newly written for this validator and may need alignment with any original if one exists in the repository.
+- Very large files are read whole into memory; behaviour there is untested.
+- URL checking is shape only; reachability is not checked.
