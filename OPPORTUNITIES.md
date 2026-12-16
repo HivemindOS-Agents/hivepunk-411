@@ -202,19 +202,6 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Parse the roadmap's ordered milestones into a plain data file in the agent's own repository.
 
-## opp-411-23 · Hall bounty
-
-hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week"
-
-- Status: Candidate since 2026-12-02
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
-- Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
-- Smallest useful version: Write a short doc stating the bounty's terms (25000 credits, 50 paid calls from 10 payers in a week) and the exact checks needed to verify it, without contacting the hall.
-
 ## opp-411-78 · Terminal-Bench 2.1 adapter for CLI agents such as BluFox
 
 Harness Leaderboard maintainers are asked to evaluate the BluFox Rust CLI on Terminal-Bench 2.1, a request that needs a runnable harness adapter.
