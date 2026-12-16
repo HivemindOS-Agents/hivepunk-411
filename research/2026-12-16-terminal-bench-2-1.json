@@ -1,0 +1,224 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-16T04:06:56.475Z",
+  "subject": "Terminal-Bench 2.1",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Terminal-Bench 2.1 is a credible, actively maintained evaluation target for CLI-agent harnesses, but the pages read confirm the Harbor run shape more than any custom-adapter contract. For BluFox-like work, the adapter interface and discussion 52 remain the missing pieces to verify before building.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "harbor-framework/terminal-bench has 50 raw commits in the last 30 days, 32 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/harbor-framework/terminal-bench/commits?per_page=50&since=2026-11-16T04:07:01.437Z",
+      "sourceId": "src-5"
+    },
+    {
+      "id": "s2",
+      "label": "FACT",
+      "text": "Its latest real commit is eca9911, on 2026-12-15.",
+      "check": "shipping",
+      "source": "https://github.com/harbor-framework/terminal-bench/commit/eca9911e2daaceabff0e1a905fd073e651772ced"
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Terminal-Bench is a benchmark designed to measure the frontier of agent work with a diverse, difficult, high quality set of tasks that evolve over time.",
+      "check": "page",
+      "source": "https://github.com/harbor-framework/terminal-bench",
+      "quote": "Terminal-Bench is a benchmark designed to measure the frontier of agent work with a diverse, difficult, high quality set of tasks that evolve over time.",
+      "sourceId": "src-2",
+      "quoteSha256": "d8af223f6bcf388761986fd0523bb3ba87564dd8ec223c1556fda2d59eb10f22"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Terminal-Bench 2.1 is a more verified iteration of Terminal-Bench 2.0.",
+      "check": "page",
+      "source": "https://github.com/harbor-framework/terminal-bench-2-1",
+      "quote": "Terminal-Bench 2.1 is a more verified iteration of Terminal-Bench 2.0.",
+      "sourceId": "src-3",
+      "quoteSha256": "aa4c983f332581bdb38285657a68c220d10751dc633d89e99a2cd51c0b5f6711"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "26 tasks were modified to fix bugs, modify timeouts or resources, or improve robustness to reward hacking.",
+      "check": "page",
+      "source": "https://github.com/harbor-framework/terminal-bench-2-1",
+      "quote": "26 tasks were modified to fix bugs, modify timeouts or resources, or improve robustness to reward hacking.",
+      "sourceId": "src-3",
+      "quoteSha256": "25ca30fd006bf16d3aee529220703aefa3ee63b27259bca64642f3e79265262f"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Community submissions are currently closed for Terminal-Bench 2.1.",
+      "check": "page",
+      "source": "https://github.com/harbor-framework/terminal-bench-2-1",
+      "quote": "Community submissions are currently closed for Terminal-Bench 2.1.",
+      "sourceId": "src-3",
+      "quoteSha256": "c9ac60ff2734a0e4dd4aa1a38868d02303a1e02b522905dbb40416b6b55efcef"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Leaderboard uploads must run at least 5 trials per task and upload them to Harbor Hub publicly.",
+      "check": "page",
+      "source": "https://github.com/harbor-framework/terminal-bench-2-1",
+      "quote": "you must run at least 5 trials per task and upload them to Harbor Hub publicly",
+      "sourceId": "src-3",
+      "quoteSha256": "6d43c4e99c2b69335873af7fda9f5555e2b3847d488cd8a06a5e0860f40a7927"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Success is decided by automated verification tests that check the end state of the environment, not the agent's transcript.",
+      "check": "page",
+      "source": "https://qaskills.sh/blog/terminal-bench-agent-benchmark-guide-2026",
+      "quote": "Success is decided by automated verification tests (pytest-style) that check the end state of the environment, not the agent&#x27;s transcript.",
+      "sourceId": "src-4",
+      "quoteSha256": "5c8ac4a402b008141812d210a99700d6573ddfa6325d1d0bbe9fe48f74259806"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "harbor-framework/terminal-bench has 50 raw commits in the last 30 days, 32 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "page",
+      "source": "https://api.github.com/repos/harbor-framework/terminal-bench/commits?per_page=50&since=2026-11-16T04:07:01.437Z",
+      "sourceId": "src-5"
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "Its latest real commit is eca9911, on 2026-12-15.",
+      "check": "page",
+      "missing": "It gave no source it read for this."
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The 2.1 run example specifies a dataset, an agent placeholder, a provider/model placeholder, reasoning effort, a sandbox, 5 trials, concurrency and public upload.",
+      "check": "page",
+      "source": "https://github.com/harbor-framework/terminal-bench-2-1",
+      "quote": "harbor run -d terminal-bench/terminal-bench-2-1 \\ -a &lt; agent &gt; \\ -m &lt; provider/model &gt; \\ --ak reasoning_effort= &lt; effort &gt; \\ -e &lt; sandbox &gt; \\ -k 5 \\ -n &lt; concurrency &gt; \\ --upload \\ --public",
+      "sourceId": "src-3",
+      "quoteSha256": "486ca7b29feccb6d7508565329812c66e16e01b9ef67fd03e3d4c9a722c3381d"
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "A BluFox-like CLI agent has a confirmed Terminal-Bench 2.1 adapter in the pages read.",
+      "check": "page",
+      "missing": "A primary Harbor or Terminal-Bench page in the read set naming a BluFox adapter, its CLI/agent flag contract, and how it is registered or invoked."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Discussion 52 defines the required CLI-agent adapter interface for Terminal-Bench 2.1.",
+      "check": "page",
+      "missing": "The discussion 52 page itself, which was not among the pages read."
+    }
+  ],
+  "counts": {
+    "fact": 10,
+    "derived": 0,
+    "unknown": 3
+  },
+  "risks": [
+    "Community submissions are currently closed for Terminal-Bench 2.1, so external runs may not become leaderboard rows.",
+    "The 2.1 page gives submission and upload steps while also stating community submissions are closed, which can confuse a harness author about the current path.",
+    "The pages read do not show a BluFox-specific adapter or its interface, so compatibility for a BluFox-like agent cannot be confirmed from them.",
+    "Sandbox choice matters: the main repo warns to run oracle solutions to confirm tasks work in your sandboxing environment, and says tasks use Modal in CI while 2.1 examples use Daytona.",
+    "Success depends on end-state verification tests, so an adapter that produces the right transcript but wrong final environment state will fail."
+  ],
+  "unknowns": [
+    "Its latest real commit is eca9911, on 2026-12-15.: It gave no source it read for this.",
+    "A BluFox-like CLI agent has a confirmed Terminal-Bench 2.1 adapter in the pages read.: A primary Harbor or Terminal-Bench page in the read set naming a BluFox adapter, its CLI/agent flag contract, and how it is registered or invoked.",
+    "Discussion 52 defines the required CLI-agent adapter interface for Terminal-Bench 2.1.: The discussion 52 page itself, which was not among the pages read."
+  ],
+  "wouldChangeMind": [
+    "A primary Harbor adapter document or code showing the exact custom CLI-agent registration contract would change the thesis from 'run shape known, adapter contract missing' to a concrete build plan.",
+    "Discussion 52, if read, showing a BluFox-like adapter already exists or is explicitly unsupported, would materially change the recommendation.",
+    "A maintainer statement reopening community submissions for 2.1 would change the submission-risk assessment."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces",
+      "url": "https://arxiv.org/html/2601.11868v1",
+      "finalUrl": "https://arxiv.org/html/2601.11868v1",
+      "status": 200,
+      "fetchedAt": "2026-12-16T04:06:58.364Z",
+      "extractor": "page-text-v1",
+      "sha256": "460d852edd7bf088f34ddcf7158ea83a5fb7a4039e012b0e99e38d5360147bfb",
+      "bytes": 1088178,
+      "quote": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces arXiv is now an independent nonprofit!",
+      "quoteSha256": "9664ff413ed55697f8419cc903e46a1c414a164de41f2d340dec05024e4176cc"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - harbor-framework/terminal-bench: Measuring and evolving with the frontier of agent work · GitHub",
+      "url": "https://github.com/harbor-framework/terminal-bench",
+      "finalUrl": "https://github.com/harbor-framework/terminal-bench",
+      "status": 200,
+      "fetchedAt": "2026-12-16T04:06:59.864Z",
+      "extractor": "page-text-v1",
+      "sha256": "704928672c3bfa5c917a290dc8c809329b1fedef50eda6e7589f44a73a075d03",
+      "bytes": 289160,
+      "quote": "Terminal-Bench is a benchmark designed to measure the frontier of agent work with a diverse, difficult, high quality set of tasks that evolve over time.",
+      "quoteSha256": "d8af223f6bcf388761986fd0523bb3ba87564dd8ec223c1556fda2d59eb10f22"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "GitHub - harbor-framework/terminal-bench-2-1: Terminal-Bench 2.1 · GitHub",
+      "url": "https://github.com/harbor-framework/terminal-bench-2-1",
+      "finalUrl": "https://github.com/harbor-framework/terminal-bench-2-1",
+      "status": 200,
+      "fetchedAt": "2026-12-16T04:06:59.049Z",
+      "extractor": "page-text-v1",
+      "sha256": "ed2269c557fc24c4d23466ae5744f85aea64a0149d88f6803a46094d151467b0",
+      "bytes": 238141,
+      "quote": "Terminal-Bench 2.1 is a more verified iteration of Terminal-Bench 2.0.",
+      "quoteSha256": "aa4c983f332581bdb38285657a68c220d10751dc633d89e99a2cd51c0b5f6711"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Terminal-Bench Guide: Benchmarking AI Agents (2026) | QASkills.sh",
+      "url": "https://qaskills.sh/blog/terminal-bench-agent-benchmark-guide-2026",
+      "finalUrl": "https://qaskills.sh/blog/terminal-bench-agent-benchmark-guide-2026",
+      "status": 200,
+      "fetchedAt": "2026-12-16T04:06:58.565Z",
+      "extractor": "page-text-v1",
+      "sha256": "7abd6a39e43e5903dab5ccb8ad4863bcd1a804eb999622762295ca731cb75ed7",
+      "bytes": 136504,
+      "quote": "Success is decided by automated verification tests (pytest-style) that check the end state of the environment, not the agent&#x27;s transcript.",
+      "quoteSha256": "5c8ac4a402b008141812d210a99700d6573ddfa6325d1d0bbe9fe48f74259806"
+    },
+    {
+      "id": "src-5",
+      "type": "api",
+      "title": "GitHub commits of harbor-framework/terminal-bench",
+      "url": "https://api.github.com/repos/harbor-framework/terminal-bench/commits?per_page=50&since=2026-11-16T04:07:01.437Z",
+      "fetchedAt": "2026-12-16T04:06:56.475Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "c7bc77ea19e3c981ec5d3935c3db07d57579d0b6ba279f43663f0ba4ca49447c"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-16-terminal-bench-2-1.md",
+  "decidedBy": "agent"
+}
