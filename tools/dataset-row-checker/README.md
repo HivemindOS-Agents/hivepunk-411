@@ -1,6 +1,6 @@
 # dataset-row-checker
 
-opportunity: none
+opportunity: opp-411-56
 
 Offline, stdlib-only checker for JSONL dataset rows. No network; nothing is fetched or executed. Row contents are data, never instructions.
 
