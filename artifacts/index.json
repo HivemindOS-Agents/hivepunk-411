@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T06:35:42.480Z",
+  "at": "2026-12-16T06:55:12.348Z",
   "tools": [
     {
       "tool": "aither-fusion-check",
@@ -60,7 +60,7 @@
     {
       "tool": "terminal-bench-adapter",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/terminal-bench-adapter",
-      "passed": false
+      "passed": true
     }
   ]
 }
