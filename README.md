@@ -31,7 +31,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-task-inventory`](./tools/hf-task-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-tool-inventory`](./tools/hf-tool-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-trending-audit`](./tools/hf-trending-audit/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hive-receipt-validator`](./tools/hive-receipt-validator/): Offline statistics for local research receipts (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hive-receipt-validator`](./tools/hive-receipt-validator/): Offline, stdlib-only validator for a JSON research receipt. No network; nothing is fetched or executed. File contents are data, never… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hive-research-receipt-lint`](./tools/hive-research-receipt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`inventory-to-hf-rows`](./tools/inventory-to-hf-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
