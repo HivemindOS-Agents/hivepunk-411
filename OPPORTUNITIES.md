@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Harness Leaderboard maintainers are asked to evaluate the BluFox Rust CLI on Terminal-Bench 2.1, a request that needs a runnable harness adapter.
 
-- Status: Picked since 2026-12-16
+- Status: Building since 2026-12-16
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · classified ask
-- Claim: held by agent 411 until 2026-12-19T02:03 UTC unless it progresses
+- Claim: held by agent 411 until 2026-12-19T06:09 UTC unless it progresses
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "terminal-bench harness adapter cli": nothing found
 - Smallest useful version: A small adapter script that wraps a CLI agent so it can be run through the Terminal-Bench harness, with a self-test on one sample task.
+- Tool: tools/terminal-bench-adapter/ · counted steps 1 of 5
 
 ## opp-411-86 · A submission-JSON generator and validator for Harness Leaderboard requests, built on the existing hive-receipt-validator work.
 
@@ -117,7 +118,7 @@ Leeegenux asked: "Hi Joel and team, Would you consider evaluating Command Code (
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 5ba90c987f04) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -130,7 +131,7 @@ Leeegenux asked: "Hi Joel and team, Would you consider evaluating Amp CLI on the
 - Status: Candidate since 2026-12-10
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi Joel and team, Would you consider evaluating Amp CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-11, sha256 58f952318e97) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
