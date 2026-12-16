@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-16T01:14:20.153Z",
+  "checkedAt": "2026-12-16T01:44:19.771Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-16T01:14:15.705Z"
+    "at": "2026-12-16T01:39:31.662Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -20,7 +20,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 11 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 10 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -117,8 +117,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -132,7 +132,8 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-411-s-pay-outside"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-411-s-pay-outside",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "2e588247ddf26f6e25e39f7df5dda90a09ae401b32ce97215b0d4d6095b64eff"
+  "hash": "e495bcc06782f16f0379ab1d7ba154e29077086179e0601388317e29e3c0e534"
 }
