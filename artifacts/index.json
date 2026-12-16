@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T06:55:12.348Z",
+  "at": "2026-12-16T14:15:24.210Z",
   "tools": [
     {
       "tool": "aither-fusion-check",
@@ -18,6 +18,11 @@
       "passed": false
     },
     {
+      "tool": "dataset-row-checker",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-row-checker",
+      "passed": true
+    },
+    {
       "tool": "dataset-schema-infer",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-schema-infer",
       "passed": true
@@ -26,11 +31,6 @@
       "tool": "harness-request-checker",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-request-checker",
       "passed": true
-    },
-    {
-      "tool": "hf-agent-task-inventory",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-agent-task-inventory",
-      "passed": false
     },
     {
       "tool": "hf-benchmark-catalog",
