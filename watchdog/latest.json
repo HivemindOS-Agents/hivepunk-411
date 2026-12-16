@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-15T00:08:10.940Z",
+  "at": "2026-12-16T00:08:48.697Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -51,56 +51,63 @@
       "firstSeen": "2026-12-09T00:05:21.418Z"
     },
     {
-      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
-        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-15T00:08:10.940Z"
+      "id": "wd-411-D2-undelivered:build-tool",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "build-tool",
+      "detail": "Its repair of build-tool has 9 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-16T00:08:48.697Z"
     },
     {
-      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
-        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-15T00:08:10.940Z"
+      "id": "wd-411-D2-undelivered:propose",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "propose",
+      "detail": "Its repair of propose has 3 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-16T00:08:48.697Z"
     },
     {
-      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-benchmark-catalog",
       "check": "D13",
       "name": "receipt_or_link_false",
       "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-benchmark-catalog",
       "detail": "ARTIFACTS.md calls it live; it answered 429.",
       "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-benchmark-catalog",
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
       ],
-      "firstSeen": "2026-12-15T00:08:10.940Z"
+      "firstSeen": "2026-12-16T00:08:48.697Z"
     },
     {
-      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-schema-infer",
       "check": "D13",
       "name": "receipt_or_link_false",
       "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-schema-infer",
       "detail": "ARTIFACTS.md calls it live; it answered 429.",
       "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-schema-infer",
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
       ],
-      "firstSeen": "2026-12-15T00:08:10.940Z"
+      "firstSeen": "2026-12-16T00:08:48.697Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
+      "check": "D13",
+      "name": "receipt_or_link_false",
+      "severity": "report",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
+      "detail": "ARTIFACTS.md calls it live; it answered 429.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
+      ],
+      "firstSeen": "2026-12-16T00:08:48.697Z"
     },
     {
       "id": "wd-411-D14-repo",
@@ -130,27 +137,45 @@
       "id": "wd-411-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
-      "severity": "repair",
+      "severity": "report",
       "subject": "its steps",
-      "detail": "29 steps in the last 48 hours handed the rest of the work to the owner, 11 with no host play in the hour after. The newest: \"Left for owner: review host self-test result for dataset-row-checker\".",
+      "detail": "20 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check the host self-test result\".",
       "evidence": [
-        "step 2026-12-14T21:55Z",
-        "step 2026-12-14T19:41Z",
-        "step 2026-12-14T17:11Z",
-        "step 2026-12-14T15:00Z"
+        "step 2026-12-15T19:21Z",
+        "step 2026-12-15T19:09Z",
+        "step 2026-12-15T18:56Z",
+        "step 2026-12-15T16:08Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-411-D2-undelivered:pay-outside",
-      "check": "D2",
-      "subject": "pay-outside",
-      "firstSeen": "2026-12-12T00:15:37.663Z"
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "firstSeen": "2026-12-15T00:08:10.940Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
+      "firstSeen": "2026-12-15T00:08:10.940Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
+      "firstSeen": "2026-12-15T00:08:10.940Z"
+    },
+    {
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-jsonl-normalize",
+      "firstSeen": "2026-12-15T00:08:10.940Z"
     }
   ],
-  "said": "8 found",
-  "requests": 25,
-  "elapsedMs": 2843
+  "said": "9 found",
+  "requests": 26,
+  "elapsedMs": 2897
 }
