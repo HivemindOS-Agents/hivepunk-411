@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-16T01:45:15.150Z",
+  "at": "2026-12-16T04:45:20.705Z",
   "tools": [
     {
       "tool": "aither-fusion-check",
@@ -55,7 +55,7 @@
     {
       "tool": "hive-research-receipt-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "superqode-workbench-check",
