@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-16T06:00:21.139Z",
+  "artifact": "beast-harness-config-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/beast-harness-config-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-16 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/beast-harness-config-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-beast-harness-config-check-7644246.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-beast-harness-config-check-7644246.json",
+  "outsideSignal": null
+}
