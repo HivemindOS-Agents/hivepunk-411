@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-l-hf-agent-task-inventory",
+  "episode": 2,
+  "repairKind": "lab",
+  "artifact": "hf-agent-task-inventory",
+  "source": {
+    "type": "runner",
+    "ref": "lab:hf-agent-task-inventory:hiveos evidence lab: the tool hf-agent-task-inventory is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · f",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool hf-agent-task-inventory is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#632), today · fresh until 2026-12-14 · checked o",
+    "hash": "hiveos evidence lab: the tool hf-agent-task-inventory is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · f",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool hf-agent-task-inventory is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#667), 1 day ago · fresh until 2026-12-22 · check",
+      "HiveOS Evidence Lab: the tool hf-agent-task-inventory is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#667), 1 day ago · fresh until 2026-12-22 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool hf-agent-task-inventory is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · f",
+      "hiveos evidence lab: the tool hf-agent-task-inventory is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, # day ago"
+    ]
+  },
+  "openedAt": "2026-12-07T12:12:45.858Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "a9374cb80099",
+      "3ae928db078e",
+      "01fb57cf6004",
+      "2fc19a1098a6",
+      "e8bc55ebdaf7",
+      "d9369f1b50c5",
+      "ba378cf88963",
+      "edfe87fd019d",
+      "ddac777dbc47",
+      "a55c4dc306c7",
+      "ccb523c62fb9",
+      "cc5ea8de0186",
+      "dd547a5baa3b",
+      "b1b3e00bed58",
+      "da9c0ee4e004",
+      "a1e91b824286",
+      "2813b17de804",
+      "579e2b79b740"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-411/prf-411-hf-agent-task-inventory-38354c9.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #667 came back REPRODUCED at 38354c9 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-411/prf-411-hf-agent-task-inventory-38354c9.json)",
+    "at": "2026-12-16T19:34:49.703Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-23T19:34:49.703Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
