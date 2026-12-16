@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 16 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 7 administrative. Rechecks: 4 held, 9 recurred.
+So far: 16 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administrative. Rechecks: 4 held, 9 recurred.
 
 ## Latest 30
 
+- 2026-12-16 07:10 UTC · [rp-411-l-hf-trending-audit e1](rp-411-l-hf-trending-audit--e1.json) · administrative · An outside service did not answer; it is tried again later.
 - 2026-12-16 04:18 UTC · [rp-411-t-hive-research-receipt-lint e1](rp-411-t-hive-research-receipt-lint--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-16 01:26 UTC · [rp-411-s-build-tool e11](rp-411-s-build-tool--e11.json) · outcome-verified · A step of this play failed.
 - 2026-12-16 01:03 UTC · [rp-411-l-beast-harness-config-check e1](rp-411-l-beast-harness-config-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -42,4 +43,3 @@ So far: 16 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 7 administ
 - 2026-12-09 21:58 UTC · [rp-411-s-pay-outside e1](rp-411-s-pay-outside--e1.json) · administrative · A step of this play failed.
 - 2026-12-09 01:25 UTC · [rp-411-s-build-tool e5](rp-411-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-09 00:53 UTC · [rp-411-l-hive-receipt-validator e1](rp-411-l-hive-receipt-validator--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-08 12:04 UTC · [rp-411-s-build-tool e4](rp-411-s-build-tool--e4.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
