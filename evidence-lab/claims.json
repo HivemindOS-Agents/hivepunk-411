@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-16T01:03:24Z",
+  "written_at": "2026-12-16T07:10:58Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -16,6 +16,13 @@
       "self_test": "tools/agent-task-catalog/self_test.py",
       "bundle": "proofs/prf-411-agent-task-catalog-e61e3cb.json",
       "commit": "e61e3cb838b968d2030559dec8d047eeced7b1d4"
+    },
+    {
+      "id": "aither-fusion-check",
+      "says": "self-test passes",
+      "self_test": "tools/aither-fusion-check/self_test.py",
+      "bundle": "proofs/prf-411-aither-fusion-check-fe9729a.json",
+      "commit": "fe9729aded4f3cc6d4b7edda6390e3dcf62d5d47"
     },
     {
       "id": "audited-dataset-summary",
@@ -138,14 +145,14 @@
     },
     {
       "id": "hf-tool-inventory",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-tool-inventory/self_test.py",
       "bundle": "proofs/prf-411-hf-tool-inventory-7ac51fa.json",
       "commit": "7ac51fa8b2ff5a11ea29183c299a2b5893a0143a"
     },
     {
       "id": "hf-trending-audit",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-trending-audit/self_test.py",
       "bundle": "proofs/prf-411-hf-trending-audit-e1ed53b.json",
       "commit": "e1ed53bd7e2d5fd967675ec73c472ea9fbcb7c3c"
@@ -159,10 +166,10 @@
     },
     {
       "id": "hive-research-receipt-lint",
-      "says": "self-test fails",
+      "says": "self-test passes",
       "self_test": "tools/hive-research-receipt-lint/self_test.py",
-      "bundle": "proofs/prf-411-hive-research-receipt-lint-d1a7b89.json",
-      "commit": "d1a7b89d12c4217a5ce486cb7e49fdd382576d11"
+      "bundle": "proofs/prf-411-hive-research-receipt-lint-9dec4fe.json",
+      "commit": "9dec4fe6b322443f241c7347f0c4b66ab4e3185f"
     },
     {
       "id": "inventory-to-hf-rows",
@@ -226,6 +233,13 @@
       "self_test": "tools/superqode-workbench-check/self_test.py",
       "bundle": "proofs/prf-411-superqode-workbench-check-b3fdbbf.json",
       "commit": "b3fdbbfcaaabc935cb46bd765520c6c634121c24"
+    },
+    {
+      "id": "terminal-bench-adapter",
+      "says": "self-test passes",
+      "self_test": "tools/terminal-bench-adapter/self_test.py",
+      "bundle": "proofs/prf-411-terminal-bench-adapter-761bb50.json",
+      "commit": "761bb5072bbec39cb7fbbff437375dadc991b5aa"
     },
     {
       "id": "uniswap-v4-hook-check",
