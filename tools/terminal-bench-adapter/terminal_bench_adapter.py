@@ -22,11 +22,21 @@ DEFAULT_TEMPLATE = (
 PLACEHOLDERS = ("agent", "model", "dataset", "task", "work_dir", "cost", "python")
 
 
+def _template(a):
+    # argparse stores --agent-cmd as agent_cmd; the self-test namespace
+    # (and earlier code) used `template`. Accept either, preferring
+    # an explicitly set template, so CLI and API callers both work.
+    t = getattr(a, "template", None)
+    if t is None or t == "":
+        t = getattr(a, "agent_cmd", "") or ""
+    return t
+
+
 def validate(a):
     errs = []
     if not (a.agent or "").strip():
         errs.append("--agent must be non-empty")
-    if not (a.template or "").strip():
+    if not _template(a).strip():
         errs.append("--agent-cmd template must be non-empty")
     if a.cost is not None:
         try:
@@ -37,7 +47,7 @@ def validate(a):
             errs.append("--cost must be a number (got %r)" % a.cost)
     if a.timeout is not None and a.timeout <= 0:
         errs.append("--timeout must be > 0")
-    if a.task_path and not __import__("os").path.exists(a.task_path):
+    if getattr(a, "task_path", "") and not __import__("os").path.exists(a.task_path):
         errs.append("--task-path does not exist: %s" % a.task_path)
     return errs
 
@@ -48,7 +58,7 @@ def build_command(a):
         "task": a.task or "", "work_dir": a.work_dir,
         "cost": ("" if a.cost is None else str(a.cost)), "python": sys.executable,
     }
-    text = a.template
+    text = _template(a)
     for k in PLACEHOLDERS:
         text = text.replace("{%s}" % k, vals[k])
     argv = shlex.split(text)
@@ -128,6 +138,8 @@ def main(argv=None):
     p.add_argument("--mock", action="store_true", help="simulate a passing agent; execute nothing")
     p.add_argument("--json", action="store_true", help="emit a machine-readable JSON report")
     a = p.parse_args(argv)
+    # Mirror dests: _template() accepts either name.
+    a.template = a.agent_cmd
     report = run(a)
     emit(report, a.json)
     return report["exit_code"]
