@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-33 tools, each with its own folder under `tools/`.
+34 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -30,7 +30,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-rows-diff`](./tools/hf-rows-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-task-inventory`](./tools/hf-task-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-tool-inventory`](./tools/hf-tool-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hf-trending-audit`](./tools/hf-trending-audit/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-trending-audit`](./tools/hf-trending-audit/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): Offline statistics for local research receipts (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hive-research-receipt-lint`](./tools/hive-research-receipt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`inventory-to-hf-rows`](./tools/inventory-to-hf-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -42,6 +42,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`receipt-to-dataset-pipeline`](./tools/receipt-to-dataset-pipeline/): Builds a deterministic dataset.jsonl from a directory of (has a self-test; canonical artifact: this folder at its newest commit)
 - [`sha256-manifest-check`](./tools/sha256-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`superqode-workbench-check`](./tools/superqode-workbench-check/): Offline check for a SuperQode Workbench submission, from (self-test passes; canonical artifact: this folder at its newest commit)
+- [`terminal-bench-adapter`](./tools/terminal-bench-adapter/): opportunity: opp-411-78 (ask: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52) (self-test fails; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
