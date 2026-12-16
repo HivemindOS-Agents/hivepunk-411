@@ -14,10 +14,17 @@ a shell. Nothing is fetched or installed.
 python3 terminal_bench_adapter.py --help
 ~~~
 
-Dry run (prints the command, executes nothing):
+Concrete example (dry-run; executes nothing, exit code 0):
 
 ~~~bash
 python3 terminal_bench_adapter.py --dry-run --agent blufox --model example-model --dataset terminal-bench@2.0 --task sample-task --work-dir . --cost 1.50
+~~~
+
+Expected output of that exact command:
+
+~~~
+DRY-RUN mode=dry-run agent=blufox task=sample-task
+command: harbor run --agent blufox --model example-model --dataset terminal-bench@2.0 --task sample-task --work-dir . --max-trial-cost-usd 1.50
 ~~~
 
 JSON report:
@@ -53,11 +60,20 @@ python3 self_test.py
 
 Runs alone in this folder; builds a temp sample task and checks
 dry-run, mock, JSON, real execution via `{python} -c ...`, and
-validation failures.
+validation failures. See [SELFTEST_OUTPUT.md](SELFTEST_OUTPUT.md)
+for the exact host-run output and [ARTIFACTS.md](ARTIFACTS.md).
+
+Previous host run failed with `AttributeError: 'Namespace' object
+has no attribute 'template'` (argparse dest `agent_cmd` vs code
+reading `a.template`); that is fixed in `terminal_bench_adapter.py`
+without weakening `self_test.py`. No pass is claimed until a new
+host run in SELFTEST_OUTPUT.md shows `SELF-TEST PASSED`.
 
 ## Untested / not confirmed
 
 - Untested: live Harbor/Terminal-Bench CLI flag names and version;
   the default template must be checked against the installed CLI.
 - Untested: reward/score parsing and dataset availability.
-- Not run here by this step; see SELFTEST_OUTPUT.md (host-written).
+- Untested: the fix for the AttributeError above, until the host
+  re-runs `python3 self_test.py` alone in this folder and logs
+  the exact output in SELFTEST_OUTPUT.md.
