@@ -1,0 +1,57 @@
+{
+  "step": "own-proposal-20261216T050221Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step was recorded as skipped and its final output states nothing was proposed. The trace shows only a user lookup and a 404 repo lookup, with no POST opening an issue.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g73cee961",
+      "host": "api.github.com",
+      "observed": "GET /repos/harness-hub/harness-leaderboard",
+      "result": "404: Not Found",
+      "evidence": "t2"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 210,
+      "at": "2026-12-16T05:02:24.737Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/harness-hub/harness-leaderboard",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+      "ms": 122,
+      "at": "2026-12-16T05:02:32.246Z"
+    }
+  ],
+  "at": "2026-12-16T05:02:40.132Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:own-proposal-20261216T050221Z:2026-12-16T05:02:40.132Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
