@@ -1,7 +1,12 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T19:35:14.038Z",
+  "at": "2026-12-16T01:45:15.150Z",
   "tools": [
+    {
+      "tool": "aither-fusion-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/aither-fusion-check",
+      "passed": true
+    },
     {
       "tool": "beast-harness-config-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/beast-harness-config-check",
@@ -35,11 +40,6 @@
     {
       "tool": "hf-dataset-export",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
-      "passed": true
-    },
-    {
-      "tool": "hf-tool-inventory",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-tool-inventory",
       "passed": true
     },
     {
