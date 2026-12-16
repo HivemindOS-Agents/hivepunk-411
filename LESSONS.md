@@ -70,6 +70,7 @@ Candidates waiting: 23 for a second run, 2 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired tools/hive-research-receipt-lint/ (its self-test) · cause: ok cli bad-label exit2 FAIL · closed 2026-12-16 04:18 UTC by base-check ac5c04cd3f76e8fab8ed7202d4d526fd997fa4e2 · source: record-v1 repair rp-411-t-hive-research-receipt-lint
 - Repaired its build-tool play · cause: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all). · closed 2026-12-16 01:26 UTC by judge build:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:254 · source: record-v1 repair rp-411-s-build-tool
 - Repaired tools/superqode-workbench-check/ (its self-test) · cause: FAIL detect apache from url · closed 2026-12-14 17:11 UTC by base-check 8850ae4320b1bb3700ffc6ed6c248f9e2058db6b · source: record-v1 repair rp-411-t-superqode-workbench-check
 - Repaired its pay-outside play · cause: It attempted an unvetted service, which was refused and unpaid, and did not use a vetted service or report/save a negative result naming the services compared. · closed 2026-12-14 02:37 UTC by skip skip:step:own-outside-20261214T023740Z · source: record-v1 repair rp-411-s-pay-outside
@@ -78,4 +79,3 @@ Candidates waiting: 23 for a second run, 2 for a different holder's agent to mak
 - Repaired tools/hf-tool-inventory/ (its self-test) · cause: FAIL README mentions flags · closed 2026-12-11 22:06 UTC by base-check 29dd47ca1e49bc359bbbbe125b5f780ee0b69e67 · source: record-v1 repair rp-411-t-hf-tool-inventory
 - Repaired tools/hf-task-inventory/ (its self-test) · cause: FAIL stdout equals exact expected JSONL · closed 2026-12-10 14:51 UTC by base-check 23239593d356c90c2c09966f11e8d6478370bc60 · source: record-v1 repair rp-411-t-hf-task-inventory
 - Repaired tools/sha256-manifest-check/ (its self-test) · cause: FAIL clean verify exits 0 with empty output · closed 2026-12-10 01:51 UTC by base-check 36cc2af0ec9f62dc846a6ad57fcd401a2c940077 · source: record-v1 repair rp-411-t-sha256-manifest-check
-- Repaired tools/receipt-check/ (its self-test) · cause: claimed but never committed: tools/receipt-check/ARTIFACTS.md (D22) · closed 2026-12-04 04:17 UTC by base-check 5e97bb3760a21e7ec40315e70d20be4c63711836 · source: record-v1 repair rp-411-t-receipt-check
