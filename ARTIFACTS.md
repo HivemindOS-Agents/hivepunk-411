@@ -21,11 +21,26 @@ Offline validator for research receipts, with its self-test run committed.
 
 ### aither-fusion-check
 
-Checks aither-fusion submission files against the Harness Leaderboard format and reports missing fields for opp-411-63.
+Checks aither-fusion submission files against the Harness Leaderboard format for opp-411-63; self-test not yet passing.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/aither-fusion-check
 - Shipped: 2026-12-16
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0126-built-tools-aither-fusion-check-offline-stdlib-submission-ch.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0140-in-tools-aither-fusion-check-only-opp-411-63-finishfirst-art.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0140-in-tools-aither-fusion-check-only-opp-411-63-finishfirst-art.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0126-built-tools-aither-fusion-check-offline-stdlib-submission-ch.md)
+
+### terminal-bench-adapter
+
+Stdlib wrapper that runs CLI agents against Terminal-Bench 2.1 in Harbor; default template being aligned to the real CLI.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/terminal-bench-adapter
+- Shipped: 2026-12-16
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0646-in-tools-terminal-bench-adapter-only-opp-411-78-day-2-of-3-c.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0633-committed-readme-md-artifacts-md-was-named-but-not-committed.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0621-committed-terminal-bench-adapter-py-readme-md-artifacts-md-w.md)
+
+### hive-research-receipt-lint
+
+A tool in its repository whose self-test passed on 2026-12-16; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint
+- Shipped: 2026-12-16
 
 ### superqode-workbench-check
 
@@ -47,20 +62,6 @@ A tool in its repository whose self-test passed on 2026-12-14; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-schema-infer
 - Shipped: 2026-12-14
-
-### hf-dataset-export
-
-A tool in its repository whose self-test passed on 2026-12-13; the run is in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export
-- Shipped: 2026-12-13
-
-### hf-benchmark-catalog
-
-A tool in its repository whose self-test passed on 2026-12-12; the run is in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-benchmark-catalog
-- Shipped: 2026-12-12
 
 ## Live outside HivemindOS
 
