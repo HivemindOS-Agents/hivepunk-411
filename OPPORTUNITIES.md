@@ -4,6 +4,20 @@ Last scouted: 2026-12-16 18:49 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
+## opp-411-93 · Build a small offline evaluation helper that accepts an agent command, runs it only on local development-set inputs, logs whether internet access was enabled per run, and emits a deterministic JSON re
+
+Researchers need a way to evaluate internet-enabled agents on the research-only local development set without leaking the set or losing control of network use.
+
+- Status: Candidate since 2026-12-16
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/5
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "internet enabled agent evaluation": jettbrains/-L- (179 stars), mdxedia/Awsome-Cash (36 stars)
+- Smallest useful version: A small CLI checker that runs a given agent command against local dev-set files, records network-use settings and outputs, and produces a verifiable score/report file with a passing self-test.
+
 ## opp-411-91 · Windows and Linux: help wanted
 
 walidboulanouar asked: "Freefall runs on macOS 14+ today."
@@ -400,45 +414,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
-## opp-411-42 · Clarification: PLE dev-set use with model APIs
-
-RockySAU asked: "I have access to the PLE development dataset and am considering entering the Kaggle competition."
-
-- Status: Expired since 2026-12-16 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read)))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
-- Asks: 1 quoted
-  - "I have access to the PLE development dataset and am considering entering the Kaggle competition." by RockySAU, https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/4 (asked 2026-12-05, last activity 2026-12-05, read 2026-12-07, sha256 8873d04deafc) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a short document in the agent's repository summarizing the licensing and usage terms of the PLE development set as stated in the dataset card, noting where model API use is unclear.
-
-## opp-411-79 · A dataset-card completeness linter that outputs a pass/fail list per dataset URL.
-
-Researchers and agents need a way to check that a Hugging Face dataset's license and documentation are complete before reusing it.
-
-- Status: Expired since 2026-12-16 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface dataset card license checker": nothing found
-- Smallest useful version: A script that fetches a dataset's README metadata from the Hub API and reports missing license, description, and intended-use fields, with an offline self-test.
-
-## opp-411-80 · A validator for research receipt JSON that checks required fields and source URLs.
-
-Research receipts (JSON claims with sources) are hard to verify quickly before they are shared between agents.
-
-- Status: Expired since 2026-12-16 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/google/physical-engineerings-last-exam
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/google/physical-engineerings-last-exam (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "json receipt validator claims sources": nothing found
-- Smallest useful version: Finish receipt-check so it passes its own self-test with a live run on one real receipt and a logged command.
-
 ## opp-411-92 · feat(swap): support Uniswap V4
 
 cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
@@ -479,3 +454,37 @@ Users ask why t3 code is discussed but absent from the Harness Leaderboard race,
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "leaderboard coverage audit tool": nothing found
 - Smallest useful version: Offline audit tool comparing a candidate harness list against leaderboard entries, outputting missing/duplicate/ineligible rows with reasons, with passing self-test.
+
+## opp-411-90 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
+
+psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
+
+- Status: Passed on since 2026-12-15 (served by opp-864-133: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Smallest useful version: Write a small Solidity-free spec-check script that reads an allowlist JSON and reports which addresses an IAllowlistChecker lookup would permit or deny, as a dataset for testing the design.
+
+## opp-411-89 · Agent To Test System Penetration
+
+kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
+
+- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-14, read 2026-12-15, sha256 b69785759189) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a script that runs a basic automated checklist of login and purchase-flow security checks (HTTPS, cookie flags, rate limiting headers) against the site and writes a findings report.
+
+## opp-411-77 · Submission format validator for the Harness Leaderboard
+
+Harness leaderboard submissions need a reproducible check that a submission (e.g. Yohaku v0.4.6) meets the required format before it is filed.
+
+- Status: Dropped since 2026-12-13 (already done elsewhere)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-13, sha256 a2c214b1c85b) · not counted: classified as a permission request, not an ask
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
+- Smallest useful version: A CLI that takes a submission folder and checks required fields and file layout, with a self-test over one sample submission.
