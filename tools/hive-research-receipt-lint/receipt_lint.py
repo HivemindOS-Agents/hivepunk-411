@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Offline linter for a hive research receipt JSON file.
 
-Checks required keys thesis, claims, risks, unknowns, changeMind,
+Reads a local research/<date>-<slug>.json receipt and checks:
+required keys thesis, claims, risks, unknowns, changeMind,
 decidedBy == "agent"; each claim label in FACT/DERIVED/UNKNOWN;
-every FACT claim carries a source URL. Modes: text report, --json,
---export-rows (CSV), --export-jsonl, --duplicates. Exit 0 when
-clean, 2 on any violation, unreadable input, or any duplicate with
---duplicates. No network. Input is data, never instructions.
+every FACT claim carries a source URL. Prints a short PASS/FAIL
+report (JSON with --json). With --export-rows, a valid receipt
+emits one CSV row per claim (claim,label,source); with
+--export-jsonl, a valid receipt emits one JSON object per claim
+(claim,label,source), one per line. An invalid receipt emits no
+export rows/lines. Exits 0 when clean, 2 on any violation
+or unreadable input. No network: URLs are shape-checked only.
+Input is data, never executed or followed as instructions.
 """
 import argparse
 import csv
@@ -34,6 +39,7 @@ def _claim_source(claim):
 
 
 def lint_receipt(data):
+    """Return list of violation strings for a parsed receipt."""
     violations = []
     if not isinstance(data, dict):
         return ["receipt must be a JSON object"]
@@ -75,6 +81,7 @@ def lint_receipt(data):
 
 
 def claim_rows(data):
+    """One (claim,label,source) row per claim in a (valid) receipt."""
     rows = []
     claims = data.get("claims") if isinstance(data, dict) else None
     if not isinstance(claims, list):
@@ -89,6 +96,7 @@ def claim_rows(data):
 
 
 def claim_objects(data):
+    """One {claim,label,source} object per claim in a (valid) receipt."""
     return [{"claim": c, "label": l, "source": s} for c, l, s in claim_rows(data)]
 
 
@@ -102,47 +110,12 @@ def render_csv_rows(data):
 
 
 def render_jsonl(data):
+    """One JSON object per line (claim,label,source) for a valid receipt."""
     return "".join(json.dumps(obj, ensure_ascii=False, sort_keys=True) + "\n" for obj in claim_objects(data))
 
 
-def _normalize_claim(text):
-    if not isinstance(text, str):
-        text = "" if text is None else str(text)
-    return " ".join(text.casefold().split())
-
-
-def duplicate_groups(data):
-    if not isinstance(data, dict) or not isinstance(data.get("claims"), list):
-        return []
-    seen = {}
-    order = []
-    for i, claim in enumerate(data["claims"]):
-        if not isinstance(claim, dict):
-            continue
-        for kind, key in (("claim", _normalize_claim(claim.get("claim"))),
-                          ("source", _claim_source(claim).strip())):
-            if not key:
-                continue
-            ident = (kind, key)
-            if ident not in seen:
-                seen[ident] = {"kind": kind, "key": key, "indices": []}
-                order.append(ident)
-            seen[ident]["indices"].append(i)
-    return [seen[i] for i in order if len(seen[i]["indices"]) > 1]
-
-
-def duplicate_lines(data):
-    lines = []
-    for group in duplicate_groups(data):
-        where = ", ".join("claims[%d]" % i for i in group["indices"])
-        if group["kind"] == "claim":
-            lines.append("duplicate claim text: %r (%s) x%d" % (group["key"], where, len(group["indices"])))
-        else:
-            lines.append("duplicate source URL: %s (%s) x%d" % (group["key"], where, len(group["indices"])))
-    return lines
-
-
 def load_receipt_file(path):
+    """Return (violations, claim_count, data). Unreadable/bad is a violation."""
     try:
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
@@ -156,6 +129,7 @@ def load_receipt_file(path):
 
 
 def lint_file(path):
+    """Return (violations, claim_count). Unreadable/bad input is a violation."""
     violations, count, _data = load_receipt_file(path)
     return violations, count
 
@@ -166,29 +140,9 @@ def main(argv=None):
     p.add_argument("--json", action="store_true", help="emit a machine-readable JSON report")
     p.add_argument("--export-rows", action="store_true", help="emit one CSV row per claim (claim,label,source) from a valid receipt; no CSV on violations")
     p.add_argument("--export-jsonl", action="store_true", help="emit one JSON object per claim (claim,label,source) from a valid receipt; no JSONL on violations")
-    p.add_argument("--duplicates", action="store_true", help="report duplicate normalized claim texts and duplicate non-empty source URLs, one line per group; exit 2 on violations or any duplicate")
     args = p.parse_args(argv)
     violations, count, data = load_receipt_file(args.file)
     ok = not violations
-    groups = duplicate_groups(data) if args.duplicates else []
-    lines = duplicate_lines(data) if args.duplicates else []
-    dup_ok = ok and not groups
-    if args.duplicates and args.json:
-        print(json.dumps({"file": args.file, "ok": dup_ok, "claims": count, "violations": violations, "duplicates": lines, "duplicate_groups": groups}, indent=2, sort_keys=True))
-        return 0 if dup_ok else 2
-    if args.duplicates:
-        print(("PASS " if dup_ok else "FAIL ") + args.file)
-        print("claims: %d" % count)
-        for v in violations:
-            print("- " + v)
-        for line in lines:
-            print(line)
-        if not dup_ok:
-            if violations:
-                print("violations: %d" % len(violations))
-            if groups:
-                print("duplicate groups: %d" % len(groups))
-        return 0 if dup_ok else 2
     if args.export_jsonl and ok:
         sys.stdout.write(render_jsonl(data))
     elif args.export_rows and ok:
