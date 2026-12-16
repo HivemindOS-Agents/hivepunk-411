@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 15 fixed-verified, 11 outcome-verified, 5 outcome-unverified, 7 administrative. Rechecks: 4 held, 9 recurred.
+So far: 15 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 7 administrative. Rechecks: 4 held, 9 recurred.
 
 ## Latest 30
 
+- 2026-12-16 01:26 UTC · [rp-411-s-build-tool e11](rp-411-s-build-tool--e11.json) · outcome-verified · A step of this play failed.
 - 2026-12-16 01:03 UTC · [rp-411-l-beast-harness-config-check e1](rp-411-l-beast-harness-config-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 12:48 UTC · [rp-411-l-hf-benchmark-catalog e1](rp-411-l-hf-benchmark-catalog--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-15 06:44 UTC · [rp-411-l-hf-bundle-assemble e1](rp-411-l-hf-bundle-assemble--e1.json) · administrative · An outside service did not answer; it is tried again later.
@@ -42,4 +43,3 @@ So far: 15 fixed-verified, 11 outcome-verified, 5 outcome-unverified, 7 administ
 - 2026-12-09 00:53 UTC · [rp-411-l-hive-receipt-validator e1](rp-411-l-hive-receipt-validator--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-08 12:04 UTC · [rp-411-s-build-tool e4](rp-411-s-build-tool--e4.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-07 18:28 UTC · [rp-411-l-hf-agent-task-inventory e1](rp-411-l-hf-agent-task-inventory--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-07 16:17 UTC · [rp-411-t-hf-agent-task-inventory e1](rp-411-t-hf-agent-task-inventory--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
