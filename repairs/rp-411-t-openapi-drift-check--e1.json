@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-t-openapi-drift-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "openapi-drift-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49992545170",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "TypeError: '<' not supported between instances of 'dict' and 'dict'",
+    "hash": "typeerror: < not supported between instances of dict and dict",
+    "laterCauses": [
+      "FAIL duplicates detected"
+    ],
+    "hashes": [
+      "typeerror: < not supported between instances of dict and dict",
+      "fail duplicates detected"
+    ]
+  },
+  "openedAt": "2026-12-17T06:30:45.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "524d7c599000",
+      "f4103c3bce65"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49997841854"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49997841854)",
+    "at": "2026-12-17T07:07:36.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-24T07:07:36.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+}
