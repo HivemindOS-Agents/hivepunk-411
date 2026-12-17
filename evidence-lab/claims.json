@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-17T01:44:54Z",
+  "written_at": "2026-12-17T07:49:51Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -21,8 +21,8 @@
       "id": "aither-fusion-check",
       "says": "self-test passes",
       "self_test": "tools/aither-fusion-check/self_test.py",
-      "bundle": "proofs/prf-411-aither-fusion-check-4eb6cd0.json",
-      "commit": "4eb6cd0f0c1acf51c2e364ee53ecd4024132a238"
+      "bundle": "proofs/prf-411-aither-fusion-check-e00171e.json",
+      "commit": "e00171e64357e1fd43a27894a4df36b98b671428"
     },
     {
       "id": "audited-dataset-summary",
@@ -117,7 +117,7 @@
     },
     {
       "id": "hf-dataset-export",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-dataset-export/self_test.py",
       "bundle": "proofs/prf-411-hf-dataset-export-6bf5f9b.json",
       "commit": "6bf5f9be68dc398f6fc15c0c213890c12df63ccd"
@@ -184,6 +184,13 @@
       "self_test": "tools/markdown-link-check/self_test.py",
       "bundle": "proofs/prf-411-markdown-link-check-1f358c7.json",
       "commit": "1f358c7a7e196f72c5fd2567afee08e035e5d380"
+    },
+    {
+      "id": "openapi-drift-check",
+      "says": "self-test passes",
+      "self_test": "tools/openapi-drift-check/self_test.py",
+      "bundle": "proofs/prf-411-openapi-drift-check-ea8611c.json",
+      "commit": "ea8611cf695a771d68db08d0ca55b8037e0ccc3a"
     },
     {
       "id": "qwen-backlog-check",
