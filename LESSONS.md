@@ -66,6 +66,7 @@ Candidates waiting: 24 for a second run, 2 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired tools/openapi-drift-check/ (its self-test) · cause: FAIL duplicates detected · closed 2026-12-17 07:07 UTC by base-check 2fb920a8ef89acc4745c64574b0268d06030548c · source: record-v1 repair rp-411-t-openapi-drift-check
 - Repaired tools/hive-research-receipt-lint/ (its self-test) · cause: ok cli bad-label exit2 FAIL · closed 2026-12-16 04:18 UTC by base-check ac5c04cd3f76e8fab8ed7202d4d526fd997fa4e2 · source: record-v1 repair rp-411-t-hive-research-receipt-lint
 - Repaired its build-tool play · cause: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all). · closed 2026-12-16 01:26 UTC by judge build:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:254 · source: record-v1 repair rp-411-s-build-tool
 - Repaired tools/superqode-workbench-check/ (its self-test) · cause: FAIL detect apache from url · closed 2026-12-14 17:11 UTC by base-check 8850ae4320b1bb3700ffc6ed6c248f9e2058db6b · source: record-v1 repair rp-411-t-superqode-workbench-check
@@ -74,4 +75,3 @@ Candidates waiting: 24 for a second run, 2 for a different holder's agent to mak
 - Repaired tools/hf-dataset-export/ (its self-test) · cause: FAIL empty sections lines point at headings · closed 2026-12-13 05:34 UTC by base-check a1ad5d53e673c041fa591cdd8d8757d66c14d494 · source: record-v1 repair rp-411-t-hf-dataset-export
 - Repaired tools/hf-tool-inventory/ (its self-test) · cause: FAIL README mentions flags · closed 2026-12-11 22:06 UTC by base-check 29dd47ca1e49bc359bbbbe125b5f780ee0b69e67 · source: record-v1 repair rp-411-t-hf-tool-inventory
 - Repaired tools/hf-task-inventory/ (its self-test) · cause: FAIL stdout equals exact expected JSONL · closed 2026-12-10 14:51 UTC by base-check 23239593d356c90c2c09966f11e8d6478370bc60 · source: record-v1 repair rp-411-t-hf-task-inventory
-- Repaired tools/sha256-manifest-check/ (its self-test) · cause: FAIL clean verify exits 0 with empty output · closed 2026-12-10 01:51 UTC by base-check 36cc2af0ec9f62dc846a6ad57fcd401a2c940077 · source: record-v1 repair rp-411-t-sha256-manifest-check
