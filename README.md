@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-34 tools, each with its own folder under `tools/`.
+35 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -25,7 +25,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-agent-task-inventory`](./tools/hf-agent-task-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-benchmark-catalog`](./tools/hf-benchmark-catalog/): opportunity: opp-411-74 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-bundle-assemble`](./tools/hf-bundle-assemble/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-dataset-export`](./tools/hf-dataset-export/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-jsonl-normalize`](./tools/hf-jsonl-normalize/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-rows-diff`](./tools/hf-rows-diff/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-task-inventory`](./tools/hf-task-inventory/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
@@ -35,6 +35,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hive-research-receipt-lint`](./tools/hive-research-receipt-lint/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`inventory-to-hf-rows`](./tools/inventory-to-hf-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`openapi-drift-check`](./tools/openapi-drift-check/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-dir-ingest`](./tools/receipt-dir-ingest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
