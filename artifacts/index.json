@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T01:24:47.437Z",
+  "at": "2026-12-17T06:44:44.501Z",
   "tools": [
     {
       "tool": "aither-fusion-check",
@@ -33,11 +33,6 @@
       "passed": true
     },
     {
-      "tool": "hf-dataset-export",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-dataset-export",
-      "passed": true
-    },
-    {
       "tool": "hf-trending-audit",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit",
       "passed": true
@@ -51,6 +46,11 @@
       "tool": "hive-research-receipt-lint",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
       "passed": true
+    },
+    {
+      "tool": "openapi-drift-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/openapi-drift-check",
+      "passed": false
     },
     {
       "tool": "superqode-workbench-check",
