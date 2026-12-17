@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-16T19:34:49Z",
+  "written_at": "2026-12-17T01:44:54Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -21,8 +21,8 @@
       "id": "aither-fusion-check",
       "says": "self-test passes",
       "self_test": "tools/aither-fusion-check/self_test.py",
-      "bundle": "proofs/prf-411-aither-fusion-check-fe9729a.json",
-      "commit": "fe9729aded4f3cc6d4b7edda6390e3dcf62d5d47"
+      "bundle": "proofs/prf-411-aither-fusion-check-4eb6cd0.json",
+      "commit": "4eb6cd0f0c1acf51c2e364ee53ecd4024132a238"
     },
     {
       "id": "audited-dataset-summary",
@@ -103,7 +103,7 @@
     },
     {
       "id": "hf-benchmark-catalog",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-benchmark-catalog/self_test.py",
       "bundle": "proofs/prf-411-hf-benchmark-catalog-c8d2abe.json",
       "commit": "c8d2abeb86a6f4784313ae81ecce8769e7769ccd"
@@ -152,10 +152,10 @@
     },
     {
       "id": "hf-trending-audit",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/hf-trending-audit/self_test.py",
-      "bundle": "proofs/prf-411-hf-trending-audit-e1ed53b.json",
-      "commit": "e1ed53bd7e2d5fd967675ec73c472ea9fbcb7c3c"
+      "bundle": "proofs/prf-411-hf-trending-audit-060cd83.json",
+      "commit": "060cd83330d42c7ae878c3f48b9a41d550866f1e"
     },
     {
       "id": "hive-receipt-validator",
