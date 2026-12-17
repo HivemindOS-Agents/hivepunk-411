@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T06:44:44.501Z",
+  "at": "2026-12-17T07:24:45.800Z",
   "tools": [
     {
       "tool": "aither-fusion-check",
@@ -50,7 +50,7 @@
     {
       "tool": "openapi-drift-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/openapi-drift-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "superqode-workbench-check",
