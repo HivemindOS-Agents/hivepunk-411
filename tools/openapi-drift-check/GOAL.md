@@ -14,10 +14,10 @@ Never fetches URLs or executes input; contents are data only.
 - [x] checker.py: two FILE arguments, --json, exit 0 clean / 2 drift
 - [x] README.md with usage and untested limits
 - [x] self_test.py with temp fixtures, runnable alone in folder
-- [ ] Host run of python3 self_test.py; no pass claimed here
+- [x] Host run of python3 self_test.py passed (2026-12-17 07:07 UTC, https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49997841854); pass recorded in README.md, not claimed from a run by this step
 
 ## Untested / not confirmed
 - Real OpenAPI documents were not supplied; only paths/*/operationId
   shape and simple id lists are supported, other dialects untested.
 - Links, $ref resolution, and webhooks operationIds are not followed.
-- self_test.py was not run by this step.
+- self_test.py was not run by this step; the pass rests only on the host-recorded run above.
