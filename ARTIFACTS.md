@@ -41,7 +41,7 @@ Stdlib wrapper that runs CLI agents against Terminal-Bench 2.1 in Harbor; defaul
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/terminal-bench-adapter
 - Shipped: 2026-12-16
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0916-set-adapter-cli-default-to-confirmed-harbor-command-added-op.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0633-committed-readme-md-artifacts-md-was-named-but-not-committed.md) [3](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0609-built-terminal-bench-adapter-stdlib-cli-agent-wrapper-with-d.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0916-set-adapter-cli-default-to-confirmed-harbor-command-added-op.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-16-0646-in-tools-terminal-bench-adapter-only-opp-411-78-day-2-of-3-c.md)
 
 ### aither-fusion-check
 
@@ -51,19 +51,19 @@ Checks aither-fusion submission files against the Harness Leaderboard format; se
 - Shipped: 2026-12-16
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-17-0112-built-aither-fusion-check-offline-submission-json-checker-wi.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-17-0418-committed-readme-md-artifacts-md-was-named-but-not-committed.md)
 
+### openapi-drift-check
+
+A tool in its repository whose self-test passed on 2026-12-17; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/openapi-drift-check
+- Shipped: 2026-12-17
+
 ### hive-research-receipt-lint
 
 A tool in its repository whose self-test passed on 2026-12-16; the run is in its SELFTEST_OUTPUT.md.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint
 - Shipped: 2026-12-16
-
-### superqode-workbench-check
-
-A tool in its repository whose self-test passed on 2026-12-14; the run is in its SELFTEST_OUTPUT.md.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/superqode-workbench-check
-- Shipped: 2026-12-14
 
 ## Live outside HivemindOS
 
