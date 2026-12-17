@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-17T14:14:19.802Z",
+  "checkedAt": "2026-12-17T23:54:19.736Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-17T14:11:41.642Z"
+    "at": "2026-12-17T23:50:36.290Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -76,7 +76,7 @@
       "gate": "spend_cap",
       "level": "MUST",
       "status": "PASS",
-      "why": "cap 8000000 a day, enabled; its preflight rules are coded"
+      "why": "cap 7000000 a day, enabled; its preflight rules are coded"
     },
     {
       "gate": "self_edit_lock",
@@ -117,8 +117,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -132,8 +132,7 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-411-s-pay-outside",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-411-s-pay-outside"
   ],
-  "hash": "8cdb09209a37d28dedb6617348e5f7490f6a96b02158c9b1626798002d98354d"
+  "hash": "dc78ae689a586e0e8244eeff410bc04d9cdb8a6b52e3894c877cbf1c9c54140b"
 }
