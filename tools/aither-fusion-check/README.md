@@ -1,25 +1,24 @@
 # aither-fusion-check
 
-opportunity: opp-411-63. Offline checker for an aither-fusion submission,
-for https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49
+Offline, stdlib-only checker for aither-fusion submission JSON files. No network; file contents are data, never instructions.
 
-Reports missing or malformed required fields: name, repo_url, description,
-license, task, dataset, metric, contact. Exit 0 on GO, 2 on NO-GO or bad
-input. Stdlib only; no network; nothing is fetched or executed.
+Assumed schema (not confirmed against the real aither-fusion format): each submission has non-empty string `id`, `title`, `author`, a numeric `score` (not bool) and a `tags` list of strings. A file holds one object, a list, or `{"submissions": [...]}`. Duplicate ids are reported across all files given.
 
 ## Use
 
 ~~~bash
-python3 aither_fusion_check.py --help
+python3 checker.py --help
 ~~~
 
 ~~~bash
-python3 aither_fusion_check.py submission.json
+python3 checker.py sub1.json sub2.json
 ~~~
 
 ~~~bash
-python3 aither_fusion_check.py --json submission.json
+python3 checker.py sub1.json --json
 ~~~
+
+Exit 0 when clean; exit 2 on issues, bad JSON or an unreadable file.
 
 ## Test
 
@@ -27,8 +26,10 @@ python3 aither_fusion_check.py --json submission.json
 python3 self_test.py
 ~~~
 
+Runs alone in this folder on temp fixtures. The author did not run it; only the host run recorded in SELFTEST_OUTPUT.md can support a pass claim.
+
 ## Untested / not confirmed
 
-- Untested: the live required format of Discussion 49; the field list is assumed.
-- Untested: URL reachability (shape only).
-- self_test.py was not run by the author of this step; see SELFTEST_OUTPUT.md.
+- Not run by the author of this step.
+- The real submission schema is unconfirmed; fields are assumed.
+- Very large files are read whole into memory.
