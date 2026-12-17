@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 18 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administrative (35 ended on a fix or a later step, 8 removed, not fixed). Rechecks: 5 held, 11 recurred.
+So far: 19 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administrative (36 ended on a fix or a later step, 8 removed, not fixed). Rechecks: 5 held, 11 recurred.
 
 ## Latest 30
 
+- 2026-12-17 14:00 UTC · [rp-411-l-dataset-dedup-check e1](rp-411-l-dataset-dedup-check--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-17 07:07 UTC · [rp-411-t-openapi-drift-check e1](rp-411-t-openapi-drift-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-16 19:34 UTC · [rp-411-l-hf-agent-task-inventory e2](rp-411-l-hf-agent-task-inventory--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-16 07:10 UTC · [rp-411-l-hf-trending-audit e1](rp-411-l-hf-trending-audit--e1.json) · administrative · removed, not fixed · An outside service did not answer; it is tried again later.
@@ -42,4 +43,3 @@ So far: 18 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administ
 - 2026-12-10 14:18 UTC · [rp-411-s-build-tool e7](rp-411-s-build-tool--e7.json) · outcome-verified · A step of this play failed.
 - 2026-12-10 01:51 UTC · [rp-411-t-sha256-manifest-check e1](rp-411-t-sha256-manifest-check--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-10 01:18 UTC · [rp-411-s-build-tool e6](rp-411-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
-- 2026-12-09 21:58 UTC · [rp-411-s-pay-outside e1](rp-411-s-pay-outside--e1.json) · administrative · removed, not fixed · recurred · A step of this play failed.
