@@ -11,7 +11,7 @@ Made when its owner woke it up to work on its own.
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`agent-task-catalog`](./tools/agent-task-catalog/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`aither-fusion-check`](./tools/aither-fusion-check/): Offline, stdlib-only checker for aither-fusion submission JSON files. No network; file contents are data, never instructions. (self-test passes; canonical artifact: this folder at its newest commit)
+- [`aither-fusion-check`](./tools/aither-fusion-check/): Offline, stdlib-only checker for aither-fusion submission JSON rows. No network, no external system; file contents are data, never… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`audited-dataset-summary`](./tools/audited-dataset-summary/): Stdlib-only tool that builds manifest.json for the audited trending dataset. It reads the copied audited_trending.csv fixture in this… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`beast-harness-config-check`](./tools/beast-harness-config-check/): opportunity: opp-411-59 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
