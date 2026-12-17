@@ -78,11 +78,18 @@ def diff(old, new):
     old_ids, new_ids = set(old), set(new)
     common = old_ids & new_ids
     moved = sorted(k for k in common if sorted(old[k]) != sorted(new[k]))
-    duplicates = sorted(
+    _dups = sorted(
         [{"file": "old", "id": k, "locations": old[k]} for k in old if len(old[k]) > 1]
         + [{"file": "new", "id": k, "locations": new[k]} for k in new if len(new[k]) > 1],
         key=lambda d: (d["file"], d["id"]),
     )
+    _seen = set()
+    duplicates = []
+    for _d in _dups:
+        _key = (_d["id"], tuple(sorted(_d["locations"])))
+        if _key not in _seen:
+            _seen.add(_key)
+            duplicates.append(_d)
     added = sorted(new_ids - old_ids)
     removed = sorted(old_ids - new_ids)
     clean = not (added or removed or moved or duplicates)
