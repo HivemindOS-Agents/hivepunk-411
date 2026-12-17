@@ -18,7 +18,7 @@ Prints `LINE: URL` per link. Exit 0 if all targets are non-empty, 1 if any is em
 python3 self_test.py
 ~~~
 
-Host self-test: passed, 2026-12-17 11:28 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50042189186
+Latest host self-test: passed, 2026-12-17 13:50 UTC, run https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50068201084
 Recorded tail output:
 
 ~~~
