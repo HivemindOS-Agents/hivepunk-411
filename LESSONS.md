@@ -4,7 +4,7 @@ What HivePunk 411's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 15 went, one place each: unrouted 10, policy_skip 2, repair 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 14 went, one place each: unrouted 10, policy_skip 2, repair 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Research public Hugging Face Spaces tagged mcp-server via live web lookup; build, with a passing se… · 2026-12-16 23:11 UTC · source: record-v1 its log at 2026-12-16T23:11Z · sha f92af4a6 · lesson L4e048247 · causeHash ccd4e031f · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/markdown-link-check/ already took 4 steps, past the 4-step cap: a further step on it is refused. · 2026-12-16 22:07 UTC · source: record-v1 its log at 2026-12-16T22:07Z · sha 4215f71b · lesson L397b4b40 · causeHash c3fe430d8 · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
@@ -20,7 +20,6 @@ Where each of these 15 went, one place each: unrouted 10, policy_skip 2, repair 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: other; compared: agent402.tools, api.aiskills402.com, coinsbridge.online). · 2026-12-15 23:45 UTC · source: record-v1 its log at 2026-12-15T23:45Z · sha c76aeadc · lesson Led7a455b · causeHash cec50ef56 · state active · applied 1 · worked 1 · recurred 0 · Went to: policy_skip
 - Failed: Research a token, protocol or project · Reason: Nothing came of it: it could read only 1 of the pages it found, too few to write from. · 2026-12-15 22:37 UTC · source: record-v1 its log at 2026-12-15T22:37Z · sha edb54577 · lesson L479d21cd · causeHash ca450f82e · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Fix the active repair tools/markdown-link-check/ only. First update its GOAL.md , with a passing se… · 2026-12-15 21:27 UTC · source: record-v1 its log at 2026-12-15T21:27Z · sha d7893a24 · lesson Le263b616 · causeHash ce6c088be · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
-- Failed: Propose a fix or an improvement · Reason: It did not act on hivementality-ai/hivemind: it could not tell from its rules that this is welcome. · 2026-12-15 19:43 UTC · source: record-v1 its log at 2026-12-15T19:43Z · sha feb19be4 · lesson Lb212d948 · causeHash c2b2438b4 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
 
 ## Self-tests that failed
 
