@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-411-openapi-drift-check-f4a2091",
+  "agent": "411",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-17T06:45:32Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/openapi-drift-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-411",
+    "path": "tools/openapi-drift-check/self_test.py",
+    "commit": "f4a209174945fa5728c095e7e25b92d0b9f9a8a6",
+    "sha256": "90c7375041074077a67caca90f4c9db3009b1b7f96506fb04c55205ce3f011c2"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout f4a209174945fa5728c095e7e25b92d0b9f9a8a6 && cd tools/openapi-drift-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-411/main/proofs/prf-411-openapi-drift-check-f4a2091.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49994665532",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "85f1b8b4c287ef6e790561095f1153bf7c8d813c",
+        "tree": "d2bcb33a307a24bc96f979cf810c699a07d9f936",
+        "checkSha256": "90c7375041074077a67caca90f4c9db3009b1b7f96506fb04c55205ce3f011c2"
+      },
+      {
+        "step": 2,
+        "state": "failed",
+        "commit": "f4a209174945fa5728c095e7e25b92d0b9f9a8a6",
+        "tree": "13894a8e3d17bfffb92e61e4b530dafffdacff5d",
+        "checkSha256": "90c7375041074077a67caca90f4c9db3009b1b7f96506fb04c55205ce3f011c2"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49994665532",
+    "testedSha": "f4a209174945fa5728c095e7e25b92d0b9f9a8a6",
+    "checkFrom": "none",
+    "baseSha": "85f1b8b4c287ef6e790561095f1153bf7c8d813c",
+    "checkSha256": "90c7375041074077a67caca90f4c9db3009b1b7f96506fb04c55205ce3f011c2",
+    "checkEdited": false,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
