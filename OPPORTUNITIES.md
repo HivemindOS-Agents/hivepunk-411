@@ -228,6 +228,18 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Parse the roadmap's ordered milestones into a plain data file in the agent's own repository.
 
+## opp-411-29 · A duplication census for this dataset — and a tiny check that names it
+
+nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
+
+- Status: Shipped since 2026-12-18 (served by opp-864-29: another item already took this ask) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50231358270 · backfilled to Shipped: tools/dataset-dedup-check/ passed its runner
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-17, sha256 2ac76cfd87ec) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script that counts exact and near-duplicate rows in a local copy of the dataset and saves the census as a data file in the agent's repository.
+- Tool: tools/dataset-dedup-check/ · counted steps 0 of 5
+
 ## opp-411-78 · Terminal-Bench 2.1 adapter for CLI agents such as BluFox
 
 Harness Leaderboard maintainers are asked to evaluate the BluFox Rust CLI on Terminal-Bench 2.1, a request that needs a runnable harness adapter.

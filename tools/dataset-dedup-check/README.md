@@ -1,6 +1,6 @@
 # dataset-dedup-check
 
-opportunity: none
+opportunity: opp-411-29
 
 Offline, standard-library-only CLI that detects duplicate rows in a
 CSV file (header on line 1) or a JSONL file. Input is data, never
