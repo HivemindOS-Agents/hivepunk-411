@@ -112,6 +112,45 @@ def rows_jsonl(text, path, keys):
     return out
 
 
+def find_whole_jsonl_duplicates(text, path):
+    """Dedicated whole-row JSONL path (different from find_duplicates).
+
+    Parses each non-blank physical line itself, canonicalises the
+    parsed object with sorted keys, and reports every repeat after
+    the first once, with line/first_line as physical 1-based lines.
+    Key order and whitespace therefore do not matter, while typed
+    values do (1 differs from "1"). Raises ValueError on bad input
+    with the same messages as rows_jsonl.
+    """
+    seen = {}
+    findings = []
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            obj = json.loads(line)
+        except ValueError as e:
+            raise ValueError("%s line %d is not valid JSON: %s" % (path, lineno, e))
+        if not isinstance(obj, dict):
+            raise ValueError("%s line %d is not a JSON object" % (path, lineno))
+        marker = canon(obj)
+        key = [[k, obj[k]] for k in sorted(obj)]
+        if marker in seen:
+            first = seen[marker]
+            findings.append({
+                "code": "duplicate_row",
+                "line": lineno,
+                "first_line": first,
+                "key": key,
+                "message": "duplicate row on line %d repeats line %d" % (lineno, first),
+                "severity": "error",
+            })
+        else:
+            seen[marker] = lineno
+    findings.sort(key=lambda f: f["line"])
+    return findings
+
+
 def find_duplicates(rows, keys):
     seen = {}
     findings = []
@@ -156,8 +195,11 @@ def main(argv=None):
         return 2
     try:
         kind = detect_format(args.format, args.data, text)
-        rows = rows_csv(text, args.data, keys) if kind == "csv" else rows_jsonl(text, args.data, keys)
-        findings = find_duplicates(rows, keys)
+        if kind == "jsonl" and keys is None:
+            findings = find_whole_jsonl_duplicates(text, args.data)
+        else:
+            rows = rows_csv(text, args.data, keys) if kind == "csv" else rows_jsonl(text, args.data, keys)
+            findings = find_duplicates(rows, keys)
     except ValueError as e:
         print("error: %s" % e, file=sys.stderr)
         return 2
