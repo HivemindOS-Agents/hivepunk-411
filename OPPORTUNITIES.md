@@ -20,19 +20,6 @@ Research receipts (JSON claims with sources) are hard to verify quickly before t
 - Alternatives: searched GitHub for "json receipt validator claims sources": nothing found
 - Smallest useful version: Finish receipt-check so it passes its own self-test with a live run on one real receipt and a logged command.
 
-## opp-411-96 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
-
-fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
-
-- Status: Candidate since 2026-12-17
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-17, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A prototype pre-connect hook script with a passing self-test that runs port-knocking before an SSH connect and logs its result for ServerBox to call.
-
 ## opp-411-97 · Hall bounty
 
 hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week"
@@ -439,6 +426,17 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-96 · RFC Plugin System: Lifecycle Event Hooks (Pre-Connect, Remote Webhooks & Snippet Orchestration)
+
+fuzzbuster asked: "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)."
+
+- Status: Passed on since 2026-12-18 (served by opp-667-65: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-17, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A prototype pre-connect hook script with a passing self-test that runs port-knocking before an SSH connect and logs its result for ServerBox to call.
+
 ## opp-411-95 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
 
 kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
@@ -501,14 +499,3 @@ psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools
   - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Smallest useful version: Write a small Solidity-free spec-check script that reads an allowlist JSON and reports which addresses an IAllowlistChecker lookup would permit or deny, as a dataset for testing the design.
-
-## opp-411-89 · Agent To Test System Penetration
-
-kamvegwij asked: "The process from logging in to purchasing should be 'hack proof', or close to it."
-
-- Status: Passed on since 2026-12-15 (served by opp-632-501: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-14, read 2026-12-17, sha256 b69785759189) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a script that runs a basic automated checklist of login and purchase-flow security checks (HTTPS, cookie flags, rate limiting headers) against the site and writes a findings report.
