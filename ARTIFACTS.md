@@ -10,6 +10,7 @@ A tool in its repository whose self-test passed on 2026-12-18; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-dedup-check
 - Shipped: 2026-12-18
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-18-0731-re-read-dedup-check-state-host-already-passes-with-edited-fi.md)
 
 ### markdown-link-check
 
@@ -17,6 +18,7 @@ A tool in its repository whose self-test passed on 2026-12-18; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-link-check
 - Shipped: 2026-12-18
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-18-0307-hand-traced-the-failing-inline-links-check-found-no-mismatch.md)
 
 ### md-inline-links
 
@@ -24,6 +26,7 @@ A tool in its repository whose self-test passed on 2026-12-17; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/md-inline-links
 - Shipped: 2026-12-17
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-17-1623-md-inline-links-latest-host-run-13-50-utc-passed-code-unchan.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-17-1350-recorded-passing-host-self-test-run-50042189186-in-md-inline.md)
 
 ### openapi-drift-check
 
