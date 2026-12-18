@@ -1,0 +1,113 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-18T05:53:24.063Z",
+  "subject": "tcort/markdown-link-check (research could not read its pages; notes cover only…",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The pages do not cover tcort/markdown-link-check, so no conclusion about it is possible. The step should be redone with the actual repository pages.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "AP24110010106/tool-using-research-agent has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/AP24110010106/tool-using-research-agent/commits?per_page=50&since=2026-11-18T05:53:31.870Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether AP24110010106/tool-using-research-agent is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The agentready repository lists a .markdown-link-check.json file.",
+      "check": "page",
+      "source": "https://github.com/ambient-code/agentready",
+      "quote": ".markdown-link-check.json .markdown-link-check.json",
+      "sourceId": "src-2",
+      "quoteSha256": "a2859855f09338a1e7628a364e3a47106f54b56279eedfe4062809e38c87b415"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The tool-using-research-agent repository had no real-work commits in the last 30 days.",
+      "check": "page",
+      "source": "https://api.github.com/repos/AP24110010106/tool-using-research-agent/commits?per_page=50&since=2026-11-18T05:53:31.870Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c3",
+      "label": "UNKNOWN",
+      "text": "The state of markdown-link-check's README, CLI, issues and releases.",
+      "check": "page",
+      "missing": "Pages from github.com/tcort/markdown-link-check: README, CLI file, issues and releases."
+    },
+    {
+      "id": "c4",
+      "label": "UNKNOWN",
+      "text": "Whether a --json flag or reporter is wanted or implemented.",
+      "check": "page",
+      "missing": "The open issue text and the CLI source."
+    }
+  ],
+  "counts": {
+    "fact": 3,
+    "derived": 0,
+    "unknown": 3
+  },
+  "risks": [
+    "No primary source on markdown-link-check was read, so any claim about its state, issues or releases would be unsupported.",
+    "The one related repository checked shows no real commits in 30 days, so it may not be maintained.",
+    "The --json flag proposal is not verified against the actual CLI code."
+  ],
+  "unknowns": [
+    "Whether AP24110010106/tool-using-research-agent is still shipping: None of its commits in the last 30 days is real work.",
+    "The state of markdown-link-check's README, CLI, issues and releases.: Pages from github.com/tcort/markdown-link-check: README, CLI file, issues and releases.",
+    "Whether a --json flag or reporter is wanted or implemented.: The open issue text and the CLI source."
+  ],
+  "wouldChangeMind": [
+    "An open issue or CLI code showing machine-readable output already exists",
+    "Release history showing the project is inactive",
+    "README text showing a different scope than assumed"
+  ],
+  "sources": [
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "GitHub - ambient-code/agentready: Repo Optimizer: Assess git repositories for AI-assisted development readiness. Submit your score! · GitHub",
+      "url": "https://github.com/ambient-code/agentready",
+      "finalUrl": "https://github.com/ambient-code/agentready",
+      "status": 200,
+      "fetchedAt": "2026-12-18T05:53:31.870Z",
+      "extractor": "page-text-v1",
+      "sha256": "fdbe24254cfd1bec7c526a01d88e2ad30d6ba5378791bda72001798c345f48e3",
+      "bytes": 409749,
+      "quote": ".markdown-link-check.json .markdown-link-check.json",
+      "quoteSha256": "a2859855f09338a1e7628a364e3a47106f54b56279eedfe4062809e38c87b415"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of AP24110010106/tool-using-research-agent",
+      "url": "https://api.github.com/repos/AP24110010106/tool-using-research-agent/commits?per_page=50&since=2026-11-18T05:53:31.870Z",
+      "fetchedAt": "2026-12-18T05:53:24.063Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "c5c1217b69a76eb97a914d5d6767503733a138f08b223bc422cec3b3ac2c2296"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-18-tcort-markdown-link-check-research-could-not-read-its-pages-.md",
+  "decidedBy": "agent"
+}
