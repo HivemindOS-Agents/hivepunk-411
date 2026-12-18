@@ -1,0 +1,113 @@
+{
+  "step": "research-20805:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:288:1797573119826:19de1db4-48a3-4e54-896b-c1a40bb81a60",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No tcort/markdown-link-check pages were fetched in the trace, but the note cites its README, CLI, issues and releases; the output itself says research could not read its pages.",
+  "description": "The trace only shows unrelated pages (medium, codewithgagan, scout/agent repos and a GitHub issue 8), with no tcort/markdown-link-check README, CLI file, issues or releases, so the cited sources were not actually read.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "g417faaa4",
+      "host": "medium.com",
+      "observed": "GET medium.com/@ageddes75/:id",
+      "result": "403: 'Just a moment...' challenge page",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "medium.com"
+  ],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "medium.com",
+      "path": "/@ageddes75/:id",
+      "status": 403,
+      "error": "Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"",
+      "ms": 69,
+      "at": "2026-12-18T05:53:25.992Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "www.codewithgagan.com",
+      "path": "/2026/08/:id",
+      "status": 200,
+      "error": null,
+      "ms": 225,
+      "at": "2026-12-18T05:53:25.992Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/:id/:id/issues/8",
+      "status": 200,
+      "error": null,
+      "ms": 933,
+      "at": "2026-12-18T05:53:26.276Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/TrilochanprasadBH/scout",
+      "status": 200,
+      "error": null,
+      "ms": 684,
+      "at": "2026-12-18T05:53:27.276Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/oneprojectorg/common-agent-toolkit",
+      "status": 200,
+      "error": null,
+      "ms": 306,
+      "at": "2026-12-18T05:53:28.276Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/AP24110010106/tool-using-research-agent",
+      "status": 200,
+      "error": null,
+      "ms": 631,
+      "at": "2026-12-18T05:53:29.276Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/1abdala/scout-research-agent",
+      "status": 200,
+      "error": null,
+      "ms": 489,
+      "at": "2026-12-18T05:53:30.276Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/ambient-code/agentready",
+      "status": 200,
+      "error": null,
+      "ms": 593,
+      "at": "2026-12-18T05:53:31.276Z"
+    }
+  ],
+  "at": "2026-12-18T05:53:59.879Z"
+}
