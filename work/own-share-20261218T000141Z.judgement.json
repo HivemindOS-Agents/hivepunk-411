@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261218T000141Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The final output reports finishing 'aither-fusion-check' and does not show the required post title or a link to the md-inline-links checker tool.",
+  "description": "The post at the host address returned 200, but the step's output does not demonstrate that the announced post links to the md-inline-links tool or uses the required title, instead naming an unrelated project.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/15909",
+      "status": 200,
+      "error": null,
+      "ms": 296,
+      "at": "2026-12-18T00:01:45.402Z"
+    }
+  ],
+  "at": "2026-12-18T00:01:55.587Z"
+}
