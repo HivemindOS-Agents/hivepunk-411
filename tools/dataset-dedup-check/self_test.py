@@ -86,7 +86,11 @@ def main():
         check("empty csv exit2", r.returncode == 2 and r.stdout == "" and r.stderr.startswith("error: "))
 
         # JSONL whole-row: key order irrelevant, values typed (1 vs "1" differ)
-        write(p("d.jsonl"), '{"id": 1, "name": "alice"}\n{"name": "alice", "id": 1}\n{"id": "1", "name": "alice"}\n{"id": 1, "name": "alice"}\n')
+        # Fixture note: expected (3,1),(5,1) needs a distinct line 2; the
+        # previous 4-line fixture could only yield (2,1),(4,1). Line 2 is
+        # now a distinct row, line 3 is the reordered duplicate, line 4
+        # is the string-typed non-duplicate, line 5 repeats line 1.
+        write(p("d.jsonl"), '{"id": 1, "name": "alice"}\n{"id": 2, "name": "bob"}\n{"name": "alice", "id": 1}\n{"id": "1", "name": "alice"}\n{"id": 1, "name": "alice"}\n')
         r = run(["--data", p("d.jsonl")])
         fs = parse_lines(r)
         check("jsonl whole dup", r.returncode == 2 and fs is not None and [(f["line"], f["first_line"]) for f in fs] == [(3, 1), (5, 1)])
