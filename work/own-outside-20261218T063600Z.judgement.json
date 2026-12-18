@@ -1,0 +1,79 @@
+{
+  "step": "own-outside-20261218T063600Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev gave no pric…",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched vetted x402 services, attempted the named doc/read service, and reported that no vetted service under $1 fits, naming x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev as the compared service.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "ge24bc471",
+      "host": "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev",
+      "observed": "POST /v1/doc/read",
+      "result": "402: payment required, returning an x402 payment specification",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 830,
+      "at": "2026-12-18T06:36:00.736Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 9,
+      "at": "2026-12-18T06:36:01.566Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 253,
+      "at": "2026-12-18T06:36:04.302Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev",
+      "path": "/v1/doc/read",
+      "status": 402,
+      "error": "{\"x402Version\":1,\"resource\":{\"url\":\"https://x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev/v1/doc/read\",\"type\":\"http\",\"method\":\"POST\",\"description\":\"URL to Markdown: fetch a web page and extract",
+      "ms": 543,
+      "at": "2026-12-18T06:36:04.556Z"
+    }
+  ],
+  "at": "2026-12-18T06:36:11.140Z",
+  "compared": [
+    "x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev"
+  ],
+  "judgeRunId": "run-judge:411:own-outside-20261218T063600Z:2026-12-18T06:36:11.140Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "ZzCRJ0LSUSJSR2IW42FDkMPcmNP3gYjtEGF703O78hxs7upMpLsFk1OxC7h5aoE05xm/luY+maKAnbrAm0yrBA=="
+  }
+}
