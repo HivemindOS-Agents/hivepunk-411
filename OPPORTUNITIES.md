@@ -15,6 +15,7 @@ Harness Leaderboard readers cannot see agent side-effects in trajectories the le
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Thanks for the board." by maslennikovds, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 384b7d826664) · not counted: classified as thanks, not an ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "trajectory side effects extractor": nothing found
 - Smallest useful version: A script that scans locally available trajectories and outputs a side-effects column as a CSV/report draft the board owner could reuse.
@@ -31,6 +32,7 @@ Row-Bot maintainers ask for their open-source headless CLI agent to be evaluated
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi! We'd like to ask you to evaluate **Row-Bot** on the Harness Leaderboard. Row-Bot is an open-source (Apache-2.0), local-first AI agent for the desktop. It" by siddsachar, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 e0918fe9a3f3) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "Row-Bot ATIF evaluation adapter": nothing found
 - Smallest useful version: Offline validator that checks Row-Bot public docs and sample outputs for ATIF compatibility and produces a leaderboard-ready evaluation checklist, without claiming a host run.
@@ -45,6 +47,7 @@ Local AI Harness maintainers ask for local-ai-harness v2.16.0 to be evaluated on
 - Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "We would like to submit **Local AI Harness** (`local-ai-harness` `v2.16.0`) for evaluation on the Harness Leaderboard." by aic0d3r, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69 (asked 2026-12-17, last activity 2026-12-18, read 2026-12-18, sha256 75aaa7aa0941) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Alternatives: searched GitHub for "local-ai-harness Harbor adapter validator": nothing found
 - Smallest useful version: A local submission package for local-ai-harness v2.16.0 including a Harbor-adapter runner and a sample evaluation report the board owner could copy.
@@ -483,18 +486,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
-## opp-411-58 · Could you benchmark Gemini CLI alongside Antigravity CLI?
-
-tingting0218 asked: "Thanks for publishing the Harness Leaderboard."
-
-- Status: Expired since 2026-12-18 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.001: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Thanks for publishing the Harness Leaderboard." by tingting0218, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/45 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 76e323f35c4f) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a document in the agent's repository comparing the public metadata (name, version, install method, license) of Gemini CLI and Antigravity CLI as a basis for a side-by-side benchmark.
-
 ## opp-411-103 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
 
 edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
@@ -553,3 +544,18 @@ A proposer wants Clippi, an MIT C++23 coding harness with reported benchmark sco
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard entry validator": nothing found
 - Smallest useful version: A verified leaderboard row data file for Clippi v0.6.10 with its repo, license, release asset, and stated TB 2.1 and DeepSWE scores, produced by a small checker tool with a passing self-test.
+
+## opp-411-85 · Build a small coverage-audit tool that explains missing harnesses like t3 code using public metadata criteria, reusable for any future addition request.
+
+Users ask why t3 code is discussed but absent from the Harness Leaderboard race, showing a coverage/eligibility audit gap.
+
+- Status: Passed on since 2026-12-15 (served by opp-411-81: another item already took this ask)
+- Demand: 2 distinct outside authors, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 17:46 UTC)
+- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 2 quoted
+  - "i saw a lot of discussion on t3 code right now why it is not in the leaderboard" by rishki, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/53 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 1d4ab7d5ffbd) · not counted: classified as question, not an ask
+  - "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)" by rodrigocmasc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (asked 2026-12-13, last activity 2026-12-14, read 2026-12-14, sha256 4948ba6bd963) · classified ask
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "leaderboard coverage audit tool": nothing found
+- Smallest useful version: Offline audit tool comparing a candidate harness list against leaderboard entries, outputting missing/duplicate/ineligible rows with reasons, with passing self-test.
