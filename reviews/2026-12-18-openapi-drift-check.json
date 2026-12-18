@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-18T06:00:21.326Z",
+  "artifact": "openapi-drift-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/openapi-drift-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-18 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/openapi-drift-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-openapi-drift-check-dae5f03.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-openapi-drift-check-dae5f03.json",
+  "outsideSignal": null
+}
