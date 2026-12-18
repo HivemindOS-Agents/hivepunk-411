@@ -5,7 +5,7 @@
 - started: 2026-12-10 19:09 UTC
 - done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …
 - step: 17 of 17
-- open: yes
+- open: no
 
 Written by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.
 
@@ -30,3 +30,4 @@ Written by HivemindOS, one line per check-in that touches the tool. The next che
 - 2026-12-13 05:01 UTC · status: building · changed: hf_dataset_card_lint.py, schema.json, self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
 - 2026-12-13 05:17 UTC · status: building · changed: hf_dataset_card_lint.py, schema.json, self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
 - 2026-12-13 05:34 UTC · status: building · changed: hf_dataset_card_lint.py, self_test.py, README.md · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
+- 2026-12-18 00:23 UTC · status: released · changed: none · next: closed after work moved to tools/aither-fusion-check/ · eta: not known · spent: not read
