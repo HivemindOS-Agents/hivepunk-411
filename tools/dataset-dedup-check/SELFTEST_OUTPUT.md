@@ -2,17 +2,17 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-14T00:07:03Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49182813275
-- Tested commit: 4d2947d828c2e71b7749c75420fbcfc70066f20a
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-18T05:20:34Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50231358270
+- Tested commit: 46390687ac8bca3a8ffd289004fb76951c93dc34
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check also passes the code from before the change, so it may have been loosened. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL jsonl whole dup
 ok   repeated key exit2
 ok   unknown flag exit2
 ok   help exit0 lists flags
@@ -20,5 +20,5 @@ ok   real flags found
 ok   README has commands
 ok   README says untested
 ok   README flags match real CLI
-SELF-TEST FAILED (1)
+SELF-TEST PASSED
 ~~~
