@@ -11,6 +11,13 @@ only the listed columns are compared, so rows that differ elsewhere
 still count as duplicates. Every occurrence after the first is one
 finding; the first occurrence itself is never reported.
 
+Whole-row JSONL comparison now uses a dedicated path
+(find_whole_jsonl_duplicates in dedup_check.py) instead of the
+shared row path: it parses each non-blank line itself, canonicalises
+the object with sorted keys, and reports each repeat once with its
+physical line and first_line, exit code 2. Key order and whitespace
+do not matter; typed values do (1 differs from "1").
+
 Each finding is one JSONL object with exactly the fields code,
 line, first_line, key, message and severity:
 
@@ -84,6 +91,12 @@ header-only CSV, empty JSONL, JSONL key-order and type sensitivity,
 blank-line numbering, explicit and auto format, the out file, bad
 files and bad arguments (including bad key columns), help output,
 and README flag consistency.
+
+Status of jsonl whole dup: the test expects findings at (3,1) and
+(5,1). Its original 4-line fixture could only produce (2,1) and
+(4,1) under physical line numbering, so a distinct row was added
+at line 2 in the fixture (see the note in self_test.py). No pass is
+claimed from this README.
 
 ## Untested / not confirmed
 
