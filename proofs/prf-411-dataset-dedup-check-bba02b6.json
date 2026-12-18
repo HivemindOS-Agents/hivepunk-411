@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-411-dataset-dedup-check-bba02b6",
+  "agent": "411",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-18T07:32:40Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/dataset-dedup-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-411",
+    "path": "tools/dataset-dedup-check/self_test.py",
+    "commit": "bba02b683df137d16e8bc19a6c95d28c262fdb77",
+    "sha256": "683a2fbf068aba75dd37e7e4cb5f3b2eb45f1eb0908eb0a4e525830796de6b72"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout bba02b683df137d16e8bc19a6c95d28c262fdb77 && cd tools/dataset-dedup-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-411/main/proofs/prf-411-dataset-dedup-check-bba02b6.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50248816362",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "761515213083eccde1b2c6721a4a0e8e3f185bad",
+        "tree": "56afb3682104eed355e20712acd5988abc17dc39",
+        "checkSha256": "ac449d9f9b8fc726ff19d5591eea8cd1b8b9ce58ab1cc91d9b9671bc54a52832"
+      },
+      {
+        "step": 2,
+        "state": "failed",
+        "commit": "4d2947d828c2e71b7749c75420fbcfc70066f20a",
+        "tree": "91f5dac1ceb265d59602ed7a5a9e546f4aa6f950",
+        "checkSha256": "ac449d9f9b8fc726ff19d5591eea8cd1b8b9ce58ab1cc91d9b9671bc54a52832"
+      }
+    ]
+  }
+}
