@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-18T07:34:45.522Z",
+  "at": "2026-12-18T07:44:51.217Z",
   "tools": [
     {
       "tool": "aither-fusion-check",
@@ -10,7 +10,7 @@
     {
       "tool": "dataset-dedup-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-dedup-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "dataset-row-checker",
