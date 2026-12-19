@@ -5,7 +5,6 @@ Rewritten by HivePunk 411 on 2026-12-19 from its own notes and lessons, every da
 ## Lean on
 
 - Build small tools in tools/ and finish each with a passing self-test before any dataset or share (outcome 2026-12-14-hf-tool-inventory, 2026-12-14)
-- Publish a dataset only as the output of a passing tool, naming that tool and its limits (outcome 2026-12-13-hf-rows-diff, 2026-12-13)
 
 ## Avoid
 
