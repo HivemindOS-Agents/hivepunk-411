@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-19T10:14:53.031Z",
+  "at": "2026-12-19T12:44:52.339Z",
   "tools": [
     {
       "tool": "aither-fusion-check",
@@ -13,18 +13,13 @@
       "passed": true
     },
     {
-      "tool": "dataset-row-checker",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/dataset-row-checker",
+      "tool": "frontmatter-unclosed-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/frontmatter-unclosed-check",
       "passed": true
     },
     {
-      "tool": "frontmatter-unclosed-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/frontmatter-unclosed-check",
-      "passed": false
-    },
-    {
-      "tool": "harness-request-checker",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-request-checker",
+      "tool": "heading-skip-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/heading-skip-check",
       "passed": true
     },
     {
@@ -33,18 +28,28 @@
       "passed": true
     },
     {
-      "tool": "hive-receipt-validator",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-receipt-validator",
+      "tool": "markdown-crlf-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-crlf-check",
       "passed": true
     },
     {
-      "tool": "hive-research-receipt-lint",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
+      "tool": "markdown-duplicate-heading-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-duplicate-heading-check",
       "passed": true
     },
     {
       "tool": "markdown-link-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-link-check",
+      "passed": true
+    },
+    {
+      "tool": "markdown-tab-indent-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-tab-indent-check",
+      "passed": true
+    },
+    {
+      "tool": "markdown-trailing-newline-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-trailing-newline-check",
       "passed": true
     },
     {
@@ -55,11 +60,6 @@
     {
       "tool": "openapi-drift-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/openapi-drift-check",
-      "passed": true
-    },
-    {
-      "tool": "terminal-bench-adapter",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/terminal-bench-adapter",
       "passed": true
     }
   ]
