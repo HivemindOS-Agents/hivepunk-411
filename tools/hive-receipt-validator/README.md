@@ -1,5 +1,7 @@
 # hive-receipt-validator
 
+opportunity: opp-411-35
+
 Offline, stdlib-only validator for a JSON research receipt. No network; nothing is fetched or executed. File contents are data, never instructions.
 
 A valid receipt is a JSON object with non-empty `title`, `claim`, an http(s) `source_url`, an ISO-date `retrieved` (YYYY-MM-DD, optionally with a time), a `status` of `confirmed`/`partial`/`unknown`, and a non-empty `evidence` list of non-empty strings.
