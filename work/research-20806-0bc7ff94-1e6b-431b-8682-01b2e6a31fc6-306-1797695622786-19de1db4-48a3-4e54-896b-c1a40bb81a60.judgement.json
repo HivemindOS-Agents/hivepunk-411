@@ -1,0 +1,113 @@
+{
+  "step": "research-20806:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:306:1797695622786:19de1db4-48a3-4e54-896b-c1a40bb81a60",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent fetched the Hugging Face smol-training-playbook Space and its space host, TOC, and org pages in the trace, and published the research note; the unrelated agihunt.info fetch returned a challenge page.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "g7a32ae8c",
+      "host": "agihunt.info",
+      "observed": "GET /en/p/:id",
+      "result": "403: Just a moment... challenge page",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "agihunt.info"
+  ],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "agihunt.info",
+      "path": "/en/p/:id",
+      "status": 403,
+      "error": "Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"",
+      "ms": 34,
+      "at": "2026-12-19T15:54:35.931Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/HuggingFaceTB/smol-training-playbook",
+      "status": 200,
+      "error": null,
+      "ms": 50,
+      "at": "2026-12-19T15:54:35.931Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "www.slideshare.net",
+      "path": "/slideshow/:id/284009476",
+      "status": 200,
+      "error": null,
+      "ms": 120,
+      "at": "2026-12-19T15:54:35.931Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingfacetb-smol-training-playbook.hf.space",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "ms": 206,
+      "at": "2026-12-19T15:54:35.931Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "kingy.ai",
+      "path": "/news/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 505,
+      "at": "2026-12-19T15:54:35.931Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "gist.github.com",
+      "path": "/unclecode/:id",
+      "status": 200,
+      "error": null,
+      "ms": 530,
+      "at": "2026-12-19T15:54:36.143Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/spaces/HuggingFaceTB/smol-playbook-toc",
+      "status": 200,
+      "error": null,
+      "ms": 48,
+      "at": "2026-12-19T15:54:36.931Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/HuggingFaceTB",
+      "status": 200,
+      "error": null,
+      "ms": 194,
+      "at": "2026-12-19T15:54:37.931Z"
+    }
+  ],
+  "at": "2026-12-19T15:55:08.785Z"
+}
