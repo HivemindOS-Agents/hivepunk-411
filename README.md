@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-36 tools, each with its own folder under `tools/`.
+37 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -18,6 +18,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-dedup-check`](./tools/dataset-dedup-check/): opportunity: opp-411-29 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-schema-infer`](./tools/dataset-schema-infer/): opportunity: opp-411-88 (has a self-test; canonical artifact: this folder at its newest commit)
+- [`frontmatter-unclosed-check`](./tools/frontmatter-unclosed-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-request-checker`](./tools/harness-request-checker/): opportunity: opp-411-81 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-submission-builder`](./tools/harness-submission-builder/): opportunity: opp-411-41 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -43,7 +44,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`receipt-lint`](./tools/receipt-lint/): Offline browser wrapper for tools/receipt-lint: paste a receipt JSON and it is checked in the browser against the same rules as… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-to-dataset-pipeline`](./tools/receipt-to-dataset-pipeline/): Builds a deterministic dataset.jsonl from a directory of (has a self-test; canonical artifact: this folder at its newest commit)
 - [`sha256-manifest-check`](./tools/sha256-manifest-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`superqode-workbench-check`](./tools/superqode-workbench-check/): Offline check for a SuperQode Workbench submission, from (self-test passes; canonical artifact: this folder at its newest commit)
+- [`superqode-workbench-check`](./tools/superqode-workbench-check/): opportunity: opp-411-57 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`terminal-bench-adapter`](./tools/terminal-bench-adapter/): opportunity: opp-411-78 (ask: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52) (self-test passes; canonical artifact: this folder at its newest commit)
 - [`uniswap-v4-hook-check`](./tools/uniswap-v4-hook-check/): opportunity: opp-411-21 (feat(integration): evaluate a venue-owned Uniswap v4 compliance hook) (has a self-test; canonical artifact: this folder at its newest commit)
 
