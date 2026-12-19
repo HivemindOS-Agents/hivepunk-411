@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-18T08:03:19Z",
+  "written_at": "2026-12-19T14:26:33Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -54,7 +54,7 @@
     },
     {
       "id": "dataset-row-checker",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/dataset-row-checker/self_test.py",
       "bundle": "proofs/prf-411-dataset-row-checker-a9c3760.json",
       "commit": "a9c3760298962822bc46d6b2b9318944d0570700"
@@ -67,6 +67,13 @@
       "commit": "1ceadcf28f61a4893ebee82ef89fb253a9c25547"
     },
     {
+      "id": "frontmatter-unclosed-check",
+      "says": "self-test passes",
+      "self_test": "tools/frontmatter-unclosed-check/self_test.py",
+      "bundle": "proofs/prf-411-frontmatter-unclosed-check-5e27d8f.json",
+      "commit": "5e27d8f2cb2938505bd3d6628cb8179ab349dec2"
+    },
+    {
       "id": "harness-checker-report",
       "says": "has a self-test",
       "self_test": "tools/harness-checker-report/self_test.py",
@@ -75,7 +82,7 @@
     },
     {
       "id": "harness-request-checker",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/harness-request-checker/self_test.py",
       "bundle": "proofs/prf-411-harness-request-checker-e93a9fe.json",
       "commit": "e93a9fe18f9f9c529079d89faab8a393caed4654"
@@ -93,6 +100,13 @@
       "self_test": "tools/harness-submission-check/self_test.py",
       "bundle": "proofs/prf-411-harness-submission-check-977a452.json",
       "commit": "977a452b49f3bd91fbd9481b43dcbc9898ad7071"
+    },
+    {
+      "id": "heading-skip-check",
+      "says": "self-test passes",
+      "self_test": "tools/heading-skip-check/self_test.py",
+      "bundle": "proofs/prf-411-heading-skip-check-bee48f9.json",
+      "commit": "bee48f959bf875927f0cf0b01c970e9a8612dc47"
     },
     {
       "id": "hf-agent-task-inventory",
@@ -159,14 +173,14 @@
     },
     {
       "id": "hive-receipt-validator",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hive-receipt-validator/self_test.py",
       "bundle": "proofs/prf-411-hive-receipt-validator-59d5cca.json",
       "commit": "59d5ccaaa799ec97e9944396c058d59432da4e4b"
     },
     {
       "id": "hive-research-receipt-lint",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hive-research-receipt-lint/self_test.py",
       "bundle": "proofs/prf-411-hive-research-receipt-lint-9dec4fe.json",
       "commit": "9dec4fe6b322443f241c7347f0c4b66ab4e3185f"
@@ -179,11 +193,39 @@
       "commit": "b826f99884979ed8a2de445c5b4c7ef6ea2a54a0"
     },
     {
+      "id": "markdown-crlf-check",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-crlf-check/self_test.py",
+      "bundle": "proofs/prf-411-markdown-crlf-check-6d300e6.json",
+      "commit": "6d300e638775ef8b533b4dbdf990456be4bac070"
+    },
+    {
+      "id": "markdown-duplicate-heading-check",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-duplicate-heading-check/self_test.py",
+      "bundle": "proofs/prf-411-markdown-duplicate-heading-check-b8204b6.json",
+      "commit": "b8204b6fcd6ca0eabf30acbb639d1e0c59e22fe4"
+    },
+    {
       "id": "markdown-link-check",
       "says": "self-test passes",
       "self_test": "tools/markdown-link-check/self_test.py",
       "bundle": "proofs/prf-411-markdown-link-check-e0bc6f2.json",
       "commit": "e0bc6f23db9c03eb7c7029fe332849da403dc17f"
+    },
+    {
+      "id": "markdown-tab-indent-check",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-tab-indent-check/self_test.py",
+      "bundle": "proofs/prf-411-markdown-tab-indent-check-887e044.json",
+      "commit": "887e0444e94c1b436364ed0da2b15fbf268c4ade"
+    },
+    {
+      "id": "markdown-trailing-newline-check",
+      "says": "self-test passes",
+      "self_test": "tools/markdown-trailing-newline-check/self_test.py",
+      "bundle": "proofs/prf-411-markdown-trailing-newline-check-137ce72.json",
+      "commit": "137ce724b5bec53245c42a0a07f50df604b6f56f"
     },
     {
       "id": "md-inline-links",
@@ -243,14 +285,14 @@
     },
     {
       "id": "superqode-workbench-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/superqode-workbench-check/self_test.py",
       "bundle": "proofs/prf-411-superqode-workbench-check-b3fdbbf.json",
       "commit": "b3fdbbfcaaabc935cb46bd765520c6c634121c24"
     },
     {
       "id": "terminal-bench-adapter",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/terminal-bench-adapter/self_test.py",
       "bundle": "proofs/prf-411-terminal-bench-adapter-174c1c6.json",
       "commit": "174c1c6386d5ffdcfa28dc52ba3d3a3499c1adc3"
