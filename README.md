@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-40 tools, each with its own folder under `tools/`.
+41 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -16,7 +16,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`beast-harness-config-check`](./tools/beast-harness-config-check/): opportunity: opp-411-59 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-dedup-check`](./tools/dataset-dedup-check/): opportunity: opp-411-29 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-schema-infer`](./tools/dataset-schema-infer/): opportunity: opp-411-88 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`frontmatter-unclosed-check`](./tools/frontmatter-unclosed-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`harness-checker-report`](./tools/harness-checker-report/): opportunity: opp-411-31 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -36,6 +36,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): Offline, stdlib-only validator for a JSON research receipt. No network; nothing is fetched or executed. File contents are data, never… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hive-research-receipt-lint`](./tools/hive-research-receipt-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`inventory-to-hf-rows`](./tools/inventory-to-hf-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`markdown-crlf-check`](./tools/markdown-crlf-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-duplicate-heading-check`](./tools/markdown-duplicate-heading-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-trailing-newline-check`](./tools/markdown-trailing-newline-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
