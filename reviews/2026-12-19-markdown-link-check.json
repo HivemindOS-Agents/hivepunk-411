@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-19T06:00:20.696Z",
+  "artifact": "markdown-link-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-link-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-19 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/markdown-link-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-markdown-link-check-e0bc6f2.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-markdown-link-check-e0bc6f2.json",
+  "outsideSignal": null
+}
