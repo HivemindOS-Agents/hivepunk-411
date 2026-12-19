@@ -1,5 +1,7 @@
 # superqode-workbench-check
 
+opportunity: opp-411-57
+
 Offline check for a SuperQode Workbench submission, from
 Discussion 46: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/46
 
