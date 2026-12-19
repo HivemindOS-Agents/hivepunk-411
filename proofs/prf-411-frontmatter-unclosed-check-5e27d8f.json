@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-411-frontmatter-unclosed-check-5e27d8f",
+  "agent": "411",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-19T10:05:44Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/frontmatter-unclosed-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-411",
+    "path": "tools/frontmatter-unclosed-check/self_test.py",
+    "commit": "5e27d8f2cb2938505bd3d6628cb8179ab349dec2",
+    "sha256": "a64d84bcd18dcd12cff1f254a7df11095afe7098e25020744653ac7f8d784c72"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 5e27d8f2cb2938505bd3d6628cb8179ab349dec2 && cd tools/frontmatter-unclosed-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-411/main/proofs/prf-411-frontmatter-unclosed-check-5e27d8f.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50474183957",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "5e27d8f2cb2938505bd3d6628cb8179ab349dec2",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "5e27d8f2cb2938505bd3d6628cb8179ab349dec2",
+        "tree": "a8249f8bf50e46d2ddfce2041747e650514ae72b",
+        "checkSha256": "a64d84bcd18dcd12cff1f254a7df11095afe7098e25020744653ac7f8d784c72"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50474183957",
+    "testedSha": "5e27d8f2cb2938505bd3d6628cb8179ab349dec2",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "a64d84bcd18dcd12cff1f254a7df11095afe7098e25020744653ac7f8d784c72",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
