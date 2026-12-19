@@ -2,9 +2,10 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-18T00:01:20.987Z",
+  "at": "2026-12-19T00:00:38.443Z",
   "version": "watchdog-v1",
-  "mode": "report",
+  "mode": "dispatch",
+  "linksUnchecked": [],
   "checked": [
     "D0",
     "D4",
@@ -24,7 +25,10 @@
     "D28",
     "D29",
     "D19",
-    "D5"
+    "D5",
+    "D30",
+    "D31",
+    "D32"
   ],
   "notChecked": [],
   "notBuilt": [
@@ -56,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 5 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 7 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:08:48.697Z"
     },
@@ -69,45 +73,6 @@
       "detail": "Its repair of terminal-bench-adapter has 2 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-17T00:05:49.322Z"
-    },
-    {
-      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit",
-        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-18T00:01:20.987Z"
-    },
-    {
-      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/terminal-bench-adapter",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/terminal-bench-adapter",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/terminal-bench-adapter",
-        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-18T00:01:20.987Z"
-    },
-    {
-      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
-      "check": "D13",
-      "name": "receipt_or_link_false",
-      "severity": "report",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
-      "detail": "ARTIFACTS.md calls it live; it answered 429.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
-        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
-      ],
-      "firstSeen": "2026-12-18T00:01:20.987Z"
     },
     {
       "id": "wd-411-D14-repo",
@@ -139,12 +104,12 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "18 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: host self-test run of the updated checker\".",
+      "detail": "12 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: decide whether to restore the original 4-line d\".",
       "evidence": [
-        "step 2026-12-17T18:56Z",
-        "step 2026-12-17T16:23Z",
-        "step 2026-12-17T13:50Z",
-        "step 2026-12-17T11:27Z"
+        "step 2026-12-18T07:31Z",
+        "step 2026-12-18T05:19Z",
+        "step 2026-12-18T03:07Z",
+        "step 2026-12-17T18:56Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
     },
@@ -163,25 +128,25 @@
   ],
   "notSeenAgain": [
     {
-      "id": "wd-411-D2-undelivered:dataset-dedup-check",
-      "check": "D2",
-      "subject": "dataset-dedup-check",
-      "firstSeen": "2026-12-17T00:05:49.322Z"
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit",
+      "check": "D13",
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hf-trending-audit",
+      "firstSeen": "2026-12-18T00:01:20.987Z"
     },
     {
-      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-request-checker",
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/terminal-bench-adapter",
       "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/harness-request-checker",
-      "firstSeen": "2026-12-17T00:05:49.322Z"
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/terminal-bench-adapter",
+      "firstSeen": "2026-12-18T00:01:20.987Z"
     },
     {
-      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/aither-fusion-check",
+      "id": "wd-411-D13-https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
       "check": "D13",
-      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/aither-fusion-check",
-      "firstSeen": "2026-12-17T00:05:49.322Z"
+      "subject": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/hive-research-receipt-lint",
+      "firstSeen": "2026-12-18T00:01:20.987Z"
     }
   ],
-  "said": "10 found",
+  "said": "7 found",
   "requests": 24,
-  "elapsedMs": 3189
+  "elapsedMs": 3578
 }
