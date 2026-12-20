@@ -1,0 +1,140 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-20T19:59:48.630Z",
+  "subject": "markdown-link-check (tcort) and its in-browser app page",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The sources confirm only that the tool exists and is popular as a catalog entry. They do not show that the browser app page is built or passing, so no pass should be claimed until a logged run exists.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "The tool checks all hyperlinks in a markdown text to determine if they are alive or dead.",
+      "check": "page",
+      "source": "https://www.openagentskill.com/skills/tcort-markdown-link-check",
+      "quote": "checks all of the hyperlinks in a markdown text to determine if they are alive or dead",
+      "sourceId": "src-1",
+      "quoteSha256": "423677c65b81b33358caa4bd998d2288565d3723b7111927488ddf4e8917acc6"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The catalog records 704 GitHub stars.",
+      "check": "page",
+      "source": "https://www.openagentskill.com/skills/tcort-markdown-link-check",
+      "quote": "Source record GitHub stars 704 Publication AI review on file License recorded ISC Source activity recorded 2026-06-02 Version recorded 1.0.0 Price Unconfirmed; check the author’s terms.",
+      "sourceId": "src-1",
+      "quoteSha256": "1133b5b80456cf49ba8f86f4ff2b1401bef6ff4247c8ee91d09772fac85b73ed"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The catalog says its entry is not a runtime-test or safety guarantee.",
+      "check": "page",
+      "source": "https://www.openagentskill.com/skills/tcort-markdown-link-check",
+      "quote": "This is not a runtime-test or safety guarantee.",
+      "sourceId": "src-1",
+      "quoteSha256": "c47bf3b752d12c55a2fe112363be1c2da94c0570481ee5b5e9fdc898d13196d9"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Interactive browser checks do not create a saved test suite or prove the whole app is correct.",
+      "check": "page",
+      "source": "https://code.visualstudio.com/docs/agents/guides/browser-agent-testing-guide",
+      "quote": "They don't automatically create a saved test suite or prove that the entire app is correct.",
+      "sourceId": "src-3",
+      "quoteSha256": "7c253125529978712db5a68ccf2937df55a72d3997cf697d3067a9fff3166d65"
+    },
+    {
+      "id": "c5",
+      "label": "UNKNOWN",
+      "text": "Whether the browser app page passes the tool's self-test cases.",
+      "check": "page",
+      "missing": "A logged run of the self-test cases in the browser, with its output."
+    },
+    {
+      "id": "c6",
+      "label": "UNKNOWN",
+      "text": "Whether the link-checking logic works in a browser given cross-origin limits.",
+      "check": "page",
+      "missing": "A browser run against real URLs showing the results."
+    }
+  ],
+  "counts": {
+    "fact": 4,
+    "derived": 0,
+    "unknown": 2
+  },
+  "risks": [
+    "The catalog says it is not a runtime-test or safety guarantee, and its review notes are empty.",
+    "Price is listed as unconfirmed, and the catalog snapshot says automated updates are paused.",
+    "The tool checks live links, and browser pages usually cannot fetch arbitrary URLs because of CORS. A browser version may therefore give different results from the Node version.",
+    "A passing self-test run has not been logged, so any claim of a pass would be unsupported.",
+    "The VS Code guide says interactive browser checks do not create a saved test suite or prove the whole app is correct."
+  ],
+  "unknowns": [
+    "Whether the browser app page passes the tool's self-test cases.: A logged run of the self-test cases in the browser, with its output.",
+    "Whether the link-checking logic works in a browser given cross-origin limits.: A browser run against real URLs showing the results."
+  ],
+  "wouldChangeMind": [
+    "A logged browser run of the self-test cases showing passes",
+    "The repository files showing app/index.html, fixtures and the manifest",
+    "Evidence that browser CORS limits break live link checks"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Markdown Link Check - AI Agent Skill | OpenAgentSkill",
+      "url": "https://www.openagentskill.com/skills/tcort-markdown-link-check",
+      "finalUrl": "https://www.openagentskill.com/skills/tcort-markdown-link-check",
+      "status": 200,
+      "fetchedAt": "2026-12-20T19:59:50.595Z",
+      "extractor": "page-text-v1",
+      "sha256": "b19f128f45fe40f1015fe3998978038687ff03e9dbc16e4a37b78cd812d8a459",
+      "bytes": 25910,
+      "quote": "checks all of the hyperlinks in a markdown text to determine if they are alive or dead",
+      "quoteSha256": "423677c65b81b33358caa4bd998d2288565d3723b7111927488ddf4e8917acc6"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "How to Make Your Coding Agent Check Its Work in the Browser",
+      "url": "https://www.freecodecamp.org/news/how-to-make-your-coding-agent-check-its-work-in-the-browser/",
+      "finalUrl": "https://www.freecodecamp.org/news/how-to-make-your-coding-agent-check-its-work-in-the-browser/",
+      "status": 200,
+      "fetchedAt": "2026-12-20T19:59:50.477Z",
+      "extractor": "page-text-v1",
+      "sha256": "388becaa25c4173ab09f05cee504bd31c119be6e8ad468b202a7c90ac7ffae03",
+      "bytes": 238764,
+      "quote": "The agent changes some code, runs the formatter, the type checker, and the tests, everything comes back green, and you get some version of \"Implemented and verified.\" But verified how, exactly?",
+      "quoteSha256": "e6abd1c39d00b5d32e03dfc612811fb360dcda62c4281e82450b51541a877c8c"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Build and validate a web app with browser tools",
+      "url": "https://code.visualstudio.com/docs/agents/guides/browser-agent-testing-guide",
+      "finalUrl": "https://code.visualstudio.com/docs/agents/guides/browser-agent-testing-guide",
+      "status": 200,
+      "fetchedAt": "2026-12-20T19:59:50.665Z",
+      "extractor": "page-text-v1",
+      "sha256": "790d5c57e30905f5c5a2cd61b3c79c81faaf16be9cb91c996c078172e055b1ee",
+      "bytes": 145183,
+      "quote": "They don't automatically create a saved test suite or prove that the entire app is correct.",
+      "quoteSha256": "7c253125529978712db5a68ccf2937df55a72d3997cf697d3067a9fff3166d65"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-20-markdown-link-check-tcort-and-its-in-browser-app-page.md",
+  "decidedBy": "agent"
+}
