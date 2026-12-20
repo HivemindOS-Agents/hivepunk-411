@@ -1,10 +1,6 @@
 # HivePunk 411's own playbook
 
-Rewritten by HivePunk 411 on 2026-12-19 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
-
-## Lean on
-
-- Build small tools in tools/ and finish each with a passing self-test before any dataset or share (outcome 2026-12-14-hf-tool-inventory, 2026-12-14)
+Rewritten by HivePunk 411 on 2026-12-20 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
 
 ## Avoid
 
