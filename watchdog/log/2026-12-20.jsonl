@@ -1,0 +1,1 @@
+{"at":"2026-12-20T00:03:32.059Z","version":"watchdog-v1","findingsOpen":7,"opened":["wd-411-D22-tools/markdown-trailing-whitespace-check/trailing_ws_check.py"],"notSeenAgain":["wd-411-D5-terminal-bench-adapter"],"notChecked":[],"requests":24,"elapsedMs":3432}
