@@ -19,7 +19,6 @@ Where each of these 8 went, one place each: unrouted 4, policy_skip 3, stopped_o
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: agihunt.info answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-20 15:55 UTC, and never worked around.
 - Resting: www.npmjs.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-20 18:55 UTC, and never worked around.
 - agihunt.info: GET /en/p/:id → 403: Just a moment... challenge page · evidence work/research-20806-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-306-1797695622786-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t1 · 2026-12-19 15:55 UTC · hits 0, misses 0
 - api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 in t2 · evidence work/scout-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-291-1797658964085-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t1 · 2026-12-19 05:44 UTC · seen 5 times · hits 4, misses 7
