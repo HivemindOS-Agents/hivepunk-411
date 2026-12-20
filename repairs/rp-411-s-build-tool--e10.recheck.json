@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "411",
+  "repair": "rp-411-s-build-tool",
+  "episode": 10,
+  "receiptCloseAt": "2026-12-13T11:30:04.190Z",
+  "window": [
+    "2026-12-13T11:30:04.190Z",
+    "2026-12-20T11:30:04.190Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 1,
+  "verdict": "held",
+  "firstRecurrence": "2026-12-15T19:21:12.329Z",
+  "reopened": true
+}
