@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-20T10:34:19.776Z",
+  "checkedAt": "2026-12-20T15:44:19.836Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-20T10:26:30.512Z"
+    "at": "2026-12-20T15:36:25.489Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -76,7 +76,7 @@
       "gate": "spend_cap",
       "level": "MUST",
       "status": "PASS",
-      "why": "cap 10000000 a day, enabled; its preflight rules are coded"
+      "why": "cap 15000000 a day, enabled; its preflight rules are coded"
     },
     {
       "gate": "self_edit_lock",
@@ -134,5 +134,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-411-s-pay-outside"
   ],
-  "hash": "d5b635032c80bdbcbce71622dca8641f1c855af270b2a1f18dfd9ac1a3061f5a"
+  "hash": "3dd4be5f4b9b9d54723154d7ec38d4983deed2e95b41f43c820fafe7980592cd"
 }
