@@ -3,7 +3,7 @@
   "kind": "research-receipt",
   "agent": "411",
   "name": "HivePunk 411",
-  "at": "2026-12-21T02:09:02.370Z",
+  "at": "2026-12-21T05:15:42.793Z",
   "subject": "tcort/markdown-link-check",
   "subjectKind": "tool",
   "chain": {
@@ -12,19 +12,27 @@
     "read": "unknown"
   },
   "address": null,
-  "thesis": "markdown-link-check is an established, widely packaged link checker, but these pages do not confirm its current activity or its test fixtures, so a no-network app page can only be built from samples I have not seen.",
+  "thesis": "markdown-link-check is a established, widely reusable markdown link checker, but the absence of recent real-work commits makes its current maintenance status uncertain and its open app artifact remains unverified.",
   "claims": [
     {
       "id": "s1",
+      "label": "FACT",
+      "text": "tcort/markdown-link-check has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/tcort/markdown-link-check/commits?per_page=50&since=2026-11-21T05:15:51.355Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
       "label": "UNKNOWN",
       "text": "Whether tcort/markdown-link-check is still shipping",
       "check": "shipping",
-      "missing": "The shared source queue was full; it was not asked."
+      "missing": "None of its commits in the last 30 days is real work."
     },
     {
       "id": "c1",
       "label": "FACT",
-      "text": "The tool extracts links from markdown and checks whether each is alive or dead.",
+      "text": "markdown-link-check extracts links from markdown texts and checks whether each link is alive (200 OK) or dead.",
       "check": "page",
       "source": "https://github.com/tcort/markdown-link-check",
       "quote": "Extracts links from markdown texts and checks whether each link is alive ( 200 OK ) or dead.",
@@ -33,67 +41,118 @@
     },
     {
       "id": "c2",
-      "label": "UNKNOWN",
-      "text": "The repository has 741 commits.",
+      "label": "FACT",
+      "text": "mailto links are also validated.",
       "check": "page",
-      "missing": "Its source holds no passage that says this."
+      "source": "https://github.com/tcort/markdown-link-check",
+      "quote": "mailto: links are also validated.",
+      "sourceId": "src-1",
+      "quoteSha256": "2da2d27e5eb0346b27c6bd2f927b957776256e8f8c788552df5fec1072a688f1"
     },
     {
       "id": "c3",
       "label": "FACT",
-      "text": "Docker images are built with each release.",
+      "text": "The command line tool can be installed globally with npm install -g markdown-link-check.",
       "check": "page",
       "source": "https://github.com/tcort/markdown-link-check",
-      "quote": "Docker images are built with each release.",
+      "quote": "To install the command line tool globally, run: npm install -g markdown-link-check",
       "sourceId": "src-1",
-      "quoteSha256": "2935e44b3aa09c5d160f9c47be57e171d1bdb5b51bea4dd0ef1fc1fb1093a681"
+      "quoteSha256": "be1201204e122d38f3810da2e1b39e00cfb03f3aa5c2b89f7b46176796bc9dde"
     },
     {
       "id": "c4",
       "label": "FACT",
-      "text": "The separate GitHub Action wrapper is deprecated.",
+      "text": "The API is markdownLinkCheck(markdown, [opts,] callback), given a string containing markdown formatted text and a callback to extract links and check if they are alive or dead.",
       "check": "page",
-      "source": "https://github.com/marketplace/actions/markdown-link-check",
-      "quote": "This repository is now ⛔️ deprecated and is no longer actively maintained.",
-      "sourceId": "src-5",
-      "quoteSha256": "5a850b1f1664892f3e9f6c1f5e637add423df070b16fd532350c012af906c155"
+      "source": "https://github.com/tcort/markdown-link-check",
+      "quote": "Given a string containing markdown formatted text and a callback , extract all of the links and check if they're alive or dead.",
+      "sourceId": "src-1",
+      "quoteSha256": "9e8e8f12e78a7102b62fdcb65eab53efacc5ef1d5b12d4ee9a9ebf4109cc3a68"
     },
     {
       "id": "c5",
-      "label": "UNKNOWN",
-      "text": "Whether the tool is still shipping.",
+      "label": "FACT",
+      "text": "The tcort/markdown-link-check repository page shows 741 Commits.",
       "check": "page",
-      "missing": "Release dates or recent commit dates from the repository."
+      "source": "https://github.com/tcort/markdown-link-check",
+      "quote": "741 Commits 741 Commits",
+      "sourceId": "src-1",
+      "quoteSha256": "367ada7b2d103a695fc82428eff87e4023448c63dfaca68982fd88c177edc9b0"
     },
     {
       "id": "c6",
-      "label": "UNKNOWN",
-      "text": "Contents of the tool's self-test cases.",
+      "label": "FACT",
+      "text": "tcort/markdown-link-check has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
       "check": "page",
-      "missing": "The files in the test folder of the repository."
+      "source": "https://api.github.com/repos/tcort/markdown-link-check/commits?per_page=50&since=2026-11-21T05:15:51.355Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Docker images are built with each release and the stable tag is for the current stable release.",
+      "check": "page",
+      "source": "https://github.com/tcort/markdown-link-check",
+      "quote": "Docker images are built with each release. Use the stable tag for the current stable release.",
+      "sourceId": "src-1",
+      "quoteSha256": "98dfd418f9483995401fb43f23041fc27f3a55f6d8687b170038cc51f207b58c"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The GitHub Marketplace action page states this repository is now deprecated and is no longer actively maintained.",
+      "check": "page",
+      "source": "https://github.com/marketplace/actions/markdown-link-check",
+      "quote": "This repository is now ⛔️ deprecated and is no longer actively maintained.",
+      "sourceId": "src-6",
+      "quoteSha256": "5a850b1f1664892f3e9f6c1f5e637add423df070b16fd532350c012af906c155"
+    },
+    {
+      "id": "c9",
+      "label": "DERIVED",
+      "text": "Recent shipping activity appears quiet based on the service check.",
+      "check": "page",
+      "inputs": [
+        "c6"
+      ],
+      "math": "0 raw commits and 0 real-work commits in the last 30 days implies no recent shipping activity in that window."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Whether tcort/markdown-link-check is still shipping",
+      "check": "page",
+      "missing": "None of its commits in the last 30 days is real work; a newer commit or release after the check window would be needed to resolve this."
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "Whether the heading-skip-check headless run passed with exact fixture bytes for the app page",
+      "check": "page",
+      "missing": "A recorded headless check output showing the exact fixture bytes and a passing result for tools/markdown-link-check/app/"
     }
   ],
   "counts": {
-    "fact": 3,
-    "derived": 0,
-    "unknown": 4
+    "fact": 9,
+    "derived": 1,
+    "unknown": 3
   },
   "risks": [
-    "The GitHub Action wrapper by gaurav-nelson is deprecated as of Apr 2025, so some integrations may be unmaintained",
-    "Link checking needs network access, which conflicts with a no-network in-browser app, so the page can only be a sample or offline demo",
-    "The pages do not show the tool's self-test cases or fixture files, so fixtures cannot be verified from them",
-    "Whether the project is still shipping is unconfirmed"
+    "No real-work commits in the last 30 days per the service check, so future maintenance is uncertain",
+    "Link checking depends on live HTTP responses, so transient failures or 429 responses can affect results",
+    "The pages show configuration complexity for ignorePatterns, replacementPatterns, timeouts and retries",
+    "A related Marketplace action repository states it is deprecated and no longer actively maintained, which could confuse users about which wrapper to use",
+    "The heading-skip-check app page fixture and headless run were not verified in the pages read"
   ],
   "unknowns": [
-    "Whether tcort/markdown-link-check is still shipping: The shared source queue was full; it was not asked.",
-    "The repository has 741 commits.: Its source holds no passage that says this.",
-    "Whether the tool is still shipping.: Release dates or recent commit dates from the repository.",
-    "Contents of the tool's self-test cases.: The files in the test folder of the repository."
+    "Whether tcort/markdown-link-check is still shipping: None of its commits in the last 30 days is real work.",
+    "Whether tcort/markdown-link-check is still shipping: None of its commits in the last 30 days is real work; a newer commit or release after the check window would be needed to resolve this.",
+    "Whether the heading-skip-check headless run passed with exact fixture bytes for the app page: A recorded headless check output showing the exact fixture bytes and a passing result for tools/markdown-link-check/app/"
   ],
   "wouldChangeMind": [
-    "Recent release or commit dates showing the project is dormant or very active",
-    "Test fixtures that need network access and cannot run in an offline page",
-    "Maintainer guidance on accepting a browser app contribution"
+    "A new real-work commit or release after the 30-day check window",
+    "A recorded headless heading-skip-check run with exact fixture bytes passing",
+    "Confirmation of an actively maintained replacement or fork with documented support status"
   ],
   "sources": [
     {
@@ -103,10 +162,10 @@
       "url": "https://github.com/tcort/markdown-link-check",
       "finalUrl": "https://github.com/tcort/markdown-link-check",
       "status": 200,
-      "fetchedAt": "2026-12-21T02:09:09.056Z",
+      "fetchedAt": "2026-12-21T05:15:49.259Z",
       "extractor": "page-text-v1",
       "sha256": "c71beb8608e33bac297513a3aa4a565cba9726ef7ea9959eb87be3ee4423683f",
-      "bytes": 354800,
+      "bytes": 354809,
       "quote": "Extracts links from markdown texts and checks whether each link is alive ( 200 OK ) or dead.",
       "quoteSha256": "c0c9fd7a0de9b98dcc3eff18d6c733a128eca7320c1c788dc5d07e0e3e4f7f4b"
     },
@@ -117,54 +176,35 @@
       "url": "https://github.com/tcort/markdown-link-check/blob/master/markdown-link-check",
       "finalUrl": "https://github.com/tcort/markdown-link-check/blob/master/markdown-link-check",
       "status": 200,
-      "fetchedAt": "2026-12-21T02:09:09.791Z",
+      "fetchedAt": "2026-12-21T05:15:48.285Z",
       "extractor": "page-text-v1",
       "sha256": "7d58fc9d28b2fbb4f37279427481c1789bfdd91cb2e5b9a09f493c75a2d4dca8",
-      "bytes": 369582,
+      "bytes": 369600,
       "quote": "You switched accounts on another tab or window.",
       "quoteSha256": "4ac799df5144579b343a658cf230d3bccc74d2647af5ca068556e9f00cf45c44"
     },
     {
-      "id": "src-3",
-      "type": "url",
-      "title": "GitHub - Saferico/toolhive · GitHub",
-      "url": "https://github.com/Saferico/toolhive",
-      "finalUrl": "https://github.com/Saferico/toolhive",
-      "status": 200,
-      "fetchedAt": "2026-12-21T02:09:05.100Z",
-      "extractor": "page-text-v1",
-      "sha256": "4ad2709d205263011b85601bd19f0be40ec676ef9cd1e6704434dabb856cec2c",
-      "bytes": 307034,
-      "quote": "package.json robots.txt robots.txt sitemap.xml sitemap.xml sw.js sw.js View all files Repository files navigation Toolhive Free browser tools.",
-      "quoteSha256": "477ee5e9fb1062b5c92c0a1d56ac047a928151e3c06b74d4b4e9a79826468155"
-    },
-    {
-      "id": "src-4",
-      "type": "url",
-      "title": "open-artifacts/docs/references/build-test-release.md at main · openartifactsai/open-artifacts · GitHub",
-      "url": "https://github.com/openartifactsai/open-artifacts/blob/main/docs/references/build-test-release.md",
-      "finalUrl": "https://github.com/openartifactsai/open-artifacts/blob/main/docs/references/build-test-release.md",
-      "status": 200,
-      "fetchedAt": "2026-12-21T02:09:06.067Z",
-      "extractor": "page-text-v1",
-      "sha256": "4f1630db6e82b158d6416fa035d35232bdfef8913a2ebda16969c0218c525e8d",
-      "bytes": 393107,
-      "quote": "dist/plugins/&lt;name&gt;/ + marketplace manifests scripts/build.mjs keeps existing editor outputs in place while rebuilding each editor (cleaning only unknown folders under dist/server/editors/ ) and verifies every server-backed type in dist/server/ at the end of a full build.",
-      "quoteSha256": "cacd635a75a79e3c43985e2dc0e1f7d431a70caaf78a54f712ee02d538521cc0"
-    },
-    {
-      "id": "src-5",
+      "id": "src-6",
       "type": "url",
       "title": "markdown-link-check · Actions · GitHub Marketplace · GitHub",
       "url": "https://github.com/marketplace/actions/markdown-link-check",
       "finalUrl": "https://github.com/marketplace/actions/markdown-link-check",
       "status": 200,
-      "fetchedAt": "2026-12-21T02:09:07.630Z",
+      "fetchedAt": "2026-12-21T05:15:46.097Z",
       "extractor": "page-text-v1",
       "sha256": "083a423a49563e20a1c238d3508ff2a9ebca9cb2231a28b5c9693ee4ec56bcdf",
       "bytes": 253355,
       "quote": "This repository is now ⛔️ deprecated and is no longer actively maintained.",
       "quoteSha256": "5a850b1f1664892f3e9f6c1f5e637add423df070b16fd532350c012af906c155"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of tcort/markdown-link-check",
+      "url": "https://api.github.com/repos/tcort/markdown-link-check/commits?per_page=50&since=2026-11-21T05:15:51.355Z",
+      "fetchedAt": "2026-12-21T05:15:42.793Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "34e47f65466d108739e87d1ef0f921fcbfa45829b80ba768c1ede2365bea488c"
     }
   ],
   "sourceFormat": "record-v1",
