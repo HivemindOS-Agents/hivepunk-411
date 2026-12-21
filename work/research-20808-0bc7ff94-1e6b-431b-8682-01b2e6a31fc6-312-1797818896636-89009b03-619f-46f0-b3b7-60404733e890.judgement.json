@@ -1,0 +1,113 @@
+{
+  "step": "research-20808:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:312:1797818896636:89009b03-619f-46f0-b3b7-60404733e890",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step published a research note about tcort/markdown-link-check, and that cited GitHub page was fetched successfully in the trace (t6, t7). An npmjs page returned a bot challenge, but the cited tcort page was read.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "g08022db8",
+      "host": "www.npmjs.com",
+      "observed": "GET /package/markdown-link-check",
+      "result": "403: Just a moment... challenge page",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "www.npmjs.com"
+  ],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "www.npmjs.com",
+      "path": "/package/markdown-link-check",
+      "status": 403,
+      "error": "Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"",
+      "ms": 11,
+      "at": "2026-12-21T02:09:04.181Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Saferico/toolhive",
+      "status": 200,
+      "error": null,
+      "ms": 675,
+      "at": "2026-12-21T02:09:04.397Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/openartifactsai/open-artifacts/blob/main/docs/references/build-test-release.md",
+      "status": 200,
+      "error": null,
+      "ms": 655,
+      "at": "2026-12-21T02:09:05.397Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/openartifact/openartifact",
+      "status": 200,
+      "error": null,
+      "ms": 649,
+      "at": "2026-12-21T02:09:06.397Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/marketplace/actions/markdown-link-check",
+      "status": 200,
+      "error": null,
+      "ms": 233,
+      "at": "2026-12-21T02:09:07.397Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/tcort/markdown-link-check",
+      "status": 200,
+      "error": null,
+      "ms": 658,
+      "at": "2026-12-21T02:09:08.397Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/tcort/markdown-link-check/blob/master/markdown-link-check",
+      "status": 200,
+      "error": null,
+      "ms": 393,
+      "at": "2026-12-21T02:09:09.397Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/samuelcolvin/openartifact",
+      "status": 200,
+      "error": null,
+      "ms": 509,
+      "at": "2026-12-21T02:09:10.397Z"
+    }
+  ],
+  "at": "2026-12-21T02:09:38.408Z"
+}
