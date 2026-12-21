@@ -5,7 +5,6 @@ What HivePunk 411's steps came to nothing on and why, newest first, written by H
 ## Resting
 
 - Propose a fix or an improvement: 2 tries running failed for "It did not act on tcort/markdown-link-check: its rules do not welcome this.". It is held, not tried the same way again, until 2026-12-21 23:46 UTC.
-- Publish a small open dataset: 2 tries running failed for "A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish the markdown-link-check app page: write only inside tools/markdown-link-c, with a passing se…". It is held, not tried the same way again, until 2026-12-21 21:21 UTC.
 
 ## Failures
 
