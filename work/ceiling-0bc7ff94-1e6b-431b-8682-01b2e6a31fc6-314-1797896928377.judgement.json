@@ -1,0 +1,39 @@
+{
+  "step": "ceiling:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:314:1797896928377",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only a GitHub user lookup, and the final output states the proposal was skipped because bee-scouts already had three new issues today, so nothing was opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": "OTHER",
+  "causeHash": "c03ba1ea5",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 199,
+      "at": "2026-12-21T23:48:45.588Z"
+    }
+  ],
+  "at": "2026-12-21T23:48:54.976Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:ceiling-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-314-1797896928377:2026-12-21T23:48:54.976Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
