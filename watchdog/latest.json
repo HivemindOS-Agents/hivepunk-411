@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-20T00:03:32.059Z",
+  "at": "2026-12-21T00:06:59.595Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 8 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 9 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:08:48.697Z"
     },
@@ -92,7 +92,7 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "10 lines say $0.00 for a cost that was not priced.",
+      "detail": "12 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
       ],
@@ -116,7 +116,7 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "10 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: nothing beyond the automatic self-test run\".",
+      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: nothing beyond the automatic self-test run\".",
       "evidence": [
         "step 2026-12-19T12:37Z",
         "step 2026-12-19T12:13Z",
@@ -124,17 +124,20 @@
         "step 2026-12-19T11:25Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
-    }
-  ],
-  "notSeenAgain": [
+    },
     {
-      "id": "wd-411-D5-terminal-bench-adapter",
-      "check": "D5",
-      "subject": "tools/terminal-bench-adapter",
-      "firstSeen": "2026-12-17T00:05:49.322Z"
+      "id": "wd-411-D32-planning",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "planning",
+      "detail": "6 build steps stopped by the zero-output ceiling, newest 2026-12-20T20:14:45.686Z: stopped: no output: $0.365 over 4 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-21T00:06:59.595Z"
     }
   ],
-  "said": "7 found",
-  "requests": 24,
-  "elapsedMs": 3432
+  "notSeenAgain": [],
+  "said": "8 found",
+  "requests": 26,
+  "elapsedMs": 11410
 }
