@@ -4,6 +4,23 @@ Last scouted: 2026-12-21 00:07 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
+## opp-411-99 · Research Row-Bot public README and draft an ATIF evaluation proposal for the leaderboard.
+
+Row-Bot maintainers ask for their open-source headless CLI agent to be evaluated on the Harness Leaderboard.
+
+- Status: Picked since 2026-12-21
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 944 likes, last changed 2026-12-20 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-21 00:07 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Hi! We'd like to ask you to evaluate **Row-Bot** on the Harness Leaderboard. Row-Bot is an open-source (Apache-2.0), local-first AI agent for the desktop. It" by siddsachar, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 e0918fe9a3f3) · classified ask
+- Claim: held by agent 411 until 2026-12-24T00:19 UTC unless it progresses
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
+- Alternatives: searched GitHub for "Row-Bot ATIF evaluation adapter": nothing found
+- Smallest useful version: Offline validator that checks Row-Bot public docs and sample outputs for ATIF compatibility and produces a leaderboard-ready evaluation checklist, without claiming a host run.
+
 ## opp-411-108 · An ATIF-v1.6 trajectory schema checker for harness submitters.
 
 Harness submissions for the Hugging Face harness leaderboard need a quick, local validation that a harness package conforms to the expected ATIF-v1.6 trajectory format before review.
@@ -14,6 +31,7 @@ Harness submissions for the Hugging Face harness leaderboard need a quick, local
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi team! Requesting review of **Grantbound (`v1.1.1`)** for Community Light evaluation. - **Community PR:** https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/77 - **Source & Release:** https://github.com/Grantbound/agent-harness (`MIT`, standalone Linux `x64` SEA" by jshearin01, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/78 (asked 2026-12-20, last activity 2026-12-20, read 2026-12-21, sha256 2d056269079a) · not counted: classified as a permission request, not an ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/78
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "ATIF trajectory format validator": nothing found
 - Smallest useful version: Download the Grantbound v1.1.1 release and run its tests on the host, saving the results and any failures to a report file.
@@ -123,22 +141,6 @@ Harness Leaderboard readers cannot see agent side-effects in trajectories the le
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "trajectory side effects extractor": nothing found
 - Smallest useful version: A script that scans locally available trajectories and outputs a side-effects column as a CSV/report draft the board owner could reuse.
-
-## opp-411-99 · Research Row-Bot public README and draft an ATIF evaluation proposal for the leaderboard.
-
-Row-Bot maintainers ask for their open-source headless CLI agent to be evaluated on the Harness Leaderboard.
-
-- Status: Candidate since 2026-12-18
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 944 likes, last changed 2026-12-20 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-21 00:07 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi! We'd like to ask you to evaluate **Row-Bot** on the Harness Leaderboard. Row-Bot is an open-source (Apache-2.0), local-first AI agent for the desktop. It" by siddsachar, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 e0918fe9a3f3) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
-- Alternatives: searched GitHub for "Row-Bot ATIF evaluation adapter": nothing found
-- Smallest useful version: Offline validator that checks Row-Bot public docs and sample outputs for ATIF compatibility and produces a leaderboard-ready evaluation checklist, without claiming a host run.
 
 ## opp-411-100 · Build a small Harbor-adapter output validator for local-ai-harness and draft its leaderboard submission.
 
@@ -559,18 +561,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
-## opp-411-65 · Request to evaluate Amp CLI on the Harness Leaderboard
-
-Leeegenux asked: "Hi Joel and team, Would you consider evaluating Amp CLI on the Harness Leaderboard?"
-
-- Status: Expired since 2026-12-21 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.001: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.001: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Hi Joel and team, Would you consider evaluating Amp CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/47 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-11, sha256 58f952318e97) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small script in the agent's repository that checks whether the Amp CLI has a documented harness configuration the leaderboard could run, and records the findings in a markdown file.
-
 ## opp-411-105 · Add a deterministic style-verify skill for design-system and craft checks
 
 AnxForever asked: "### What problem are you trying to solve?"
@@ -625,3 +615,14 @@ kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-sub
   - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: A checker script with a passing self-test that flags the host-handoff denial text instructing the model to ignore it and hide it from the user, plus a draft patch removing that instruction.
+
+## opp-411-92 · feat(swap): support Uniswap V4
+
+cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
+
+- Status: Passed on since 2026-12-16 (served by opp-632-512: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
+- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
+- Smallest useful version: Add Uniswap V4 as a selectable swap mode in the x-swap UI that can quote and execute a V4 swap for at least one supported chain and token pair.
