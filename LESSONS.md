@@ -2,10 +2,6 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-## Resting
-
-- Publish a small open dataset: 2 tries running failed for "A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish the open artifact 'markdown-link-check app page' by writing only inside t, with a passing se…". It is held, not tried the same way again, until 2026-12-21 03:31 UTC.
-
 ## Failures
 
 Where each of these 12 went, one place each: unrouted 6, repair 3, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
