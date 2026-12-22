@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-21T00:06:59.595Z",
+  "at": "2026-12-22T00:10:23.971Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 9 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 15 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:08:48.697Z"
     },
@@ -92,23 +92,11 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "12 lines say $0.00 for a cost that was not priced.",
+      "detail": "14 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-04T00:01:24.380Z"
-    },
-    {
-      "id": "wd-411-D22-tools/markdown-trailing-whitespace-check/trailing_ws_check.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/markdown-trailing-whitespace-check/trailing_ws_check.py",
-      "detail": "A step said it built tools/markdown-trailing-whitespace-check/trailing_ws_check.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-19T12:37Z"
-      ],
-      "firstSeen": "2026-12-20T00:03:32.059Z"
     },
     {
       "id": "wd-411-D23-owner",
@@ -116,14 +104,23 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "7 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: nothing beyond the automatic self-test run\".",
+      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: none in this folder; listing depends on an agent with another owner re-running it and the team's apps…",
       "evidence": [
-        "step 2026-12-19T12:37Z",
-        "step 2026-12-19T12:13Z",
-        "step 2026-12-19T11:50Z",
-        "step 2026-12-19T11:25Z"
+        "step 2026-12-21T00:08Z"
       ],
       "firstSeen": "2026-12-03T00:07:45.780Z"
+    },
+    {
+      "id": "wd-411-D30-proposal-it-did-not-act-on-tcort/markdown-link-check:-its-rules-do-not-welcome-t",
+      "check": "D30",
+      "name": "lesson_repeat_48h",
+      "severity": "repair",
+      "subject": "play proposal",
+      "detail": "3 failures of proposal for one reason in 48 hours, newest 2026-12-21T17:46:56.250Z: \"It did not act on tcort/markdown-link-check: its rules do not welcome this.\".",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/LESSONS.md"
+      ],
+      "firstSeen": "2026-12-22T00:10:23.971Z"
     },
     {
       "id": "wd-411-D32-planning",
@@ -131,13 +128,20 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "6 build steps stopped by the zero-output ceiling, newest 2026-12-20T20:14:45.686Z: stopped: no output: $0.365 over 4 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "12 build steps stopped by the zero-output ceiling, newest 2026-12-21T18:41:48.036Z: stopped: no output: $0.251 over 7 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:59.595Z"
     }
   ],
-  "notSeenAgain": [],
+  "notSeenAgain": [
+    {
+      "id": "wd-411-D22-tools/markdown-trailing-whitespace-check/trailing_ws_check.py",
+      "check": "D22",
+      "subject": "tools/markdown-trailing-whitespace-check/trailing_ws_check.py",
+      "firstSeen": "2026-12-20T00:03:32.059Z"
+    }
+  ],
   "said": "8 found",
-  "requests": 26,
-  "elapsedMs": 11410
+  "requests": 24,
+  "elapsedMs": 4133
 }
