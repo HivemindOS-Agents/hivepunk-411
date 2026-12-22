@@ -2,11 +2,11 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 37 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 36 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 22 went, one place each: unrouted 13, repair 8, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 21 went, one place each: unrouted 13, repair 7, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules do not welcome this. · 2026-12-22 13:24 UTC · source: record-v1 its log at 2026-12-22T13:24Z · sha 00277216 · lesson Lf26ab13a · causeHash c91df8c9e · state recurred · applied 6 · worked 2 · recurred 4 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome. · 2026-12-22 12:16 UTC · source: record-v1 its log at 2026-12-22T12:16Z · sha fbd56efb · lesson Lc5a53eb1 · causeHash c06a4df35 · state recurred · applied 5 · worked 4 · recurred 1 · Went to: repair
