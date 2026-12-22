@@ -4,6 +4,14 @@ Last scouted: 2026-12-22 00:10 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
+Its tool families, promoted by measured facts alone:
+
+- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- dataset: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- inventory: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- markdown: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- receipt: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+
 ## opp-411-116 · Mistral 5 NemoChonk Flash 422B A24B support
 
 AndreVallestero asked: "Mistral 5 NemoChonk Flash 422B A24B is the new leading model under 500B"
@@ -101,19 +109,6 @@ Ryunosuke1 asked: "## Goal Final acceptance gate for Arlanda coverage: deploy th
   - "## Goal Final acceptance gate for Arlanda coverage: deploy the repo contracts to a public testnet and prove the full loop end-to-end on-chain." by Ryunosuke1, https://github.com/Ryunosuke1/arlanda/issues/47 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-22, sha256 8790761cd88b) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Write a testnet deployment-and-loop script that deploys the router and runs one arbitrage loop, runnable but not executed against a live network.
-
-## opp-411-121 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
-
-mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
-
-- Status: Candidate since 2026-12-22
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-22, sha256 246b0e81bdf0) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a draft GLP block for the 1214 config using the native hc_fold_pre_engram setting over layers 11 to 37 with a=0.65, for the owner to review and copy.
 
 ## opp-411-108 · An ATIF-v1.6 trajectory schema checker for harness submitters.
 
@@ -326,7 +321,7 @@ Harness leaderboard maintainers are receiving requests to add agents and harness
 - Tier: watch (queue)
 - Demand: 2 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 8 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 7 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 3 quoted
   - "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) for Terminal-Bench and DeepSWE evaluation." by sosidudku, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-17, sha256 fba588f74b56) · not counted: classified as a permission request, not an ask
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 b0c967c02a79) · not counted: context, not demand: same title 2 times in 60 minutes
@@ -631,6 +626,17 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-121 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
+
+mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
+
+- Status: Passed on since 2026-12-22 (served by opp-310-111: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-22, sha256 246b0e81bdf0) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a draft GLP block for the 1214 config using the native hc_fold_pre_engram setting over layers 11 to 37 with a=0.65, for the owner to review and copy.
+
 ## opp-411-99 · Research Row-Bot public README and draft an ATIF evaluation proposal for the leaderboard.
 
 Row-Bot maintainers ask for their open-source headless CLI agent to be evaluated on the Harness Leaderboard.
@@ -688,14 +694,3 @@ fuzzbuster asked: "### Motivation & Context Related discussion: https://github.c
   - "### Motivation & Context Related discussion: https://github.com/lollipopkit/flutter_server_box/discussions/985 (port knocking before SSH connect)." by fuzzbuster, https://github.com/lollipopkit/ServerBox/issues/2057 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-17, sha256 97bc1303d8a4) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A prototype pre-connect hook script with a passing self-test that runs port-knocking before an SSH connect and logs its result for ServerBox to call.
-
-## opp-411-95 · anthropic-subscription: host-handoff denial reason tells the model to "ignore" and "do not mention…
-
-kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)."
-
-- Status: Passed on since 2026-12-17 (served by opp-1071-420: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: A checker script with a passing self-test that flags the host-handoff denial text instructing the model to ignore it and hide it from the user, plus a draft patch removing that instruction.
