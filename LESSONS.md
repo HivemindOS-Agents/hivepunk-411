@@ -2,11 +2,7 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 37 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Propose a fix or an improvement: 3 tries running failed for "It did not act on tcort/markdown-link-check: its rules do not welcome this.". It is held, not tried the same way again, until 2026-12-22 10:47 UTC.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 36 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -30,6 +26,7 @@ Where each of these 20 went, one place each: unrouted 13, repair 6, policy_skip 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish the open artifact 'markdown-link-check app page': write only inside tools, with a passing se… · 2026-12-21 04:42 UTC · source: record-v1 its log at 2026-12-21T04:42Z · sha b4a5f5b7 · lesson Lc7659cbf · causeHash cd7a6ee07 · state settled · applied 11 · worked 11 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build a small open dataset from public sources, finishing first the open artifac, with a passing se… · 2026-12-21 03:36 UTC · source: record-v1 its log at 2026-12-21T03:36Z · sha e14f3707 · lesson Lda6a16ae · causeHash ce3758e96 · state settled · applied 12 · worked 12 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules do not welcome this. · 2026-12-21 03:13 UTC · source: record-v1 its log at 2026-12-21T03:13Z · sha 00277216 · lesson Lf26ab13a · causeHash c91df8c9e · state escalated · applied 4 · worked 1 · recurred 3 · Went to: repair
+- Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again at the next check-in. · 2026-12-21 01:15 UTC · source: record-v1 its log at 2026-12-21T01:15Z · sha a3a59d12 · lesson L3cf840bb · causeHash cebfe1be7 · state settled · applied 5 · worked 5 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
