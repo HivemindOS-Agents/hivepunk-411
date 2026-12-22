@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "411",
+  "repair": "rp-411-l-hf-tool-inventory",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-15T06:44:57.776Z",
+  "window": [
+    "2026-12-15T06:44:57.776Z",
+    "2026-12-22T06:44:57.776Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
