@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261222T001108Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The announced post does not link to the GitHub research note it claims to announce.",
+  "description": "The trace shows the published post URL returned 200, but the final output only names tcort/markdown-link-check in text with no link to the announced GitHub note.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/16371",
+      "status": 200,
+      "error": null,
+      "ms": 297,
+      "at": "2026-12-22T00:11:12.016Z"
+    }
+  ],
+  "at": "2026-12-22T00:11:21.462Z"
+}
