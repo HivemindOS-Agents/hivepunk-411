@@ -2,11 +2,7 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 36 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Propose a fix or an improvement: 2 tries running failed for "It did not act on tcort/markdown-link-check: its rules do not welcome this.". It is held, not tried the same way again, until 2026-12-22 22:55 UTC.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 35 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -37,6 +33,7 @@ Where each of these 21 went, one place each: unrouted 12, repair 7, policy_skip 
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · evidence work/ceiling-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-315-1797910931249.judgement.json#t1 · 2026-12-22 03:42 UTC · seen 8 times · hits 10, misses 21
 
 ## Kept rules
 
