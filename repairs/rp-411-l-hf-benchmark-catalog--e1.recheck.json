@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "411",
+  "repair": "rp-411-l-hf-benchmark-catalog",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-15T12:48:00.000Z",
+  "window": [
+    "2026-12-15T12:48:00.000Z",
+    "2026-12-22T12:48:00.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
