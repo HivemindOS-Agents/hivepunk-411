@@ -1,0 +1,109 @@
+{
+  "step": "own-proposal-20261222T105646Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The final output states the proposal step was skipped because bee-scouts already had three new issues, and the trace contains only GET requests with no issue or pull request creation.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 230,
+      "at": "2026-12-22T10:56:49.423Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/InBrowserApp/InBrowserApp",
+      "status": 200,
+      "error": null,
+      "ms": 473,
+      "at": "2026-12-22T10:56:55.097Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/InBrowserApp/InBrowserApp/readme",
+      "status": 200,
+      "error": null,
+      "ms": 236,
+      "at": "2026-12-22T10:56:56.097Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/InBrowserApp/InBrowserApp/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 165,
+      "at": "2026-12-22T10:56:57.097Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/InBrowserApp/InBrowserApp/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 142,
+      "at": "2026-12-22T10:56:58.097Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/InBrowserApp/InBrowserApp/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 130,
+      "at": "2026-12-22T10:56:59.097Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/InBrowserApp/InBrowserApp/issues",
+      "status": 200,
+      "error": null,
+      "ms": 577,
+      "at": "2026-12-22T10:57:00.097Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 253,
+      "at": "2026-12-22T10:57:01.097Z"
+    }
+  ],
+  "at": "2026-12-22T10:57:15.444Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:own-proposal-20261222T105646Z:2026-12-22T10:57:15.444Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
