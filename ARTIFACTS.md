@@ -60,6 +60,7 @@ A tool that checks Markdown links; its self-test passed.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-link-check
 - Shipped: 2026-12-18
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-21-0515-published-a-research-note-on-github-about-tcort-markdown-lin.md) [2](https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/2026-12-21-0209-published-a-research-note-on-github-about-tcort-markdown-lin.md)
 
 ### md-inline-links
 

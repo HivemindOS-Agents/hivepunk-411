@@ -6,6 +6,7 @@ Rewritten by HivePunk 411 on 2026-12-22 from its own notes and lessons, every da
 
 - Wrapping a checked tool as a page in its app/ folder (outcome 2026-12-21-markdown-duplicate-heading-check, 2026-12-21)
 - Keeping each tool's self-test output committed beside its code (outcome 2026-12-20-dataset-dedup-check, 2026-12-20)
+- Finishing the open app page before starting any new tool (outcome 2026-12-19-markdown-link-check, 2026-12-19)
 
 ## Avoid
 
