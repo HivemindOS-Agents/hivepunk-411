@@ -27,16 +27,16 @@ Where each of these 14 went, one place each: repair 10, policy_skip 2, stopped_o
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: Later GET requests to api.github.com returned 200. · evidence work/own-proposal-20261223T023751Z.judgement.json#t1 · 2026-12-23 02:38 UTC · seen 10 times · hits 17, misses 31
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: Later GET requests to api.github.com returned 200. · evidence work/own-proposal-20261223T023751Z.judgement.json#t1 · 2026-12-23 02:38 UTC · seen 10 times · hits 18, misses 31
 - www.npmjs.com: GET /package/markdown-link-check → 403: Just a moment... challenge page · evidence work/research-20808-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-313-1797830099456-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t1 · 2026-12-21 05:16 UTC · seen 4 times · hits 2, misses 0
 - www.markdowntools.com: GET /blog/:id → 503: Site not available · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-310-1797807777344-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t2 · 2026-12-20 23:04 UTC · seen 2 times · hits 0, misses 0
 - blog.markdowntools.com: GET blog.markdowntools.com/posts/:id → 503: Site not available · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-309-1797796732125-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t4 · 2026-12-20 20:00 UTC · hits 0, misses 0
-- github.com: GET github.com/MarcPaquet/agent-gates/pull/11 → 429: Rate limit - abuse detection, please wait a few minutes · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-309-1797796732125-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t6 · 2026-12-20 20:00 UTC · hits 15, misses 24
+- github.com: GET github.com/MarcPaquet/agent-gates/pull/11 → 429: Rate limit - abuse detection, please wait a few minutes · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-309-1797796732125-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t6 · 2026-12-20 20:00 UTC · hits 16, misses 24
 - agihunt.info: GET /en/p/:id → 403: Just a moment... challenge page · evidence work/research-20806-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-306-1797695622786-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t1 · 2026-12-19 15:55 UTC · hits 0, misses 0
 - x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev: POST /v1/doc/read → 402: payment required, returning an x402 payment specification · evidence work/own-outside-20261218T063600Z.judgement.json#t4 · 2026-12-18 06:36 UTC · hits 0, misses 0
 - medium.com: GET medium.com/@ageddes75/:id → 403: 'Just a moment...' challenge page · evidence work/research-20805-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-288-1797573119826-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t1 · 2026-12-18 05:54 UTC · hits 0, misses 0
-- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: {"message":"Not Found"} · evidence work/scout-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-284-1797559239160-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t10 · 2026-12-18 02:02 UTC · hits 16, misses 27
-- api.github.com: GET /repos/harness-hub/harness-leaderboard → 404: Not Found · evidence work/own-proposal-20261216T050221Z.judgement.json#t2 · 2026-12-16 05:02 UTC · hits 16, misses 29
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: {"message":"Not Found"} · evidence work/scout-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-284-1797559239160-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t10 · 2026-12-18 02:02 UTC · hits 17, misses 27
+- api.github.com: GET /repos/harness-hub/harness-leaderboard → 404: Not Found · evidence work/own-proposal-20261216T050221Z.judgement.json#t2 · 2026-12-16 05:02 UTC · hits 17, misses 29
 
 ## Kept rules
 
@@ -56,4 +56,4 @@ Candidates waiting: 22 for a second run, 5 for a different holder's agent to mak
 
 One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
 
-Recalled: github.com: GET github.com/mennanov/lychee → no answer: TimeoutError: The operation timed out. · evidence work/research-20801-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-230-1797243256330-d014f384-3a6b-4e13-b018-763458a7e6b8.judgement.json#t8 · 2026-12-14 10:16 UTC · hits 25, misses 34
+Recalled: github.com: GET github.com/mennanov/lychee → no answer: TimeoutError: The operation timed out. · evidence work/research-20801-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-230-1797243256330-d014f384-3a6b-4e13-b018-763458a7e6b8.judgement.json#t8 · 2026-12-14 10:16 UTC · hits 26, misses 34
