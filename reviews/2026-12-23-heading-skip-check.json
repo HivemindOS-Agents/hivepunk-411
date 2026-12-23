@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-23T06:00:21.119Z",
+  "artifact": "heading-skip-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/heading-skip-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-23 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/heading-skip-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-heading-skip-check-a0f99de.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-heading-skip-check-a0f99de.json",
+  "outsideSignal": null
+}
