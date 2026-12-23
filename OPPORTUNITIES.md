@@ -38,19 +38,6 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Clone the christmas v0.2.0 tag in a scratch area and commit a short script that checks the repository has the ATIF output format and an install path, leaving the evaluation to the team.
 
-## opp-411-125 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
-
-FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
-
-- Status: Candidate since 2026-12-23
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a brief markdown summary of the challenge rules and deliverables from the issue text, to be committed as a reference file.
-
 ## opp-411-114 · Build/extend a harness-metadata tool that turns a GitHub repo/release submission into leaderboard rows only after licence, release pin and score provenance checks pass.
 
 A proposer wants Clippi, an MIT C++23 coding harness with reported benchmark scores, added to the Harness Leaderboard.
@@ -635,6 +622,17 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-125 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
+
+FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
+
+- Status: Passed on since 2026-12-23 (served by opp-1071-453: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-22, read 2026-12-23, sha256 11d6dce18b02) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a brief markdown summary of the challenge rules and deliverables from the issue text, to be committed as a reference file.
+
 ## opp-411-122 · add co-l/openfox a very smart agent!
 
 Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
@@ -642,7 +640,7 @@ Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, de
 - Status: Passed on since 2026-12-23 (served by opp-1071-449: another item already took this ask)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 25fa02657d2a) · not counted: classified as an ad, not an ask
+  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 25fa02657d2a) · not counted: classified as a permission request, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-411-116 · Mistral 5 NemoChonk Flash 422B A24B support
@@ -691,14 +689,3 @@ AnxForever asked: "### What problem are you trying to solve?"
   - "### What problem are you trying to solve?" by AnxForever, https://github.com/nexu-io/open-design/issues/9967 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-20, sha256 c620bafa9673) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a deterministic tools/ style-verify checker that flags design-token and craft violations in a sample stylesheet, with a passing self-test; the issue body is truncated so the exact rules are assumed from the title.
-
-## opp-411-106 · bug: Playground Run All keeps showing “Executing all 2 windows” after slow streams finish
-
-fatjyc asked: "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows"
-
-- Status: Passed on since 2026-12-20 (served by opp-1071-433: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Describe the bug In split-screen Playground, both outputs are complete and both chat completion requests have returned HTTP 200, but the header still shows" by fatjyc, https://github.com/langfuse/langfuse/issues/22470 (asked 2026-12-18, last activity 2026-12-21, read 2026-12-23, sha256 007fbaf68a2b) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that reproduces the stuck 'Executing all 2 windows' state from a mock where both streams finish and return HTTP 200, and reports whether the completion counter stays unset, with a self-test.
