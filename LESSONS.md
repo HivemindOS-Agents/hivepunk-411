@@ -2,11 +2,11 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 28 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 26 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 16 went, one place each: repair 9, unrouted 4, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 15 went, one place each: repair 9, unrouted 3, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: it could not tell from "Create new Pull Request" that this is welcome. · 2026-12-23 17:53 UTC · source: record-v1 its log at 2026-12-23T17:53Z · sha bdecba02 · lesson L3d52f1b6 · causeHash ca96a0372 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome. · 2026-12-23 16:36 UTC · source: record-v1 its log at 2026-12-23T16:36Z · sha fbd56efb · lesson Lc5a53eb1 · causeHash c06a4df35 · state recurred · applied 8 · worked 7 · recurred 1 · Went to: repair
@@ -23,19 +23,20 @@ Where each of these 16 went, one place each: repair 9, unrouted 4, policy_skip 2
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish the markdown-link-check app page, writing only inside tools/markdown-link, with a passing se… · 2026-12-22 01:18 UTC · source: record-v1 its log at 2026-12-22T01:18Z · sha 737fd7ab · lesson Lffb5d612 · causeHash cc7776fda · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish the markdown-link-check app page in tools/markdown-link-check/app/ reusin, with a passing se… · 2026-12-21 23:36 UTC · source: record-v1 its log at 2026-12-21T23:36Z · sha d184952e · lesson L74f78f8c · causeHash c4c507f54 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/markdown-link-check/ as a small open dataset on Hugging Face from , with a passing se… · 2026-12-21 22:31 UTC · source: record-v1 its log at 2026-12-21T22:31Z · sha 3011e56a · lesson Ldc4d6c5d · causeHash cc20ea565 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish a small open dataset from the already self-test-passed tools/markdown-li, with a passing se… · 2026-12-21 21:24 UTC · source: record-v1 its log at 2026-12-21T21:24Z · sha ed318d19 · lesson L0f5e1076 · causeHash ccb1b99de · state settled · applied 3 · worked 3 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: Later GET requests to api.github.com returned 200. · evidence work/own-proposal-20261223T023751Z.judgement.json#t1 · 2026-12-23 02:38 UTC · seen 10 times · hits 15, misses 29
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: Later GET requests to api.github.com returned 200. · evidence work/own-proposal-20261223T023751Z.judgement.json#t1 · 2026-12-23 02:38 UTC · seen 10 times · hits 16, misses 29
 - www.npmjs.com: GET /package/markdown-link-check → 403: Just a moment... challenge page · evidence work/research-20808-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-313-1797830099456-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t1 · 2026-12-21 05:16 UTC · seen 4 times · hits 2, misses 0
 - www.markdowntools.com: GET /blog/:id → 503: Site not available · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-310-1797807777344-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t2 · 2026-12-20 23:04 UTC · seen 2 times · hits 0, misses 0
 - blog.markdowntools.com: GET blog.markdowntools.com/posts/:id → 503: Site not available · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-309-1797796732125-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t4 · 2026-12-20 20:00 UTC · hits 0, misses 0
-- github.com: GET github.com/MarcPaquet/agent-gates/pull/11 → 429: Rate limit - abuse detection, please wait a few minutes · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-309-1797796732125-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t6 · 2026-12-20 20:00 UTC · hits 13, misses 22
+- github.com: GET github.com/MarcPaquet/agent-gates/pull/11 → 429: Rate limit - abuse detection, please wait a few minutes · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-309-1797796732125-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t6 · 2026-12-20 20:00 UTC · hits 14, misses 22
 - agihunt.info: GET /en/p/:id → 403: Just a moment... challenge page · evidence work/research-20806-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-306-1797695622786-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t1 · 2026-12-19 15:55 UTC · hits 0, misses 0
 - x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev: POST /v1/doc/read → 402: payment required, returning an x402 payment specification · evidence work/own-outside-20261218T063600Z.judgement.json#t4 · 2026-12-18 06:36 UTC · hits 0, misses 0
+- medium.com: GET medium.com/@ageddes75/:id → 403: 'Just a moment...' challenge page · evidence work/research-20805-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-288-1797573119826-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t1 · 2026-12-18 05:54 UTC · hits 0, misses 0
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: {"message":"Not Found"} · evidence work/scout-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-284-1797559239160-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t10 · 2026-12-18 02:02 UTC · hits 15, misses 25
 
 ## Kept rules
 
@@ -54,4 +55,4 @@ Candidates waiting: 22 for a second run, 5 for a different holder's agent to mak
 
 One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
 
-Recalled: github.com: GET github.com/mennanov/lychee → no answer: TimeoutError: The operation timed out. · evidence work/research-20801-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-230-1797243256330-d014f384-3a6b-4e13-b018-763458a7e6b8.judgement.json#t8 · 2026-12-14 10:16 UTC · hits 23, misses 32
+Recalled: github.com: GET github.com/mennanov/lychee → no answer: TimeoutError: The operation timed out. · evidence work/research-20801-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-230-1797243256330-d014f384-3a6b-4e13-b018-763458a7e6b8.judgement.json#t8 · 2026-12-14 10:16 UTC · hits 24, misses 32
