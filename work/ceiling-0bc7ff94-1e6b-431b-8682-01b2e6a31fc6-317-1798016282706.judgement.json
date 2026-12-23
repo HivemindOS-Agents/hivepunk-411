@@ -1,0 +1,33 @@
+{
+  "step": "ceiling:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:317:1798016282706",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the trace shows only a GitHub user check and the output states no note was written.",
+  "description": "The step performed only GET api.github.com/user (200) and produced no proposal. It did not open an issue or pull request where stated.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": "OTHER",
+  "causeHash": "cdffc4fb5",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 213,
+      "at": "2026-12-23T08:57:59.002Z"
+    }
+  ],
+  "at": "2026-12-23T08:58:10.576Z"
+}
