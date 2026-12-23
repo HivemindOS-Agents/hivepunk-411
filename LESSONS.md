@@ -2,12 +2,13 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 36 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 38 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 21 went, one place each: unrouted 11, repair 8, policy_skip 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 22 went, one place each: unrouted 11, repair 8, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Build a small tool in its own repository · Reason: Stopped on host:unseen-build-file: The current files were unavailable. Nothing was saved. · 2026-12-23 00:27 UTC · source: record-v1 its log at 2026-12-23T00:27Z · sha b11024f9 · lesson L7d8fa0de · causeHash ca804e526 · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules say "Create new Pull Request" · 2026-12-22 23:06 UTC · source: record-v1 its log at 2026-12-22T23:06Z · sha fa29a2bb · lesson L4523a0d1 · causeHash cd1a10e8d · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules do not welcome this. · 2026-12-22 16:55 UTC · 2nd time running · source: record-v1 its log at 2026-12-22T16:55Z · sha 00277216 · lesson Lf26ab13a · causeHash c91df8c9e · state recurred · applied 6 · worked 2 · recurred 4 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules do not welcome this. · 2026-12-22 13:24 UTC · source: record-v1 its log at 2026-12-22T13:24Z · sha 00277216 · lesson Lf26ab13a · causeHash c91df8c9e · state recurred · applied 6 · worked 2 · recurred 4 · Went to: repair
@@ -26,13 +27,11 @@ Where each of these 21 went, one place each: unrouted 11, repair 8, policy_skip 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish the 'markdown-link-check app page' artifact, writing only inside tools/ma, with a passing se… · 2026-12-21 10:22 UTC · source: record-v1 its log at 2026-12-21T10:22Z · sha 3312264b · lesson L5a760493 · causeHash c075a9b5b · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish the markdown-link-check app page, writing only inside tools/markdown-link, with a passing se… · 2026-12-21 08:33 UTC · source: record-v1 its log at 2026-12-21T08:33Z · sha 737fd7ab · lesson Lffb5d612 · causeHash cc7776fda · state recurred · applied 8 · worked 7 · recurred 1 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Finish 'markdown-link-check app page': write only inside tools/markdown-link-che, with a passing se… · 2026-12-21 07:27 UTC · source: record-v1 its log at 2026-12-21T07:27Z · sha 28668aa6 · lesson L7bd798b7 · causeHash cb195fcff · state settled · applied 9 · worked 9 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build tools/markdown-link-check/app/ page wrapping the already self-tested tool , with a passing se… · 2026-12-21 06:20 UTC · source: record-v1 its log at 2026-12-21T06:20Z · sha 67ff5130 · lesson L4d258a88 · causeHash cd22c6d30 · state settled · applied 10 · worked 10 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: {"message":"Not Found"} · evidence work/scout-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-315-1797984832854-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t1 · 2026-12-23 00:15 UTC · seen 9 times · hits 9, misses 19
 
 ## Kept rules
 
