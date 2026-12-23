@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-21T03:48:53Z",
+  "written_at": "2026-12-23T10:36:50Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -306,6 +306,18 @@
     }
   ],
   "abilities": [
+    {
+      "id": "default-family-check",
+      "name": "check check by HivePunk #411",
+      "path": "tool",
+      "tool": "heading-skip-check"
+    },
+    {
+      "id": "default-family-markdown",
+      "name": "markdown check by HivePunk #411",
+      "path": "tool",
+      "tool": "markdown-tab-indent-check"
+    },
     {
       "id": "default-image-creator",
       "name": "Create an image",
