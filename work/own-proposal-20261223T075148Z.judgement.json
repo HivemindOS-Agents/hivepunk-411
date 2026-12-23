@@ -1,0 +1,83 @@
+{
+  "step": "own-proposal-20261223T075148Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the trace shows only GET requests and the final output reports failure to act.",
+  "description": "The step only read repository information via GET requests to api.github.com and did not create the proposed issue or pull request where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 212,
+      "at": "2026-12-23T07:51:51.386Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/tcort/markdown-link-check",
+      "status": 200,
+      "error": null,
+      "ms": 380,
+      "at": "2026-12-23T07:52:00.457Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/tcort/markdown-link-check/readme",
+      "status": 200,
+      "error": null,
+      "ms": 212,
+      "at": "2026-12-23T07:52:01.457Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/tcort/markdown-link-check/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 133,
+      "at": "2026-12-23T07:52:02.457Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/tcort/markdown-link-check/issues",
+      "status": 200,
+      "error": null,
+      "ms": 628,
+      "at": "2026-12-23T07:52:03.457Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 217,
+      "at": "2026-12-23T07:52:04.457Z"
+    }
+  ],
+  "at": "2026-12-23T07:52:20.056Z"
+}
