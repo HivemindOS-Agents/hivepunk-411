@@ -11,7 +11,7 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 19 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administrative (31 fixed, 5 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 24 held, 15 recurred. Kept: 0.
+So far: 19 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administrative (31 fixed, 5 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 25 held, 15 recurred. Kept: 0.
 
 ## Latest 30
 
@@ -19,7 +19,7 @@ So far: 19 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administ
 - 2026-12-17 07:07 UTC · [rp-411-t-openapi-drift-check e1](rp-411-t-openapi-drift-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-16 19:34 UTC · [rp-411-l-hf-agent-task-inventory e2](rp-411-l-hf-agent-task-inventory--e2.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-16 07:10 UTC · [rp-411-l-hf-trending-audit e1](rp-411-l-hf-trending-audit--e1.json) · administrative · removed, not fixed · An outside service did not answer; it is tried again later.
-- 2026-12-16 04:18 UTC · [rp-411-t-hive-research-receipt-lint e1](rp-411-t-hive-research-receipt-lint--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-16 04:18 UTC · [rp-411-t-hive-research-receipt-lint e1](rp-411-t-hive-research-receipt-lint--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-16 01:26 UTC · [rp-411-s-build-tool e11](rp-411-s-build-tool--e11.json) · outcome-verified · held · A step of this play failed.
 - 2026-12-16 01:03 UTC · [rp-411-l-beast-harness-config-check e1](rp-411-l-beast-harness-config-check--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 12:48 UTC · [rp-411-l-hf-benchmark-catalog e1](rp-411-l-hf-benchmark-catalog--e1.json) · fixed-verified · held · An outside service did not answer; it is tried again later.
