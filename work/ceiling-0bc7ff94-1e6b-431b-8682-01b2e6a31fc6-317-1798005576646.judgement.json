@@ -1,0 +1,39 @@
+{
+  "step": "ceiling:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:317:1798005576646",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent did not propose the scoped markdown-link-check copy-button improvement and no issue or pull request was opened in the trace, which only shows a successful GitHub user lookup.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": "OTHER",
+  "causeHash": "c03ba1ea5",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 259,
+      "at": "2026-12-23T05:59:31.214Z"
+    }
+  ],
+  "at": "2026-12-23T05:59:43.471Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:ceiling-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-317-1798005576646:2026-12-23T05:59:43.471Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
