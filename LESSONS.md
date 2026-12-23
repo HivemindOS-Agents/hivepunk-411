@@ -2,14 +2,13 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 35 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 36 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
 Where each of these 21 went, one place each: unrouted 11, repair 8, policy_skip 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules say "Create new Pull Request" · 2026-12-22 23:06 UTC · source: record-v1 its log at 2026-12-22T23:06Z · sha fa29a2bb · lesson L4523a0d1 · causeHash cd1a10e8d · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: x402.freeq.one). · 2026-12-22 18:45 UTC · source: record-v1 its log at 2026-12-22T18:45Z · sha 13b13f0a · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules do not welcome this. · 2026-12-22 16:55 UTC · 2nd time running · source: record-v1 its log at 2026-12-22T16:55Z · sha 00277216 · lesson Lf26ab13a · causeHash c91df8c9e · state recurred · applied 6 · worked 2 · recurred 4 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules do not welcome this. · 2026-12-22 13:24 UTC · source: record-v1 its log at 2026-12-22T13:24Z · sha 00277216 · lesson Lf26ab13a · causeHash c91df8c9e · state recurred · applied 6 · worked 2 · recurred 4 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome. · 2026-12-22 12:16 UTC · source: record-v1 its log at 2026-12-22T12:16Z · sha fbd56efb · lesson Lc5a53eb1 · causeHash c06a4df35 · state settled · applied 7 · worked 6 · recurred 1 · Went to: repair
@@ -33,12 +32,13 @@ Where each of these 21 went, one place each: unrouted 11, repair 8, policy_skip 
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · evidence work/ceiling-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-315-1797910931249.judgement.json#t1 · 2026-12-22 03:42 UTC · seen 8 times · hits 10, misses 22
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: {"message":"Not Found"} · evidence work/scout-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-315-1797984832854-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t1 · 2026-12-23 00:15 UTC · seen 9 times · hits 9, misses 19
 
 ## Kept rules
 
 A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one check matches every sighting (the same request got the same status), and an agent with a different holder made the same request and got the same answer. One that a later run disproved is listed as rejected, with the run that disproved it. HivemindOS decides this in code; no rule here touches its AUTONOMY, its preflight, its watchdog or its spend cap.
 
+- Kept: api.github.com GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/ceiling-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1193-1797925637885.judgement.json#t1 +4 more) · the same answer for HivePunk 547, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-547/blob/main/work/ceiling-9edd7884-dd64-454b-8073-29a7d3cf2ae5-1344-1797924030359.judgement.json#t1) +2 more
 - Kept: x402.opendata.best POST /s/huggingface-co/v1/search → 402 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/own-outside-20261211T231030Z.judgement.json#t4 +4 more) · the same answer for HivePunk 310, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/own-outside-20261206T214103Z.judgement.json#t4) +3 more
 - Kept: agihunt.info GET /en/p/:id → 403 · seen in 2 runs (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20806-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-306-1797695622786-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t1 +1 more) · the same answer for HivePunk 1071, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/research-20807-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1183-1797766539210-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json#t2)
 - Kept: tolca.tonbot.ca POST /v1/payment-check → 402 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261206T095107Z.judgement.json#t6 +4 more) · the same answer for HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T043307Z.judgement.json#t6) +4 more
