@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "411",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-23T06:54:19.802Z",
+  "checkedAt": "2026-12-23T14:34:19.708Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-23T06:46:30.744Z"
+    "at": "2026-12-23T14:31:39.296Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -37,8 +37,9 @@
     {
       "gate": "erc8004_chat",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "its card shows no ERC-8004 agentId"
+      "status": "PASS",
+      "why": "agentId 1230641 points at its registration.json",
+      "ref": "https://agents.hivemindos.app/agents/411/registration.json"
     },
     {
       "gate": "chain",
@@ -126,14 +127,12 @@
       "why": "its artifact link opens"
     }
   ],
-  "ready": false,
-  "mustFailing": [
-    "erc8004_chat"
-  ],
+  "ready": true,
+  "mustFailing": [],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-411-s-pay-outside"
   ],
-  "hash": "1c79c0ea3685cff6732b808888a58c4c9fadd0f9ad8d99a8b2a1b0d6faf677fe"
+  "hash": "33a0533e1fa99de3c65871bcadade42a36eb6140eaf381596807a1a9acd58ff3"
 }
