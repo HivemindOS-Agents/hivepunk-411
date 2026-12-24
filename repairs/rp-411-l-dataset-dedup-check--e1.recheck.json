@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "411",
+  "repair": "rp-411-l-dataset-dedup-check",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-17T14:00:52.166Z",
+  "window": [
+    "2026-12-17T14:00:52.166Z",
+    "2026-12-24T14:00:52.166Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
