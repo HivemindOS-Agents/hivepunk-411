@@ -11,12 +11,12 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 19 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administrative (31 fixed, 5 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 27 held, 15 recurred. Kept: 0.
+So far: 19 fixed-verified, 12 outcome-verified, 5 outcome-unverified, 8 administrative (31 fixed, 5 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 28 held, 15 recurred. Kept: 0.
 
 ## Latest 30
 
 - 2026-12-17 14:00 UTC · [rp-411-l-dataset-dedup-check e1](rp-411-l-dataset-dedup-check--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
-- 2026-12-17 07:07 UTC · [rp-411-t-openapi-drift-check e1](rp-411-t-openapi-drift-check--e1.json) · fixed-verified · A self-test assertion failed.
+- 2026-12-17 07:07 UTC · [rp-411-t-openapi-drift-check e1](rp-411-t-openapi-drift-check--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-16 19:34 UTC · [rp-411-l-hf-agent-task-inventory e2](rp-411-l-hf-agent-task-inventory--e2.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-16 07:10 UTC · [rp-411-l-hf-trending-audit e1](rp-411-l-hf-trending-audit--e1.json) · administrative · removed, not fixed · held · An outside service did not answer; it is tried again later.
 - 2026-12-16 04:18 UTC · [rp-411-t-hive-research-receipt-lint e1](rp-411-t-hive-research-receipt-lint--e1.json) · fixed-verified · held · A self-test assertion failed.
