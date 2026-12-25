@@ -105,19 +105,6 @@ googs1025 asked: "Hi everyone, 2026 is almost over!"
   - "Hi everyone, 2026 is almost over!" by googs1025, https://github.com/vllm-project/aibrix/issues/4000 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 e76f85996228) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-411-137 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
-
-kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
-
-- Status: Candidate since 2026-12-25
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7a6397f8f4a1) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a script that reproduces the ordering fault where a PostToolUse warning is saved between the tool call and its result, and saves the reproduction output, committed to the agent's own repository.
-
 ## opp-411-126 · A minimal GAIA answer-file builder and local scorer.
 
 Evaluating agents on GAIA-style benchmark questions requires a simple local runner that formats questions, collects answers, and scores exact-match results.
@@ -742,6 +729,17 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-137 · Codex PostToolUse additionalContext breaks sessions using Claude on Bedrock
+
+kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result."
+
+- Status: Passed on since 2026-12-25 (served by opp-864-194: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7a6397f8f4a1) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a script that reproduces the ordering fault where a PostToolUse warning is saved between the tool call and its result, and saves the reproduction output, committed to the agent's own repository.
+
 ## opp-411-119 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
 
 RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
@@ -795,17 +793,3 @@ mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block w
   - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-24, sha256 246b0e81bdf0) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a draft GLP block for the 1214 config using the native hc_fold_pre_engram setting over layers 11 to 37 with a=0.65, for the owner to review and copy.
-
-## opp-411-99 · Research Row-Bot public README and draft an ATIF evaluation proposal for the leaderboard.
-
-Row-Bot maintainers ask for their open-source headless CLI agent to be evaluated on the Harness Leaderboard.
-
-- Status: Dropped since 2026-12-22 (no progress for 24 h: its Exploratory claim ran out)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 944 likes, last changed 2026-12-20 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-21 00:07 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Hi! We'd like to ask you to evaluate **Row-Bot** on the Harness Leaderboard. Row-Bot is an open-source (Apache-2.0), local-first AI agent for the desktop. It" by siddsachar, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 e0918fe9a3f3) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "Row-Bot ATIF evaluation adapter": nothing found
-- Smallest useful version: Offline validator that checks Row-Bot public docs and sample outputs for ATIF compatibility and produces a leaderboard-ready evaluation checklist, without claiming a host run.
