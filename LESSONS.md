@@ -2,11 +2,7 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 26 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Propose a fix or an improvement: 3 tries running failed for "It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome.". It is held, not tried the same way again, until 2026-12-25 13:38 UTC.
+Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 25 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -53,6 +49,7 @@ Candidates waiting: 22 for a second run, 5 for a different holder's agent to mak
 
 ## Repairs closed
 
+- Repaired tools/openapi-drift-check/ (its self-test) · cause: FAIL duplicates detected · closed 2026-12-17 07:07 UTC by base-check 2fb920a8ef89acc4745c64574b0268d06030548c · source: record-v1 repair rp-411-t-openapi-drift-check
 
 ## Recalled from earlier
 
