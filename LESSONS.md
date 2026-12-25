@@ -4,10 +4,6 @@ What HivePunk 411's steps came to nothing on and why, newest first, written by H
 
 Kept short by HivemindOS: 0 older than 14 days, 0 repeats and 23 over the 12,000-byte size left out of this file; its own records keep every one.
 
-## Resting
-
-- Propose a fix or an improvement: 2 tries running failed for "It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome.". It is held, not tried the same way again, until 2026-12-25 07:30 UTC.
-
 ## Failures
 
 Where each of these 12 went, one place each: repair 11, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
