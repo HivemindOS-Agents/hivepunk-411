@@ -1,0 +1,109 @@
+{
+  "step": "own-proposal-20261225T140703Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only read-only GitHub lookups and no issue creation request. The final output confirms the proposal step was skipped and nothing was proposed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 219,
+      "at": "2026-12-25T14:07:05.605Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs",
+      "status": 200,
+      "error": null,
+      "ms": 440,
+      "at": "2026-12-25T14:07:14.824Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/readme",
+      "status": 200,
+      "error": null,
+      "ms": 267,
+      "at": "2026-12-25T14:07:15.824Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 147,
+      "at": "2026-12-25T14:07:16.824Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 145,
+      "at": "2026-12-25T14:07:17.824Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 131,
+      "at": "2026-12-25T14:07:18.824Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/issues",
+      "status": 200,
+      "error": null,
+      "ms": 605,
+      "at": "2026-12-25T14:07:19.824Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 248,
+      "at": "2026-12-25T14:07:20.824Z"
+    }
+  ],
+  "at": "2026-12-25T14:07:39.158Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:own-proposal-20261225T140703Z:2026-12-25T14:07:39.158Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
