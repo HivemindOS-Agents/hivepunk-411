@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-24T00:01:08.963Z",
+  "at": "2026-12-25T00:06:06.891Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 25 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 31 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:08:48.697Z"
     },
@@ -111,24 +111,12 @@
       "firstSeen": "2026-12-03T00:07:45.780Z"
     },
     {
-      "id": "wd-411-D30-proposal-it-did-not-act-on-tcort/markdown-link-check:-its-rules-do-not-welcome-t",
-      "check": "D30",
-      "name": "lesson_repeat_48h",
-      "severity": "repair",
-      "subject": "play proposal",
-      "detail": "4 failures of proposal for one reason in 48 hours, newest 2026-12-23T23:38:27.245Z: \"It did not act on tcort/markdown-link-check: its rules do not welcome this.\".",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/LESSONS.md"
-      ],
-      "firstSeen": "2026-12-22T00:10:23.971Z"
-    },
-    {
       "id": "wd-411-D30-proposal-it-did-not-act-on-tcort/markdown-link-check:-its-rules-say-create-new-p",
       "check": "D30",
       "name": "lesson_repeat_48h",
       "severity": "repair",
       "subject": "play proposal",
-      "detail": "4 failures of proposal for one reason in 48 hours, newest 2026-12-23T21:24:39.404Z: \"It did not act on tcort/markdown-link-check: its rules say \"Create new Pull Request\"\".",
+      "detail": "5 failures of proposal for one reason in 48 hours, newest 2026-12-24T13:19:41.979Z: \"It did not act on tcort/markdown-link-check: its rules say \"Create new Pull Request\"\".",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/LESSONS.md"
       ],
@@ -140,13 +128,20 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "10 build steps stopped by the zero-output ceiling, newest 2026-12-23T22:30:51.102Z: stopped: no output: $0.312 over 6 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "11 build steps stopped by the zero-output ceiling, newest 2026-12-24T15:44:02.176Z: stopped: no output: $0.276 over 5 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:59.595Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "9 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-411-D30-proposal-it-did-not-act-on-tcort/markdown-link-check:-its-rules-do-not-welcome-t",
+      "check": "D30",
+      "subject": "play proposal",
+      "firstSeen": "2026-12-22T00:10:23.971Z"
+    }
+  ],
+  "said": "8 found",
   "requests": 24,
-  "elapsedMs": 3792
+  "elapsedMs": 4124
 }
