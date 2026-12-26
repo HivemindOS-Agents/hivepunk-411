@@ -2,18 +2,22 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 34 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 36 over the 12,000-byte size left out of this file; its own records keep every one.
+
+## Resting
+
+- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev).". It is held, not tried the same way again, until 2026-12-27 00:47 UTC.
 
 ## Failures
 
-Where each of these 18 went, one place each: unrouted 9, repair 7, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 19 went, one place each: unrouted 10, repair 7, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). · 2026-12-26 18:47 UTC · 2nd time running · source: record-v1 its log at 2026-12-26T18:47Z · sha 25d51eb5 · lesson L8a1a9fcf · causeHash c65feb408 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/markdown-link-check/ is on hold until 2026-12-26 23:28 UTC (tools/markdown-link-check/ already passed its self-test on its current files; it is not rebuilt). Its next step then: leave the code… · 2026-12-26 17:41 UTC · source: record-v1 its log at 2026-12-26T17:41Z · sha a69fe6d4 · lesson L2a11f3c2 · causeHash c797af26a · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-26 16:24 UTC · source: record-v1 its log at 2026-12-26T16:24Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state recurred · applied 6 · worked 4 · recurred 2 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/heading-skip-check/ holds what a tool that starts by itself may not, and a build step can only write files, never remove one: a kind of file this check does not know (app/fixtures/sample/cli.ou… · 2026-12-26 15:17 UTC · source: record-v1 its log at 2026-12-26T15:17Z · sha 72a538aa · lesson L2b7bac99 · causeHash c284d1481 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/markdown-link-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-26 14:01 UTC · source: record-v1 its log at 2026-12-26T14:01Z · sha f2a300c2 · lesson L38e8ef99 · causeHash cb4c6bed1 · state settled · applied 3 · worked 3 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/markdown-duplicate-heading-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-26 12:46 UTC · source: record-v1 its log at 2026-12-26T12:46Z · sha 734577cc · lesson Ldc9647e9 · causeHash c4b1a6851 · state settled · applied 7 · worked 6 · recurred 1 · Went to: unrouted
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev). · 2026-12-26 06:37 UTC · source: record-v1 its log at 2026-12-26T06:37Z · sha 25d51eb5 · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-26 06:13 UTC · 2nd time running · source: record-v1 its log at 2026-12-26T06:13Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state recurred · applied 6 · worked 4 · recurred 2 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-26 04:57 UTC · source: record-v1 its log at 2026-12-26T04:57Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state recurred · applied 6 · worked 4 · recurred 2 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/markdown-duplicate-heading-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-26 03:52 UTC · source: record-v1 its log at 2026-12-26T03:52Z · sha 734577cc · lesson Ldc9647e9 · causeHash c4b1a6851 · state settled · applied 7 · worked 6 · recurred 1 · Went to: unrouted
@@ -30,7 +34,6 @@ Where each of these 18 went, one place each: unrouted 9, repair 7, policy_skip 1
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: {"message":"Not Found"} · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 in t2 · evidence work/own-proposal-20261226T062454Z.judgement.json#t1 · 2026-12-26 06:25 UTC · seen 21 times · hits 28, misses 37
 
 ## Kept rules
 
