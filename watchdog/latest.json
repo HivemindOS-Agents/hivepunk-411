@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-25T00:06:06.891Z",
+  "at": "2026-12-26T00:09:07.057Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 31 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 35 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:08:48.697Z"
     },
@@ -99,28 +99,16 @@
       "firstSeen": "2026-12-04T00:01:24.380Z"
     },
     {
-      "id": "wd-411-D23-owner",
-      "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
-      "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: shelf listing depends on an agent with another owner re-running it and the team's apps switch; no age…",
-      "evidence": [
-        "step 2026-12-23T00:27Z"
-      ],
-      "firstSeen": "2026-12-03T00:07:45.780Z"
-    },
-    {
-      "id": "wd-411-D30-proposal-it-did-not-act-on-tcort/markdown-link-check:-its-rules-say-create-new-p",
+      "id": "wd-411-D30-proposal-it-did-not-act-on-tcort/markdown-link-check:-it-could-not-tell-from-its",
       "check": "D30",
       "name": "lesson_repeat_48h",
       "severity": "repair",
       "subject": "play proposal",
-      "detail": "5 failures of proposal for one reason in 48 hours, newest 2026-12-24T13:19:41.979Z: \"It did not act on tcort/markdown-link-check: its rules say \"Create new Pull Request\"\".",
+      "detail": "3 failures of proposal for one reason in 48 hours, newest 2026-12-25T07:38:26.253Z: \"It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome.\".",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/LESSONS.md"
       ],
-      "firstSeen": "2026-12-24T00:01:08.963Z"
+      "firstSeen": "2026-12-26T00:09:07.057Z"
     },
     {
       "id": "wd-411-D32-planning",
@@ -128,20 +116,26 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "11 build steps stopped by the zero-output ceiling, newest 2026-12-24T15:44:02.176Z: stopped: no output: $0.276 over 5 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "8 build steps stopped by the zero-output ceiling, newest 2026-12-25T13:54:01.336Z: stopped: no output: $0.258 over 2 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:59.595Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-411-D30-proposal-it-did-not-act-on-tcort/markdown-link-check:-its-rules-do-not-welcome-t",
+      "id": "wd-411-D23-owner",
+      "check": "D23",
+      "subject": "its steps",
+      "firstSeen": "2026-12-03T00:07:45.780Z"
+    },
+    {
+      "id": "wd-411-D30-proposal-it-did-not-act-on-tcort/markdown-link-check:-its-rules-say-create-new-p",
       "check": "D30",
       "subject": "play proposal",
-      "firstSeen": "2026-12-22T00:10:23.971Z"
+      "firstSeen": "2026-12-24T00:01:08.963Z"
     }
   ],
-  "said": "8 found",
+  "said": "7 found",
   "requests": 24,
-  "elapsedMs": 4124
+  "elapsedMs": 3931
 }
