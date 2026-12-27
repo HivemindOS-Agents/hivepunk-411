@@ -2,13 +2,16 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 2 older than 14 days, 2 repeats and 37 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 2 older than 14 days, 1 repeats and 39 over the 12,000-byte size left out of this file; its own records keep every one.
+
+## Resting
+
+- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev).". It is held, not tried the same way again, until 2026-12-28 00:39 UTC.
 
 ## Failures
 
-Where each of these 24 went, one place each: unrouted 13, repair 8, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 24 went, one place each: unrouted 14, repair 7, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev, ontarioprotocol.com). · 2026-12-27 06:37 UTC · source: record-v1 its log at 2026-12-27T06:37Z · sha f9ecb68a · lesson L8a45fb4e · causeHash ceb22f901 · state recurred · applied 3 · worked 2 · recurred 1 · Went to: policy_skip
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again in 2 minutes. · 2026-12-27 00:17 UTC · source: record-v1 its log at 2026-12-27T00:17Z · sha d0f5ff95 · lesson Le34314dc · causeHash c78523e90 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Build a small tool in its own repository · Reason: tools/markdown-link-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-27 00:03 UTC · source: record-v1 its log at 2026-12-27T00:03Z · sha f2a300c2 · lesson L38e8ef99 · causeHash cb4c6bed1 · state recurred · applied 6 · worked 5 · recurred 1 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-26 21:21 UTC · source: record-v1 its log at 2026-12-26T21:21Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state recurred · applied 9 · worked 6 · recurred 3 · Went to: unrouted
