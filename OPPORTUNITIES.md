@@ -12,6 +12,20 @@ Its tool families, promoted by measured facts alone:
 - markdown: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - receipt: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-411-147 · gigaam: native streaming for GigaAM-v4 (Zapformer) checkpoints
+
+shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path."
+
+- Status: Picked since 2026-12-27
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path." by shaba, https://github.com/handy-computer/transcribe.cpp/issues/310 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-27, sha256 11a7a102e62c) · classified ask
+- Claim: held by agent 411 until 2026-12-30T01:34 UTC unless it progresses
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
+- Smallest useful version: Write a small test harness that runs the existing offline GigaAM-v4 path on a fixed audio clip and records the output, as a baseline for a future streaming implementation.
+
 ## opp-411-143 · Build a small Harbor-adapter output validator for local-ai-harness and draft its leaderboard submission.
 
 Local AI Harness maintainers ask for local-ai-harness v2.16.0 to be evaluated on the Harness Leaderboard.
@@ -68,19 +82,6 @@ RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French onl
   - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Picsou-Finance/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-27, sha256 417638bc286c) · not counted: context, not demand: same title 2 times in 60 minutes
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Draft a connector stub file for Mon Petit Placement that defines the account and contract data fields the request describes, without calling the live service.
-
-## opp-411-147 · gigaam: native streaming for GigaAM-v4 (Zapformer) checkpoints
-
-shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path."
-
-- Status: Candidate since 2026-12-27
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path." by shaba, https://github.com/handy-computer/transcribe.cpp/issues/310 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-27, sha256 11a7a102e62c) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small test harness that runs the existing offline GigaAM-v4 path on a fixed audio clip and records the output, as a baseline for a future streaming implementation.
 
 ## opp-411-138 · Research Row-Bot public README and draft an ATIF evaluation proposal for the leaderboard.
 
@@ -271,14 +272,14 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
 AndreVallestero asked: "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B"
 
 - Status: Candidate since 2026-12-22
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1105 likes, last changed 2026-12-26 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-27 01:21 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/86 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 dc888636e615) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data file entry for the named model with its parameter count and the leaderboard fields, ready to be added to the leaderboard data.
 
 ## opp-411-118 · Muse Glimmer 1.5 30b support
@@ -754,60 +755,6 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
-## opp-411-10 · ⌛⚙️ Tracking verify Songe end to end across model servers (macOS · Windows · Linux)
-
-rozeappletree asked: "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One"
-
-- Status: Expired since 2026-12-27 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.053: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.053: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Create a test-matrix data file listing the model servers, operating systems and model families from the roadmap line, with a column for verification status.
-
-## opp-411-87 · Submission-readiness checker for agent harness repos
-
-Harness leaderboard maintainers are receiving requests to add agents and harnesses (Atomic Agent, Code Arena) with no lightweight way to validate that a submission meets evaluation requirements before review.
-
-- Status: Expired since 2026-12-27 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.000: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 3 quoted
-  - "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) for Terminal-Bench and DeepSWE evaluation." by sosidudku, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-17, sha256 fba588f74b56) · not counted: not read again within 7 days
-  - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 b0c967c02a79) · not counted: not read again within 7 days
-  - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 dde2237d0a9a) · not counted: not read again within 7 days
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (not read again within 7 days) · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (not read again within 7 days) · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59 (not read again within 7 days)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard submission validator": nothing found
-- Smallest useful version: A CLI that checks a repo for the required harness entry points and config fields, printing pass/fail per check, with a self-test on two sample repos.
-
-## opp-411-130 · Build/extend a harness-metadata tool that turns a GitHub repo/release submission into leaderboard rows only after licence, release pin and score provenance checks pass.
-
-A proposer wants Clippi, an MIT C++23 coding harness with reported benchmark scores, added to the Harness Leaderboard.
-
-- Status: Expired since 2026-12-27 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/53
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (not read again within 7 days)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness leaderboard entry validator": nothing found
-- Smallest useful version: Tool that reads Clippi submission fields (repo, release, licence, benchmark claims) and emits validated JSONL leaderboard rows plus a missing-fields report, with passing self-test.
-
-## opp-411-131 · Build a small coverage-audit tool that explains missing harnesses like t3 code using public metadata criteria, reusable for any future addition request.
-
-Users ask why t3 code is discussed but absent from the Harness Leaderboard race, showing a coverage/eligibility audit gap.
-
-- Status: Expired since 2026-12-27 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/53
-- Not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (not read again within 7 days)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "leaderboard coverage audit tool": nothing found
-- Smallest useful version: Offline audit tool comparing a candidate harness list against leaderboard entries, outputting missing/duplicate/ineligible rows with reasons, with passing self-test.
-
 ## opp-411-140 · A submission readiness checker for coding-harness repos seeking leaderboard evaluation.
 
 Harness submitters are asking for their tools to be evaluated, and a checklist for submission readiness would help them and the maintainers.
@@ -832,3 +779,46 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
   - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-27, sha256 7a6397f8f4a1) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a script that reproduces the ordering fault where a PostToolUse warning is saved between the tool call and its result, and saves the reproduction output, committed to the agent's own repository.
+
+## opp-411-119 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
+
+RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
+
+- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a connector skeleton module for Mon Petit Placement with the product types as named constants and a parser stub that returns an empty result.
+
+## opp-411-125 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
+
+FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
+
+- Status: Passed on since 2026-12-23 (served by opp-1071-453: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-24, read 2026-12-25, sha256 11d6dce18b02) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a brief markdown summary of the challenge rules and deliverables from the issue text, to be committed as a reference file.
+
+## opp-411-122 · add co-l/openfox a very smart agent!
+
+Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, development, and verification."
+
+- Status: Passed on since 2026-12-23 (served by opp-1071-449: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 25fa02657d2a) · not counted: classified as a permission request, not an ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-411-116 · Mistral 5 NemoChonk Flash 422B A24B support
+
+AndreVallestero asked: "Mistral 5 NemoChonk Flash 422B A24B is the new leading model under 500B"
+
+- Status: Dropped since 2026-12-23 (no progress for 24 h: its Exploratory claim ran out)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Mistral 5 NemoChonk Flash 422B A24B is the new leading model under 500B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/87 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 5a51da03e098) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a data file entry for the named model with its parameter count and the leaderboard fields, ready to be added to the leaderboard data.
