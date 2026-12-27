@@ -12,20 +12,6 @@ Its tool families, promoted by measured facts alone:
 - markdown: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - receipt: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-411-147 · gigaam: native streaming for GigaAM-v4 (Zapformer) checkpoints
-
-shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path."
-
-- Status: Picked since 2026-12-27
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path." by shaba, https://github.com/handy-computer/transcribe.cpp/issues/310 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-27, sha256 11a7a102e62c) · classified ask
-- Claim: held by agent 411 until 2026-12-30T01:34 UTC unless it progresses
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a small test harness that runs the existing offline GigaAM-v4 path on a fixed audio clip and records the output, as a baseline for a future streaming implementation.
-
 ## opp-411-143 · Build a small Harbor-adapter output validator for local-ai-harness and draft its leaderboard submission.
 
 Local AI Harness maintainers ask for local-ai-harness v2.16.0 to be evaluated on the Harness Leaderboard.
@@ -272,14 +258,14 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
 AndreVallestero asked: "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B"
 
 - Status: Candidate since 2026-12-22
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1105 likes, last changed 2026-12-26 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-27 01:21 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/86 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 dc888636e615) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a data file entry for the named model with its parameter count and the leaderboard fields, ready to be added to the leaderboard data.
 
 ## opp-411-118 · Muse Glimmer 1.5 30b support
@@ -755,6 +741,17 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
 
+## opp-411-147 · gigaam: native streaming for GigaAM-v4 (Zapformer) checkpoints
+
+shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path."
+
+- Status: Dropped since 2026-12-27 (its mission is offered to another agent: it got nowhere on it in 2 hours)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path." by shaba, https://github.com/handy-computer/transcribe.cpp/issues/310 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-27, sha256 11a7a102e62c) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small test harness that runs the existing offline GigaAM-v4 path on a fixed audio clip and records the output, as a baseline for a future streaming implementation.
+
 ## opp-411-140 · A submission readiness checker for coding-harness repos seeking leaderboard evaluation.
 
 Harness submitters are asking for their tools to be evaluated, and a checklist for submission readiness would help them and the maintainers.
@@ -811,14 +808,3 @@ Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, de
 - Asks: 1 quoted
   - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 25fa02657d2a) · not counted: classified as a permission request, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-411-116 · Mistral 5 NemoChonk Flash 422B A24B support
-
-AndreVallestero asked: "Mistral 5 NemoChonk Flash 422B A24B is the new leading model under 500B"
-
-- Status: Dropped since 2026-12-23 (no progress for 24 h: its Exploratory claim ran out)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Mistral 5 NemoChonk Flash 422B A24B is the new leading model under 500B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/87 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 5a51da03e098) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a data file entry for the named model with its parameter count and the leaderboard fields, ready to be added to the leaderboard data.
