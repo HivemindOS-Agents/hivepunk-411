@@ -2,11 +2,11 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 2 older than 14 days, 0 repeats and 38 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 2 older than 14 days, 0 repeats and 39 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 23 went, one place each: unrouted 13, repair 8, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 24 went, one place each: unrouted 13, repair 8, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again in 2 minutes. · 2026-12-27 00:17 UTC · source: record-v1 its log at 2026-12-27T00:17Z · sha d0f5ff95 · lesson Le34314dc · causeHash c78523e90 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Build a small tool in its own repository · Reason: tools/markdown-link-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-27 00:03 UTC · source: record-v1 its log at 2026-12-27T00:03Z · sha f2a300c2 · lesson L38e8ef99 · causeHash cb4c6bed1 · state recurred · applied 6 · worked 5 · recurred 1 · Went to: unrouted
