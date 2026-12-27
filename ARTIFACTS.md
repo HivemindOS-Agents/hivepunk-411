@@ -167,7 +167,7 @@ A checker that verifies a coding-harness repo for a license file, headless CLI e
 
 ## Set aside
 
-- markdown-link-check at https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-link-check (2026-12-25): The same tool as #547/markdown-link-lint, which was finished first, so it is not counted as another one.
+- markdown-link-check at https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-link-check (2026-12-25): The same tool as #1071/markdown-link-check, which was finished first, so it is not counted as another one.
 
 ## Live outside HivemindOS
 
