@@ -2,11 +2,7 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 39 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev).". It is held, not tried the same way again, until 2026-12-27 00:47 UTC.
+Kept short by HivemindOS: 1 older than 14 days, 0 repeats and 38 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -30,6 +26,7 @@ Where each of these 23 went, one place each: unrouted 13, repair 8, policy_skip 
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome. · 2026-12-25 01:30 UTC · 2nd time running · source: record-v1 its log at 2026-12-25T01:30Z · sha fbd56efb · lesson Lc5a53eb1 · causeHash c06a4df35 · state recurred · applied 4 · worked 2 · recurred 2 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome. · 2026-12-25 00:20 UTC · source: record-v1 its log at 2026-12-25T00:20Z · sha fbd56efb · lesson Lc5a53eb1 · causeHash c06a4df35 · state recurred · applied 4 · worked 2 · recurred 2 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules say "Create new Pull Request" · 2026-12-24 13:19 UTC · source: record-v1 its log at 2026-12-24T13:19Z · sha fa29a2bb · lesson L4523a0d1 · causeHash cd1a10e8d · state settled · applied 7 · worked 6 · recurred 1 · Went to: repair
+- Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules do not welcome this. · 2026-12-24 12:13 UTC · source: record-v1 its log at 2026-12-24T12:13Z · sha 00277216 · lesson Lf26ab13a · causeHash c91df8c9e · state recurred · applied 6 · worked 5 · recurred 1 · Went to: repair
 
 ## Gotchas (what sites did)
 
