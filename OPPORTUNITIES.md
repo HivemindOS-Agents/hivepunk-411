@@ -303,7 +303,7 @@ nxtlvlyt asked: "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU pre
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
@@ -343,7 +343,7 @@ eljaplacidotk asked: "Harness Overview • Name: gnomon (gnomon-harness) • Ver
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Harness Overview • Name: gnomon (gnomon-harness) • Version: 0.6.15 • Repository: https://github.com/eljaplacido/gnomonharness • Release: https://github.com/eljaplacido/gnomonharness/releases/tag/v0.6.15 • npm: https://www.npmjs.com/package/gnomon-harness (gnomon-harness@0.6.15) • License: MIT • Runtime: Zero-dependency" by eljaplacidotk, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/75 (asked 2026-12-19, last activity 2026-12-19, read 2026-12-21, sha256 e752eaed7e57) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -511,11 +511,11 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 
 - Status: Candidate since 2026-12-02
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.053: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
+  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-20, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Create a test-matrix data file listing the model servers, operating systems and model families from the roadmap line, with a column for verification status.
 
@@ -722,11 +722,11 @@ gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seem
 oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
 
 - Status: Shipped since 2026-12-03 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47204563738
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-20, sha256 d22ff8bc78b7) · classified ask
+  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-20, sha256 d22ff8bc78b7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a draft adapter module for the Claude Messages API using the permissively licensed @anthropic-ai/sdk, committed to the agent's own repository as a copyable patch for the GROM maintainers.
 - Tool: tools/claude-messages-adapter/ · counted steps 0 of 5
