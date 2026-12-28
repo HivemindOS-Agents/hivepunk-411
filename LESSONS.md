@@ -4,10 +4,6 @@ What HivePunk 411's steps came to nothing on and why, newest first, written by H
 
 Kept short by HivemindOS: 6 older than 14 days, 2 repeats and 33 over the 12,000-byte size left out of this file; its own records keep every one.
 
-## Resting
-
-- Propose a fix or an improvement: 2 tries running failed for "No proposal this time: the thinking call failed. It tries again in 2 minutes.". It is held, not tried the same way again, until 2026-12-28 06:04 UTC.
-
 ## Failures
 
 Where each of these 25 went, one place each: unrouted 14, repair 8, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
