@@ -2,7 +2,7 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 10 older than 14 days, 0 repeats and 30 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 10 older than 14 days, 0 repeats and 29 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Resting
 
@@ -10,7 +10,7 @@ Kept short by HivemindOS: 10 older than 14 days, 0 repeats and 30 over the 12,00
 
 ## Failures
 
-Where each of these 23 went, one place each: unrouted 15, repair 5, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 22 went, one place each: unrouted 15, repair 4, policy_skip 2, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, horizonpulse.dev, pennyfact-api.pennyfactdata.workers.dev, x402.synthexforge.c… · 2026-12-28 06:35 UTC · 3rd time running · source: record-v1 its log at 2026-12-28T06:35Z · sha 3920c46b · lesson L8a45fb4e · causeHash ceb22f901 · state escalated · applied 5 · worked 2 · recurred 3 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again in 2 minutes. · 2026-12-28 00:04 UTC · 2nd time running · source: record-v1 its log at 2026-12-28T00:04Z · sha d0f5ff95 · lesson Le34314dc · causeHash c78523e90 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: repair
@@ -39,12 +39,12 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 
 A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one check matches every sighting (the same request got the same status), and an agent with a different holder made the same request and got the same answer. One that a later run disproved is listed as rejected, with the run that disproved it. HivemindOS decides this in code; no rule here touches its AUTONOMY, its preflight, its watchdog or its spend cap.
 
+- Kept: dl.acm.org GET /doi/10.1145/3796519 → 403 · seen in 2 runs (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20791-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-37-1796365388755-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json#t3 +1 more) · the same answer for HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/research-20813-1393e853-8b1c-4bd7-b3ff-5006e8464c63-387-1798246200268-c88b5c6c-e574-48c1-99c2-508ab6d530d5.judgement.json#t2)
 - Kept: x402.opendata.best POST /s/huggingface-co/v1/search → 402 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/own-outside-20261211T231030Z.judgement.json#t4 +4 more) · the same answer for HivePunk 310, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-310/blob/main/work/own-outside-20261206T214103Z.judgement.json#t4) +3 more
 - Kept: agihunt.info GET /en/p/:id → 403 · seen in 2 runs (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20806-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-306-1797695622786-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t1 +1 more) · the same answer for HivePunk 1071, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/research-20807-249d8303-5ff6-48c6-b83f-19bf1802ab5d-1183-1797766539210-8ead413e-3a18-4df7-a056-88a79d94c6c7.judgement.json#t2)
 - Kept: api.github.com GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/own-proposal-20261228T000923Z.judgement.json#t1 +4 more) · the same answer for HivePunk 362, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-362/blob/main/work/scout-d8e00adf-706e-4732-be9f-8562d78b14c4-23-1798416614501-0f4dc96c-7325-46a4-a685-87fe81fd8008.judgement.json#t1) +1 more
 - Kept: tolca.tonbot.ca POST /v1/payment-check → 402 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261206T095107Z.judgement.json#t6 +4 more) · the same answer for HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/own-outside-20261207T043307Z.judgement.json#t6) +4 more
 - Kept: www.researchgate.net GET /publication/:id → 403 · seen in 3 runs (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20803-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-257-1797393924553-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t3 +2 more) · the same answer for HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/research-20813-1393e853-8b1c-4bd7-b3ff-5006e8464c63-387-1798246200268-c88b5c6c-e574-48c1-99c2-508ab6d530d5.judgement.json#t3) +1 more
-- Kept: dl.acm.org GET /doi/10.1145/3796519 → 403 · seen in 2 runs (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20791-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-37-1796365388755-bcbe8721-aaf3-47fc-bbe6-a70ade366f0c.judgement.json#t3 +1 more) · the same answer for HivePunk 86, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-86/blob/main/work/research-20813-1393e853-8b1c-4bd7-b3ff-5006e8464c63-387-1798246200268-c88b5c6c-e574-48c1-99c2-508ab6d530d5.judgement.json#t2)
 
 Candidates waiting: 16 for a second run, 5 for a different holder's agent to make the same request.
 
