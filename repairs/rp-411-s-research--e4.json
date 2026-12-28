@@ -1,0 +1,86 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-s-research",
+  "episode": 4,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-research-20261204T020846Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "Output reports nothing was produced because only 1 of the found pages could be read, too few to write from.",
+    "hash": "output reports nothing was produced because only # of the found pages could be read, too few to write from.",
+    "laterCauses": [
+      "it linked a page it did not read",
+      "No comparable dataset Hugging Face page was actually read: the datasets list and viewer requests returned 429, and no other dataset page was fetched successfully in the trace.",
+      "Nothing came of it: it could read only 1 of the pages it found, too few to write from.",
+      "Most dataset pages attempted returned 429 challenge pages and were not actually read; only one dataset page returned 200, so cited pages were not all read in the trace.",
+      "Nothing came of it: the thinking call failed."
+    ],
+    "hashes": [
+      "output reports nothing was produced because only # of the found pages could be read, too few to write from.",
+      "it linked a page it did not read",
+      "no comparable dataset hugging face page was actually read: the datasets list and viewer requests returned # and no other dataset page was fetched successfully i",
+      "nothing came of it: it could read only # of the pages it found, too few to write from.",
+      "most dataset pages attempted returned # challenge pages and were not actually read; only one dataset page returned # so cited pages were not all read in the tra",
+      "nothing came of it: the thinking call failed."
+    ]
+  },
+  "openedAt": "2026-12-04T02:08:57.502Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "ESCALATED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 6,
+    "sameCause": 1,
+    "recurrences": 3
+  },
+  "escalation": {
+    "text": "Escalated 2026-12-27T20:06:27.179Z: episode 4 of this repair, so it is not reopened the same way again. The next try starts from a fresh failing-first test of the cause, or a peer check, and it closes only on its own proof. Cause: Nothing came of it: the thinking call failed.",
+    "at": "2026-12-27T20:06:27.179Z",
+    "receiver": {
+      "who": "HivemindOS host: HB-041, answers cut off or unreadable",
+      "by": "rule",
+      "at": "2026-12-27T20:17:36.906Z",
+      "returned": "An answer that is cut off or cannot be read is the host's to fix (HB-041). Nothing the agent changes closes this. It closes on this play's next done step.",
+      "returnedAt": "2026-12-27T20:17:36.906Z"
+    }
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20815-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-320-1798488531565-8900"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20815:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:320:1798488531565:89009b03-619f-46f0-b3b7-60404733e890); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20815-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-320-1798488531565-8900",
+    "at": "2026-12-28T20:10:51.016Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": true,
+    "why": "A later step with other input ended done and its public record was judged. The failing case was not run again."
+  },
+  "recheckDue": "2027-01-04T20:10:51.016Z",
+  "cause_code": "model-output",
+  "cause_class": "host-cause",
+  "cause_line": "A model's answer was cut off, unreadable or degenerate; the host's to fix.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json",
+  "runVerdict": "pass",
+  "limitations": [
+    "Only a result was checked, not the failing case."
+  ]
+}
