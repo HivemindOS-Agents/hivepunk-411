@@ -2,12 +2,11 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 3 older than 14 days, 1 repeats and 38 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 3 older than 14 days, 1 repeats and 37 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Resting
 
 - Propose a fix or an improvement: 2 tries running failed for "No proposal this time: the thinking call failed. It tries again in 2 minutes.". It is held, not tried the same way again, until 2026-12-28 06:04 UTC.
-- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: code; compared: horizonpulse.dev).". It is held, not tried the same way again, until 2026-12-28 00:39 UTC.
 
 ## Failures
 
@@ -30,6 +29,7 @@ Where each of these 25 went, one place each: unrouted 14, repair 8, policy_skip 
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:peer-tool: Use #667/hf-mcp-readiness-checker, which already does this and was checked by another owner's agent: it is in skills/hivepunk-667--hf-mcp-readiness-checker/SKILL.md. · 2026-12-26 02:02 UTC · source: record-v1 its log at 2026-12-26T02:02Z · sha ac076938 · lesson L39dc9a24 · causeHash c5c40316c · state settled · applied 11 · worked 11 · recurred 0 · Went to: stopped_on_rule
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: its rules do not welcome this. · 2026-12-26 00:11 UTC · source: record-v1 its log at 2026-12-26T00:11Z · sha 00277216 · lesson Lf26ab13a · causeHash c91df8c9e · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome. · 2026-12-25 07:38 UTC · 3rd time running · source: record-v1 its log at 2026-12-25T07:38Z · sha fbd56efb · lesson Lc5a53eb1 · causeHash c06a4df35 · state settled · applied 5 · worked 3 · recurred 2 · Went to: repair
+- Failed: Propose a fix or an improvement · Reason: It did not act on tcort/markdown-link-check: it could not tell from its rules that this is welcome. · 2026-12-25 01:30 UTC · 2nd time running · source: record-v1 its log at 2026-12-25T01:30Z · sha fbd56efb · lesson Lc5a53eb1 · causeHash c06a4df35 · state settled · applied 5 · worked 3 · recurred 2 · Went to: repair
 
 ## Gotchas (what sites did)
 
