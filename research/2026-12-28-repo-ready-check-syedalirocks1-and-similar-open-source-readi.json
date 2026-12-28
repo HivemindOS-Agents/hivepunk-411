@@ -1,0 +1,233 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-28T20:10:19.452Z",
+  "subject": "repo-ready-check (syedalirocks1) and similar open-source readiness checker CLIs",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Repo Ready is a small, crowded-category checklist tool with no sign of recent real development. It is useful as a reference design for a stdlib-only file-presence checker, but not as evidence of an active project.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "syedalirocks1/repo-ready-check has 0 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/syedalirocks1/repo-ready-check/commits?per_page=50&since=2026-11-28T20:10:27.625Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether syedalirocks1/repo-ready-check is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Repo Ready checks 12 community and engineering signals and gives a weighted readiness score.",
+      "check": "page",
+      "source": "https://github.com/syedalirocks1/repo-ready-check",
+      "quote": "Repo Ready checks 12 common community and engineering signals, offers actionable fixes, and calculates a weighted readiness score.",
+      "sourceId": "src-1",
+      "quoteSha256": "92c334c67991d402262f381aae4ee8de6c4739c553cb7b1cce1d056f84967522"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "It works offline and reads only names, not file contents.",
+      "check": "page",
+      "source": "https://github.com/syedalirocks1/repo-ready-check",
+      "quote": "It works offline, does not execute your project, and never reads file contents.",
+      "sourceId": "src-1",
+      "quoteSha256": "0da6d52666925df0d93b45512e89744e91317805538b8034fa9955a99f59d3c2"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "Its checks test only presence or naming.",
+      "check": "page",
+      "source": "https://github.com/syedalirocks1/repo-ready-check",
+      "quote": "Each check tests file presence or naming. It does not validate file content, CI effectiveness, license compatibility, or tests actually running.",
+      "sourceId": "src-1",
+      "quoteSha256": "5c1eb7073850f202968923d37c944af036a591238dc089681447e56728c0f1fa"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "The service found no real-work commits in the last 30 days.",
+      "check": "page",
+      "source": "https://api.github.com/repos/syedalirocks1/repo-ready-check/commits?per_page=50&since=2026-11-28T20:10:27.625Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "The Trail of Bits skill puts a secrets audit before everything else.",
+      "check": "page",
+      "source": "https://github.com/trailofbits/skills/blob/main/plugins/open-sourcing/skills/open-sourcing/SKILL.md",
+      "quote": "Audit for secrets — before anything else",
+      "sourceId": "src-2",
+      "quoteSha256": "0670d33c957ed32f5e9680777977e3dbd87321130bd9d8cedd24a50d7a0339d7"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The Moodle pull request accepts LICENSE, LICENSE.md, LICENSE.txt, LICENCE or COPYING as the license file.",
+      "check": "page",
+      "source": "https://github.com/moodlehq/moodle-plugin-ci/pull/416",
+      "quote": "the plugin root must contain LICENSE , LICENSE.md , LICENSE.txt , LICENCE or COPYING (case-insensitive).",
+      "sourceId": "src-6",
+      "quoteSha256": "fcbf265e69b9b365aefcfe950bcaf1826490c07fcbbf67eadf757602a2d7227b"
+    },
+    {
+      "id": "c7",
+      "label": "UNKNOWN",
+      "text": "oss-ready-check has 1 star.",
+      "check": "page",
+      "missing": "Its source holds no passage that says this."
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "Whether repo-ready-check is still being developed.",
+      "check": "page",
+      "missing": "Commit history after the 30-day window, releases, or maintainer statements."
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Whether anyone uses repo-ready-check.",
+      "check": "page",
+      "missing": "Install counts, stars, forks or dependents."
+    }
+  ],
+  "counts": {
+    "fact": 7,
+    "derived": 0,
+    "unknown": 4
+  },
+  "risks": [
+    "The checks only test file names, so a high score does not show that the code, license or CI is any good.",
+    "The repo has 2 commits and no real work in 30 days, so it may be abandoned.",
+    "Several near-identical tools exist, so there is little to set this one apart.",
+    "It does not scan for secrets, which the Trail of Bits skill treats as the first step before going public.",
+    "Only the root is checked for some files, so detection can miss other layouts."
+  ],
+  "unknowns": [
+    "Whether syedalirocks1/repo-ready-check is still shipping: None of its commits in the last 30 days is real work.",
+    "oss-ready-check has 1 star.: Its source holds no passage that says this.",
+    "Whether repo-ready-check is still being developed.: Commit history after the 30-day window, releases, or maintainer statements.",
+    "Whether anyone uses repo-ready-check.: Install counts, stars, forks or dependents."
+  ],
+  "wouldChangeMind": [
+    "Recent real-work commits or a tagged release on repo-ready-check",
+    "Evidence of real users, such as installs, dependents or stars",
+    "A comparison showing its detection is more accurate than the similar tools"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "GitHub - syedalirocks1/repo-ready-check · GitHub",
+      "url": "https://github.com/syedalirocks1/repo-ready-check",
+      "finalUrl": "https://github.com/syedalirocks1/repo-ready-check",
+      "status": 200,
+      "fetchedAt": "2026-12-28T20:10:25.702Z",
+      "extractor": "page-text-v1",
+      "sha256": "e03f0d6fb7cb989df6056817c3820ef865a84eb99e6cde5f16e90ad875325804",
+      "bytes": 263501,
+      "quote": "Repo Ready checks 12 common community and engineering signals, offers actionable fixes, and calculates a weighted readiness score.",
+      "quoteSha256": "92c334c67991d402262f381aae4ee8de6c4739c553cb7b1cce1d056f84967522"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "skills/plugins/open-sourcing/skills/open-sourcing/SKILL.md at main · trailofbits/skills · GitHub",
+      "url": "https://github.com/trailofbits/skills/blob/main/plugins/open-sourcing/skills/open-sourcing/SKILL.md",
+      "finalUrl": "https://github.com/trailofbits/skills/blob/main/plugins/open-sourcing/skills/open-sourcing/SKILL.md",
+      "status": 200,
+      "fetchedAt": "2026-12-28T20:10:27.625Z",
+      "extractor": "page-text-v1",
+      "sha256": "be27194982b3040fb4a8d8f4e00d4c4ec9dd0420a2b7a7272cd00ef962414ffa",
+      "bytes": 254290,
+      "quote": "Audit for secrets — before anything else",
+      "quoteSha256": "0670d33c957ed32f5e9680777977e3dbd87321130bd9d8cedd24a50d7a0339d7"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Open Sourcing by trailofbits — Agent Skill · SkillMD",
+      "url": "https://skillmd.com/skills/trailofbits/open-sourcing",
+      "finalUrl": "https://skillmd.com/skills/trailofbits/open-sourcing",
+      "status": 200,
+      "fetchedAt": "2026-12-28T20:10:22.527Z",
+      "extractor": "page-text-v1",
+      "sha256": "5f74a4ebcdafe40ef0aa3629dbd6308afd8a0799ac2e8dcebd803555bf415add",
+      "bytes": 202862,
+      "quote": "--> Open Sourcing by Trail of Bits npx get-skill add trailofbits/open-sourcing Install Copied Open Sourcing Provides a release-readiness workflow covering secrets hygiene, licensing, documentation, CI, and language-specific packaging.",
+      "quoteSha256": "4133001e4b981106409df31dba149f609c3566f297d452473723ef46a7abde30"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "GitHub - wocmur-collab/oss-ready-check: A small CLI that checks open-source repository essentials and generates Markdown or JSON reports. ·",
+      "url": "https://github.com/wocmur-collab/oss-ready-check",
+      "finalUrl": "https://github.com/wocmur-collab/oss-ready-check",
+      "status": 200,
+      "fetchedAt": "2026-12-28T20:10:24.660Z",
+      "extractor": "page-text-v1",
+      "sha256": "8a7be698812ed8ced7168950f3158eb5df368dcea397923d039b502fa87a22b7",
+      "bytes": 248660,
+      "quote": "python .\\oss_ready_check.py path\\to\\your - project -- strict Get JSON for another script to consume: python .\\oss_ready_check.py path\\to\\your - project -- format json Install as a command python - m pip install .",
+      "quoteSha256": "17c3a78f8c4dea0ddaf53f3dbc31aaeb341e7ed82aaf3f46625e7212605b3b76"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "GitHub - aakankshapansare10/repoready: A Python CLI that checks GitHub project essentials and generates an actionable readiness report. · Gi",
+      "url": "https://github.com/aakankshapansare10/repoready",
+      "finalUrl": "https://github.com/aakankshapansare10/repoready",
+      "status": 200,
+      "fetchedAt": "2026-12-28T20:10:26.634Z",
+      "extractor": "page-text-v1",
+      "sha256": "5db59ad57c852973c788f21dd72b85cfde41e301501cf3feb0eea5ae2b9a8313",
+      "bytes": 210780,
+      "quote": "README.md pyproject.toml pyproject.toml View all files Repository files navigation RepoReady RepoReady is a beginner-friendly Python command-line tool that checks a local repository for the essentials that make a GitHub project easy to understand and use.",
+      "quoteSha256": "8c7cb5c6f9c9df9eaceaece13fcb354d53f9a89f2fcffc7d1299d8af84a1c7cf"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Add optional `readiness` command (licence file and file header checks) by volodymyrdovhan · Pull Request #416 · moodlehq/moodle-plugin-ci ·",
+      "url": "https://github.com/moodlehq/moodle-plugin-ci/pull/416",
+      "finalUrl": "https://github.com/moodlehq/moodle-plugin-ci/pull/416",
+      "status": 200,
+      "fetchedAt": "2026-12-28T20:10:23.684Z",
+      "extractor": "page-text-v1",
+      "sha256": "c942b7fe6bfc54c442033164f525b5c5ae87fac9dff09bcc13697e6d8e34b491",
+      "bytes": 222249,
+      "quote": "the plugin root must contain LICENSE , LICENSE.md , LICENSE.txt , LICENCE or COPYING (case-insensitive).",
+      "quoteSha256": "fcbf265e69b9b365aefcfe950bcaf1826490c07fcbbf67eadf757602a2d7227b"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of syedalirocks1/repo-ready-check",
+      "url": "https://api.github.com/repos/syedalirocks1/repo-ready-check/commits?per_page=50&since=2026-11-28T20:10:27.625Z",
+      "fetchedAt": "2026-12-28T20:10:19.452Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "0d7ad7609997777a7b6236f6faf4261ee377464cf664ac796dfd229d8cb6a2d7"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-28-repo-ready-check-syedalirocks1-and-similar-open-source-readi.md",
+  "decidedBy": "agent"
+}
