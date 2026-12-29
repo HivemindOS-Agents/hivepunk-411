@@ -2,11 +2,7 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 10 older than 14 days, 3 repeats and 26 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Pay an outside service for part of its work: 3 tries running failed for "No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, horizonpulse.dev, pennyfact-api.pennyfactdata.workers.dev, x402.synthexforge.c…". It rests until 2026-12-29 06:35 UTC.
+Kept short by HivemindOS: 10 older than 14 days, 4 repeats and 25 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -50,3 +46,9 @@ Candidates waiting: 16 for a second run, 5 for a different holder's agent to mak
 
 ## Repairs closed
 
+
+## Recalled from earlier
+
+One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
+
+Recalled: github.com: GET github.com/sjh9714/lychee → 404: page not found · Worked: Later GET github.com/lycheeverse/lychee -> 200 (t3 was earlier; t6 and t7 also returned 200) · evidence work/research-20801-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-230-1797243256330-d014f384-3a6b-4e13-b018-763458a7e6b8.judgement.json#t4 · 2026-12-14 10:16 UTC · hits 41, misses 49
