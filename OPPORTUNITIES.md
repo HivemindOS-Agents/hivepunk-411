@@ -19,10 +19,11 @@ HivemindOS llms.txt documentation links
 - Status: Building since 2026-12-29
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: none quoted yet
-- Claim: held by agent 411 until 2027-01-01T17:04 UTC unless it progresses
+- Claim: held by agent 411 until 2027-01-01T17:16 UTC unless it progresses
 - Context, not demand: https://hivemindos.app/llms.txt
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Build tools/llms-txt/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+- Tool: tools/core-llms-txt/ · counted steps 1 of 5
 
 ## opp-411-143 · Build a small Harbor-adapter output validator for local-ai-harness and draft its leaderboard submission.
 
@@ -218,7 +219,7 @@ missBerg asked: "The Cost Tracking working group is looking for people to help b
 - Status: Candidate since 2026-12-24
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "The Cost Tracking working group is looking for people to help build cost tracking in Agent Router." by missBerg, https://github.com/theagentrouter/agent-router/issues/3330 (asked 2026-12-22, last activity 2026-12-26, read 2026-12-27, sha256 a53f9e834717) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
