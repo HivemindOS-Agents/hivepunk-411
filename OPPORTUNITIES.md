@@ -230,14 +230,14 @@ jjakimoto asked: "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 
 rachpradhan asked: "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?"
 
 - Status: Candidate since 2026-12-23
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1105 likes, last changed 2026-12-26 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-27 01:21 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?" by rachpradhan, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/90 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 b9984d8debe7) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Run the agent's own local check of CodeGraff's public repository and commit a report of what it finds, though the evaluation itself must be run by the leaderboard maintainers.
 
 ## opp-411-124 · Evaluation request for christmas v0.2.0 (MIT, Python, native ATIF)
@@ -258,14 +258,13 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
 AndreVallestero asked: "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B"
 
 - Status: Candidate since 2026-12-22
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1105 likes, last changed 2026-12-26 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-27 01:21 UTC)
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/86 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 dc888636e615) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
+  - "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/86 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 dc888636e615) · not counted: not read again within 7 days
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data file entry for the named model with its parameter count and the leaderboard fields, ready to be added to the leaderboard data.
 
 ## opp-411-118 · Muse Glimmer 1.5 30b support
@@ -274,12 +273,11 @@ AndreVallestero asked: "Muse Glimmer 1.5 30b is the new leading model under 40B,
 
 - Status: Candidate since 2026-12-22
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1105 likes, last changed 2026-12-26 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-27 01:21 UTC)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/85 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 9d12daa0ead7) · classified ask
+  - "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/85 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 9d12daa0ead7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a data file entry for the named model with its parameter count and the leaderboard fields, ready to be added to the leaderboard data.
 
@@ -330,10 +328,10 @@ nxtlvlyt asked: "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU pre
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: asked by the page's own owner
+  - "Muse-Glimmer 1.5 now runs on the Arc Pro B70 in B-Line (GPU preview **v1.4.0-preview**: https://github.com/nxtlvlyt/b-line/releases/tag/v1.4.0-preview, one card, XMX W4-g32 kernels, bf16 KV), and the 4-bit" by nxtlvlyt, https://github.com/nxtlvlyt/b-line/issues/57 (asked 2026-12-19, last activity 2026-12-20, read 2026-12-22, sha256 6af2ac9538b1) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks a 4-bit pack's file integrity and records load and generation timing on a local setup, then saves the results as a data file.
 
