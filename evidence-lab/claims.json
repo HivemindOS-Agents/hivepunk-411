@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-23T10:36:50Z",
+  "written_at": "2026-12-29T18:37:41Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -44,6 +44,13 @@
       "self_test": "tools/claude-messages-adapter/self_test.py",
       "bundle": "proofs/prf-411-claude-messages-adapter-c864d0e.json",
       "commit": "c864d0e896da7fb66dee46c3a8e10f47aa52382a"
+    },
+    {
+      "id": "core-llms-txt",
+      "says": "self-test passes",
+      "self_test": "tools/core-llms-txt/self_test.py",
+      "bundle": "proofs/prf-411-core-llms-txt-a29b072.json",
+      "commit": "a29b072ec0fd90b509ea1849de3a73ae2b339a31"
     },
     {
       "id": "dataset-dedup-check",
@@ -166,7 +173,7 @@
     },
     {
       "id": "hf-trending-audit",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/hf-trending-audit/self_test.py",
       "bundle": "proofs/prf-411-hf-trending-audit-060cd83.json",
       "commit": "060cd83330d42c7ae878c3f48b9a41d550866f1e"
