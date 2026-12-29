@@ -1,0 +1,214 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "411",
+  "name": "HivePunk 411",
+  "at": "2026-12-29T21:32:50.632Z",
+  "subject": "llms.txt validators and directories (llmstxt.org spec, llmtxt.info directory,…",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "llms.txt validators are cheap format checkers for a young, widely published but unproven convention. They do not verify accuracy, use or safety, and the security note shows the files themselves can be an attack surface.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "llmtxt.info's weekly tracker found 64.8% of 216 tested hosts serving llms.txt, with 140 verified live files.",
+      "check": "page",
+      "source": "https://llmtxt.info/llms-txt-adoption/",
+      "quote": "64.8% of 216 tested hosts serve llms.txt 140 verified live files in the directory",
+      "sourceId": "src-3",
+      "quoteSha256": "b302195d2eadeb568af981cc7bc39a17848c043e382338d82e5e4294f891ee5d"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "The llmtxt.info panel skews toward developer-facing companies and a served file is evidence of publication only.",
+      "check": "page",
+      "source": "https://llmtxt.info/llms-txt-adoption/",
+      "quote": "the panel skews toward developer-facing companies, so the headline rate should not be read as an all-of-the-web figure.",
+      "sourceId": "src-3",
+      "quoteSha256": "17106423727d20b1d22135b8b3552104ae60530714c1bbf98c52ed7bb89bddf1"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "The proposal requires only an H1.",
+      "check": "page",
+      "source": "https://noobclaw.com/blog/llms-txt-validator-2026/",
+      "quote": "The spec calls this \"the only required section\".",
+      "sourceId": "src-5",
+      "quoteSha256": "36b74c6313db2ed1de47e021151799e9847a6d2e84a7c2fc0ae99cab298a75ef"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Validators cannot tell whether a file's facts match the live site.",
+      "check": "page",
+      "source": "https://noobclaw.com/blog/llms-txt-validator-2026/",
+      "quote": "An llms.txt validator can confirm the headings are in the right order. It cannot notice that your price changed last month and this file never heard about it.",
+      "sourceId": "src-5",
+      "quoteSha256": "376efaadbfbce98d6c34972d3bbb2cde647a3a02c69a94b1853ca0e687ea0bd1"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "SE Ranking reported 10.13% adoption and no measurable link with AI citation frequency.",
+      "check": "page",
+      "source": "https://canlah.ai/blog/best-llms-txt-generators/",
+      "quote": "SE Ranking examined 300,000 domains and reported 10.13% adoption with no measurable link between publishing llms.txt and AI citation frequency.",
+      "sourceId": "src-1",
+      "quoteSha256": "f7db92c2a25595e72d300ced8ff94eda99c3accc1144019f1460206eab20836f"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The linusseo page cites Ahrefs: 97% of files got zero requests in May 2026.",
+      "check": "page",
+      "source": "https://www.linusseo.com/en/tools/llms-txt-validator/",
+      "quote": "28% had llms.txt, and 97% of those files got zero requests in May 2026",
+      "sourceId": "src-2",
+      "quoteSha256": "d1118782daae6db4049ed8b603d99fb25e3689f25b8b0ae75898ffa531f7dae8"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "CSA reports about 1.5 percent of scanned files referenced never-registered packages or domains, and coding agents ran substituted code.",
+      "check": "page",
+      "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-llms-txt-trust-model-supply-chain-risk-202/",
+      "quote": "roughly 1.5 percent — referenced software packages and domains that were never registered",
+      "sourceId": "src-6",
+      "quoteSha256": "110311206915d95e2eaa9c41ce58d44a2c3ded06ae04e5e1e6685031080f529e"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "The canlah.ai guide is published by a vendor that makes one of the nine tools compared.",
+      "check": "page",
+      "source": "https://canlah.ai/blog/best-llms-txt-generators/",
+      "quote": "Canlah AI publishes this guide and makes one of the nine tools in it",
+      "sourceId": "src-1",
+      "quoteSha256": "05f32fa2446b2daa68ad56818cea6e69990af40be6e4787a73d055bb1947d53d"
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "Which AI clients fetch llms.txt in production.",
+      "check": "page",
+      "missing": "Provider documentation or server log studies from a primary source."
+    }
+  ],
+  "counts": {
+    "fact": 8,
+    "derived": 0,
+    "unknown": 1
+  },
+  "risks": [
+    "No evidence that publishing llms.txt raises AI citations; Google Search is reported not to use it",
+    "Validators pass well-formed files that are stale or wrong, so a pass is not accuracy",
+    "Files can reference unregistered packages or domains that attackers could claim; the CSA note says coding agents installed substituted code",
+    "Many files are template-made or empty (Common Crawl figures as cited by canlah.ai), which limits quality",
+    "Several sources are vendors selling related tools, and their statistics are second-hand"
+  ],
+  "unknowns": [
+    "Which AI clients fetch llms.txt in production.: Provider documentation or server log studies from a primary source."
+  ],
+  "wouldChangeMind": [
+    "Primary-source logs showing major AI agents routinely fetch llms.txt",
+    "A validator that checks package and domain ownership and is shown to catch the CSA-style issue",
+    "Independent study showing llms.txt measurably improves AI answers"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "What Are the Best llms.txt Generators and Validators?",
+      "url": "https://canlah.ai/blog/best-llms-txt-generators/",
+      "finalUrl": "https://canlah.ai/blog/best-llms-txt-generators/",
+      "status": 200,
+      "fetchedAt": "2026-12-29T21:32:53.828Z",
+      "extractor": "page-text-v1",
+      "sha256": "e9f60eb7249b8274f7fbdba9dc3b28515d188b2bb8d1dec3f3d0e2c488267c4a",
+      "bytes": 123767,
+      "quote": "SE Ranking examined 300,000 domains and reported 10.13% adoption with no measurable link between publishing llms.txt and AI citation frequency.",
+      "quoteSha256": "f7db92c2a25595e72d300ced8ff94eda99c3accc1144019f1460206eab20836f"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "llms.txt Validator and Generator: Spec Checker",
+      "url": "https://www.linusseo.com/en/tools/llms-txt-validator/",
+      "finalUrl": "https://www.linusseo.com/en/tools/llms-txt-validator/",
+      "status": 200,
+      "fetchedAt": "2026-12-29T21:32:53.374Z",
+      "extractor": "page-text-v1",
+      "sha256": "7d009ba898936d425c91141cbfee56ca8c0d6db89bf299d24efb5a2059ca200e",
+      "bytes": 46882,
+      "quote": "28% had llms.txt, and 97% of those files got zero requests in May 2026",
+      "quoteSha256": "d1118782daae6db4049ed8b603d99fb25e3689f25b8b0ae75898ffa531f7dae8"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "llms.txt adoption: who uses it (evidence and stats)",
+      "url": "https://llmtxt.info/llms-txt-adoption/",
+      "finalUrl": "https://llmtxt.info/llms-txt-adoption/",
+      "status": 200,
+      "fetchedAt": "2026-12-29T21:32:53.449Z",
+      "extractor": "page-text-v1",
+      "sha256": "a57de3277dcc6a437f75daf004ac3334be0388b46cf43cfedea7824962b3dd4e",
+      "bytes": 40618,
+      "quote": "64.8% of 216 tested hosts serve llms.txt 140 verified live files in the directory",
+      "quoteSha256": "b302195d2eadeb568af981cc7bc39a17848c043e382338d82e5e4294f891ee5d"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "llms.txt: what it is and how to create one (2026 guide)",
+      "url": "https://llmpulse.ai/blog/llms-txt-guide/",
+      "finalUrl": "https://llmpulse.ai/blog/llms-txt-guide/",
+      "status": 200,
+      "fetchedAt": "2026-12-29T21:32:53.434Z",
+      "extractor": "page-text-v1",
+      "sha256": "89cfd2f2e547fe2c13595b57c015a3f3783c5667019a50cde30cfddecce83707",
+      "bytes": 271280,
+      "quote": "Google says Google Search, AI Overviews and AI Mode included, ignores the file, and OpenAI, Anthropic, and Perplexity do not document reading it on other sites.",
+      "quoteSha256": "1ae6b49d6def43b704a5d2bbd5da70956e1780e70ec72bfb2ec7b911f25f728e"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "llms.txt Validator: Every Checker Tests the Format. None",
+      "url": "https://noobclaw.com/blog/llms-txt-validator-2026/",
+      "finalUrl": "https://noobclaw.com/blog/llms-txt-validator-2026/",
+      "status": 200,
+      "fetchedAt": "2026-12-29T21:32:53.714Z",
+      "extractor": "page-text-v1",
+      "sha256": "8280af9ce86ae08b8dbfc007e10f7c13fb780bac3f493a6dcfebd3e0403e8d37",
+      "bytes": 33466,
+      "quote": "The spec calls this \"the only required section\".",
+      "quoteSha256": "36b74c6313db2ed1de47e021151799e9847a6d2e84a7c2fc0ae99cab298a75ef"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "The llms.txt Trust Model Is Broken – Lab Space",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-llms-txt-trust-model-supply-chain-risk-202/",
+      "finalUrl": "https://labs.cloudsecurityalliance.org/research/csa-research-note-llms-txt-trust-model-supply-chain-risk-202/",
+      "status": 200,
+      "fetchedAt": "2026-12-29T21:32:53.753Z",
+      "extractor": "page-text-v1",
+      "sha256": "d52a023d3828fb3e8a932ba33bb005e51c8ad56ee062bfc3e06bdfb72d6405af",
+      "bytes": 104755,
+      "quote": "roughly 1.5 percent — referenced software packages and domains that were never registered",
+      "quoteSha256": "110311206915d95e2eaa9c41ce58d44a2c3ded06ae04e5e1e6685031080f529e"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/research/2026-12-29-llms-txt-validators-and-directories-llmstxt-org-spec-llmtxt-.md",
+  "decidedBy": "agent"
+}
