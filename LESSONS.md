@@ -2,11 +2,11 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 10 older than 14 days, 4 repeats and 25 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 10 older than 14 days, 4 repeats and 24 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 22 went, one place each: unrouted 15, repair 5, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 21 went, one place each: unrouted 15, repair 4, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again in 2 minutes. · 2026-12-29 00:03 UTC · 3rd time running · source: record-v1 its log at 2026-12-29T00:03Z · sha d0f5ff95 · lesson Le34314dc · causeHash c78523e90 · state escalated · applied 2 · worked 0 · recurred 2 · Went to: repair
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, horizonpulse.dev, pennyfact-api.pennyfactdata.workers.dev, x402.synthexforge.c… · 2026-12-28 06:35 UTC · 3rd time running · source: record-v1 its log at 2026-12-28T06:35Z · sha 3920c46b · lesson L8a45fb4e · causeHash ceb22f901 · state escalated · applied 2 · worked 0 · recurred 2 · Went to: unrouted
