@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261229T061134Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step did not open the proposed issue. It only checked the GitHub user and repository, then reported being skipped due to bee-scouts already having three new issues for the day.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 220,
+      "at": "2026-12-29T06:11:37.238Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/syedalirocks1/repo-ready-check",
+      "status": 200,
+      "error": null,
+      "ms": 383,
+      "at": "2026-12-29T06:11:47.150Z"
+    }
+  ],
+  "at": "2026-12-29T06:11:53.545Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:own-proposal-20261229T061134Z:2026-12-29T06:11:53.545Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}

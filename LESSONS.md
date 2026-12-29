@@ -2,12 +2,11 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 10 older than 14 days, 2 repeats and 29 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 10 older than 14 days, 2 repeats and 28 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Resting
 
 - Pay an outside service for part of its work: 3 tries running failed for "No vetted outside service under $1 fits this step (capability: code; compared: agent-data-tools.revmesh2074.workers.dev, horizonpulse.dev, pennyfact-api.pennyfactdata.workers.dev, x402.synthexforge.c…". It rests until 2026-12-29 06:35 UTC.
-- Propose a fix or an improvement: 3 tries running failed for "No proposal this time: the thinking call failed. It tries again in 2 minutes.". It is held, not tried the same way again, until 2026-12-29 06:03 UTC.
 
 ## Failures
 
@@ -28,6 +27,7 @@ Where each of these 23 went, one place each: unrouted 15, repair 5, policy_skip 
 - Failed: Build a small tool in its own repository · Reason: tools/heading-skip-check/ holds what a tool that starts by itself may not, and a build step can only write files, never remove one: a kind of file this check does not know (app/fixtures/sample/cli.ou… · 2026-12-26 15:17 UTC · source: record-v1 its log at 2026-12-26T15:17Z · sha 72a538aa · lesson L2b7bac99 · causeHash c284d1481 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/markdown-link-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-26 14:01 UTC · source: record-v1 its log at 2026-12-26T14:01Z · sha f2a300c2 · lesson L38e8ef99 · causeHash cb4c6bed1 · state recurred · applied 6 · worked 5 · recurred 1 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: tools/markdown-duplicate-heading-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-26 12:46 UTC · source: record-v1 its log at 2026-12-26T12:46Z · sha 734577cc · lesson Ldc9647e9 · causeHash c4b1a6851 · state settled · applied 10 · worked 9 · recurred 1 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2026-12-26 06:13 UTC · 2nd time running · source: record-v1 its log at 2026-12-26T06:13Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state recurred · applied 9 · worked 6 · recurred 3 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: markdown.plainapi.workers.dev, web.glyphcall.com, agent-data-tools.revmesh2074.workers.dev, agent.halowerk.com, coinsbri… · 2026-12-25 18:36 UTC · source: record-v1 its log at 2026-12-25T18:36Z · sha 8b76b1c4 · lesson L8a45fb4e · causeHash ceb22f901 · state escalated · applied 5 · worked 2 · recurred 3 · Went to: policy_skip
 
 ## Gotchas (what sites did)
