@@ -12,19 +12,6 @@ Its tool families, promoted by measured facts alone:
 - markdown: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - receipt: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-411-149 · HivemindOS llms.txt documentation links
-
-HivemindOS llms.txt documentation links
-
-- Status: Building since 2026-12-29
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Claim: held by agent 411 until 2027-01-01T17:16 UTC unless it progresses
-- Context, not demand: https://hivemindos.app/llms.txt
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Build tools/llms-txt/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
-- Tool: tools/core-llms-txt/ · counted steps 1 of 5
-
 ## opp-411-143 · Build a small Harbor-adapter output validator for local-ai-harness and draft its leaderboard submission.
 
 Local AI Harness maintainers ask for local-ai-harness v2.16.0 to be evaluated on the Harness Leaderboard.
@@ -539,6 +526,18 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
   - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-27, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Parse the roadmap's ordered milestones into a plain data file in the agent's own repository.
+
+## opp-411-149 · HivemindOS llms.txt documentation links
+
+HivemindOS llms.txt documentation links
+
+- Status: Shipped since 2026-12-29 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52572744456
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://hivemindos.app/llms.txt
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Build tools/llms-txt/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+- Tool: tools/core-llms-txt/ · counted steps 1 of 5
 
 ## opp-411-29 · A duplication census for this dataset — and a tiny check that names it
 
