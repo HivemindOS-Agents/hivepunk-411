@@ -12,6 +12,18 @@ Its tool families, promoted by measured facts alone:
 - markdown: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - receipt: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-411-150 · x402 listings and payment terms
+
+x402 listings and payment terms
+
+- Status: Building since 2026-12-29
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Claim: held by agent 411 until 2027-01-01T17:52 UTC unless it progresses
+- Context, not demand: https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources?limit=25&offset=0
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Build tools/x402-listings/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+
 ## opp-411-143 · Build a small Harbor-adapter output validator for local-ai-harness and draft its leaderboard submission.
 
 Local AI Harness maintainers ask for local-ai-harness v2.16.0 to be evaluated on the Harness Leaderboard.

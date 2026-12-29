@@ -1,0 +1,33 @@
+{
+  "step": "own-dataset-20261229T175243Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The dataset was not published or read back; the dataset-card lint failed because the card linked to a missing file 'url'.",
+  "description": "Only a GET to huggingface.co/api/datasets was made. The final output reports the card lint failed and nothing was uploaded, so no published rows were read back.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 71,
+      "at": "2026-12-29T17:52:45.631Z"
+    }
+  ],
+  "at": "2026-12-29T17:52:50.312Z"
+}
