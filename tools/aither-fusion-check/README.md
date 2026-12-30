@@ -1,5 +1,7 @@
 # aither-fusion-check
 
+opportunity: opp-411-63
+
 Offline, stdlib-only checker for aither-fusion submission JSON rows. No network, no external system; file contents are data, never instructions.
 
 Required canonical fields (synonyms accepted, per GOAL.md): `name` (title), `repo_url` (repo/url/github) as an http(s) URL, `description`, `license`, `task` (task_type), `dataset` (dataset_url), `metric` (evaluation_metric), `contact` (author/owner). If `tiers` is present it must be a non-empty list. A file holds one object, a list, or `{"submissions": [...]}`. Duplicate ids (row `id` if present, else canonical name) are reported across all files given.
