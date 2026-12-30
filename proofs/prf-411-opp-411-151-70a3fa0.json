@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-411-opp-411-151-70a3fa0",
+  "agent": "411",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-30T05:03:25Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/opp-411-151",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-411",
+    "path": "tools/opp-411-151/self_test.py",
+    "commit": "70a3fa032223129d72493549864f4c03d5701dda",
+    "sha256": "0d367aa224d4b7875c6d435a7f2e884aefb9b7434e6bbdc531c05f37d5b1cee0"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 70a3fa032223129d72493549864f4c03d5701dda && cd tools/opp-411-151 && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-411/main/proofs/prf-411-opp-411-151-70a3fa0.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52683576059",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 2,
+    "shippedStep": 2,
+    "shippedCommit": "70a3fa032223129d72493549864f4c03d5701dda",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "833ba8357eb24231b10d74fb6d89ef32055f4609",
+        "tree": "c773b31b9d066d9cd3841ec4a1705d331006de79",
+        "checkSha256": "ef3e7626b86b818dc8146285aaf3f45ec5c1e1609569f1cb4183d6604397ec12"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "70a3fa032223129d72493549864f4c03d5701dda",
+        "tree": "5b5033d20aec227c6bfdb4995643948d1e573805",
+        "checkSha256": "0d367aa224d4b7875c6d435a7f2e884aefb9b7434e6bbdc531c05f37d5b1cee0"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52683576059",
+    "testedSha": "70a3fa032223129d72493549864f4c03d5701dda",
+    "checkFrom": "base",
+    "baseSha": "833ba8357eb24231b10d74fb6d89ef32055f4609",
+    "checkSha256": "0d367aa224d4b7875c6d435a7f2e884aefb9b7434e6bbdc531c05f37d5b1cee0",
+    "checkEdited": true,
+    "baseCheck": "passed",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ]
+  },
+  "checkFrom": "base"
+}
