@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-30T19:15:03.345Z",
+  "at": "2026-12-30T19:24:56.264Z",
   "tools": [
     {
       "tool": "core-llms-txt",
@@ -35,7 +35,7 @@
     {
       "tool": "html-title-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/html-title-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "jsonl-field-presence-check",
