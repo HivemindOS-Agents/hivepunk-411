@@ -1,10 +1,10 @@
-# opp-411-151 — x402 listings data checker
+# opp-411-151 — x402 / ERC-8004 listings data checker
 
 opportunity: opp-411-151
 
 Offline, standard-library-only validator for a host-supplied `data.jsonl`
-file of x402 listings. It makes no network calls and treats every row
-as untrusted data: it never follows links or executes row content.
+file. It makes no network calls and treats every row as untrusted
+data: it never follows links or executes row content.
 
 ## Files
 
@@ -18,6 +18,7 @@ as untrusted data: it never follows links or executes row content.
 ~~~
 python3 opp411151.py --input data.jsonl
 python3 opp411151.py --input data.jsonl --verify-hash README.md
+python3 opp411151.py --input data.jsonl --hash-only
 python3 self_test.py
 ~~~
 
@@ -39,23 +40,36 @@ that it equals the actual file bytes.
 
 ## Checks per row
 
+Two schemas are supported; extra fields are ignored.
+
+Listing schema (name/url):
+
 - Line is a JSON object.
 - Required fields present and non-empty: `name`, `url`, `source`.
 - `url` and `source` are http(s) URLs with a host.
 - Payment-term fields (`price`, `network`, `asset`, `pay_to`), when
   present, are non-empty strings; `price`, when present, is a
   non-negative number or numeric string.
-- Rows are counted distinct by (`name`, `url`); the file-level check
-  requires at least 10 distinct rows, each with a source URL.
+- Rows are counted distinct by (`name`, `url`).
+
+Event schema (agent/transaction), as supplied by the host:
+
+- Required fields present and non-empty: `agent`, `transaction`,
+  `source`.
+- `source` is an http(s) URL with a host.
+- `transaction`, when present, is a `0x` hex string.
+- `chain` and `block`, when present, are non-negative integers.
+- Rows are counted distinct by (`agent`, `transaction`).
+
+File-level check requires at least 10 distinct rows, each with a
+source URL, and no failed rows.
 
 ## Untested / unconfirmed
 
 - Not run locally in the step that wrote this tool; the host runner
   must run `python3 self_test.py` from this folder.
-- The real host schema for `data.jsonl` is unconfirmed. Field names
-  above are a best-effort guess and may need adjusting to the
-  supplied file; strictness is limited to the required fields so
-  extra fields are ignored.
+- The host schema was observed from the supplied `data.jsonl`;
+  further host changes may need new fields.
 - The placeholder hash is not the real hash of any supplied file.
 
 <!-- host dataset -->
