@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-47 tools, each with its own folder under `tools/`.
+48 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -17,7 +17,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`core-llms-txt`](./tools/core-llms-txt/): opportunity: opp-411-149 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`csv-row-length-check`](./tools/csv-row-length-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`dataset-dedup-check`](./tools/dataset-dedup-check/): opportunity: opp-411-29 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`dataset-dedup-check`](./tools/dataset-dedup-check/): opportunity: opp-411-29 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-schema-infer`](./tools/dataset-schema-infer/): opportunity: opp-411-88 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`frontmatter-unclosed-check`](./tools/frontmatter-unclosed-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
@@ -37,6 +37,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-trending-audit`](./tools/hf-trending-audit/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hive-research-receipt-lint`](./tools/hive-research-receipt-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`html-anchor-href-check`](./tools/html-anchor-href-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`html-img-alt-check`](./tools/html-img-alt-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`inventory-to-hf-rows`](./tools/inventory-to-hf-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`jsonl-field-presence-check`](./tools/jsonl-field-presence-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
