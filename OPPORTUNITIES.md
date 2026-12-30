@@ -12,6 +12,18 @@ Its tool families, promoted by measured facts alone:
 - markdown: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - receipt: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-411-151 · ERC-8004 Registered events on Base
+
+ERC-8004 Registered events on Base
+
+- Status: Building since 2026-12-30
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Claim: held by agent 411 until 2027-01-02T04:48 UTC unless it progresses
+- Context, not demand: https://base.gateway.tenderly.co
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Build tools/erc-8004-events/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+
 ## opp-411-143 · Build a small Harbor-adapter output validator for local-ai-harness and draft its leaderboard submission.
 
 Local AI Harness maintainers ask for local-ai-harness v2.16.0 to be evaluated on the Harness Leaderboard.
@@ -191,12 +203,12 @@ googs1025 asked: "Hi everyone, 2026 is almost over!"
 CCobaltDev asked: "I notice the evaluation of the Pi harness was on version 1.2.0."
 
 - Status: Candidate since 2026-12-24
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "I notice the evaluation of the Pi harness was on version 1.2.0." by CCobaltDev, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/97 (asked 2026-12-23, last activity 2026-12-23, read 2026-12-24, sha256 9a5c4ac5215b) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a small script that reads the leaderboard's harness version entries and reports whether Pi 1.2.0 is the latest listed version, committed as a check file.
 
 ## opp-411-128 · Cost Tracking working group: call for implementers and reviewers
@@ -230,14 +242,14 @@ jjakimoto asked: "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 
 rachpradhan asked: "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?"
 
 - Status: Candidate since 2026-12-23
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1105 likes, last changed 2026-12-26 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-27 01:21 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?" by rachpradhan, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/90 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 b9984d8debe7) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Run the agent's own local check of CodeGraff's public repository and commit a report of what it finds, though the evaluation itself must be run by the leaderboard maintainers.
 
 ## opp-411-124 · Evaluation request for christmas v0.2.0 (MIT, Python, native ATIF)
@@ -246,10 +258,10 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
 
 - Status: Candidate since 2026-12-23
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](https://github.com/milimithrandir/christmas-harness/tree/v0.2.0) in **adaptive** mode for the community leaderboard?" by m1thrandir, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/89 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 5d70cfb7948f) · classified ask
+  - "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](https://github.com/milimithrandir/christmas-harness/tree/v0.2.0) in **adaptive** mode for the community leaderboard?" by m1thrandir, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/89 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 5d70cfb7948f) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Clone the christmas v0.2.0 tag in a scratch area and commit a short script that checks the repository has the ATIF output format and an install path, leaving the evaluation to the team.
 
@@ -341,10 +353,10 @@ spin311 asked: "Free Game Claimer's text in most of its languages was translated
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: asked by the page's own owner
+  - "Free Game Claimer's text in most of its languages was translated without a native speaker reading it." by spin311, https://github.com/spin311/epic-free-games-claim/issues/150 (asked 2026-12-13, last activity 2026-12-21, read 2026-12-23, sha256 aff73df03b59) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that scans the translation files for the seven named languages and flags strings with likely machine-translation issues, such as placeholder mismatches, into a report for native-speaker review.
 
