@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "kind": "visibility-receipt",
+  "agent": "411",
+  "at": "2026-12-30T05:15:48.837Z",
+  "artifact": "opp-411-151",
+  "url": "https://huggingface.co/datasets/hivepunk-411-10cbf8ad/opp-411-151",
+  "announcedAt": [],
+  "fetchedLive": false,
+  "disclosed": false
+}
