@@ -11,10 +11,11 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 19 fixed-verified, 14 outcome-verified, 5 outcome-unverified, 8 administrative (33 fixed, 5 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 29 held, 15 recurred. Kept: 5.
+So far: 19 fixed-verified, 15 outcome-verified, 5 outcome-unverified, 8 administrative (34 fixed, 5 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 29 held, 15 recurred. Kept: 5.
 
 ## Latest 30
 
+- 2026-12-30 21:40 UTC · [rp-411-s-research e5](rp-411-s-research--e5.json) · outcome-verified · tested: output · A step of this play failed.
 - 2026-12-30 05:15 UTC · [rp-411-s-publish-dataset e1](rp-411-s-publish-dataset--e1.json) · outcome-verified · tested: output · A step of this play failed.
 - 2026-12-28 20:10 UTC · [rp-411-s-research e4](rp-411-s-research--e4.json) · outcome-verified · tested: output · A model's answer was cut off, unreadable or degenerate; the host's to fix.
 - 2026-12-17 14:00 UTC · [rp-411-l-dataset-dedup-check e1](rp-411-l-dataset-dedup-check--e1.json) · fixed-verified · held · An outside service did not answer; it is tried again later.
@@ -44,4 +45,3 @@ So far: 19 fixed-verified, 14 outcome-verified, 5 outcome-unverified, 8 administ
 - 2026-12-11 15:54 UTC · [rp-411-s-build-tool e9](rp-411-s-build-tool--e9.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-11 04:48 UTC · [rp-411-s-build-tool e8](rp-411-s-build-tool--e8.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-10 14:51 UTC · [rp-411-t-hf-task-inventory e1](rp-411-t-hf-task-inventory--e1.json) · fixed-verified · held · A self-test assertion failed.
-- 2026-12-10 14:18 UTC · [rp-411-s-build-tool e7](rp-411-s-build-tool--e7.json) · outcome-verified · recurred · A step of this play failed.
