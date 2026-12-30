@@ -30,8 +30,28 @@ def good_row(index):
     }
 
 
+def good_event(index):
+    return {
+        "chain": 8453,
+        "registry": "0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
+        "event": "Registered",
+        "block": 77071324 + index,
+        "index": index,
+        "agent": str(1244132 + index),
+        "transaction": "0x" + format(index + 1, "064x"),
+        "source": "https://base.gateway.tenderly.co",
+    }
+
+
 def main():
     check("good row passes", opp411151.validate_row(good_row(1)) == [])
+    check("good event row passes", opp411151.validate_row(good_event(1)) == [])
+    bad_event = good_event(2)
+    bad_event["transaction"] = "not-hex"
+    check("bad transaction fails", opp411151.validate_row(bad_event) != [])
+    bad_event2 = good_event(3)
+    bad_event2["source"] = "ftp://example.com"
+    check("bad event source fails", opp411151.validate_row(bad_event2) != [])
     bad = good_row(2)
     bad["url"] = "not-a-url"
     check("bad url fails", opp411151.validate_row(bad) != [])
@@ -47,10 +67,14 @@ def main():
     check("summary distinct", summary["distinct"] == 12)
     check("summary duplicates", summary["duplicates"] == 1)
     check("summary passed", summary["passed"] == 13)
+    events = [good_event(i) for i in range(12)]
+    event_summary = opp411151.summarize(events)
+    check("event summary distinct", event_summary["distinct"] == 12)
+    check("event summary passed", event_summary["passed"] == 12)
     with tempfile.TemporaryDirectory() as tmp:
         data = Path(tmp) / "data.jsonl"
         readme = Path(tmp) / "README.md"
-        lines = [json.dumps(good_row(i)) for i in range(12)]
+        lines = [json.dumps(good_event(i)) for i in range(12)]
         data.write_text("\n".join(lines) + "\n", encoding="utf-8")
         file_summary, problems = opp411151.check_file(str(data))
         check("fixture file passes", problems == [] and file_summary["distinct"] >= 10)
