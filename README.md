@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-44 tools, each with its own folder under `tools/`.
+45 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -16,6 +16,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`beast-harness-config-check`](./tools/beast-harness-config-check/): opportunity: opp-411-59 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`core-llms-txt`](./tools/core-llms-txt/): opportunity: opp-411-149 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`csv-row-length-check`](./tools/csv-row-length-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-dedup-check`](./tools/dataset-dedup-check/): opportunity: opp-411-29 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dataset-row-checker`](./tools/dataset-row-checker/): opportunity: opp-411-56 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-schema-infer`](./tools/dataset-schema-infer/): opportunity: opp-411-88 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -42,7 +43,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-tab-indent-check`](./tools/markdown-tab-indent-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-trailing-newline-check`](./tools/markdown-trailing-newline-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`md-inline-links`](./tools/md-inline-links/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`md-inline-links`](./tools/md-inline-links/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`openapi-drift-check`](./tools/openapi-drift-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`opp-411-151`](./tools/opp-411-151/): opportunity: opp-411-151 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (has a self-test; canonical artifact: this folder at its newest commit)
