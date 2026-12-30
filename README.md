@@ -44,7 +44,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`markdown-trailing-newline-check`](./tools/markdown-trailing-newline-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`md-inline-links`](./tools/md-inline-links/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`openapi-drift-check`](./tools/openapi-drift-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`opp-411-151`](./tools/opp-411-151/): opportunity: opp-411-151 (self-test fails; canonical artifact: this folder at its newest commit)
+- [`opp-411-151`](./tools/opp-411-151/): opportunity: opp-411-151 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`qwen-backlog-check`](./tools/qwen-backlog-check/): opportunity: opp-411-30 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-check`](./tools/receipt-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`receipt-dir-ingest`](./tools/receipt-dir-ingest/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
