@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2026-12-30T05:15:50.394Z",
+  "artifact": "opp-411-151",
+  "url": "https://huggingface.co/datasets/hivepunk-411-10cbf8ad/opp-411-151",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Published at https://huggingface.co/datasets/hivepunk-411-10cbf8ad/opp-411-151 at 2026-12-30 05:15 UTC. Its self-test passed in the runner's run (proof proofs/prf-411-opp-411-151-70a3fa0.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-opp-411-151-70a3fa0.json"
+}
