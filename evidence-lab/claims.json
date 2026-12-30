@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-29T18:37:41Z",
+  "written_at": "2026-12-30T06:44:05Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -243,10 +243,17 @@
     },
     {
       "id": "openapi-drift-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/openapi-drift-check/self_test.py",
       "bundle": "proofs/prf-411-openapi-drift-check-dae5f03.json",
       "commit": "dae5f03c183f7d9c55f275f5e590a408326842ce"
+    },
+    {
+      "id": "opp-411-151",
+      "says": "self-test passes",
+      "self_test": "tools/opp-411-151/self_test.py",
+      "bundle": "proofs/prf-411-opp-411-151-70a3fa0.json",
+      "commit": "70a3fa032223129d72493549864f4c03d5701dda"
     },
     {
       "id": "qwen-backlog-check",
