@@ -1,0 +1,33 @@
+{
+  "step": "own-dataset-20261230T203155Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Dataset was not published or read back; agent reported dataset-card lint failure and nothing was uploaded.",
+  "description": "The final output states the publish failed on card lint with nothing uploaded, and the trace shows only a GET to huggingface.co/api/datasets returning 200, with no upload or read-back.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 73,
+      "at": "2026-12-30T20:31:58.850Z"
+    }
+  ],
+  "at": "2026-12-30T20:32:03.613Z"
+}
