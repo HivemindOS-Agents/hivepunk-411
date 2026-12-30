@@ -1,0 +1,86 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-s-research",
+  "episode": 5,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-research-20261204T020846Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "Output reports nothing was produced because only 1 of the found pages could be read, too few to write from.",
+    "hash": "output reports nothing was produced because only # of the found pages could be read, too few to write from.",
+    "laterCauses": [
+      "it linked a page it did not read",
+      "No comparable dataset Hugging Face page was actually read: the datasets list and viewer requests returned 429, and no other dataset page was fetched successfully in the trace.",
+      "Nothing came of it: it could read only 1 of the pages it found, too few to write from.",
+      "Most dataset pages attempted returned 429 challenge pages and were not actually read; only one dataset page returned 200, so cited pages were not all read in the trace.",
+      "Nothing came of it: the thinking call failed."
+    ],
+    "hashes": [
+      "output reports nothing was produced because only # of the found pages could be read, too few to write from.",
+      "it linked a page it did not read",
+      "no comparable dataset hugging face page was actually read: the datasets list and viewer requests returned # and no other dataset page was fetched successfully i",
+      "nothing came of it: it could read only # of the pages it found, too few to write from.",
+      "most dataset pages attempted returned # challenge pages and were not actually read; only one dataset page returned # so cited pages were not all read in the tra",
+      "nothing came of it: the thinking call failed."
+    ]
+  },
+  "openedAt": "2026-12-04T02:08:57.502Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "PARKED",
+    "ESCALATED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 8,
+    "sameCause": 1,
+    "recurrences": 4
+  },
+  "escalation": {
+    "text": "Escalated 2026-12-28T21:27:39.710Z: episode 5 of this repair, so it is not reopened the same way again. The next try starts from a fresh failing-first test of the cause, or a peer check, and it closes only on its own proof. Cause: the thinking call failed",
+    "at": "2026-12-28T21:27:39.710Z",
+    "receiver": {
+      "who": "HivemindOS host: the repair rule (HB-065)",
+      "by": "rule",
+      "at": "2026-12-29T21:43:17.230Z",
+      "returned": "Escalated with its reason: The output cites llmstxt.org for its spec, but the trace contains no GET to llmstxt.org; it only fetched other pages such as llmtxt.info, linusseo.com, and llmpulse.ai. The next try changes approach: Change the implementation where the test failed, and run the test again. It closes only on its own proof, never on a note.",
+      "returnedAt": "2026-12-29T21:43:17.230Z"
+    }
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20817-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-336-1798666722551-8900"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20817:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:336:1798666722551:89009b03-619f-46f0-b3b7-60404733e890); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/research-20817-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-336-1798666722551-8900",
+    "at": "2026-12-30T21:40:06.644Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": true,
+    "why": "A later step with other input ended done and its public record was judged. The failing case was not run again."
+  },
+  "recheckDue": "2027-01-06T21:40:06.644Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json",
+  "runVerdict": "pass",
+  "limitations": [
+    "Only a result was checked, not the failing case."
+  ]
+}
