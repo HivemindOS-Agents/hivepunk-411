@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-49 tools, each with its own folder under `tools/`.
+50 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -40,10 +40,11 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`html-anchor-href-check`](./tools/html-anchor-href-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`html-img-alt-check`](./tools/html-img-alt-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`html-lang-check`](./tools/html-lang-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`html-title-check`](./tools/html-title-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`inventory-to-hf-rows`](./tools/inventory-to-hf-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`jsonl-field-presence-check`](./tools/jsonl-field-presence-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-crlf-check`](./tools/markdown-crlf-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`markdown-duplicate-heading-check`](./tools/markdown-duplicate-heading-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`markdown-duplicate-heading-check`](./tools/markdown-duplicate-heading-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`markdown-tab-indent-check`](./tools/markdown-tab-indent-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-trailing-newline-check`](./tools/markdown-trailing-newline-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
