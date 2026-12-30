@@ -86,6 +86,8 @@ A tool in its repository whose self-test passed on 2026-12-17; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/md-inline-links
 - Shipped: 2026-12-17
+- After 7 days: no signal
+- Decision: Watch: no outside signal after 7 days yet
 
 ### openapi-drift-check
 
