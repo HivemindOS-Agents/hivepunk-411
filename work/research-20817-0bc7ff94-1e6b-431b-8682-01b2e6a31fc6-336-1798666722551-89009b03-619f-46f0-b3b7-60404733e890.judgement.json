@@ -1,0 +1,113 @@
+{
+  "step": "research-20817:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:336:1798666722551:89009b03-619f-46f0-b3b7-60404733e890",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows successful 200 fetches of the cited GitHub and Linux Foundation pages for DavidAnson's markdownlint projects (t2-t8), supporting the published research note. The npmjs fetch was blocked by a challenge page, but the core cited pages were read.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "g2bfa6e7b",
+      "host": "www.npmjs.com",
+      "observed": "GET /package/markdownlint-cli2",
+      "result": "403: Just a moment... challenge page",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "www.npmjs.com"
+  ],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "www.npmjs.com",
+      "path": "/package/markdownlint-cli2",
+      "status": 403,
+      "error": "Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"",
+      "ms": 6,
+      "at": "2026-12-30T21:39:36.737Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "insights.linuxfoundation.org",
+      "path": "/project/davidanson-markdownlint-cli2",
+      "status": 200,
+      "error": null,
+      "ms": 414,
+      "at": "2026-12-30T21:39:36.737Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/DavidAnson/markdownlint/blob/main/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 395,
+      "at": "2026-12-30T21:39:37.060Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/DavidAnson/markdownlint-cli2/blob/main/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 336,
+      "at": "2026-12-30T21:39:38.060Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/davidanson/vscode-markdownlint",
+      "status": 200,
+      "error": null,
+      "ms": 364,
+      "at": "2026-12-30T21:39:39.060Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/davidanson/markdownlint",
+      "status": 200,
+      "error": null,
+      "ms": 392,
+      "at": "2026-12-30T21:39:40.060Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/DavidAnson/markdownlint/blob/v0.41.1/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 480,
+      "at": "2026-12-30T21:39:41.060Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/DavidAnson/markdownlint-cli2",
+      "status": 200,
+      "error": null,
+      "ms": 342,
+      "at": "2026-12-30T21:39:42.060Z"
+    }
+  ],
+  "at": "2026-12-30T21:40:18.638Z"
+}
