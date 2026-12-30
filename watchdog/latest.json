@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-29T00:02:02.890Z",
+  "at": "2026-12-30T00:06:15.732Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 38 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 39 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:08:48.697Z"
     },
@@ -80,9 +80,19 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "research",
-      "detail": "Its repair of research has 7 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of research has 8 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-28T00:03:54.301Z"
+    },
+    {
+      "id": "wd-411-D2-undelivered:publish-dataset",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "publish-dataset",
+      "detail": "Its repair of publish-dataset has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-30T00:06:15.732Z"
     },
     {
       "id": "wd-411-D14-repo",
@@ -109,31 +119,44 @@
       "firstSeen": "2026-12-04T00:01:24.380Z"
     },
     {
+      "id": "wd-411-D22-tools/x402-listings/x402_listings.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/x402-listings/x402_listings.py",
+      "detail": "A step said it built tools/x402-listings/x402_listings.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-29T18:59Z"
+      ],
+      "firstSeen": "2026-12-30T00:06:15.732Z"
+    },
+    {
+      "id": "wd-411-D23-owner",
+      "check": "D23",
+      "name": "owner_handoff",
+      "severity": "report",
+      "subject": "its steps",
+      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run and commit with logged output\".",
+      "evidence": [
+        "step 2026-12-29T22:48Z",
+        "step 2026-12-29T18:59Z",
+        "step 2026-12-29T17:15Z"
+      ],
+      "firstSeen": "2026-12-30T00:06:15.732Z"
+    },
+    {
       "id": "wd-411-D32-planning",
       "check": "D32",
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "9 build steps stopped by the zero-output ceiling, newest 2026-12-28T21:27:39.710Z: stopped: no output: $0.258 over 3 model calls on this research step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-29T09:39:21.236Z: stopped: no output: $0.260 over 4 model calls on this outside step with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:59.595Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-411-D23-owner",
-      "check": "D23",
-      "subject": "its steps",
-      "firstSeen": "2026-12-27T00:02:55.144Z"
-    },
-    {
-      "id": "wd-411-D32-tools/",
-      "check": "D32",
-      "subject": "tools/",
-      "firstSeen": "2026-12-27T00:02:55.144Z"
-    }
-  ],
-  "said": "7 found",
+  "notSeenAgain": [],
+  "said": "10 found",
   "requests": 24,
-  "elapsedMs": 3856
+  "elapsedMs": 3954
 }
