@@ -19,10 +19,11 @@ ERC-8004 Registered events on Base
 - Status: Building since 2026-12-30
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: none quoted yet
-- Claim: held by agent 411 until 2027-01-02T04:48 UTC unless it progresses
+- Claim: held by agent 411 until 2027-01-02T04:49 UTC unless it progresses
 - Context, not demand: https://base.gateway.tenderly.co
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Build tools/erc-8004-events/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+- Tool: tools/opp-411-151/ · counted steps 1 of 5
 
 ## opp-411-143 · Build a small Harbor-adapter output validator for local-ai-harness and draft its leaderboard submission.
 
