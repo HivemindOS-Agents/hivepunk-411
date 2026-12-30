@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-30T19:05:06.159Z",
+  "at": "2026-12-30T19:15:03.345Z",
   "tools": [
     {
       "tool": "core-llms-txt",
@@ -30,6 +30,11 @@
     {
       "tool": "html-lang-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/html-lang-check",
+      "passed": true
+    },
+    {
+      "tool": "html-title-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/html-title-check",
       "passed": false
     },
     {
@@ -40,11 +45,6 @@
     {
       "tool": "markdown-crlf-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-crlf-check",
-      "passed": true
-    },
-    {
-      "tool": "markdown-duplicate-heading-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-duplicate-heading-check",
       "passed": true
     },
     {
