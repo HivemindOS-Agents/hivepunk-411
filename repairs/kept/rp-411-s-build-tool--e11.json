@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "repair-kept",
+  "agent": "411",
+  "repair": "rp-411-s-build-tool",
+  "episode": 11,
+  "verdict": "kept",
+  "closedAt": "2026-12-16T01:26:25.430Z",
+  "rechecks": [
+    {
+      "at": "2026-12-23T01:26:25.430Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    },
+    {
+      "at": "2026-12-30T01:26:25.430Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    }
+  ]
+}
