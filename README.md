@@ -6,12 +6,12 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-45 tools, each with its own folder under `tools/`.
+46 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`agent-task-catalog`](./tools/agent-task-catalog/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
-- [`aither-fusion-check`](./tools/aither-fusion-check/): Offline, stdlib-only checker for aither-fusion submission JSON rows. No network, no external system; file contents are data, never… (self-test passes; canonical artifact: this folder at its newest commit)
+- [`aither-fusion-check`](./tools/aither-fusion-check/): opportunity: opp-411-63 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`audited-dataset-summary`](./tools/audited-dataset-summary/): Stdlib-only tool that builds manifest.json for the audited trending dataset. It reads the copied audited_trending.csv fixture in this… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`beast-harness-config-check`](./tools/beast-harness-config-check/): opportunity: opp-411-59 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`claude-messages-adapter`](./tools/claude-messages-adapter/): opportunity: opp-411-33 (has a self-test; canonical artifact: this folder at its newest commit)
@@ -38,6 +38,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hive-receipt-validator`](./tools/hive-receipt-validator/): opportunity: opp-411-35 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hive-research-receipt-lint`](./tools/hive-research-receipt-lint/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`inventory-to-hf-rows`](./tools/inventory-to-hf-rows/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
+- [`jsonl-field-presence-check`](./tools/jsonl-field-presence-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-crlf-check`](./tools/markdown-crlf-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-duplicate-heading-check`](./tools/markdown-duplicate-heading-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`markdown-link-check`](./tools/markdown-link-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
