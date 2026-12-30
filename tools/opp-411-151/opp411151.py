@@ -1,6 +1,8 @@
-"""Offline validator for host-supplied x402-listings data.jsonl.
+"""Offline validator for host-supplied data.jsonl.
 
-Standard library only, no network. Rows are untrusted data.
+Supports listing rows (name/url/source) and event rows
+(agent/transaction/source). Standard library only, no network.
+Rows are untrusted data.
 """
 import argparse
 import hashlib
@@ -11,10 +13,12 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 REQUIRED_FIELDS = ("name", "url", "source")
+EVENT_FIELDS = ("agent", "transaction", "source")
 PAYMENT_FIELDS = ("price", "network", "asset", "pay_to")
 HASH_LINE_PATTERN = re.compile(r"data\.jsonl SHA-256: (0x[0-9a-fA-F]{64})")
 PLACEHOLDER_HASH = "0x" + "0" * 64
 MIN_DISTINCT_ROWS = 10
+TX_PATTERN = re.compile(r"0x[0-9a-fA-F]{4,66}")
 
 
 def is_http_url(value):
@@ -27,18 +31,43 @@ def is_http_url(value):
     return parts.scheme in ("http", "https") and bool(parts.netloc)
 
 
+def _nonempty_string(row, field):
+    value = row.get(field)
+    return isinstance(value, str) and bool(value.strip())
+
+
 def validate_row(row):
     reasons = []
     if not isinstance(row, dict):
         return ["row is not a JSON object"]
-    for field in REQUIRED_FIELDS:
-        value = row.get(field)
-        if not isinstance(value, str) or not value.strip():
-            reasons.append("missing or empty required field: " + field)
-    if "url" in row and row.get("url") and not is_http_url(row.get("url")):
-        reasons.append("url is not an http(s) URL")
+    has_listing = "name" in row or "url" in row
+    has_event = any(key in row for key in ("agent", "transaction", "registry", "event", "chain"))
+    if has_listing:
+        for field in REQUIRED_FIELDS:
+            if not _nonempty_string(row, field):
+                reasons.append("missing or empty required field: " + field)
+        if row.get("url") and not is_http_url(row.get("url")):
+            reasons.append("url is not an http(s) URL")
+    elif has_event:
+        for field in EVENT_FIELDS:
+            if not _nonempty_string(row, field):
+                reasons.append("missing or empty required field: " + field)
+        tx = row.get("transaction")
+        if tx is not None and (not isinstance(tx, str) or TX_PATTERN.fullmatch(tx.strip()) is None):
+            reasons.append("transaction is not a 0x hex string")
+        for field in ("chain", "block"):
+            if field in row and row.get(field) is not None:
+                value = row.get(field)
+                if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                    reasons.append(field + " is not a non-negative integer")
+    else:
+        reasons.append("missing or empty required field: name")
+        reasons.append("missing or empty required field: url")
+        reasons.append("missing or empty required field: source")
     if "source" in row and row.get("source") and not is_http_url(row.get("source")):
         reasons.append("source is not an http(s) URL")
+    if not has_listing and not has_event and "source" not in row:
+        pass
     for field in PAYMENT_FIELDS:
         if field in row and row.get(field) is not None:
             value = row.get(field)
@@ -69,8 +98,17 @@ def row_key(row):
     name = row.get("name")
     url = row.get("url")
     if isinstance(name, str) and isinstance(url, str) and name.strip() and url.strip():
-        return (name.strip(), url.strip())
-    return None
+        return ("listing", name.strip(), url.strip())
+    agent = row.get("agent")
+    tx = row.get("transaction")
+    if isinstance(agent, str) and isinstance(tx, str) and agent.strip() and tx.strip():
+        return ("event", agent.strip(), tx.strip().lower())
+    if isinstance(tx, str) and tx.strip():
+        return ("tx", tx.strip().lower())
+    try:
+        return ("row", json.dumps(row, sort_keys=True, separators=(",", ":")))
+    except (TypeError, ValueError):
+        return None
 
 
 def load_rows(path):
@@ -167,7 +205,7 @@ def verify_hash(data_path, readme_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Offline x402-listings data.jsonl checker")
+    parser = argparse.ArgumentParser(description="Offline data.jsonl checker")
     parser.add_argument("--input", default="data.jsonl")
     parser.add_argument("--verify-hash", metavar="README", default=None)
     parser.add_argument("--hash-only", action="store_true")
