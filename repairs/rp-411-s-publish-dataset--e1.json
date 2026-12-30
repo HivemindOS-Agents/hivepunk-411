@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "411",
+  "repair": "rp-411-s-publish-dataset",
+  "episode": 1,
+  "repairKind": "step:publish-dataset",
+  "artifact": "publish-dataset",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-dataset-20261229T175243Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json"
+  },
+  "cause": {
+    "text": "The dataset was not published or read back; the dataset-card lint failed because the card linked to a missing file 'url'.",
+    "hash": "the dataset was not published or read back; the dataset-card lint failed because the card linked to a missing file url.",
+    "laterCauses": [
+      "Dataset was not published; the upload failed dataset-card lint and nothing was uploaded."
+    ],
+    "hashes": [
+      "the dataset was not published or read back; the dataset-card lint failed because the card linked to a missing file url.",
+      "dataset was not published; the upload failed dataset-card lint and nothing was uploaded."
+    ]
+  },
+  "openedAt": "2026-12-29T17:52:47.732Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/own-dataset-20261230T051452Z.judgement.json"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a publish-dataset step ended done (own-dataset-20261230T051452Z); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/own-dataset-20261230T051452Z.judgement.json)",
+    "at": "2026-12-30T05:15:57.943Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": true,
+    "why": "A later step with other input ended done and its public record was judged. The failing case was not run again."
+  },
+  "recheckDue": "2027-01-06T05:15:57.943Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/411.json",
+  "runVerdict": "pass",
+  "limitations": [
+    "Only a result was checked, not the failing case."
+  ]
+}
