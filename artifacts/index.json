@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-30T05:14:59.033Z",
+  "at": "2026-12-30T15:14:57.729Z",
   "tools": [
     {
       "tool": "aither-fusion-check",
@@ -10,6 +10,11 @@
     {
       "tool": "core-llms-txt",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/core-llms-txt",
+      "passed": true
+    },
+    {
+      "tool": "csv-row-length-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/csv-row-length-check",
       "passed": true
     },
     {
@@ -50,11 +55,6 @@
     {
       "tool": "markdown-trailing-newline-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-trailing-newline-check",
-      "passed": true
-    },
-    {
-      "tool": "md-inline-links",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/md-inline-links",
       "passed": true
     },
     {
