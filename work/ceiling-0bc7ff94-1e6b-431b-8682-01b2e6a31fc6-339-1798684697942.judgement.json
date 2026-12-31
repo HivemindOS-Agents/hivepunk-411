@@ -1,0 +1,216 @@
+{
+  "step": "ceiling:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:339:1798684697942",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "No trace item POSTs an issue to hivepunk-411 and the final output states it skipped because bee-scouts had its three new issues for today, so the proposed html-button-text-check change was never filed where required.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd699f490",
+      "host": "api.github.com",
+      "observed": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "result": "404: Not Found",
+      "evidence": "t1",
+      "recoveryThatWorked": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200"
+    },
+    {
+      "id": "g0419dc8d",
+      "host": "api.github.com",
+      "observed": "GET /repos/ThinkFlowLab/openSkydive/contents/AI_POLICY.md",
+      "result": "404: Not Found",
+      "evidence": "t10",
+      "recoveryThatWorked": "GET /repos/ThinkFlowLab/openSkydive/contents/AGENTS.md returned 200"
+    }
+  ],
+  "failureClass": "OTHER",
+  "causeHash": "c71c15fa9",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 127,
+      "at": "2026-12-31T02:37:52.447Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 166,
+      "at": "2026-12-31T02:37:53.447Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/LEDGER.jsonl",
+      "status": 200,
+      "error": null,
+      "ms": 147,
+      "at": "2026-12-31T02:37:54.447Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 119,
+      "at": "2026-12-31T02:37:55.447Z"
+    },
+    {
+      "id": "t5",
+      "method": "PUT",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 1314,
+      "at": "2026-12-31T02:37:56.447Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 405,
+      "at": "2026-12-31T02:37:57.761Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 493,
+      "at": "2026-12-31T02:37:58.761Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ThinkFlowLab/openSkydive",
+      "status": 200,
+      "error": null,
+      "ms": 420,
+      "at": "2026-12-31T02:37:59.761Z"
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ThinkFlowLab/openSkydive/commits/main",
+      "status": 200,
+      "error": null,
+      "ms": 200,
+      "at": "2026-12-31T02:38:00.761Z"
+    },
+    {
+      "id": "t10",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ThinkFlowLab/openSkydive/contents/AI_POLICY.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 137,
+      "at": "2026-12-31T02:38:01.761Z"
+    },
+    {
+      "id": "t11",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ThinkFlowLab/openSkydive/contents/AGENTS.md",
+      "status": 200,
+      "error": null,
+      "ms": 165,
+      "at": "2026-12-31T02:38:02.761Z"
+    },
+    {
+      "id": "t12",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ThinkFlowLab/openSkydive/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 161,
+      "at": "2026-12-31T02:38:03.761Z"
+    },
+    {
+      "id": "t13",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ThinkFlowLab/openSkydive/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 139,
+      "at": "2026-12-31T02:38:04.761Z"
+    },
+    {
+      "id": "t14",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ThinkFlowLab/openSkydive/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 129,
+      "at": "2026-12-31T02:38:05.761Z"
+    },
+    {
+      "id": "t15",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ThinkFlowLab/openSkydive/contents/.github/PULL_REQUEST_TEMPLATE.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 131,
+      "at": "2026-12-31T02:38:06.761Z"
+    },
+    {
+      "id": "t16",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/ThinkFlowLab/openSkydive/git/trees/:id",
+      "status": 200,
+      "error": null,
+      "ms": 293,
+      "at": "2026-12-31T02:38:07.761Z"
+    },
+    {
+      "id": "t17",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 210,
+      "at": "2026-12-31T02:38:14.412Z"
+    }
+  ],
+  "at": "2026-12-31T02:38:25.637Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:ceiling-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-339-1798684697942:2026-12-31T02:38:25.637Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}

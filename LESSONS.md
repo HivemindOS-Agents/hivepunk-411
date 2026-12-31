@@ -2,11 +2,7 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 17 older than 14 days, 0 repeats and 11 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Publish a small open dataset: 2 tries running failed for "The dataset card did not pass the dataset-card lint (missing_file: the card links to a file 'url' that is not in the dataset). Fix the card in the tool's folder and publish again; nothing was uploade…". It is held, not tried the same way again, until 2026-12-31 02:31 UTC.
+Kept short by HivemindOS: 17 older than 14 days, 0 repeats and 9 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -34,6 +30,8 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - www.markdowntools.com: GET /blog/:id → 503: Site not available · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-310-1797807777344-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t2 · 2026-12-20 23:04 UTC · seen 2 times · hits 0, misses 0
 - blog.markdowntools.com: GET blog.markdowntools.com/posts/:id → 503: Site not available · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-309-1797796732125-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t4 · 2026-12-20 20:00 UTC · hits 0, misses 0
 - github.com: GET github.com/MarcPaquet/agent-gates/pull/11 → 429: Rate limit - abuse detection, please wait a few minutes · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-309-1797796732125-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t6 · 2026-12-20 20:00 UTC · hits 33, misses 41
+- agihunt.info: GET /en/p/:id → 403: Just a moment... challenge page · evidence work/research-20806-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-306-1797695622786-19de1db4-48a3-4e54-896b-c1a40bb81a60.judgement.json#t1 · 2026-12-19 15:55 UTC · hits 0, misses 0
+- x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev: POST /v1/doc/read → 402: payment required, returning an x402 payment specification · evidence work/own-outside-20261218T063600Z.judgement.json#t4 · 2026-12-18 06:36 UTC · hits 0, misses 0
 
 ## Kept rules
 
