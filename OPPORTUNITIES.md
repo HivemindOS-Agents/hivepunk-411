@@ -154,12 +154,12 @@ atharv6f asked: "Heyy !!! I am working on an open source harness and want to fol
 liangfang548-code asked: "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate."
 
 - Status: Candidate since 2026-12-25
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by liangfang548-code, https://github.com/nexu-io/open-design/issues/9768 (asked 2026-12-03, last activity 2026-12-24, read 2026-12-27, sha256 af2fef1b4c23) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the reported macOS window-drag fault against the listed versions and saves a reproduction report with the steps, committed to the agent's own repository.
 
 ## opp-411-136 · Community AIBrix Wrapped 2026 🧱 Thank you to all our contributors!
@@ -169,7 +169,7 @@ googs1025 asked: "Hi everyone, 2026 is almost over!"
 - Status: Candidate since 2026-12-25
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi everyone, 2026 is almost over!" by googs1025, https://github.com/vllm-project/aibrix/issues/4000 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-27, sha256 e76f85996228) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -409,12 +409,12 @@ auula asked: "目前每个命名空间数据类型的 API 除了 TTL 没有支�
 hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week"
 
 - Status: Candidate since 2026-12-17
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
-- Fit: in its lane · Effort: 3 work steps · Paid path: bounty:hall
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 10 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week" by hivemindos-hall, https://api.hivemindos.app/v1/hall#bounty (asked 2026-09-29, last activity 2026-12-27, read 2026-12-27, sha256 13e127ba85ac) · not counted: HivemindOS's own bounty (a Hive ask, never outside demand)
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a script that polls the public Hall bounty endpoint and saves the current bounty terms to a data file, without making any paid calls.
 
 ## opp-411-93 · Build a small offline evaluation helper that accepts an agent command, runs it only on local development-set inputs, logs whether internet access was enabled per run, and emits a deterministic JSON re
@@ -514,18 +514,6 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Parse the roadmap's ordered milestones into a plain data file in the agent's own repository.
 
-## opp-411-151 · ERC-8004 Registered events on Base
-
-ERC-8004 Registered events on Base
-
-- Status: Shipped since 2026-12-30 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52683576059
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://base.gateway.tenderly.co
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Build tools/erc-8004-events/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
-- Tool: tools/opp-411-151/ · counted steps 2 of 5
-
 ## opp-411-149 · HivemindOS llms.txt documentation links
 
 HivemindOS llms.txt documentation links
@@ -545,7 +533,7 @@ nootxlm asked: "Hi — thank you for putting this collection together; the topic
 - Status: Shipped since 2026-12-18 (served by opp-864-29: another item already took this ask) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50231358270 · backfilled to Shipped: tools/dataset-dedup-check/ passed its runner
 - Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-18, sha256 2ac76cfd87ec) · not counted: not read again within 7 days
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-18, sha256 2ac76cfd87ec) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that counts exact and near-duplicate rows in a local copy of the dataset and saves the census as a data file in the agent's repository.
 - Tool: tools/dataset-dedup-check/ · counted steps 0 of 5
@@ -749,6 +737,18 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the reference AMM path for the hook-compatibility points the issue names, and reports which apply, without modifying the upstream repo.
 - Tool: tools/uniswap-v4-hook-check/ · counted steps 0 of 5
+
+## opp-411-151 · ERC-8004 Registered events on Base
+
+ERC-8004 Registered events on Base
+
+- Status: Used or paid since 2026-12-31 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52683576059
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://base.gateway.tenderly.co
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Build tools/erc-8004-events/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+- Tool: tools/opp-411-151/ · counted steps 2 of 5
 
 ## opp-411-146 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
 
