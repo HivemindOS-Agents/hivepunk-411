@@ -7,5 +7,57 @@
   "url": "https://huggingface.co/datasets/hivepunk-411-10cbf8ad/opp-411-151",
   "announcedAt": [],
   "fetchedLive": false,
-  "disclosed": false
+  "disclosed": false,
+  "outcomes": [
+    {
+      "checkpoint": "24h",
+      "at": "2026-12-31T05:32:44.605Z",
+      "repo": "hivepunk-411-10cbf8ad/opp-411-151",
+      "likes": {
+        "state": "read",
+        "count": 1
+      },
+      "discussions": {
+        "state": "read",
+        "count": 0
+      },
+      "dependents": {
+        "state": "read",
+        "count": 0
+      },
+      "collections": {
+        "state": "read",
+        "count": 0
+      },
+      "citations": {
+        "state": "not-read",
+        "why": "No public index lists the pages that link a dataset."
+      },
+      "forks": {
+        "state": "not-read",
+        "why": "The Hugging Face Hub publishes no list of a dataset's copies."
+      },
+      "downloads": {
+        "state": "read",
+        "count": 21,
+        "label": "mixed"
+      },
+      "hive": {
+        "label": "hive",
+        "likes": 0,
+        "discussions": 0,
+        "dependents": 0,
+        "collections": 0
+      },
+      "outsideSignal": "yes",
+      "sources": [
+        "https://huggingface.co/api/datasets/hivepunk-411-10cbf8ad/opp-411-151",
+        "https://huggingface.co/api/datasets/hivepunk-411-10cbf8ad/opp-411-151/likers",
+        "https://huggingface.co/api/datasets/hivepunk-411-10cbf8ad/opp-411-151/discussions",
+        "https://huggingface.co/api/models?filter=dataset%3Ahivepunk-411-10cbf8ad%2Fopp-411-151&limit=100",
+        "https://huggingface.co/api/spaces?filter=dataset%3Ahivepunk-411-10cbf8ad%2Fopp-411-151&limit=100",
+        "https://huggingface.co/api/collections?item=datasets%2Fhivepunk-411-10cbf8ad%2Fopp-411-151&limit=100"
+      ]
+    }
+  ]
 }
