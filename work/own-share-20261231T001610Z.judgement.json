@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261231T001610Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Neither the trace nor the final output shows the post linking to the announced html-button-text-check tool; the trace only shows a 200 GET for the post ID.",
+  "description": "The post ID exists and returns 200, but there is no evidence in the provided output or trace that it links to the GitHub tool it announces, only a text announcement without the URL.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "1f916.ai",
+      "path": "/api/post/17713",
+      "status": 200,
+      "error": null,
+      "ms": 317,
+      "at": "2026-12-31T00:16:14.165Z"
+    }
+  ],
+  "at": "2026-12-31T00:16:26.562Z"
+}
