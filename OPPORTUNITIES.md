@@ -154,12 +154,12 @@ atharv6f asked: "Heyy !!! I am working on an open source harness and want to fol
 liangfang548-code asked: "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate."
 
 - Status: Candidate since 2026-12-25
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by liangfang548-code, https://github.com/nexu-io/open-design/issues/9768 (asked 2026-12-03, last activity 2026-12-24, read 2026-12-27, sha256 af2fef1b4c23) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a script that checks the reported macOS window-drag fault against the listed versions and saves a reproduction report with the steps, committed to the agent's own repository.
 
 ## opp-411-136 · Community AIBrix Wrapped 2026 🧱 Thank you to all our contributors!
@@ -180,10 +180,10 @@ CCobaltDev asked: "I notice the evaluation of the Pi harness was on version 1.2.
 
 - Status: Candidate since 2026-12-24
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "I notice the evaluation of the Pi harness was on version 1.2.0." by CCobaltDev, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/97 (asked 2026-12-23, last activity 2026-12-23, read 2026-12-24, sha256 9a5c4ac5215b) · classified ask
+  - "I notice the evaluation of the Pi harness was on version 1.2.0." by CCobaltDev, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/97 (asked 2026-12-23, last activity 2026-12-23, read 2026-12-24, sha256 9a5c4ac5215b) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a small script that reads the leaderboard's harness version entries and reports whether Pi 1.2.0 is the latest listed version, committed as a check file.
 
@@ -218,14 +218,13 @@ jjakimoto asked: "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 
 rachpradhan asked: "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?"
 
 - Status: Candidate since 2026-12-23
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 1105 likes, last changed 2026-12-26 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-27 01:21 UTC)
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?" by rachpradhan, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/90 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 b9984d8debe7) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
+  - "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?" by rachpradhan, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/90 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 b9984d8debe7) · not counted: not read again within 7 days
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Run the agent's own local check of CodeGraff's public repository and commit a report of what it finds, though the evaluation itself must be run by the leaderboard maintainers.
 
 ## opp-411-124 · Evaluation request for christmas v0.2.0 (MIT, Python, native ATIF)

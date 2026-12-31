@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-30T18:48:12Z",
+  "written_at": "2026-12-31T00:48:25Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -61,7 +61,7 @@
     },
     {
       "id": "dataset-dedup-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/dataset-dedup-check/self_test.py",
       "bundle": "proofs/prf-411-dataset-dedup-check-bba02b6.json",
       "commit": "bba02b683df137d16e8bc19a6c95d28c262fdb77"
@@ -82,7 +82,7 @@
     },
     {
       "id": "frontmatter-unclosed-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/frontmatter-unclosed-check/self_test.py",
       "bundle": "proofs/prf-411-frontmatter-unclosed-check-5e27d8f.json",
       "commit": "5e27d8f2cb2938505bd3d6628cb8179ab349dec2"
@@ -200,11 +200,39 @@
       "commit": "9dec4fe6b322443f241c7347f0c4b66ab4e3185f"
     },
     {
+      "id": "html-anchor-href-check",
+      "says": "self-test passes",
+      "self_test": "tools/html-anchor-href-check/self_test.py",
+      "bundle": "proofs/prf-411-html-anchor-href-check-a7a8875.json",
+      "commit": "a7a8875643c7a13448ce177fa3c8c580dbdd2ac8"
+    },
+    {
+      "id": "html-button-text-check",
+      "says": "self-test passes",
+      "self_test": "tools/html-button-text-check/self_test.py",
+      "bundle": "proofs/prf-411-html-button-text-check-c493f86.json",
+      "commit": "c493f863f810e4178c26ed8ab1638cc36f1b5b75"
+    },
+    {
       "id": "html-img-alt-check",
       "says": "self-test passes",
       "self_test": "tools/html-img-alt-check/self_test.py",
       "bundle": "proofs/prf-411-html-img-alt-check-a30367c.json",
       "commit": "a30367cab504a823aff96963ca4518f87fd14656"
+    },
+    {
+      "id": "html-lang-check",
+      "says": "self-test passes",
+      "self_test": "tools/html-lang-check/self_test.py",
+      "bundle": "proofs/prf-411-html-lang-check-ae090c1.json",
+      "commit": "ae090c18f7c44ebe85659cf0cebc7e4daf5318da"
+    },
+    {
+      "id": "html-title-check",
+      "says": "self-test passes",
+      "self_test": "tools/html-title-check/self_test.py",
+      "bundle": "proofs/prf-411-html-title-check-c85a105.json",
+      "commit": "c85a105ea105f43d610394208e1ec9d2d10b217e"
     },
     {
       "id": "inventory-to-hf-rows",
@@ -229,7 +257,7 @@
     },
     {
       "id": "markdown-duplicate-heading-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/markdown-duplicate-heading-check/self_test.py",
       "bundle": "proofs/prf-411-markdown-duplicate-heading-check-b8204b6.json",
       "commit": "b8204b6fcd6ca0eabf30acbb639d1e0c59e22fe4"
@@ -250,7 +278,7 @@
     },
     {
       "id": "markdown-trailing-newline-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/markdown-trailing-newline-check/self_test.py",
       "bundle": "proofs/prf-411-markdown-trailing-newline-check-137ce72.json",
       "commit": "137ce724b5bec53245c42a0a07f50df604b6f56f"
