@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-30T00:06:15.732Z",
+  "at": "2026-12-31T00:03:58.896Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 39 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 40 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:08:48.697Z"
     },
@@ -75,22 +75,12 @@
       "firstSeen": "2026-12-17T00:05:49.322Z"
     },
     {
-      "id": "wd-411-D2-undelivered:research",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "research",
-      "detail": "Its repair of research has 8 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-28T00:03:54.301Z"
-    },
-    {
       "id": "wd-411-D2-undelivered:publish-dataset",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "publish-dataset",
-      "detail": "Its repair of publish-dataset has 2 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of publish-dataset has 4 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-30T00:06:15.732Z"
     },
@@ -136,13 +126,38 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run and commit with logged output\".",
+      "detail": "12 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-29T22:48Z",
-        "step 2026-12-29T18:59Z",
-        "step 2026-12-29T17:15Z"
+        "step 2026-12-30T22:44Z",
+        "step 2026-12-30T19:12Z",
+        "step 2026-12-30T19:00Z",
+        "step 2026-12-30T18:48Z"
       ],
       "firstSeen": "2026-12-30T00:06:15.732Z"
+    },
+    {
+      "id": "wd-411-D19-stale",
+      "check": "D19",
+      "name": "scout_stale",
+      "severity": "report",
+      "subject": "OPPORTUNITIES.md",
+      "detail": "It was last scouted 2026-12-27T01:21:00.000Z, 3 days ago, past the 72-hour scout cadence.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/OPPORTUNITIES.md"
+      ],
+      "firstSeen": "2026-12-31T00:03:58.896Z"
+    },
+    {
+      "id": "wd-411-D30-dataset-the-dataset-card-did-not-pass-the-dataset-card-lint-missing_file:-the-ca",
+      "check": "D30",
+      "name": "lesson_repeat_48h",
+      "severity": "repair",
+      "subject": "play dataset",
+      "detail": "3 failures of dataset for one reason in 48 hours, newest 2026-12-30T20:31:59.871Z: \"The dataset card did not pass the dataset-card lint (missing_file: the card links to a file 'url' that is not in the dataset). Fix the card in the tool's f…",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/LESSONS.md"
+      ],
+      "firstSeen": "2026-12-31T00:03:58.896Z"
     },
     {
       "id": "wd-411-D32-planning",
@@ -150,13 +165,20 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-29T09:39:21.236Z: stopped: no output: $0.260 over 4 model calls on this outside step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-29T09:39:21.236Z: stopped: no output: $0.260 over 4 model calls on this outside step with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:59.595Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "10 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-411-D2-undelivered:research",
+      "check": "D2",
+      "subject": "research",
+      "firstSeen": "2026-12-28T00:03:54.301Z"
+    }
+  ],
+  "said": "11 found",
   "requests": 24,
-  "elapsedMs": 3954
+  "elapsedMs": 4044
 }
