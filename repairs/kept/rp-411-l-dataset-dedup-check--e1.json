@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "kind": "repair-kept",
+  "agent": "411",
+  "repair": "rp-411-l-dataset-dedup-check",
+  "episode": 1,
+  "verdict": "kept",
+  "closedAt": "2026-12-17T14:00:52.166Z",
+  "rechecks": [
+    {
+      "at": "2026-12-24T14:00:52.166Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    },
+    {
+      "at": "2026-12-31T14:00:52.166Z",
+      "held": true,
+      "sameCause": 0,
+      "otherCauses": 0,
+      "reopened": false
+    }
+  ]
+}
