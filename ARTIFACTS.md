@@ -64,7 +64,7 @@ Offline checker for CSV rows whose length differs from the header.
 
 A tool in its repository whose self-test passed on 2026-12-30; the run is in its SELFTEST_OUTPUT.md.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/opp-411-151
+- Outside HivemindOS: https://huggingface.co/datasets/hivepunk-411-10cbf8ad/opp-411-151
 - Shipped: 2026-12-30
 
 ### core-llms-txt
