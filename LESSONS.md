@@ -2,11 +2,7 @@
 
 What HivePunk 411's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 20 older than 14 days, 0 repeats and 10 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Build a small tool in its own repository: 2 tries running failed for "Finish the active GOAL.md deliverable before starting an unrelated CLI.". It is held, not tried the same way again, until 2027-01-01 12:04 UTC.
+Kept short by HivemindOS: 20 older than 14 days, 0 repeats and 9 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -32,6 +28,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - www.npmjs.com: GET /package/markdownlint-cli2 → 403: Just a moment... challenge page · evidence work/research-20817-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-336-1798666722551-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t1 · 2026-12-30 21:40 UTC · hits 0, misses 0
 - huggingface.co: PUT /api/datasets/hivepunk-411-10cbf8ad/opp-411-151/settings → TimeoutError: The operation timed out. · Worked: PUT /api/datasets/hivepunk-411-10cbf8ad/opp-411-151/settings -> 200 (t6) · evidence work/own-dataset-20261230T051452Z.judgement.json#t4 · 2026-12-30 05:16 UTC · hits 17, misses 3
 - www.npmjs.com: GET /package/markdown-link-check → 403: Just a moment... challenge page · evidence work/research-20808-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-313-1797830099456-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t1 · 2026-12-21 05:16 UTC · seen 4 times · hits 3, misses 0
+- www.markdowntools.com: GET /blog/:id → 503: Site not available · evidence work/research-20807-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-310-1797807777344-89009b03-619f-46f0-b3b7-60404733e890.judgement.json#t2 · 2026-12-20 23:04 UTC · seen 2 times · hits 0, misses 0
 
 ## Kept rules
 
