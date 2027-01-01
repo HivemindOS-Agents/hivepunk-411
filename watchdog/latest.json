@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2026-12-31T00:03:58.896Z",
+  "at": "2027-01-01T00:05:54.816Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 40 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 41 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:08:48.697Z"
     },
@@ -109,24 +109,12 @@
       "firstSeen": "2026-12-04T00:01:24.380Z"
     },
     {
-      "id": "wd-411-D22-tools/x402-listings/x402_listings.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/x402-listings/x402_listings.py",
-      "detail": "A step said it built tools/x402-listings/x402_listings.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-29T18:59Z"
-      ],
-      "firstSeen": "2026-12-30T00:06:15.732Z"
-    },
-    {
       "id": "wd-411-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "12 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check SELFTEST_OUTPUT\".",
+      "detail": "9 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check SELFTEST_OUTPUT\".",
       "evidence": [
         "step 2026-12-30T22:44Z",
         "step 2026-12-30T19:12Z",
@@ -141,21 +129,9 @@
       "name": "scout_stale",
       "severity": "report",
       "subject": "OPPORTUNITIES.md",
-      "detail": "It was last scouted 2026-12-27T01:21:00.000Z, 3 days ago, past the 72-hour scout cadence.",
+      "detail": "It was last scouted 2026-12-27T01:21:00.000Z, 4 days ago, past the 72-hour scout cadence.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/OPPORTUNITIES.md"
-      ],
-      "firstSeen": "2026-12-31T00:03:58.896Z"
-    },
-    {
-      "id": "wd-411-D30-dataset-the-dataset-card-did-not-pass-the-dataset-card-lint-missing_file:-the-ca",
-      "check": "D30",
-      "name": "lesson_repeat_48h",
-      "severity": "repair",
-      "subject": "play dataset",
-      "detail": "3 failures of dataset for one reason in 48 hours, newest 2026-12-30T20:31:59.871Z: \"The dataset card did not pass the dataset-card lint (missing_file: the card links to a file 'url' that is not in the dataset). Fix the card in the tool's f…",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/LESSONS.md"
       ],
       "firstSeen": "2026-12-31T00:03:58.896Z"
     },
@@ -165,20 +141,26 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-29T09:39:21.236Z: stopped: no output: $0.260 over 4 model calls on this outside step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-31T02:38:18.716Z: stopped: no output: $0.075 on this proposal step itself with nothing saved (the ceiling for one is $0.05); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-21T00:06:59.595Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-411-D2-undelivered:research",
-      "check": "D2",
-      "subject": "research",
-      "firstSeen": "2026-12-28T00:03:54.301Z"
+      "id": "wd-411-D22-tools/x402-listings/x402_listings.py",
+      "check": "D22",
+      "subject": "tools/x402-listings/x402_listings.py",
+      "firstSeen": "2026-12-30T00:06:15.732Z"
+    },
+    {
+      "id": "wd-411-D30-dataset-the-dataset-card-did-not-pass-the-dataset-card-lint-missing_file:-the-ca",
+      "check": "D30",
+      "subject": "play dataset",
+      "firstSeen": "2026-12-31T00:03:58.896Z"
     }
   ],
-  "said": "11 found",
+  "said": "9 found",
   "requests": 24,
-  "elapsedMs": 4044
+  "elapsedMs": 3430
 }
