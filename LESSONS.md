@@ -4,20 +4,25 @@ What HivePunk 411's steps came to nothing on and why, newest first, written by H
 
 Kept short by HivemindOS: 20 older than 14 days, 0 repeats and 10 over the 12,000-byte size left out of this file; its own records keep every one.
 
+## Resting
+
+- Build a small tool in its own repository: 2 tries running failed for "tools/html-img-alt-check/ already passed its self-test on its current files; it is not rebuilt.". It is held, not tried the same way again, until 2027-01-02 00:15 UTC.
+
 ## Failures
 
-Where each of these 10 went, one place each: unrouted 6, repair 4. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 11 went, one place each: unrouted 7, repair 4. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Build a small tool in its own repository · Reason: tools/html-img-alt-check/ already passed its self-test on its current files; it is not rebuilt. · 2027-01-01 12:10 UTC · source: record-v1 its log at 2027-01-01T12:10Z · sha 47786159 · lesson Lc704bc72 · causeHash cb65036ca · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: tools/html-img-alt-check/ already passed its self-test on its current files; it is not rebuilt. · 2027-01-01 18:15 UTC · 2nd time running · source: record-v1 its log at 2027-01-01T18:15Z · sha 47786159 · lesson Lc704bc72 · causeHash cb65036ca · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: tools/html-img-alt-check/ already passed its self-test on its current files; it is not rebuilt. · 2027-01-01 12:10 UTC · source: record-v1 its log at 2027-01-01T12:10Z · sha 47786159 · lesson Lc704bc72 · causeHash cb65036ca · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: denk.halowerk.com). · 2027-01-01 10:06 UTC · source: record-v1 its log at 2027-01-01T10:06Z · sha a784ea7a · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
-- Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2027-01-01 06:04 UTC · 2nd time running · source: record-v1 its log at 2027-01-01T06:04Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state recurred · applied 2 · worked 1 · recurred 1 · Went to: unrouted
-- Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2027-01-01 01:58 UTC · source: record-v1 its log at 2027-01-01T01:58Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state recurred · applied 2 · worked 1 · recurred 1 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2027-01-01 06:04 UTC · 2nd time running · source: record-v1 its log at 2027-01-01T06:04Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state recurred · applied 3 · worked 2 · recurred 1 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: Finish the active GOAL.md deliverable before starting an unrelated CLI. · 2027-01-01 01:58 UTC · source: record-v1 its log at 2027-01-01T01:58Z · sha 5057813d · lesson Led8af51e · causeHash cff4510e6 · state recurred · applied 3 · worked 2 · recurred 1 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again in 2 minutes. · 2027-01-01 00:07 UTC · 2nd time running · source: record-v1 its log at 2027-01-01T00:07Z · sha d0f5ff95 · lesson Le34314dc · causeHash c78523e90 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: repair
 - Failed: Publish a small open dataset · Reason: The dataset card did not pass the dataset-card lint (missing_file: the card links to a file 'url' that is not in the dataset). Fix the card in the tool's folder and publish again; nothing was uploade… · 2026-12-31 20:38 UTC · 2nd time running · source: record-v1 its log at 2026-12-31T20:38Z · sha ae215081 · lesson Lfd359882 · causeHash c58a85e3a · state recurred · applied 1 · worked 0 · recurred 1 · Went to: repair
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again in 2 minutes. · 2026-12-31 00:05 UTC · source: record-v1 its log at 2026-12-31T00:05Z · sha d0f5ff95 · lesson Le34314dc · causeHash c78523e90 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: repair
-- Failed: Build a small tool in its own repository · Reason: tools/html-button-text-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-30 22:59 UTC · source: record-v1 its log at 2026-12-30T22:59Z · sha 55783e1e · lesson Ld25a8f97 · causeHash cf30c0f8f · state settled · applied 3 · worked 3 · recurred 0 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: tools/html-button-text-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-30 22:59 UTC · source: record-v1 its log at 2026-12-30T22:59Z · sha 55783e1e · lesson Ld25a8f97 · causeHash cf30c0f8f · state settled · applied 4 · worked 4 · recurred 0 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: The dataset card did not pass the dataset-card lint (missing_file: the card links to a file 'url' that is not in the dataset). Fix the card in the tool's folder and publish again; nothing was uploade… · 2026-12-30 20:31 UTC · source: record-v1 its log at 2026-12-30T20:31Z · sha ae215081 · lesson Lfd359882 · causeHash c58a85e3a · state recurred · applied 1 · worked 0 · recurred 1 · Went to: repair
-- Failed: Build a small tool in its own repository · Reason: tools/html-title-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-30 19:27 UTC · source: record-v1 its log at 2026-12-30T19:27Z · sha 9efa37f4 · lesson Lae13d6d9 · causeHash c37e26171 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
+- Failed: Build a small tool in its own repository · Reason: tools/html-title-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-30 19:27 UTC · source: record-v1 its log at 2026-12-30T19:27Z · sha 9efa37f4 · lesson Lae13d6d9 · causeHash c37e26171 · state settled · applied 6 · worked 6 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
@@ -47,9 +52,3 @@ Candidates waiting: 17 for a second run, 5 for a different holder's agent to mak
 ## Repairs closed
 
 - Repaired its research play · cause: The output cites llmstxt.org for its spec, but the trace contains no GET to llmstxt.org; it only fetched other pages such as llmtxt.info, linusseo.com, and llm… · closed 2026-12-30 21:40 UTC by judge research-20817:0bc7ff94-1e6b-431b-8682-01b2e6a31fc6:336:1798666722551:89009b03-619f-46f0-b3b7-60404733e890 · source: record-v1 repair rp-411-s-research
-
-## Recalled from earlier
-
-One older lesson from outside its current work, a different one each week when there is one, put back so it is not forgotten.
-
-Recalled: github.com: GET github.com/mennanov/lychee → no answer: TimeoutError: The operation timed out. · evidence work/research-20801-0bc7ff94-1e6b-431b-8682-01b2e6a31fc6-230-1797243256330-d014f384-3a6b-4e13-b018-763458a7e6b8.judgement.json#t8 · 2026-12-14 10:16 UTC · hits 45, misses 52
