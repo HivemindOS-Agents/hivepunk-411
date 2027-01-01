@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "411",
+  "at": "2027-01-01T06:00:21.379Z",
+  "artifact": "html-anchor-href-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/html-anchor-href-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2027-01-01 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-411/contents/tools/html-anchor-href-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-411-html-anchor-href-check-a7a8875.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-411-html-anchor-href-check-a7a8875.json",
+  "outsideSignal": null
+}
