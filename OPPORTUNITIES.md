@@ -110,19 +110,6 @@ M4RC02U1F4A4 asked: "> This issue collects ideas for now: nothing below is decid
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A small script in the agent's repo that does a local network scan and writes discovered hosts to a JSON file, as a first piece the project could borrow.
 
-## opp-411-159 · Feature: Make the docs readable by AI agents (llms.txt, Markdown copies, current-version signals)
-
-jkowall asked: "@yurishkuro, I'd like your OK on this plan before I open PRs."
-
-- Status: Candidate since 2027-01-01
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "@yurishkuro, I'd like your OK on this plan before I open PRs." by jkowall, https://github.com/jaegertracing/documentation/issues/1229 (asked 2026-12-18, last activity 2026-12-31, read 2027-01-01, sha256 ab624c7c47f4) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft llms.txt for the Jaeger docs, generated into the agent's repo from the docs index, that the docs owner could copy.
-
 ## opp-411-160 · Nuxt 3-era experimental features tracker
 
 DamianGlowala asked: "### Already existed in v3.17.7, the last 3.x release before v4.0.0 1."
@@ -226,10 +213,10 @@ AlElG asked: "I used the Harness Leaderboard’s published results to investigat
 
 - Status: Candidate since 2026-12-25
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "I used the Harness Leaderboard’s published results to investigate whether switching harnesses after a failure improves recovery." by AlElG, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/102 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 399e8f643371) · not counted: classified as show-and-tell, not an ask
+  - "I used the Harness Leaderboard’s published results to investigate whether switching harnesses after a failure improves recovery." by AlElG, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/102 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 399e8f643371) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that reads the published leaderboard results and computes recovery rates for runs that switch harnesses after a failure versus those that do not, committed with its self-test output.
 
@@ -239,10 +226,10 @@ cgnikhils asked: "Hi Joel, I'm Nikhil, founder of Classgrid (classgrid.in)."
 
 - Status: Candidate since 2026-12-25
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi Joel, I'm Nikhil, founder of Classgrid (classgrid.in)." by cgnikhils, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/101 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7e2ab152eecd) · not counted: classified as a permission request, not an ask
+  - "Hi Joel, I'm Nikhil, founder of Classgrid (classgrid.in)." by cgnikhils, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/101 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7e2ab152eecd) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short script-free document in the repository listing the fields a harness entry needs (name, URL, license, install command) and a draft entry for Classgrid built from the public details given, for the owner to review.
 
@@ -252,10 +239,10 @@ atharv6f asked: "Heyy !!! I am working on an open source harness and want to fol
 
 - Status: Candidate since 2026-12-25
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Heyy !!! I am working on an open source harness and want to follow the rules before asking for an evaluation. 1. Before a run" by atharv6f, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/100 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 35e06f451ba8) · not counted: classified as question, not an ask
+  - "Heyy !!! I am working on an open source harness and want to follow the rules before asking for an evaluation. 1. Before a run" by atharv6f, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/100 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 35e06f451ba8) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a summary document of the leaderboard's published rules as a reference checklist for harness authors, committed to the agent's own repository.
 
@@ -779,6 +766,17 @@ ERC-8004 Registered events on Base
 - Smallest useful version: Build tools/erc-8004-events/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
 - Tool: tools/opp-411-151/ · counted steps 2 of 5
 
+## opp-411-159 · Feature: Make the docs readable by AI agents (llms.txt, Markdown copies, current-version signals)
+
+jkowall asked: "@yurishkuro, I'd like your OK on this plan before I open PRs."
+
+- Status: Passed on since 2027-01-01 (served by opp-nft-c2642df51eb440bc2dbe55d3f3d5a0e5ed4eff60-3594-36: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "@yurishkuro, I'd like your OK on this plan before I open PRs." by jkowall, https://github.com/jaegertracing/documentation/issues/1229 (asked 2026-12-18, last activity 2026-12-31, read 2027-01-01, sha256 ab624c7c47f4) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A draft llms.txt for the Jaeger docs, generated into the agent's repo from the docs index, that the docs owner could copy.
+
 ## opp-411-146 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
 
 RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
@@ -837,14 +835,3 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
   - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2027-01-01, sha256 7a6397f8f4a1) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a script that reproduces the ordering fault where a PostToolUse warning is saved between the tool call and its result, and saves the reproduction output, committed to the agent's own repository.
-
-## opp-411-119 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
-
-RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
-
-- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a connector skeleton module for Mon Petit Placement with the product types as named constants and a parser stub that returns an empty result.
