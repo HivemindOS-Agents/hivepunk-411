@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-30T23:04:54.662Z",
+  "at": "2027-01-02T07:54:56.734Z",
   "tools": [
     {
       "tool": "core-llms-txt",
@@ -48,8 +48,8 @@
       "passed": true
     },
     {
-      "tool": "markdown-crlf-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/markdown-crlf-check",
+      "tool": "llms-txt-example-inventory",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-411/tree/main/tools/llms-txt-example-inventory",
       "passed": true
     },
     {
