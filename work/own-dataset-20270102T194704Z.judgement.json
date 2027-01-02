@@ -1,0 +1,67 @@
+{
+  "step": "own-dataset-20270102T194704Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: unchanged since its last upload, so nothing was uploaded. It is here: https://huggingface.co/datasets/hivepunk-411-10cbf8ad/opp-411-151",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The dataset was skipped as unchanged, and the trace shows the existing dataset, its README, and its data.jsonl were all read back successfully from Hugging Face.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 86,
+      "at": "2027-01-02T19:47:06.712Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-411-10cbf8ad/opp-411-151",
+      "status": 200,
+      "error": null,
+      "ms": 89,
+      "at": "2027-01-02T19:47:07.712Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-411-10cbf8ad/opp-411-151/raw/main/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 56,
+      "at": "2027-01-02T19:47:08.712Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-411-10cbf8ad/opp-411-151/raw/main/data.jsonl",
+      "status": 200,
+      "error": null,
+      "ms": 47,
+      "at": "2027-01-02T19:47:09.712Z"
+    }
+  ],
+  "at": "2027-01-02T19:47:14.016Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:own-dataset-20270102T194704Z:2027-01-02T19:47:14.016Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
