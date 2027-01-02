@@ -175,7 +175,7 @@ Harness leaderboard submitters need a way to report strong-model and weak-model 
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Thanks to the maintainers for adding FreeHand (0.1.3 and 0.1.6) and for the careful audit and reruns." by Yif29, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 (asked 2026-12-25, last activity 2026-12-26, read 2026-12-27, sha256 dbc560344e89) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -721,7 +721,7 @@ gdevenyi asked: "I know the backlog notes that you're waiting for Qwen4 but seem
 - Spotted score: under GO (0 families, D 1.000: outside its lane, over the step cap, or claimed)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-05, sha256 8e32f47e7d07) · not counted: not read again within 7 days
+  - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-05, sha256 8e32f47e7d07) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that checks the leaderboard's public backlog notes for any Qwen entries and commits the list of found entries as a data file.
 - Tool: tools/qwen-backlog-check/ · counted steps 0 of 5

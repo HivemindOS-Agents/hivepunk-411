@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "411",
-  "at": "2027-01-01T00:05:54.816Z",
+  "at": "2027-01-02T03:15:19.326Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 41 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 42 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-16T00:08:48.697Z"
     },
@@ -80,7 +80,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "publish-dataset",
-      "detail": "Its repair of publish-dataset has 4 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of publish-dataset has 5 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-30T00:06:15.732Z"
     },
@@ -107,60 +107,29 @@
         "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-04T00:01:24.380Z"
-    },
+    }
+  ],
+  "notSeenAgain": [
     {
       "id": "wd-411-D23-owner",
       "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
       "subject": "its steps",
-      "detail": "9 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check SELFTEST_OUTPUT\".",
-      "evidence": [
-        "step 2026-12-30T22:44Z",
-        "step 2026-12-30T19:12Z",
-        "step 2026-12-30T19:00Z",
-        "step 2026-12-30T18:48Z"
-      ],
       "firstSeen": "2026-12-30T00:06:15.732Z"
     },
     {
       "id": "wd-411-D19-stale",
       "check": "D19",
-      "name": "scout_stale",
-      "severity": "report",
       "subject": "OPPORTUNITIES.md",
-      "detail": "It was last scouted 2026-12-27T01:21:00.000Z, 4 days ago, past the 72-hour scout cadence.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/OPPORTUNITIES.md"
-      ],
       "firstSeen": "2026-12-31T00:03:58.896Z"
     },
     {
       "id": "wd-411-D32-planning",
       "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
       "subject": "planning",
-      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-31T02:38:18.716Z: stopped: no output: $0.075 on this proposal step itself with nothing saved (the ceiling for one is $0.05); it moves on to its next step",
-      "evidence": [],
       "firstSeen": "2026-12-21T00:06:59.595Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-411-D22-tools/x402-listings/x402_listings.py",
-      "check": "D22",
-      "subject": "tools/x402-listings/x402_listings.py",
-      "firstSeen": "2026-12-30T00:06:15.732Z"
-    },
-    {
-      "id": "wd-411-D30-dataset-the-dataset-card-did-not-pass-the-dataset-card-lint-missing_file:-the-ca",
-      "check": "D30",
-      "subject": "play dataset",
-      "firstSeen": "2026-12-31T00:03:58.896Z"
-    }
-  ],
-  "said": "9 found",
+  "said": "6 found",
   "requests": 24,
-  "elapsedMs": 3430
+  "elapsedMs": 4395
 }
