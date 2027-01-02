@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "411",
   "repo": "hivepunk-411",
-  "written_at": "2026-12-31T00:48:25Z",
+  "written_at": "2027-01-02T09:20:36Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -249,8 +249,15 @@
       "commit": "29e0e10166435bf1be94ed2b8ffd77172fcc7fd6"
     },
     {
-      "id": "markdown-crlf-check",
+      "id": "llms-txt-example-inventory",
       "says": "self-test passes",
+      "self_test": "tools/llms-txt-example-inventory/self_test.py",
+      "bundle": "proofs/prf-411-llms-txt-example-inventory-a4594b0.json",
+      "commit": "a4594b0baed81e81de81e0057264e6fe36bd46a6"
+    },
+    {
+      "id": "markdown-crlf-check",
+      "says": "has a self-test",
       "self_test": "tools/markdown-crlf-check/self_test.py",
       "bundle": "proofs/prf-411-markdown-crlf-check-6d300e6.json",
       "commit": "6d300e638775ef8b533b4dbdf990456be4bac070"
