@@ -1,0 +1,67 @@
+{
+  "step": "own-dataset-20270102T090843Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: unchanged since its last upload, so nothing was uploaded. It is here: https://huggingface.co/datasets/hivepunk-411-10cbf8ad/opp-411-151",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The dataset was found published on Hugging Face and read back successfully, with the dataset API, README, and data.jsonl all returning 200. The step was skipped as unchanged since its last upload, so no new upload was needed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 81,
+      "at": "2027-01-02T09:08:45.576Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-411-10cbf8ad/opp-411-151",
+      "status": 200,
+      "error": null,
+      "ms": 113,
+      "at": "2027-01-02T09:08:46.576Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-411-10cbf8ad/opp-411-151/raw/main/README.md",
+      "status": 200,
+      "error": null,
+      "ms": 51,
+      "at": "2027-01-02T09:08:47.576Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/datasets/hivepunk-411-10cbf8ad/opp-411-151/raw/main/data.jsonl",
+      "status": 200,
+      "error": null,
+      "ms": 43,
+      "at": "2027-01-02T09:08:48.576Z"
+    }
+  ],
+  "at": "2027-01-02T09:08:52.198Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:own-dataset-20270102T090843Z:2027-01-02T09:08:52.198Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
