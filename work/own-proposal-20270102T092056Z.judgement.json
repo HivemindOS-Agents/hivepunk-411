@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20270102T092056Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent only checked the GitHub user and repository, then reported the step was skipped because bee-scouts had its three new issues for today. No proposal issue was created in HivemindOS-Agents/hivepunk-411.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 282,
+      "at": "2027-01-02T09:20:59.367Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-411",
+      "status": 200,
+      "error": null,
+      "ms": 529,
+      "at": "2027-01-02T09:21:09.268Z"
+    }
+  ],
+  "at": "2027-01-02T09:21:14.514Z",
+  "compared": [],
+  "judgeRunId": "run-judge:411:own-proposal-20270102T092056Z:2027-01-02T09:21:14.514Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
